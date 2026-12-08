@@ -1,6 +1,6 @@
 # DESIGN.md · felipecuevas.dev
 
-> **Estado: v1 (E20-I01, 29-10-2026); actualizado el 12-11-2026 con los bloques de E100, E110, E120, E130, E140-I01, E150-I01, E155-I01, E160-I01 y E170-I01.** Plasma los prototipos aprobados por Felipe Cuevas (ADR-039), que están en `_planificacion/20_epica-sistema-diseno/prototipos/`.
+> **Estado: v1 (E20-I01, 29-10-2026); actualizado el 12-11-2026 con los bloques de E100, E110, E120, E130, E140-I01, E150-I01, E155-I01, E160-I01 y E170-I01, después con los de E200 (hasta el 26-11-2026) y el 08-12-2026 con el retiro de la utilidad de aparición (ADR-127).** Plasma los prototipos aprobados por Felipe Cuevas (ADR-039), que están en `_planificacion/20_epica-sistema-diseno/prototipos/`.
 > Este archivo es la **única fuente de verdad del diseño** (ADR-010). Si un prototipo y este archivo difieren, **prevalece este archivo**.
 > Las secciones "Restricciones cerradas" y "Logotipo que se conserva" son **vinculantes** y solo cambian con un ADR nuevo.
 > Nombres de tokens en inglés (ADR-025); textos en español de Chile.
@@ -396,7 +396,7 @@ Etiqueta visible sobre el campo (Work Sans 600, 12,5 px, mayúsculas, `text-soft
 - **Excepción acotada (ADR-121):** el trazo `gold` → `vibrant` recorre en bucle el perímetro del botón «Enviar mensaje» de Contacto (1,3 s, lineal) solo mientras dura el envío (`data-state="sending"`); termina con la respuesta del servidor. Es decorativo (`aria-hidden`), solo CSS y sin CLS. No sienta precedente.
 - **Con `prefers-reduced-motion: reduce`:** se anulan transiciones, desplazamiento suave y el barrido del cambio de tema (el tema cambia al instante), las máquinas de escribir no arrancan, el punto vivo de Experiencia queda quieto con un halo fijo, el trazo del botón de envío de Contacto queda fijo alrededor del botón y la redirección a Agradecimiento es inmediata.
 - Zona táctil mínima de 44 × 44 px en todo control.
-- No se usa AOS (E20-I04). Si otra página necesita aparición al hacer scroll, usa la utilidad de E20-I04, que nunca deja contenido invisible.
+- No se usa AOS (E20-I04). La utilidad de aparición al hacer scroll se retiró (ADR-127): si una página la necesita, se define con un ADR nuevo.
 
 ## 9. Reglas de Tailwind CSS v4
 - Los tokens se declaran en `@theme`, en la hoja global. No hay `tailwind.config.js`.
