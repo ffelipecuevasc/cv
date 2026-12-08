@@ -1,0 +1,35 @@
+---
+/*
+ * Página de un artículo de la bóveda (E210-I02, ADR-130), común a /es/recursos/articulos/<id>/ y
+ * /en/resources/articles/<id>/. Cabecera, documento con índice y el JSON-LD `TechArticle`.
+ * Título, descripción e imagen Open Graph (con su texto alternativo) salen de articles.json.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleDocument from './ArticleDocument.astro';
+import ArticleHeader from './ArticleHeader.astro';
+import ArticleJsonLd from '../seo/ArticleJsonLd.astro';
+import { getHomeOgImage } from '../seo/home-og-image';
+import { langFromLocale } from '../../i18n/lang';
+import { articleKey } from '../../i18n/routes';
+import { getArticles } from './resources-data';
+
+interface Props {
+  id: string;
+}
+
+const lang = langFromLocale(Astro.currentLocale);
+const article = (await getArticles()).find(({ id }) => id === Astro.props.id);
+if (!article) throw new Error(`No existe el artículo ${Astro.props.id}`);
+const og = { ...(await getHomeOgImage()), alt: article.ogAlt[lang] };
+---
+
+<BaseLayout
+  title={article.seoTitle[lang]}
+  description={article.description[lang]}
+  route={articleKey(article.id)}
+  ogImage={og}
+>
+  <ArticleHeader {article} />
+  <ArticleDocument {article} />
+  <ArticleJsonLd slot="json-ld" {article} />
+</BaseLayout>

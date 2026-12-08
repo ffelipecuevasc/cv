@@ -784,7 +784,15 @@ const resources = defineCollection({
       technology: localized(),
       title: localized(),
       description: localized(),
-      url: z.string().regex(/^(https:\/\/|\/static\/)/, 'URL https:// o /static/...'),
+      url: z
+        .string()
+        .regex(/^(https:\/\/|\/static\/)/, 'URL https:// o /static/...')
+        .optional(),
+      /** Artículo de la bóveda (E210-I02, ADR-130): id de articles.json; enlaza a su página por idioma. */
+      article: z
+        .string()
+        .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/)
+        .optional(),
       /** Peso del archivo local en bytes (E130-I02, AT-034); verify:seo lo compara con dist/. */
       bytes: z.number().int().positive().optional(),
     })
@@ -793,13 +801,81 @@ const resources = defineCollection({
       'Un artículo usa el formato «article»',
     )
     .refine(
-      (r) => r.url.startsWith('/static/') === (r.bytes !== undefined),
+      (r) => (r.url === undefined) !== (r.article === undefined),
+      'Cada recurso lleva «url» o «article», exactamente uno',
+    )
+    .refine(
+      (r) => (r.kind === 'article') === (r.article !== undefined),
+      'Un artículo enlaza a su página con «article» y no con «url»',
+    )
+    .refine(
+      (r) => Boolean(r.url?.startsWith('/static/')) === (r.bytes !== undefined),
       'Un archivo local lleva su peso en «bytes» y uno externo no',
     )
     .refine(
       (r) => Boolean(r.stage) !== Boolean(r.theme),
       'Cada recurso va en una etapa o en una temática',
     ),
+});
+
+/**
+ * Artículos de la bóveda (E210-I02, ADR-130): cada uno genera su página en
+ * /es/recursos/articulos/<id>/ y /en/resources/articles/<id>/. Un artículo nuevo se agrega aquí,
+ * sin código de página; su tarjeta es un recurso de items.json con `article: "<id>"`.
+ */
+const ARTICLE_ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+/** Bloques del cuerpo de un artículo; el texto admite `código` entre comillas invertidas. */
+const articleBlock = z.discriminatedUnion('type', [
+  z.object({ type: z.literal('p'), text: localized() }),
+  z.object({ type: z.literal('h3'), text: localized() }),
+  z.object({ type: z.enum(['ul', 'ol']), items: z.array(localized()).min(1) }),
+  z.object({ type: z.literal('code'), label: localized(), code: localized() }),
+  z.object({
+    type: z.literal('levels'),
+    items: z.array(z.object({ name: localized(), for: localized(), docs: localized() })).min(1),
+  }),
+  z.object({
+    type: z.literal('faq'),
+    items: z.array(z.object({ q: localized(), a: localized() })).min(1),
+  }),
+  z.object({
+    type: z.literal('links'),
+    items: z.array(z.object({ href: z.url().startsWith('https://'), label: localized() })).min(1),
+  }),
+]);
+
+const articles = defineCollection({
+  loader: file('./src/content/resources/articles.json'),
+  schema: z.object({
+    /** Temática de «Más recursos» del artículo; su nombre es el rótulo de la cabecera. */
+    theme: z.string().regex(/^[a-z-]+$/),
+    datePublished: z.iso.date(),
+    title: localized(),
+    /** Título corto para <title> y Open Graph. */
+    seoTitle: localized(),
+    lead: localized(),
+    description: localized(),
+    ogAlt: localized(),
+    facts: z.array(z.object({ icon: z.string(), label: localized(), text: localized() })).length(3),
+    /** Versión que describe el artículo; en /en/ avisa además que la SKILL trabaja en español. */
+    note: localized(),
+    /** Lo que el artículo describe: repositorio, versión publicada, commit revisado y descarga. */
+    source: z.object({
+      repository: z.url().startsWith('https://'),
+      version: z.string().min(1),
+      commit: z.string().regex(/^[0-9a-f]{7,40}$/),
+      download: z.url().startsWith('https://').optional(),
+    }),
+    sections: z
+      .array(
+        z.object({
+          id: z.string().regex(ARTICLE_ID),
+          title: localized(),
+          blocks: z.array(articleBlock).min(1),
+        }),
+      )
+      .min(1),
+  }),
 });
 
 const resourcesPage = defineCollection({
@@ -860,6 +936,9 @@ const resourcesPage = defineCollection({
       pathKicker: localized(),
       back: localized(),
       index: localized(),
+      /** Página de artículo (E210-I02, ADR-130): volver a «Más recursos» e índice. */
+      articleBack: localized(),
+      articleIndex: localized(),
       prev: localized(),
       next: localized(),
       /** Ancla de cada etapa en la página de la ruta: «etapa-{n}» / «stage-{n}». */
@@ -1000,6 +1079,7 @@ export const collections = {
   contactPage,
   privacyPage,
   resources,
+  articles,
   resourcesPage,
   forumPage,
   talentoDigitalPage,

@@ -10,7 +10,11 @@
  * - Las páginas de las rutas de aprendizaje (E200-I14, ADR-122) salen de los datos de Recursos:
  *   una por ruta de `routes` en src/content/resources/page.json, con el id como slug en ambos
  *   idiomas (/es/recursos/rutas/<id>/ ↔ /en/resources/paths/<id>/). Una ruta nueva no exige código.
+ * - Las páginas de los artículos de la bóveda (E210-I02, ADR-130) salen de
+ *   src/content/resources/articles.json, con el id como slug sin traducir (ADR-025):
+ *   /es/recursos/articulos/<id>/ ↔ /en/resources/articles/<id>/. Un artículo nuevo no exige código.
  */
+import articles from '../content/resources/articles.json';
 import resourcesPage from '../content/resources/page.json';
 import { langs, otherLang, type Lang } from './lang';
 
@@ -43,7 +47,9 @@ export type RouteKey = keyof typeof routes;
 export type InternalRouteKey = keyof typeof internalRoutes;
 /** Página de una ruta de aprendizaje: `path:<id>`. */
 export type LearningPathKey = `path:${string}`;
-export type AnyRouteKey = RouteKey | InternalRouteKey | LearningPathKey;
+/** Página de un artículo de la bóveda: `article:<id>`. */
+export type ArticleKey = `article:${string}`;
+export type AnyRouteKey = RouteKey | InternalRouteKey | LearningPathKey | ArticleKey;
 
 /** Clave del mapa para la página de una ruta de aprendizaje. */
 export const learningPathKey = (id: string): LearningPathKey => `path:${id}`;
@@ -56,10 +62,22 @@ export const learningPathRoutes: Record<LearningPathKey, Record<Lang, string>> =
   ]),
 );
 
+/** Clave del mapa para la página de un artículo de la bóveda. */
+export const articleKey = (id: string): ArticleKey => `article:${id}`;
+
+/** Páginas de los artículos de la bóveda, indexables y en el sitemap (ADR-130). */
+export const articleRoutes: Record<ArticleKey, Record<Lang, string>> = Object.fromEntries(
+  articles.map(({ id }) => [
+    articleKey(id),
+    { es: `/es/recursos/articulos/${id}/`, en: `/en/resources/articles/${id}/` },
+  ]),
+);
+
 const allRoutes: Record<AnyRouteKey, Record<Lang, string>> = {
   ...routes,
   ...internalRoutes,
   ...learningPathRoutes,
+  ...articleRoutes,
 };
 
 // Validación al construir: si el mapa queda mal escrito, `pnpm build` falla.

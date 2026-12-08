@@ -673,5 +673,25 @@
       "en": "Repository of reusable skills that extend what an agent like Claude Code can do."
     },
     "url": "https://github.com/addyosmani/agent-skills"
+  },
+  {
+    "id": "34",
+    "kind": "article",
+    "format": "article",
+    "difficulty": "basic",
+    "theme": "inteligencia-artificial",
+    "technology": {
+      "es": "Claude",
+      "en": "Claude"
+    },
+    "title": {
+      "es": "especs: la SKILL que planifica tu proyecto web",
+      "en": "especs: the skill that plans your web project"
+    },
+    "description": {
+      "es": "Qué es, cómo trabaja, sus tres niveles y cómo instalarla en Claude y Claude Code.",
+      "en": "What it is, how it works, its three levels and how to install it in Claude and Claude Code."
+    },
+    "article": "especs"
   }
 ]

@@ -13,6 +13,8 @@
  * Las páginas de las rutas de aprendizaje (E200-I14, ADR-122) se suman al mapa desde
  * `src/content/resources/page.json`, con la misma regla de `routes.ts`: /es/recursos/rutas/<id>/ ↔
  * /en/resources/paths/<id>/.
+ * Las páginas de los artículos de la bóveda (E210-I02, ADR-130) se suman desde
+ * `src/content/resources/articles.json`: /es/recursos/articulos/<id>/ ↔ /en/resources/articles/<id>/.
  * `DIST_DIR=<carpeta>` apunta a otra copia del build (para probar un caso roto).
  */
 import { readFileSync } from 'node:fs';
@@ -22,6 +24,9 @@ import { SITE, listHtml, readMarkup, tagsOf } from './lib/dist-html.mjs';
 const ROUTES_FILE = fileURLToPath(new URL('../src/i18n/routes.ts', import.meta.url));
 const RESOURCES_FILE = fileURLToPath(
   new URL('../src/content/resources/page.json', import.meta.url),
+);
+const ARTICLES_FILE = fileURLToPath(
+  new URL('../src/content/resources/articles.json', import.meta.url),
 );
 /** Pares esperados: 11 páginas indexables + Agradecimiento (sin Eventos, ADR-077; la muestra de tokens se retiró en E190-I03, ADR-091); la 404 va aparte. */
 const EXPECTED_PAIRS = 12;
@@ -44,11 +49,17 @@ const learningPaths = JSON.parse(readFileSync(RESOURCES_FILE, 'utf8')).routes.ma
   es: `/es/recursos/rutas/${id}/`,
   en: `/en/resources/paths/${id}/`,
 }));
+const articles = JSON.parse(readFileSync(ARTICLES_FILE, 'utf8')).map(({ id }) => ({
+  key: `article:${id}`,
+  es: `/es/recursos/articulos/${id}/`,
+  en: `/en/resources/articles/${id}/`,
+}));
 const pairs = [
   ...[...source.matchAll(/(\w+):\s*\{\s*es:\s*'([^']+)',\s*en:\s*'([^']+)'\s*\}/g)].map(
     ([, key, es, en]) => ({ key, es, en }),
   ),
   ...learningPaths,
+  ...articles,
 ];
 const notFound = pairs.find((p) => p.key === 'notFound');
 const pagePairs = pairs.filter((p) => p.key !== 'notFound');
@@ -57,8 +68,12 @@ check(
   'routes.ts no genera las páginas de las rutas de aprendizaje con /es/recursos/rutas/<id>/',
 );
 check(
-  pagePairs.length === EXPECTED_PAIRS + learningPaths.length,
-  `el mapa de rutas tiene ${pagePairs.length} pares de páginas y se esperaban ${EXPECTED_PAIRS + learningPaths.length}`,
+  articles.length === 0 || source.includes('/es/recursos/articulos/${id}/'),
+  'routes.ts no genera las páginas de los artículos con /es/recursos/articulos/<id>/',
+);
+check(
+  pagePairs.length === EXPECTED_PAIRS + learningPaths.length + articles.length,
+  `el mapa de rutas tiene ${pagePairs.length} pares de páginas y se esperaban ${EXPECTED_PAIRS + learningPaths.length + articles.length}`,
 );
 check(Boolean(notFound), 'el mapa de rutas no tiene el par `notFound` (404)');
 const privacy = pairs.find((p) => p.key === 'privacy');

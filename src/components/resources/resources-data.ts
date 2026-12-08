@@ -15,6 +15,10 @@ export async function getResourcesPage() {
 
 export async function getResources(): Promise<Resource[]> {
   const entries = await getCollection('resources');
+  // Un recurso de tipo artículo debe apuntar a un artículo de articles.json (ADR-130).
+  const articles = new Set((await getCollection('articles')).map((a) => a.id));
+  const missing = entries.find((e) => e.data.article && !articles.has(e.data.article));
+  if (missing) throw new Error(`El recurso ${missing.id} apunta a un artículo que no existe`);
   return entries.map((entry) => ({ ...entry.data, id: Number(entry.id) }));
 }
 
@@ -53,8 +57,8 @@ export async function getRoutes(): Promise<RouteWithStages[]> {
   return Promise.all(routes.map(withStages));
 }
 
-/** Un archivo local se descarga; el resto abre en otra pestaña. */
-export const isLocal = (url: string) => url.startsWith('/static/');
+/** Un archivo local se descarga; un artículo abre su página; el resto abre en otra pestaña. */
+export const isLocal = (url: string | undefined) => Boolean(url?.startsWith('/static/'));
 
 export const fill = (text: string, values: Record<string, string | number>) =>
   text.replace(/\{(\w+)\}/g, (match, key: string) => String(values[key] ?? match));
@@ -83,3 +87,15 @@ export function formatBytes(bytes: number, lang: 'es' | 'en'): string {
   }
   return `${Math.max(1, Math.round(bytes / 1024)).toLocaleString(locale)} KB`;
 }
+
+export type Article = CollectionEntry<'articles'>['data'] & { id: string };
+
+/** Artículos de la bóveda (E210-I02, ADR-130), en el orden de articles.json. */
+export async function getArticles(): Promise<Article[]> {
+  const entries = await getCollection('articles');
+  return entries.map((entry) => ({ ...entry.data, id: entry.id }));
+}
+
+/** Parte un texto en trozos normales y `código` (entre comillas invertidas). */
+export const splitCode = (text: string) =>
+  text.split('`').map((part, index) => ({ part, code: index % 2 === 1 }));

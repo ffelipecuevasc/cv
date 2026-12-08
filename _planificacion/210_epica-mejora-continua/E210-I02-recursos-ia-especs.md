@@ -1,26 +1,31 @@
 # E210-I02 · Recursos: categoría «Inteligencia Artificial» y artículo pedagógico de la SKILL especs
-- **Estado:** [ ] Pendiente
-- **Épica:** E210 · Mejora continua · **Tipo:** Nueva · **Prioridad:** P1 · **Tamaño:** M (si no cabe en una sesión, se parte en `E210-I02b`: modelo y categoría aquí; página del artículo en el complemento)
+- **Estado:** [x] Terminada (08-12-2026; tramo A y tramo B, pendiente del merge de Felipe)
+- **Épica:** E210 · Mejora continua · **Tipo:** Nueva · **Prioridad:** P1 · **Tamaño:** M (no se parte: una sola iteración con dos tramos, A · modelo y temática y B · página del artículo, y un solo merge al final; decisión de Felipe, 08-12-2026)
 - **Depende de:** E210-I01 · **Hallazgos que cierra:** — (registra AT-172) · **ADR relacionados:** ADR-017, ADR-020, ADR-023, ADR-025, ADR-069, ADR-079, ADR-081, ADR-082, ADR-092, ADR-094, ADR-095, ADR-122, ADR-129; registra ADR-130 · **Backlog:** abre BL-09 (primer artículo de la bóveda)
 
 > Estados posibles: [ ] Pendiente · [~] En curso · [x] Terminada · [!] Bloqueada
 
 ## Objetivo
-1. Sumar a «Más recursos» de Recursos (`/es/recursos/` y `/en/resources/`) la temática **«Inteligencia Artificial»** (`en-US`: «Artificial Intelligence»), con el logo de Claude en su placa, como las de Python y Java.
+1. Sumar a «Más recursos» de Recursos (`/es/recursos/` y `/en/resources/`) la temática **«Inteligencia Artificial»** (`en-US`: «Artificial Intelligence»), con un ícono genérico de chip con «AI» en su placa (no el logo de Claude; decisión de Felipe, 08-12-2026).
 2. Su primer recurso es una **página nueva** que presenta de forma pedagógica la SKILL **especs**, creada por Felipe Cuevas (`https://github.com/ffelipecuevasc/especs`), con la misma estructura y el mismo lenguaje visual del sitio.
 
 ## Decisión de Felipe (07-12-2026)
 - La página es un **artículo de la bóveda**, con URL `/es/recursos/articulos/especs/` ↔ `/en/resources/articles/especs/`, generada desde los datos igual que las páginas de ruta (ADR-122). Es el primer artículo de BL-09: deja el modelo listo para los siguientes.
 
+## Decisiones de Felipe (08-12-2026, tras la fase 1)
+- **Ícono:** no se usa el logo de Claude (`claude.svg`) en esta temática. Va un ícono genérico de chip con «AI», en `currentColor`, creado por Felipe junto con Claude en otro chat; es de su autoría, sin problema de licencia (dicho por Felipe, 08-12-2026). El riesgo de marca queda cerrado.
+- **Sin partición:** una sola iteración, con el tramo A (modelo y temática) y el tramo B (página del artículo), y un solo merge al final. En el tramo A la tarjeta enlaza a una página que aún no existe: es esperado.
+- **Aprobado de la propuesta:** temática al final, después de Java; modelo con `src/content/resources/articles.json` aparte; documento con índice, tarjetas de niveles, `<details>` y bloque de código sin botón de copiar; JSON-LD `TechArticle`; los textos `es-CL` y `en-US` propuestos; enlace a `especs.zip` v1.0.0 indicando la versión. La sección 1 del artículo nunca se anima; el resto, solo si la medición de primera pantalla de ADR-129 lo permite.
+
 ## Contexto y evidencia (revisada el 07-12-2026)
 **Recursos hoy**
 - «Más recursos» se arma con `src/components/resources/ThemeGrid.astro` desde `themes.groups` de `src/content/resources/page.json` (Empleabilidad, Python y Java). El logo sale de `src/assets/technologies/<logo>.svg` por `import.meta.glob` (`ThemeGrid.astro:22-27`), o de un ícono de marca si no hay SVG.
-- **El logo de Claude ya está en el proyecto:** `src/assets/technologies/claude.svg` (1.947 B, relleno `#D97757`, el color de marca). Basta con `"logo": "claude"`, sin archivo nuevo. Los SVG de tecnologías conservan sus colores de marca (`DESIGN.md` 7.14) y van sobre la placa `--tech-plate-bg` (ADR-069).
-- `getThemes()` (`resources-data.ts:63-73`) falla si una temática queda vacía: la categoría y su primer recurso entran juntos.
+- ~~El logo de Claude (`src/assets/technologies/claude.svg`) en la placa.~~ Descartado por Felipe el 08-12-2026: las pautas de marca de Anthropic (https://www.anthropic.com/legal/trademark-guidelines) piden aprobación previa para usar sus logos. Va el ícono genérico `ai-chip` en `src/components/ui/icons.ts`, pintado por `Icon` en `currentColor` (`--color-orient-600`) sobre la placa `--tech-plate-bg` (ADR-069): 6,35:1 en claro y 5,61:1 en oscuro.
+- `getThemes()` (`resources-data.ts:63-76`) falla si una temática queda vacía: la categoría y su primer recurso entran juntos.
 - La cantidad se muestra en texto: con un recurso, «1 material» / «1 resource» (`countOne`).
 
 **El modelo ya prevé artículos, pero no los puede enlazar** (AT-172)
-- El esquema de `items.json` (`src/content.config.ts:770-803`) admite `kind: "article"` y `format: "article"`, y `ui.actions.article` ya dice «Leer» / «Read». Ningún recurso es artículo hoy.
+- El esquema de `items.json` (`src/content.config.ts:770-802`) admite `kind: "article"` y `format: "article"`, y `ui.actions.article` ya dice «Leer» / «Read». Ningún recurso es artículo hoy.
 - Pero `url` solo acepta `https://…` o `/static/…` (`content.config.ts:787`) y es **una sola** para los dos idiomas, y `ResourceAction.astro` solo sabe descargar un archivo local o abrir un enlace externo en otra pestaña. Una página propia necesita una URL por idioma y un enlace interno, en la misma pestaña.
 - Los ids de `items.json` son los de `main` (último: 33). El artículo sería el id 34, el primero sin equivalente en el sitio antiguo.
 
@@ -32,7 +37,7 @@
 - `README.md`: qué es una skill; qué hace especs (entrevista, decide cuánto proceso hace falta, genera la documentación y la revisa con un validador); requisitos (cuenta de Claude con ejecución de código, Python 3 en Claude Code y Git Bash en Windows); instalación en Claude (subir `especs.zip` desde Releases en Customize → Skills) y en Claude Code (copiar `skills/especs` a `~/.claude/skills/` y probar con `/especs`); primer uso en 5 pasos; qué entrega (`AGENTS.md`, `DESIGN.md`, `README.md`, `.claude/` y `_planificacion/`); los tres niveles (pequeño, mediano y complejo); preguntas frecuentes; licencia MIT.
 - `skills/especs/SKILL.md`: combina Spec-Driven Development y prácticas útiles de Scrum sin Scrum formal; trabaja en el chat (entrega un `.zip`) y en Claude Code (escribe en el repositorio); siete reglas que no se negocian, entre ellas **español en todo** y no inventar datos (`PENDIENTE_CLIENTE` / `PENDIENTE_DESARROLLADOR`).
 - `docs/guia-completa.md`: 16 secciones, con glosario y la explicación por dentro.
-- **No verificado:** que exista una versión publicada en Releases con `especs.zip` (la API de GitHub no respondió desde esta sesión). La página no enlaza a la descarga directa sin comprobarla; si no existe, enlaza al repositorio.
+- **Releases (comprobado el 08-12-2026 con la API de GitHub):** versión `v1.0.0` «especs v1.0.0», publicada el 05-12-2026, no borrador ni preliminar, con `especs.zip` (171.749 B, sha256 `99b08554…`) en `https://github.com/ffelipecuevasc/especs/releases/download/v1.0.0/especs.zip`. El último commit sigue siendo `230869e`. La página enlaza a esa descarga indicando la versión.
 - **Ojo con `/en/`:** la SKILL documenta siempre en español (regla 1 de `SKILL.md`). La página en inglés lo dice con claridad, para que nadie espere documentos en inglés.
 
 ## Diseño de la página (propuesta para aprobar en la tarea 1)
@@ -42,7 +47,7 @@ Patrones existentes de `DESIGN.md` 11.2, sin inventar otros sin documentarlos pr
    1. El problema que resuelve.
    2. Qué es una skill (con una analogía para principiantes).
    3. Cómo trabaja: entrevista → diagnóstico de nivel → genera → valida.
-   4. Los tres niveles (pequeño, mediano y complejo): tabla o tres tarjetas.
+   4. Los tres niveles (pequeño, mediano y complejo): tres tarjetas (aprobado).
    5. Qué te entrega: el árbol de carpetas.
    6. Instalación en Claude y en Claude Code.
    7. Tu primera vez, en 5 pasos (lista ordenada).
@@ -59,7 +64,7 @@ Patrones existentes de `DESIGN.md` 11.2, sin inventar otros sin documentarlos pr
 ## Alcance
 - ADR-130 aprobado antes de programar.
 - Modelo: artículos con URL interna por idioma, sin romper los recursos existentes.
-- Temática «Inteligencia Artificial» con el logo de Claude y el artículo como primer recurso.
+- Temática «Inteligencia Artificial» con el ícono de chip «AI» y el artículo como primer recurso.
 - Página del artículo en `es-CL` y `en-US`, generada desde datos.
 - Mapa de rutas, selector de idioma, sitemap, `check:i18n` y `verify:seo` al día.
 - Bloques de `DESIGN.md` (11.2 y 11.11) para Felipe.
@@ -71,38 +76,38 @@ Patrones existentes de `DESIGN.md` 11.2, sin inventar otros sin documentarlos pr
 - Scripts de cliente: la página no lleva JavaScript propio.
 
 ## Tareas
-- [ ] **Diseño de la solución (esperar el visto bueno de Felipe), en una lista corta:**
+- [x] **Diseño de la solución (visto bueno de Felipe, 08-12-2026), en una lista corta:**
     - posición de la temática en «Más recursos» (supuesto: al final, después de Java);
     - forma del modelo de artículos (propuesta: en `page.json` una lista `articles` con `id`, textos por idioma y secciones, que genera la página y su entrada en el mapa, y en `items.json` el recurso id 34 con `kind: "article"` y la referencia al artículo en lugar de `url`);
     - composición de la página y bloque de código;
     - JSON-LD sí o no;
     - textos de la cabecera y de la tarjeta en `es-CL` (el agente redacta `en-US` y Felipe lo valida, ADR-017).
-- [ ] **Registrar ADR-130 y AT-172** con los textos de abajo, ajustados a lo aprobado.
-- [ ] **Modelo:** esquema de artículos en `content.config.ts`; `articleRoutes` en `routes.ts` (`/es/recursos/articulos/<id>/` ↔ `/en/resources/articles/<id>/`, slug sin traducir, ADR-025); la validación de rutas duplicadas cubre las nuevas.
-- [ ] **Enlace interno:** `ResourceAction.astro` suma el caso «artículo»: enlace en la misma pestaña, al artículo del idioma activo, con «Leer» / «Read» y el título para lectores de pantalla; sin el aviso de enlace externo.
-- [ ] **Temática:** grupo `inteligencia-artificial` con `logo: "claude"` en `page.json`; comprobar el logo en claro y oscuro sobre la placa.
-- [ ] **Página del artículo** (`src/pages/es/recursos/articulos/[slug].astro` y su par en `/en/`, más sus componentes en `src/components/resources/`), con el contenido de la SKILL sacado del repositorio en el commit `230869e`, citado en la bitácora.
-- [ ] **Enlaces externos:** repositorio, guía completa y Releases (este último solo si se comprueba que existe); todos con el aviso de pestaña nueva.
-- [ ] **SEO y controles:** título, descripción y texto alternativo de la imagen Open Graph por idioma; sitemap con alternativas es/en y `x-default` como el resto (ADR-098); `check:i18n` y `verify:seo` reconocen el artículo y se prueba que fallan ante un caso roto.
-- [ ] **Revisión visual** con el protocolo de la épica en Recursos y en el artículo, más sin JavaScript y con movimiento reducido.
-- [ ] **Bloques para `DESIGN.md`** 11.2 (bloque de código y artículo en el patrón documento con índice) y 11.11 (temática nueva y página de artículo) en la bitácora.
+- [x] **Registrar ADR-130 y AT-172** con los textos de abajo, ajustados a lo aprobado (tramo A).
+- [x] **Modelo (tramo A):** esquema de artículos en `content.config.ts`; `articleRoutes` en `routes.ts` (`/es/recursos/articulos/<id>/` ↔ `/en/resources/articles/<id>/`, slug sin traducir, ADR-025); la validación de rutas duplicadas cubre las nuevas.
+- [x] **Enlace interno (tramo A):** `ResourceAction.astro` suma el caso «artículo»: enlace en la misma pestaña, al artículo del idioma activo, con «Leer» / «Read» y el título para lectores de pantalla; sin el aviso de enlace externo.
+- [x] **Temática (tramo A):** grupo `inteligencia-artificial` con `logo: "ai-chip"` en `page.json`; ícono comprobado en claro y oscuro sobre la placa.
+- [x] **Página del artículo (tramo B)** (`src/pages/es/recursos/articulos/[slug].astro` y su par en `/en/`, más sus componentes en `src/components/resources/`), con el contenido de la SKILL sacado del repositorio en el commit `230869e`, citado en la bitácora.
+- [x] **Enlaces externos:** repositorio, guía completa y Releases (este último solo si se comprueba que existe); todos con el aviso de pestaña nueva.
+- [x] **SEO y controles:** título, descripción y texto alternativo de la imagen Open Graph por idioma; sitemap con alternativas es/en y `x-default` como el resto (ADR-098); `check:i18n` y `verify:seo` reconocen el artículo y se prueba que fallan ante un caso roto.
+- [x] **Revisión visual** con el protocolo de la épica en Recursos y en el artículo, más sin JavaScript y con movimiento reducido.
+- [x] **Bloques para `DESIGN.md`** 11.2 (bloque de código y artículo en el patrón documento con índice) y 11.11 (temática nueva y página de artículo) en la bitácora.
 
 ## Archivos previstos
 - Modificar: `src/content/resources/page.json`, `src/content/resources/items.json`, `src/content.config.ts`, `src/components/resources/resources-data.ts`, `ResourceAction.astro`, `ThemeGrid.astro` (si hace falta), `src/i18n/routes.ts`, `astro.config.mjs` (sitemap), `scripts/check-i18n.mjs`, `scripts/verify-seo.mjs`.
-- Crear: las dos páginas dinámicas del artículo y sus componentes (por ejemplo `ArticlePage.astro`, `ArticleHeader.astro` y `CodeBlock.astro`), y su JSON-LD si se aprueba.
+- Crear: `src/content/resources/articles.json` (tramo A); las dos páginas dinámicas del artículo y sus componentes (por ejemplo `ArticlePage.astro`, `ArticleHeader.astro` y `CodeBlock.astro`), y su JSON-LD si se aprueba.
 
 ## Criterios de aceptación (verificables)
-- [ ] «Más recursos» muestra «Inteligencia Artificial» / «Artificial Intelligence» con el logo de Claude en la placa de 44 px, «1 material» / «1 resource» y la tarjeta del artículo, en claro y oscuro.
-- [ ] La tarjeta lleva el chip de formato «Artículo» / «Article» y su enlace «Leer» / «Read» abre el artículo del mismo idioma en la misma pestaña.
-- [ ] `/es/recursos/articulos/especs/` y `/en/resources/articles/especs/` existen, se enlazan entre sí con el selector de idioma y están en el sitemap con sus alternativas.
-- [ ] El contenido explica la SKILL sin datos inventados: cada afirmación se puede rastrear al repositorio en `230869e`; lo no verificado (por ejemplo, Releases) no se publica como hecho.
-- [ ] La página en inglés avisa que la SKILL trabaja y documenta en español.
-- [ ] Sin JavaScript, todo el artículo se lee; con movimiento reducido, nada se anima.
-- [ ] Un `<h1>`, encabezados sin saltos, índice navegable con teclado y foco visible; contraste de `DESIGN.md` 4.4.
-- [ ] Los recursos existentes (descargas y enlaces externos) funcionan igual que antes.
-- [ ] Sin dependencias nuevas, sin scripts en línea nuevos ni hashes nuevos en `public/_headers`, CLS 0.
-- [ ] `pnpm build`, `pnpm check`, `pnpm lint`, `pnpm format:check`, `pnpm verify`, `pnpm check:i18n`, `pnpm verify:seo` y `pnpm check:redirects` sin errores.
-- [ ] Cumple la Definition of Done global.
+- [x] «Más recursos» muestra «Inteligencia Artificial» / «Artificial Intelligence» con el ícono de chip «AI» en la placa de 44 px, «1 material» / «1 resource» y la tarjeta del artículo, en claro y oscuro.
+- [x] La tarjeta lleva el chip de formato «Artículo» / «Article» y su enlace «Leer» / «Read» abre el artículo del mismo idioma en la misma pestaña.
+- [x] `/es/recursos/articulos/especs/` y `/en/resources/articles/especs/` existen, se enlazan entre sí con el selector de idioma y están en el sitemap con sus alternativas.
+- [x] El contenido explica la SKILL sin datos inventados: cada afirmación se puede rastrear al repositorio en `230869e`; lo no verificado (por ejemplo, Releases) no se publica como hecho.
+- [x] La página en inglés avisa que la SKILL trabaja y documenta en español.
+- [x] Sin JavaScript, todo el artículo se lee; con movimiento reducido, nada se anima.
+- [x] Un `<h1>`, encabezados sin saltos, índice navegable con teclado y foco visible; contraste de `DESIGN.md` 4.4.
+- [x] Los recursos existentes (descargas y enlaces externos) funcionan igual que antes.
+- [x] Sin dependencias nuevas, sin scripts en línea nuevos ni hashes nuevos en `public/_headers`, CLS 0.
+- [x] `pnpm build`, `pnpm check`, `pnpm lint`, `pnpm format:check`, `pnpm verify`, `pnpm check:i18n`, `pnpm verify:seo` y `pnpm check:redirects` sin errores.
+- [x] Cumple la Definition of Done global.
 
 ## Verificación
 - Comandos de arriba.
@@ -111,30 +116,34 @@ Patrones existentes de `DESIGN.md` 11.2, sin inventar otros sin documentarlos pr
 
 ## ADR a registrar (texto para `decisiones.md`)
 
-### ADR-130 · Recursos: temática «Inteligencia Artificial» y páginas de artículo de la bóveda (sustituye en parte a ADR-079 y ADR-122)
+### ADR-130 · Recursos: temática «Inteligencia Artificial», enlaces internos y páginas de artículo de la bóveda (sustituye en parte a ADR-079 y ADR-122)
 - **Contexto:** E210-I02. Felipe quiere una temática de Inteligencia Artificial en «Más recursos» y una página que presente su SKILL especs. El modelo de la bóveda (ADR-079) prevé artículos, pero un recurso solo admite una URL externa o un archivo local, la misma para los dos idiomas (AT-172).
-- **Decisión (de Felipe, 07-12-2026):**
-    - «Más recursos» suma la temática «Inteligencia Artificial» / «Artificial Intelligence» con el logo de Claude (`src/assets/technologies/claude.svg`) en la placa de ADR-069;
-    - los artículos de la bóveda tienen página propia en `/es/recursos/articulos/<id>/` ↔ `/en/resources/articles/<id>/`, generada desde datos y con slug sin traducir (ADR-025); un artículo nuevo se agrega con datos, sin código de página;
-    - un recurso de tipo artículo enlaza a su página en el idioma activo, en la misma pestaña;
+- **Decisión (de Felipe, 07-12-2026 y 08-12-2026):**
+    - «Más recursos» suma, al final y después de Java, la temática «Inteligencia Artificial» / «Artificial Intelligence» con el ícono genérico `ai-chip` (chip con «AI», en `currentColor`) en la placa de ADR-069; no se usa el logo de Claude, porque las pautas de marca de Anthropic piden aprobación previa; el ícono lo creó Felipe junto con Claude en otro chat y es de su autoría, sin problema de licencia (dicho por Felipe, 08-12-2026);
+    - los artículos viven en `src/content/resources/articles.json` y tienen página propia en `/es/recursos/articulos/<id>/` ↔ `/en/resources/articles/<id>/`, generada desde datos y con slug sin traducir (ADR-025); un artículo nuevo se agrega con datos, sin código de página;
+    - un recurso de `items.json` lleva `url` o `article` (exactamente uno; `article` es el id de `articles.json` y el build falla si no existe); el de tipo artículo enlaza a su página en el idioma activo, en la misma pestaña y sin el aviso de enlace externo;
     - el primer artículo presenta la SKILL especs.
 - **Sustituye en parte:** ADR-079 en el modelo de URL de los recursos (suma el enlace interno por idioma); ADR-122 en las temáticas de «Más recursos» (pasan a cuatro). El resto de ambos sigue vigente.
 - **Consecuencias:** las páginas de artículo entran al mapa de rutas, al sitemap y a los controles; BL-09 queda abierto para los artículos siguientes; Felipe aplica en `DESIGN.md` 11.2 y 11.11 los bloques de la bitácora (ADR-033).
-- **Origen:** E210-I02, decisión de Felipe, 07-12-2026. **Estado:** Aceptada.
+- **Origen:** E210-I02, decisión de Felipe, 07-12-2026 y 08-12-2026. **Estado:** Aceptada.
 
 ## Hallazgo a registrar (texto para `auditoria-tecnica.md`)
 
 ### AT-172 · El modelo de recursos prevé artículos pero no puede enlazar una página propia por idioma
-- **Severidad:** Baja · **Estado:** Abierto · **Resuelve:** E210-I02
+- **Severidad:** Baja · **Estado:** Resuelto (E210-I02, 08-12-2026) · **Resuelve:** E210-I02
 - **Evidencia:** `src/content.config.ts:774-787` (admite `kind: "article"`, pero `url` solo acepta `https://` o `/static/` y es única) y `src/components/resources/ResourceAction.astro` (solo descarga o abre en otra pestaña).
 
 ## Riesgos y notas
-- **Marca:** se usa el logo de Claude para nombrar la temática, como los de Python y Java en las suyas. No se modifica el logo ni se sugiere respaldo de Anthropic. **No verificado** contra las pautas de marca de Anthropic: Felipe lo confirma si le preocupa.
+- **Marca:** cerrado (08-12-2026). La temática no usa el logo de Claude sino el ícono genérico `ai-chip`. El chip de tecnología «Claude» de la tarjeta es texto, como en los pasos de la ruta.
 - **Contenido vivo:** la SKILL puede cambiar después del commit `230869e`. La página indica la versión o fecha de lo que describe y se revisa en una iteración de E210 cuando el repositorio cambie.
-- **Tamaño:** es la iteración más grande de la épica hasta ahora; el corte natural para `E210-I02b` es después del modelo y la temática.
+- **Tamaño:** es la iteración más grande de la épica hasta ahora; se hizo en dos tramos y un solo merge (sin `E210-I02b`). Con el tramo B, todos los controles quedan en verde.
 
 ## Cierre obligatorio
-- [ ] Actualizar estado en este archivo, en `epica.md`, en `_planificacion/README.md` y en `00_producto/registro-log.md`
-- [ ] Registrar hallazgos nuevos en `auditoria-tecnica.md` y decisiones nuevas en `decisiones.md`
-- [ ] Escribir la bitácora en `99_bitacora/`
-- [ ] Sugerir mensaje de commit (máx. 200 caracteres)
+- [x] Actualizar estado en este archivo, en `epica.md`, en `_planificacion/README.md` y en `00_producto/registro-log.md`
+- [x] Registrar hallazgos nuevos en `auditoria-tecnica.md` y decisiones nuevas en `decisiones.md`
+- [x] Escribir la bitácora en `99_bitacora/`
+- [x] Sugerir mensaje de commit (máx. 200 caracteres)
+
+## Resultado (08-12-2026)
+- Bitácora: `99_bitacora/2026-12-08_E210-I02.md` (fuentes del contenido, mediciones de primera pantalla, bloques para `DESIGN.md` 8, 11.2 y 11.11, y textos `en-US` para validar).
+- Pendiente de producción: PageSpeed Insights del artículo tras el merge (sin línea base previa).

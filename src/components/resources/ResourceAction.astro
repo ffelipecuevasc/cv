@@ -3,12 +3,15 @@
  * Enlace de un recurso (E130-I01, común desde E130-I02).
  * - Archivo local (/static/...): descarga con la URL de main (AT-043) y, al lado, su tipo y peso
  *   desde `bytes` de items.json (verify:seo lo compara con dist/); en /en/ suma el aviso de que está en español (AT-034).
+ * - Artículo de la bóveda (E210-I02, ADR-130): enlace interno a su página en el idioma activo, en
+ *   la misma pestaña y sin el aviso de enlace externo.
  * - Lo demás abre en otra pestaña con el aviso de ExternalLink.
  */
 import ExternalLink from '../ui/ExternalLink.astro';
 import Icon from '../ui/Icon.astro';
 import type { Resource } from './resources-data';
 import { formatBytes, getResourcesPage, isLocal } from './resources-data';
+import { articleKey, getRoute } from '../../i18n/routes';
 
 interface Props {
   resource: Resource;
@@ -17,9 +20,10 @@ interface Props {
 const { resource, lang } = Astro.props;
 const { ui } = await getResourcesPage();
 const local = isLocal(resource.url);
+const articleHref = resource.article ? getRoute(articleKey(resource.article), lang) : undefined;
 const meta = local
   ? [
-      resource.url.split('.').pop()!.toUpperCase(),
+      resource.url!.split('.').pop()!.toUpperCase(),
       formatBytes(resource.bytes!, lang),
       ...(lang === 'en' ? [ui.fileLanguage.en] : []),
     ].join(' · ')
@@ -27,14 +31,19 @@ const meta = local
 ---
 
 <p class="action">
-  {local ? (
+  {articleHref ? (
+    <a href={articleHref} class="read" data-article={resource.article}>
+      {ui.actions[resource.format][lang]}
+      <span class="sr-only">: {resource.title[lang]}</span>
+    </a>
+  ) : local ? (
     <a href={resource.url} download class="download" data-bytes={resource.bytes!}>
       <Icon name="download" size={16} />
       {ui.actions[resource.format][lang]}
       <span class="sr-only">: {resource.title[lang]}</span>
     </a>
   ) : (
-    <ExternalLink href={resource.url} {lang}>
+    <ExternalLink href={resource.url!} {lang}>
       {ui.actions[resource.format][lang]}
       <span class="sr-only">: {resource.title[lang]}</span>
     </ExternalLink>
@@ -52,7 +61,8 @@ const meta = local
     font-size: 15px;
     font-weight: 600;
   }
-  .download {
+  .download,
+  .read {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -61,7 +71,11 @@ const meta = local
     text-decoration: underline;
     text-underline-offset: 3px;
   }
-  .download:hover {
+  .read {
+    transition: color var(--duration-base) ease;
+  }
+  .download:hover,
+  .read:hover {
     color: var(--color-heading);
   }
   .file-meta {

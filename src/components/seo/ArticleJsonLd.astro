@@ -1,0 +1,44 @@
+---
+/*
+ * Datos estructurados de un artículo de la bóveda (E210-I02, ADR-130): un `TechArticle` con autor
+ * = Person del sitio por @id, idioma de la página y, como tema, el código que describe
+ * (`SoftwareSourceCode` con su repositorio, versión y licencia MIT).
+ */
+import JsonLd from './JsonLd.astro';
+import { entityIds } from './structured-data';
+import { langFromLocale } from '../../i18n/lang';
+import { articleKey, getRoute } from '../../i18n/routes';
+import type { Article } from '../resources/resources-data';
+
+interface Props {
+  article: Article;
+}
+
+const lang = langFromLocale(Astro.currentLocale);
+const site = Astro.site as URL;
+const { article } = Astro.props;
+const page = new URL(getRoute(articleKey(article.id), lang), site);
+
+const techArticle = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  '@id': `${page.href}#articulo`,
+  headline: article.title[lang],
+  description: article.description[lang],
+  url: page.href,
+  mainEntityOfPage: page.href,
+  inLanguage: lang === 'es' ? 'es-CL' : 'en-US',
+  datePublished: article.datePublished,
+  author: { '@id': entityIds(site).person },
+  about: {
+    '@type': 'SoftwareSourceCode',
+    name: article.id,
+    codeRepository: article.source.repository,
+    version: article.source.version,
+    license: 'https://opensource.org/licenses/MIT',
+    author: { '@id': entityIds(site).person },
+  },
+};
+---
+
+<JsonLd data={techArticle} />

@@ -1,0 +1,456 @@
+[
+  {
+    "id": "especs",
+    "theme": "inteligencia-artificial",
+    "datePublished": "2026-12-08",
+    "title": {
+      "es": "especs: planifica tu proyecto web antes de pedirle a una IA que lo programe",
+      "en": "especs: plan your web project before you ask an AI to build it"
+    },
+    "seoTitle": {
+      "es": "especs, la SKILL que planifica tu proyecto web | Felipe Cuevas",
+      "en": "especs, the skill that plans your web project | Felipe Cuevas"
+    },
+    "lead": {
+      "es": "Una SKILL para Claude que te entrevista, decide cuánta documentación necesita tu proyecto y la genera lista para trabajar con agentes de IA.",
+      "en": "A Claude skill that interviews you, decides how much documentation your project needs and generates it, ready to work with AI agents. The skill works and writes its documents in Spanish."
+    },
+    "description": {
+      "es": "Qué es la SKILL especs para Claude, cómo trabaja, sus tres niveles y cómo instalarla en Claude y Claude Code, paso a paso.",
+      "en": "What the especs skill for Claude is, how it works, its three levels and how to install it in Claude and Claude Code, step by step."
+    },
+    "ogAlt": {
+      "es": "Felipe Cuevas, autor de la SKILL especs para planificar proyectos web",
+      "en": "Felipe Cuevas, author of the especs skill for planning web projects"
+    },
+    "facts": [
+      {
+        "icon": "account-circle",
+        "label": { "es": "Para quién", "en": "Who it's for" },
+        "text": {
+          "es": "Quienes empiezan un proyecto web, sin experiencia previa con IA ni con skills.",
+          "en": "Anyone starting a web project, with no prior experience with AI or skills."
+        }
+      },
+      {
+        "icon": "checklist",
+        "label": { "es": "Qué necesitas", "en": "What you need" },
+        "text": {
+          "es": "Claude con ejecución de código. En Claude Code: Python 3 y, en Windows, Git Bash.",
+          "en": "Claude with code execution. In Claude Code: Python 3 and, on Windows, Git Bash."
+        }
+      },
+      {
+        "icon": "verified",
+        "label": { "es": "Licencia", "en": "License" },
+        "text": {
+          "es": "MIT: gratis, y puedes usarla, modificarla y compartirla.",
+          "en": "MIT: free, and you can use, modify and share it."
+        }
+      }
+    ],
+    "note": {
+      "es": "Este artículo describe la versión v1.0.0 de especs (commit 230869e, del 04-12-2026).",
+      "en": "This article describes especs version v1.0.0 (commit 230869e, December 4, 2026). The skill works in Spanish: its questions, explanations and every document it generates are in Spanish."
+    },
+    "source": {
+      "repository": "https://github.com/ffelipecuevasc/especs",
+      "version": "v1.0.0",
+      "commit": "230869e",
+      "download": "https://github.com/ffelipecuevasc/especs/releases/download/v1.0.0/especs.zip"
+    },
+    "sections": [
+      {
+        "id": "problema",
+        "title": { "es": "El problema que resuelve", "en": "The problem it solves" },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "es": "Un agente de IA escribe código más rápido de lo que una persona alcanza a revisar. Si le pides «haz una página de contacto» en una frase, decide por su cuenta todo lo que no dijiste: qué campos lleva el formulario, qué pasa si el envío falla, qué colores usa o si agrega una librería. A veces acierta y a veces no, y cuando abres una sesión nueva ya olvidó lo que habían acordado.",
+              "en": "An AI agent writes code faster than a person can review it. If you ask it to “make a contact page” in one sentence, it decides on its own everything you left out: which fields the form has, what happens if sending fails, which colors it uses or whether it adds a library. Sometimes it gets it right and sometimes it doesn't, and when you open a new session it has already forgotten what you agreed on."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "es": "especs ataca ese problema con documentos que viven en tu repositorio y que el agente lee al empezar cada sesión:",
+              "en": "especs tackles that problem with documents that live in your repository and that the agent reads at the start of every session:"
+            }
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "es": "Reglas estables (`AGENTS.md` y `DESIGN.md`): cómo se trabaja en el proyecto y qué no se puede hacer.",
+                "en": "Stable rules (`AGENTS.md` and `DESIGN.md`): how work is done in the project and what is not allowed."
+              },
+              {
+                "es": "Intención explícita (lista de pendientes, especificaciones y criterios de aceptación): qué se va a construir y cómo se sabe que quedó bien.",
+                "en": "Explicit intent (backlog, specifications and acceptance criteria): what will be built and how you know it's done right."
+              },
+              {
+                "es": "Memoria del proyecto (decisiones, bitácoras e historial): qué se decidió, qué se hizo y cómo se comprobó.",
+                "en": "Project memory (decisions, logs and history): what was decided, what was done and how it was checked."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "skill",
+        "title": { "es": "Qué es una skill", "en": "What a skill is" },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "es": "Una skill es una carpeta con instrucciones que Claude lee cuando una tarea las necesita. Piénsala como un manual de procedimientos: no tienes que explicarle a Claude cómo planificar un proyecto cada vez, porque la skill ya se lo explica.",
+              "en": "A skill is a folder of instructions that Claude reads when a task needs them. Think of it as a procedures manual: you don't have to explain to Claude how to plan a project every time, because the skill already does."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "es": "Es solo texto y algunos scripts. Se instala una vez y Claude la usa sola cuando le pides algo relacionado.",
+              "en": "It's just text and a few scripts. You install it once and Claude uses it on its own when you ask for something related."
+            }
+          }
+        ]
+      },
+      {
+        "id": "como-trabaja",
+        "title": { "es": "Cómo trabaja", "en": "How it works" },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "es": "Cuando le dices «quiero planificar mi sitio web», Claude con especs:",
+              "en": "When you tell Claude “I want to plan my website” (in Spanish), Claude with especs:"
+            }
+          },
+          {
+            "type": "ol",
+            "items": [
+              {
+                "es": "Te entrevista con preguntas cortas: tipo de proyecto, tecnología y alcance.",
+                "en": "Interviews you with short questions: project type, technology and scope."
+              },
+              {
+                "es": "Decide cuánto proceso necesitas: un CV online no necesita lo mismo que una tienda con pagos.",
+                "en": "Decides how much process you need: an online CV doesn't need the same as a store with payments."
+              },
+              {
+                "es": "Genera la documentación en un `.zip`, o directo en tu repositorio si usas Claude Code.",
+                "en": "Generates the documentation in a `.zip`, or straight into your repository if you use Claude Code."
+              },
+              {
+                "es": "La revisa con un validador automático antes de entregártela.",
+                "en": "Checks it with an automatic validator before handing it to you."
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "text": {
+              "es": "Combina dos ideas: especificar lo que se construye antes de programarlo (Spec-Driven Development) y algunas prácticas útiles de Scrum, como una lista de pendientes priorizada y etapas con objetivo, sin sprints ni ceremonias. No escribe el código de tu proyecto ni te obliga a seguir una metodología formal.",
+              "en": "It combines two ideas: specifying what gets built before coding it (Spec-Driven Development) and a few useful Scrum practices, such as a prioritized backlog and stages with a goal, without sprints or ceremonies. It doesn't write your project's code or force you to follow a formal methodology."
+            }
+          }
+        ]
+      },
+      {
+        "id": "niveles",
+        "title": { "es": "Los tres niveles", "en": "The three levels" },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "es": "El nivel decide cuánta documentación se genera. Claude te propone uno con sus razones y tú lo confirmas o lo cambias.",
+              "en": "The level decides how much documentation is generated. Claude proposes one with its reasons and you confirm or change it."
+            }
+          },
+          {
+            "type": "levels",
+            "items": [
+              {
+                "name": { "es": "Pequeño", "en": "Small" },
+                "for": {
+                  "es": "Sitio informativo, CV o landing.",
+                  "en": "Informational site, CV or landing page."
+                },
+                "docs": {
+                  "es": "Lo mínimo: reglas, lista de pendientes y etapas simples.",
+                  "en": "The minimum: rules, a backlog and simple stages."
+                }
+              },
+              {
+                "name": { "es": "Mediano", "en": "Medium" },
+                "for": {
+                  "es": "App con base de datos o inicio de sesión.",
+                  "en": "App with a database or sign-in."
+                },
+                "docs": {
+                  "es": "Suma especificaciones por funcionalidad y auditorías.",
+                  "en": "Adds specifications per feature and audits."
+                }
+              },
+              {
+                "name": { "es": "Complejo", "en": "Complex" },
+                "for": {
+                  "es": "Pagos, datos sensibles o varios tipos de usuario.",
+                  "en": "Payments, sensitive data or several user types."
+                },
+                "docs": {
+                  "es": "Todo lo anterior, con más detalle y revisión.",
+                  "en": "All of the above, with more detail and review."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "entrega",
+        "title": { "es": "Qué te entrega", "en": "What you get" },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "es": "Deja en la raíz de tu proyecto estos archivos y carpetas:",
+              "en": "It leaves these files and folders at the root of your project:"
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "es": "Archivos y carpetas que genera especs",
+              "en": "Files and folders that especs generates"
+            },
+            "code": {
+              "es": "tu-proyecto/\n├── AGENTS.md          Reglas para el agente de IA (lo primero que lee)\n├── DESIGN.md          Colores y tipografía (solo si hay interfaz)\n├── README.md          Presentación de tu proyecto\n├── .claude/           Permisos y protecciones para Claude Code\n└── _planificacion/    Qué se construye, en qué orden y qué se decidió",
+              "en": "your-project/\n├── AGENTS.md          Rules for the AI agent (the first thing it reads)\n├── DESIGN.md          Colors and typography (only if there is an interface)\n├── README.md          Your project's introduction\n├── .claude/           Permissions and safeguards for Claude Code\n└── _planificacion/    What gets built, in what order and what was decided"
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "es": "Los documentos importantes quedan protegidos: el agente no puede cambiarlos sin que tú lo decidas, ni leer tus archivos con secretos, como `.env`.",
+              "en": "The key documents are protected: the agent can't change them unless you decide so, and it can't read your files with secrets, such as `.env`."
+            }
+          }
+        ]
+      },
+      {
+        "id": "instalacion",
+        "title": { "es": "Instalación", "en": "Installation" },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "es": "Necesitas una cuenta de Claude con la ejecución de código activada (Settings → Capabilities).",
+              "en": "You need a Claude account with code execution turned on (Settings → Capabilities)."
+            }
+          },
+          {
+            "type": "h3",
+            "text": {
+              "es": "En Claude (web, escritorio o móvil)",
+              "en": "In Claude (web, desktop or mobile)"
+            }
+          },
+          {
+            "type": "ol",
+            "items": [
+              {
+                "es": "Descarga `especs.zip` de la versión v1.0.0 (enlace más abajo).",
+                "en": "Download `especs.zip` from version v1.0.0 (link below)."
+              },
+              {
+                "es": "En Claude, abre Customize → Skills.",
+                "en": "In Claude, open Customize → Skills."
+              },
+              {
+                "es": "Pulsa + → Create skill → Upload a skill y sube el `.zip`.",
+                "en": "Click + → Create skill → Upload a skill and upload the `.zip`."
+              }
+            ]
+          },
+          {
+            "type": "links",
+            "items": [
+              {
+                "href": "https://github.com/ffelipecuevasc/especs/releases/download/v1.0.0/especs.zip",
+                "label": {
+                  "es": "Descargar especs.zip (v1.0.0, 168 KB)",
+                  "en": "Download especs.zip (v1.0.0, 168 KB)"
+                }
+              }
+            ]
+          },
+          {
+            "type": "h3",
+            "text": { "es": "En Claude Code", "en": "In Claude Code" }
+          },
+          {
+            "type": "p",
+            "text": {
+              "es": "Necesitas Python 3 (compruébalo con `python3 --version`; en Windows, con `python --version`) y, en Windows, Git Bash, que viene con Git para Windows: los hooks de seguridad que genera la skill lo necesitan. Desde una terminal (en Windows, desde Git Bash):",
+              "en": "You need Python 3 (check it with `python3 --version`; on Windows, with `python --version`) and, on Windows, Git Bash, which comes with Git for Windows: the security hooks the skill generates need it. From a terminal (on Windows, from Git Bash):"
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "es": "Comandos para instalar especs en Claude Code",
+              "en": "Commands to install especs in Claude Code"
+            },
+            "code": {
+              "es": "git clone https://github.com/ffelipecuevasc/especs.git\nmkdir -p ~/.claude/skills\ncp -r especs/skills/especs ~/.claude/skills/",
+              "en": "git clone https://github.com/ffelipecuevasc/especs.git\nmkdir -p ~/.claude/skills\ncp -r especs/skills/especs ~/.claude/skills/"
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "es": "Para comprobar que quedó instalada, abre Claude Code y escribe `/especs`.",
+              "en": "To check that it's installed, open Claude Code and type `/especs`."
+            }
+          }
+        ]
+      },
+      {
+        "id": "primera-vez",
+        "title": { "es": "Tu primera vez, en 5 pasos", "en": "Your first time, in 5 steps" },
+        "blocks": [
+          {
+            "type": "ol",
+            "items": [
+              {
+                "es": "Abre un chat nuevo y cuéntale tu proyecto con tus palabras. Por ejemplo: «Quiero crear mi CV online con portafolio: un sitio estático en HTML y CSS, publicado en GitHub Pages. Tiene secciones sobre mí, proyectos y contacto. Ayúdame a planificarlo».",
+                "en": "Open a new chat and describe your project in your own words, in Spanish. For example: «Quiero crear mi CV online con portafolio: un sitio estático en HTML y CSS, publicado en GitHub Pages. Tiene secciones sobre mí, proyectos y contacto. Ayúdame a planificarlo» (“I want to build my online CV with a portfolio: a static HTML and CSS site, published on GitHub Pages. It has sections about me, projects and contact. Help me plan it”)."
+              },
+              {
+                "es": "Responde las preguntas. Si no sabes algo, dilo: queda anotado como pendiente y no bloquea nada. En Claude Code las preguntas aparecen como opciones para elegir.",
+                "en": "Answer the questions. If you don't know something, say so: it's noted as pending and doesn't block anything. In Claude Code the questions appear as options to choose from."
+              },
+              {
+                "es": "Confirma el nivel (pequeño, mediano o complejo) que Claude te propone.",
+                "en": "Confirm the level (small, medium or complex) that Claude proposes."
+              },
+              {
+                "es": "Descarga el `.zip` y descomprímelo en la carpeta principal de tu proyecto, donde está la carpeta `.git`.",
+                "en": "Download the `.zip` and unzip it in your project's main folder, where the `.git` folder is."
+              },
+              {
+                "es": "Empieza a construir con tu agente de IA. Lo primero que lee es `AGENTS.md`.",
+                "en": "Start building with your AI agent. The first thing it reads is `AGENTS.md`."
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "text": {
+              "es": "¿Ya tienes código? Adjúntalo como `.zip` o abre Claude Code dentro del repositorio: la skill lo analiza antes de preguntarte.",
+              "en": "Already have code? Attach it as a `.zip` or open Claude Code inside the repository: the skill analyzes it before asking you anything."
+            }
+          }
+        ]
+      },
+      {
+        "id": "preguntas",
+        "title": { "es": "Preguntas frecuentes", "en": "Frequently asked questions" },
+        "blocks": [
+          {
+            "type": "faq",
+            "items": [
+              {
+                "q": { "es": "¿Cuesta algo?", "en": "Does it cost anything?" },
+                "a": {
+                  "es": "La skill es gratis (licencia MIT). Usarla consume tu plan de Claude como cualquier conversación.",
+                  "en": "The skill is free (MIT license). Using it counts against your Claude plan like any conversation."
+                }
+              },
+              {
+                "q": { "es": "¿En qué idioma trabaja?", "en": "What language does it work in?" },
+                "a": {
+                  "es": "En español, con la variante regional que acuerdes en la entrevista: la documentación, los archivos de `.claude/` y sus explicaciones van siempre en español. Si la interfaz de tu producto va en otro idioma, es un dato del producto y no cambia el idioma de la documentación.",
+                  "en": "In Spanish, in the regional variant you agree on during the interview: the documentation, the `.claude/` files and its explanations are always in Spanish. If your product's interface is in another language, that's a product detail and doesn't change the documentation language."
+                }
+              },
+              {
+                "q": {
+                  "es": "¿Funciona con otros agentes, como Codex o Antigravity?",
+                  "en": "Does it work with other agents, such as Codex or Antigravity?"
+                },
+                "a": {
+                  "es": "Los documentos que genera (`AGENTS.md` y `_planificacion/`) sirven para cualquier agente. Los permisos y hooks de `.claude/` son solo para Claude Code.",
+                  "en": "The documents it generates (`AGENTS.md` and `_planificacion/`) work with any agent. The permissions and hooks in `.claude/` are for Claude Code only."
+                }
+              },
+              {
+                "q": {
+                  "es": "¿Y si no sé qué responder en la entrevista?",
+                  "en": "What if I don't know how to answer in the interview?"
+                },
+                "a": {
+                  "es": "Dilo. Queda registrado como pendiente y puedes resolverlo después.",
+                  "en": "Say so. It's recorded as pending and you can sort it out later."
+                }
+              },
+              {
+                "q": { "es": "¿Puede equivocarse?", "en": "Can it get things wrong?" },
+                "a": {
+                  "es": "Sí. Revisa lo que genera, sobre todo `AGENTS.md`. Para eso existe el validador, pero no reemplaza tu criterio.",
+                  "en": "Yes. Review what it generates, especially `AGENTS.md`. That's what the validator is for, but it doesn't replace your judgment."
+                }
+              },
+              {
+                "q": { "es": "¿Puedo cambiarla?", "en": "Can I change it?" },
+                "a": {
+                  "es": "Sí. Es texto: edita `SKILL.md` y los archivos de `references/` para ajustar convenciones.",
+                  "en": "Yes. It's text: edit `SKILL.md` and the files in `references/` to adjust conventions."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "licencia",
+        "title": { "es": "Licencia y enlaces", "en": "License and links" },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "es": "especs la creó Felipe Cuevas y se publica con licencia MIT: puedes usarla, modificarla y compartirla manteniendo el aviso de copyright.",
+              "en": "especs was created by Felipe Cuevas and is published under the MIT license: you can use, modify and share it as long as you keep the copyright notice."
+            }
+          },
+          {
+            "type": "links",
+            "items": [
+              {
+                "href": "https://github.com/ffelipecuevasc/especs",
+                "label": {
+                  "es": "Repositorio de especs en GitHub",
+                  "en": "especs repository on GitHub"
+                }
+              },
+              {
+                "href": "https://github.com/ffelipecuevasc/especs/blob/v1.0.0/docs/guia-completa.md",
+                "label": {
+                  "es": "Guía completa (v1.0.0)",
+                  "en": "Complete guide (v1.0.0, in Spanish)"
+                }
+              },
+              {
+                "href": "https://github.com/ffelipecuevasc/especs/releases/tag/v1.0.0",
+                "label": { "es": "Versión v1.0.0 en Releases", "en": "Version v1.0.0 on Releases" }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

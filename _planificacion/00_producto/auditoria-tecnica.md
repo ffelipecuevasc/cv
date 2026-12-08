@@ -1399,3 +1399,11 @@ Severidades: Crítica · Alta · Media · Baja. Estados: Abierto · Resuelto (co
 - **Impacto:** al cargar en pantallas de 1.080 px o más de alto, el borde inferior muestra una tarjeta a medio aparecer, que se completa al hacer scroll. Nada queda oculto: al seguir bajando, el elemento llega a reposo.
 - **Opciones:** (a) aceptarlo; (b) sacar del mapa la 2.ª y la 3.ª celda de Educación y la pieza destacada de Instructor; (c) sumar 1.920 × 1.080 a los tamaños de la regla.
 - **Decisión (Felipe, 08-12-2026):** opción (a). Se acepta: «nunca en la primera pantalla» se mide en la matriz de ADR-016 y a 360, 768 y 1.280 px; en ventanas más altas, una pieza puede cargar a medio aparecer y llega a reposo al bajar. Sin cambios de código. `DESIGN.md` 8 lo documenta (versión de Felipe).
+
+### AT-172 · El modelo de recursos prevé artículos pero no puede enlazar una página propia por idioma
+- **Severidad:** Baja · **Estado:** Resuelto (E210-I02, 08-12-2026) · **Resuelve:** E210-I02
+- **Evidencia:** `src/content.config.ts:774-787` (admite `kind: "article"`, pero `url` solo acepta `https://` o `/static/` y es única) y `src/components/resources/ResourceAction.astro` (solo descarga o abre en otra pestaña).
+- **Corrección (tramo A, 08-12-2026, ADR-130):** `src/content/resources/articles.json` y su colección `articles`; cada recurso lleva `url` o `article`, exactamente uno, y el build falla si el artículo no existe (`resources-data.ts`); `articleRoutes` en `src/i18n/routes.ts` (`/es/recursos/articulos/<id>/` ↔ `/en/resources/articles/<id>/`), en el sitemap y en `check:i18n`; `ResourceAction.astro` enlaza al artículo del idioma activo en la misma pestaña, con «Leer» / «Read». Probado con casos rotos (artículo inexistente, `url` y `article` a la vez, enlace externo en lugar de artículo): fallan el build o `verify:seo`.
+
+### AT-172 · Cierre (E210-I02, tramo B, 08-12-2026)
+- Las páginas `/es/recursos/articulos/especs/` y `/en/resources/articles/especs/` existen y se generan desde `articles.json` (`src/pages/*/[slug].astro` y `ArticlePage.astro`); la tarjeta de Recursos las enlaza en la misma pestaña. `pnpm verify`, `pnpm check:i18n` y `pnpm verify:seo` (1.373 de 1.373) en verde; sitemap con 26 URL. Probado con casos rotos (página en inglés ausente, nota sin commit, sección 1 animada): fallan `check:i18n` o `verify:seo`.

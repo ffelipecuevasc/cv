@@ -1,0 +1,35 @@
+---
+/*
+ * Bloque de código (E210-I02, ADR-130; DESIGN.md 11.2): `<pre><code>` en IBM Plex Mono 400 de
+ * 14 px, fondo `surface`, contorno `border`, sin radio y con desplazamiento horizontal propio.
+ * Es una región con nombre y foco de teclado (tabindex="0") para poder desplazarla sin ratón.
+ * Sin botón de copiar ni JavaScript.
+ */
+interface Props {
+  code: string;
+  label: string;
+}
+const { code, label } = Astro.props;
+---
+
+<pre class="code-block" tabindex="0" role="region" aria-label={label}><code>{code}</code></pre>
+
+<style>
+  .code-block {
+    margin: 20px 0 0;
+    padding: 16px 20px;
+    overflow-x: auto;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.7;
+    tab-size: 2;
+  }
+  .code-block code {
+    font: inherit;
+    white-space: pre;
+  }
+</style>

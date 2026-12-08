@@ -1,0 +1,26 @@
+---
+/*
+ * Texto de un artículo (E210-I02, ADR-130): lo que va entre comillas invertidas se muestra como
+ * `<code>` en línea. Astro escapa el texto, así que los datos no pueden inyectar HTML.
+ */
+import { splitCode } from './resources-data';
+
+interface Props {
+  text: string;
+}
+const parts = splitCode(Astro.props.text);
+---
+
+{parts.map(({ part, code }) => (code ? <code class="inline-code">{part}</code> : part))}
+
+<style>
+  .inline-code {
+    padding: 1px 6px;
+    border: 1px solid var(--color-border-strong);
+    color: var(--color-text);
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    font-weight: 400;
+    white-space: nowrap;
+  }
+</style>

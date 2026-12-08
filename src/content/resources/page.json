@@ -268,6 +268,14 @@
     "pathKicker": {
       "es": "Ruta de aprendizaje",
       "en": "Learning path"
+    },
+    "articleBack": {
+      "es": "Más recursos",
+      "en": "More resources"
+    },
+    "articleIndex": {
+      "es": "En este artículo",
+      "en": "In this article"
     }
   },
   "themes": {
@@ -314,6 +322,14 @@
         "title": {
           "es": "Java",
           "en": "Java"
+        }
+      },
+      {
+        "id": "inteligencia-artificial",
+        "logo": "ai-chip",
+        "title": {
+          "es": "Inteligencia Artificial",
+          "en": "Artificial Intelligence"
         }
       }
     ]

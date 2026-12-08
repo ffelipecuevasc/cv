@@ -1,0 +1,15 @@
+---
+// Página de cada artículo de la bóveda (E210-I02, ADR-130): una por artículo de
+// src/content/resources/articles.json; agregar un artículo no exige código.
+import ArticlePage from '../../../../components/resources/ArticlePage.astro';
+import { getArticles } from '../../../../components/resources/resources-data';
+
+export async function getStaticPaths() {
+  const articles = await getArticles();
+  return articles.map(({ id }) => ({ params: { slug: id } }));
+}
+
+const { slug } = Astro.params;
+---
+
+<ArticlePage id={slug} />

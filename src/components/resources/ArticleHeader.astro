@@ -1,0 +1,130 @@
+---
+/*
+ * Cabecera de un artículo de la bóveda (E210-I02, ADR-130): alineada a la izquierda sobre `bg`,
+ * con el campo de puntos y el halo de Recursos (DESIGN.md 4.5). Enlace para volver a «Más
+ * recursos», rótulo con la temática, el único <h1>, bajada, `dl` de 3 datos y la nota de versión.
+ * Sin animación de scroll (ADR-129) ni JavaScript.
+ */
+import Container from '../ui/Container.astro';
+import Icon from '../ui/Icon.astro';
+import type { IconName } from '../ui/icons';
+import SectionHeader from '../ui/SectionHeader.astro';
+import { langFromLocale } from '../../i18n/lang';
+import { getRoute } from '../../i18n/routes';
+import { getResourcesPage, type Article } from './resources-data';
+
+interface Props {
+  article: Article;
+}
+
+const lang = langFromLocale(Astro.currentLocale);
+const { article } = Astro.props;
+const { ui, themes } = await getResourcesPage();
+const theme = themes.groups.find((group) => group.id === article.theme);
+if (!theme) throw new Error(`El artículo ${article.id} tiene una temática que no existe`);
+---
+
+<div class="article-header">
+  <div class="texture-dots pointer-events-none absolute inset-0 -z-1" aria-hidden="true"></div>
+  <div class="texture-halo pointer-events-none absolute inset-0 -z-1" aria-hidden="true"></div>
+  <Container>
+    <a class="back" href={`${getRoute('resources', lang)}#themes-title`} data-article-back>
+      <Icon name="arrow-left" size={18} />
+      {ui.articleBack[lang]}
+    </a>
+    <SectionHeader
+      level={1}
+      kicker={theme.title[lang]}
+      title={article.title[lang]}
+      lead={article.lead[lang]}
+      id="article-title"
+    />
+    <dl class="facts">
+      {article.facts.map((fact) => (
+        <div class="fact">
+          <dt>
+            <Icon name={fact.icon as IconName} size={20} />
+            {fact.label[lang]}
+          </dt>
+          <dd>{fact.text[lang]}</dd>
+        </div>
+      ))}
+    </dl>
+    <p class="note" data-article-note>
+      {article.note[lang]}
+    </p>
+  </Container>
+</div>
+
+<style>
+  .article-header {
+    position: relative;
+    isolation: isolate;
+    padding-block: 40px 48px;
+    background-color: var(--color-bg);
+  }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin-bottom: 24px;
+    color: var(--color-text);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .back :global(svg) {
+    color: var(--color-icon);
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    margin: 40px 0 0;
+  }
+  .fact {
+    padding-top: 16px;
+    border-top: 1px solid var(--color-border-strong);
+  }
+  dt {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--color-text-soft);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+  dt :global(svg) {
+    flex: none;
+    color: var(--color-icon);
+  }
+  dd {
+    margin: 10px 0 0;
+    color: var(--color-text);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+  .note {
+    margin: 28px 0 0;
+    max-width: 72ch;
+    color: var(--color-text-soft);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  @media (min-width: 48rem) {
+    .article-header {
+      padding-block: 48px 56px;
+    }
+    .facts {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 32px;
+    }
+  }
+</style>

@@ -1959,7 +1959,17 @@ const THEMES = [
   ['empleabilidad', [1, 3]],
   ['python', [2, 4, 5, 6, 7]],
   ['java', [8]],
+  // E210-I02 (ADR-130): Inteligencia Artificial, con el artículo especs como primer recurso.
+  ['inteligencia-artificial', [34]],
 ];
+// Artículos de la bóveda (ADR-130): su tarjeta enlaza a la página del idioma, en la misma pestaña.
+const ARTICLE_PAGES = {
+  especs: { es: '/es/recursos/articulos/especs/', en: '/en/resources/articles/especs/' },
+};
+const ARTICLE_TEXT = {
+  es: { action: 'Leer', chip: 'Artículo' },
+  en: { action: 'Read', chip: 'Article' },
+};
 const RESOURCES_TEXT = {
   es: { h1: 'Bóveda de recursos', title: 'Bóveda de recursos | Felipe Cuevas' },
   en: { h1: 'Resource vault', title: 'Resource vault | Felipe Cuevas' },
@@ -2108,7 +2118,7 @@ for (const [lang, info] of Object.entries(LANGS)) {
       themeIds,
       THEMES.map(([id]) => id),
     ),
-    'temáticas Empleabilidad, Python y Java en orden',
+    'temáticas Empleabilidad, Python, Java e Inteligencia Artificial en orden',
   );
   const themeItems = themesHtml
     .split(/data-theme="/)
@@ -2119,11 +2129,11 @@ for (const [lang, info] of Object.entries(LANGS)) {
       themeItems,
       THEMES.map(([, ids]) => ids),
     ),
-    'recursos 1 al 8 en su temática (el 8 solo en Java)',
+    'recursos 1 al 8 y 34 en su temática (el 8 solo en Java y el 34 en Inteligencia Artificial)',
   );
   check(
     (themesHtml.match(/<h3[\s>]/g) ?? []).length === THEMES.length &&
-      (themesHtml.match(/<h4[\s>]/g) ?? []).length === 8,
+      (themesHtml.match(/<h4[\s>]/g) ?? []).length === THEMES.flatMap(([, ids]) => ids).length,
     'un h3 por temática y un h4 por recurso',
   );
   check(!/type="checkbox"|data-step=/.test(themesHtml), 'las temáticas no tienen progreso');
@@ -2134,8 +2144,31 @@ for (const [lang, info] of Object.entries(LANGS)) {
     ),
   ].map((m) => m[1]);
   check(
-    same(logos, ['linkedin', 'python', 'java']),
-    'logos LinkedIn, Python y Java decorativos (aria-hidden)',
+    same(logos, ['linkedin', 'python', 'java', 'ai-chip']),
+    'logos LinkedIn, Python, Java y el chip «AI» decorativos (aria-hidden)',
+  );
+  check(
+    !/data-theme-logo="claude"|technologies\/claude/.test(themesHtml),
+    'Inteligencia Artificial usa el ícono genérico, no el logo de Claude (ADR-130)',
+  );
+  // Tarjetas de artículo (ADR-130): enlace interno al artículo del mismo idioma, misma pestaña,
+  // «Leer» / «Read» con el título para lectores de pantalla y chip de formato «Artículo» / «Article».
+  for (const [id, paths] of Object.entries(ARTICLE_PAGES)) {
+    const link = new RegExp(`<a href="${paths[lang]}"([^>]*)>([\\s\\S]*?)</a>`).exec(themesHtml);
+    check(
+      Boolean(link) &&
+        link[1].includes(`data-article="${id}"`) &&
+        !/target=|rel=/.test(link[1]) &&
+        decode(link[2].replace(/<[^>]+>/g, ''))
+          .trim()
+          .startsWith(ARTICLE_TEXT[lang].action) &&
+        !/external-link/.test(link[0]),
+      `la tarjeta del artículo ${id} enlaza a ${paths[lang]} en la misma pestaña, con «${ARTICLE_TEXT[lang].action}» y sin aviso externo`,
+    );
+  }
+  check(
+    themesHtml.includes(ARTICLE_TEXT[lang].chip),
+    `chip de formato «${ARTICLE_TEXT[lang].chip}» en la tarjeta del artículo`,
   );
   const counts = [
     ...themesHtml.matchAll(/<p class="count[^"]*" data-theme-count[^>]*>\s*([^<]+?)\s*<\/p>/g),
@@ -2195,6 +2228,235 @@ for (const [lang, info] of Object.entries(LANGS)) {
 check(same(resources.es?.levels, resources.en?.levels), 'misma estructura de encabezados');
 check(same(resources.es?.cards, resources.en?.cards), 'mismas rutas en el catálogo de /es/ y /en/');
 check(same(resources.es?.themeItems, resources.en?.themeItems), 'mismas temáticas en /es/ y /en/');
+
+// --- Artículos de la bóveda (E210-I02, ADR-130): página por idioma, documento con índice ---
+const ARTICLE = {
+  id: 'especs',
+  sections: [
+    'problema',
+    'skill',
+    'como-trabaja',
+    'niveles',
+    'entrega',
+    'instalacion',
+    'primera-vez',
+    'preguntas',
+    'licencia',
+  ],
+  zip: 'https://github.com/ffelipecuevasc/especs/releases/download/v1.0.0/especs.zip',
+  repo: 'https://github.com/ffelipecuevasc/especs',
+  text: {
+    es: {
+      h1: 'especs: planifica tu proyecto web antes de pedirle a una IA que lo programe',
+      title: 'especs, la SKILL que planifica tu proyecto web | Felipe Cuevas',
+      back: 'Más recursos',
+      kicker: 'Inteligencia Artificial',
+    },
+    en: {
+      h1: 'especs: plan your web project before you ask an AI to build it',
+      title: 'especs, the skill that plans your web project | Felipe Cuevas',
+      back: 'More resources',
+      kicker: 'Artificial Intelligence',
+    },
+  },
+};
+const articleInfo = {};
+for (const [lang, info] of Object.entries(LANGS)) {
+  const own = ARTICLE_PAGES[ARTICLE.id][lang];
+  const other = ARTICLE_PAGES[ARTICLE.id][info.other];
+  const text = ARTICLE.text[lang];
+  console.log(`\n${own} (${info.code})`);
+  if (!existsSync(join(DIST, own, 'index.html'))) {
+    check(false, `existe dist${own}index.html`);
+    continue;
+  }
+  const html = read(`${own.slice(1)}index.html`);
+  const head = html.slice(html.indexOf('<head'), html.indexOf('</head>'));
+  const links = tags(head, 'link');
+  const metas = tags(head, 'meta');
+  const meta = (key) => metas.find((m) => m.property === key || m.name === key)?.content;
+  const canonical = `${SITE}${own}`;
+  check(html.includes(`<html lang="${info.code}"`), `<html lang="${info.code}">`);
+  check(
+    decode(/<title>([^<]*)<\/title>/.exec(head)?.[1] ?? '') === text.title,
+    `<title> = «${text.title}»`,
+  );
+  check((meta('description') ?? '').length >= 70, 'meta description propia (70 caracteres o más)');
+  check(links.find((l) => l.rel === 'canonical')?.href === canonical, `canonical = ${canonical}`);
+  check(
+    same(
+      links
+        .filter((l) => l.rel === 'alternate' && l.hreflang)
+        .map((l) => [l.hreflang, l.href])
+        .sort(),
+      [
+        [info.code, canonical],
+        [LANGS[info.other].code, `${SITE}${other}`],
+        ['x-default', `${SITE}${ARTICLE_PAGES[ARTICLE.id].es}`],
+      ].sort(),
+    ),
+    'hreflang recíprocos con barra final y x-default → /es/ (ADR-098)',
+  );
+  check(
+    meta('og:url') === canonical && meta('og:locale') === info.og,
+    'og:url y og:locale del idioma',
+  );
+  check(
+    Boolean(meta('og:image')) &&
+      (meta('og:image:alt') ?? '').length > 10 &&
+      meta('og:image:alt') === meta('twitter:image:alt'),
+    'imagen Open Graph con texto alternativo propio',
+  );
+  check(
+    decode(meta('og:image:alt') ?? '') !== decode(articleInfo.es?.ogAlt ?? '') || lang === 'es',
+    'el texto alternativo de la imagen Open Graph cambia por idioma',
+  );
+  const body = html.slice(html.indexOf('<body'));
+  const mainHtml = body.slice(body.indexOf('<main'), body.indexOf('</main>'));
+  const levels = [...mainHtml.matchAll(/<h([1-6])[\s>]/g)].map((m) => Number(m[1]));
+  check(
+    (body.match(/<h1[\s>]/g) ?? []).length === 1 &&
+      levels[0] === 1 &&
+      levels.every((level, i) => i === 0 || level - levels[i - 1] <= 1),
+    'un solo <h1>, que abre el <main>, y encabezados sin saltos',
+  );
+  const plain = (s) =>
+    decode(s.replace(/<[^>]+>/g, ' '))
+      .replace(/\s+/g, ' ')
+      .trim();
+  check(
+    plain(/<h1[^>]*>([\s\S]*?)<\/h1>/.exec(mainHtml)?.[1] ?? '') === text.h1,
+    `<h1> = «${text.h1}»`,
+  );
+  check(
+    tags(body, 'a').some((a) => a.href === other && a.hreflang === LANGS[info.other].code),
+    'el selector de idioma lleva al artículo equivalente',
+  );
+  // Cabecera: volver a «Más recursos», rótulo de la temática, dl de 3 datos y nota de versión.
+  const header =
+    /<div class="article-header[^"]*"[^>]*>([\s\S]*?)<section/.exec(mainHtml)?.[1] ?? '';
+  check(
+    /texture-dots[^"]*"[^>]*aria-hidden="true"/.test(header) &&
+      /texture-halo[^"]*"[^>]*aria-hidden="true"/.test(header),
+    'cabecera con campo de puntos y halo (aria-hidden)',
+  );
+  const back = /<a [^>]*href="([^"]*)"[^>]*data-article-back[^>]*>([\s\S]*?)<\/a>/.exec(header);
+  check(
+    back?.[1] === `/${RESOURCES[lang]}/#themes-title` && plain(back?.[2] ?? '') === text.back,
+    `enlace «${text.back}» a /${RESOURCES[lang]}/#themes-title`,
+  );
+  check(plain(header).includes(text.kicker), `rótulo «${text.kicker}»`);
+  check((header.match(/<dt[\s>]/g) ?? []).length === 3, 'dl de 3 datos en la cabecera');
+  const note = plain(/data-article-note[^>]*>([\s\S]*?)<\/p>/.exec(header)?.[1] ?? '');
+  check(
+    note.includes('v1.0.0') && note.includes('230869e'),
+    'la nota indica la versión v1.0.0 y el commit 230869e',
+  );
+  check(
+    lang === 'es' || /in Spanish/.test(note + plain(header)),
+    lang === 'en'
+      ? 'la versión en inglés avisa que la SKILL trabaja en español'
+      : 'nota en español',
+  );
+  check(!/scroll-reveal/.test(header), 'la cabecera no se anima (ADR-129)');
+  // Índice y secciones (documento con índice, 11.2).
+  const nav = /<nav class="index[^"]*"[^>]*>([\s\S]*?)<\/nav>/.exec(mainHtml);
+  const anchors = tags(nav?.[1] ?? '', 'a').map((a) => a.href);
+  check(
+    same(
+      anchors,
+      ARTICLE.sections.map((id) => `#${id}`),
+    ),
+    'índice con las 9 secciones en orden',
+  );
+  check(!/scroll-reveal/.test(nav?.[0] ?? 'scroll-reveal'), 'el índice no se anima (ADR-129)');
+  const sections = [...mainHtml.matchAll(/<section class="([^"]*)"[^>]*id="([a-z-]+)"/g)].map(
+    (m) => [m[2], m[1].includes('scroll-reveal')],
+  );
+  check(
+    same(
+      sections.map(([id]) => id),
+      ARTICLE.sections,
+    ),
+    '9 secciones con h2 y su ancla',
+  );
+  check(sections[0]?.[1] === false, 'la sección 1 nunca se anima (ADR-129)');
+  check(
+    sections.every(([id, reveal], i) => i === 0 || reveal === (id !== 'niveles')),
+    'las secciones 2 a 9 se animan, salvo la de niveles (se animan sus tarjetas)',
+  );
+  check(
+    (mainHtml.match(/<li class="scroll-reveal[^"]*"[^>]*data-article-level/g) ?? []).length === 3,
+    '3 tarjetas de niveles, animadas en su li',
+  );
+  // Bloques de código: región con nombre, foco de teclado y sin JavaScript ni botón de copiar.
+  const pres = [...mainHtml.matchAll(/<pre class="code-block[^"]*"([^>]*)><code[^>]*>/g)].map(
+    (m) => m[1],
+  );
+  check(
+    pres.length === 2 &&
+      pres.every(
+        (a) =>
+          /tabindex="0"/.test(a) && /role="region"/.test(a) && /aria-label="[^"]{10,}"/.test(a),
+      ),
+    '2 bloques de código con tabindex="0", role="region" y aria-label',
+  );
+  check(!/<button/.test(mainHtml), 'sin botones (sin «copiar»)');
+  check(
+    (mainHtml.match(/<details[\s>]/g) ?? []).length === 6 &&
+      (mainHtml.match(/<summary[\s>]/g) ?? []).length === 6,
+    '6 preguntas frecuentes en <details> nativo',
+  );
+  // Enlaces externos con aviso de pestaña nueva; descarga de especs.zip v1.0.0.
+  const external = tags(mainHtml, 'a').filter((a) => a.href?.startsWith('https://'));
+  check(
+    external.length === 4 &&
+      external.every((a) => a.target === '_blank' && /noopener/.test(a.rel ?? '')),
+    '4 enlaces externos en pestaña nueva con rel noopener',
+  );
+  check(
+    (mainHtml.match(/class="external-link/g) ?? []).length === external.length,
+    'cada enlace externo lleva el aviso de ExternalLink',
+  );
+  const zip = new RegExp(
+    `<a href="${ARTICLE.zip.replace(/\./g, '\\.')}"[^>]*>([\\s\\S]*?)</a>`,
+  ).exec(mainHtml);
+  check(
+    Boolean(zip) && plain(zip[1]).includes('v1.0.0'),
+    'descarga de especs.zip con la versión v1.0.0 a la vista',
+  );
+  check(
+    external.some((a) => a.href === ARTICLE.repo),
+    'enlace al repositorio',
+  );
+  // JSON-LD TechArticle (ADR-130).
+  const blocks = [
+    ...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g),
+  ].map((m) => JSON.parse(m[1]));
+  const ta = blocks.find((b) => b['@type'] === 'TechArticle');
+  check(
+    Boolean(ta) &&
+      ta.url === canonical &&
+      ta.headline === text.h1 &&
+      ta.inLanguage === info.code &&
+      /^\d{4}-\d{2}-\d{2}$/.test(ta.datePublished ?? '') &&
+      ta.author?.['@id'] === `${SITE}/#felipe-cuevas` &&
+      ta.about?.['@type'] === 'SoftwareSourceCode' &&
+      ta.about?.codeRepository === ARTICLE.repo &&
+      ta.about?.license === 'https://opensource.org/licenses/MIT',
+    'JSON-LD TechArticle: url, headline, inLanguage, datePublished, autor por @id y about con repositorio y licencia MIT',
+  );
+  check(blocks.length === 1, 'un solo bloque JSON-LD en el artículo');
+  check(
+    !/<script(?![^>]*type="application\/ld\+json")[^>]*>[^<]+<\/script>/.test(mainHtml),
+    'sin scripts propios en el <main>',
+  );
+  articleInfo[lang] = { levels, ogAlt: meta('og:image:alt'), sections: sections.map(([id]) => id) };
+}
+check(
+  same(articleInfo.es?.levels, articleInfo.en?.levels),
+  'artículo: misma estructura de encabezados en /es/ y /en/',
+);
 
 const routePages = {};
 for (const [lang, info] of Object.entries(LANGS)) {
@@ -2655,6 +2917,15 @@ check(!/console\.(log|error)\([^)]*fields\./.test(workerContact), 'los registros
 check(!existsSync(join(DIST, 'functions')), 'dist/ no incluye functions/ de Pages');
 // La página de agradecimiento (ruta interna) está en el mapa; la publicó E150-I01 (AT-099, ADR-086).
 const routesSource = srcText('i18n/routes.ts');
+// Artículos de la bóveda (E210-I02, ADR-130): el mapa los genera desde articles.json, con slug sin traducir.
+check(
+  routesSource.includes("from '../content/resources/articles.json'") &&
+    routesSource.includes(
+      '{ es: `/es/recursos/articulos/${id}/`, en: `/en/resources/articles/${id}/` }',
+    ) &&
+    routesSource.includes('...articleRoutes'),
+  'routes.ts genera los artículos: /es/recursos/articulos/<id>/ ↔ /en/resources/articles/<id>/',
+);
 for (const [lang, path] of Object.entries({ es: '/es/agradecimiento/', en: '/en/thank-you/' })) {
   check(
     routesSource.includes(`thankYou: { es: '/es/agradecimiento/', en: '/en/thank-you/' }`),
@@ -3204,8 +3475,8 @@ console.log('\nSitemap, robots.txt y canónicas');
   }));
   const locs = entries.map((e) => e.loc);
   check(
-    entries.length === 24,
-    `el sitemap lista 24 URL (11 páginas y 1 ruta de aprendizaje × 2 idiomas, ADR-122); hay ${entries.length}`,
+    entries.length === 26,
+    `el sitemap lista 26 URL (11 páginas, 1 ruta de aprendizaje y 1 artículo × 2 idiomas, ADR-122 y ADR-130); hay ${entries.length}`,
   );
   check(new Set(locs).size === locs.length, 'sin URL repetidas en el sitemap');
   check(
