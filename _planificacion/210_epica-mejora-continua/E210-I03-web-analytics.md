@@ -143,4 +143,9 @@ Estado `[x]` (o `[!]` con motivo) en este archivo, `epica.md`, `README.md` y `re
 - Consola sin errores ni avisos en las 10 URL; beacon 200 y `POST /cdn-cgi/rum` 204.
 - Sin cookies ni `Set-Cookie`, y sin claves de `localStorage` ni `sessionStorage` tras la visita: coincide con lo que afirma Cloudflare.
 - PageSpeed (`psi.mjs`): Recomendaciones 100 en móvil y escritorio en las 4 páginas, sin auditorías fallidas. Rendimiento: `/es/` 99 móvil (LCP 1,95 s) y 100 escritorio (0,40 s); Desarrollador y Foro 100/100 (LCP 1,05 s y 0,28 s); especs 100/100 (0,90 s y 0,24 s); CLS 0 o casi 0.
-- No verificado: panel Issues de DevTools; ajuste de la UE en el panel (el navegador del agente no está en la UE); Ley 21.719.
+- No verificado: panel Issues de DevTools; que el script no se cargue para un visitante real de la UE (el navegador del agente no está en la UE); Ley 21.719. El ajuste del panel es un ajuste comprobado por Felipe con captura del panel (08-12-2026).
+
+## Ajustes finales (08-12-2026)
+- UE excluida en el panel: ajuste comprobado por Felipe con captura del panel (08-12-2026). No verificado: que el script no se cargue para un visitante real de la UE. `DESIGN.md` 11.14 aplicado por Felipe (9 secciones).
+- Política con la fecha real del despliegue, `2026-12-08` (confirmada por Felipe); `verify:seo` acotado para no contar fechas iguales en contenido ajeno a la política.
+- Revisión visual de Privacidad en es y en, a 360, 768 y 1.280 px, en claro y oscuro: sin desbordes, índice con 9 entradas (detalle en la bitácora).

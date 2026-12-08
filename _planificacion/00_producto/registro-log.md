@@ -188,7 +188,7 @@ Orden de ejecución (ADR-090): I01, I05, I02, I03, I04. Los IDs no se renumeran.
 | P0 | E210-I00 | Registro de E210 y puesta al día documental tras E200 y ADR-127 | S | — | [x] Terminada (08-12-2026) |
 | P1 | E210-I01 | Animaciones de aparición y salida al hacer scroll, solo con CSS y Tailwind | M | E210-I00 | [x] Terminada (08-12-2026; PageSpeed hecho, sin regresión) |
 | P1 | E210-I02 | Recursos: categoría «Inteligencia Artificial» y artículo pedagógico de la SKILL especs | M | E210-I01 | [x] Terminada (08-12-2026) |
-| P1 | E210-I03 | Cloudflare Web Analytics: CSP, política de privacidad nueva y cierre de AT-168 | S | E210-I02 | [x] Terminada (08-12-2026; cierra AT-168) |
+| P1 | E210-I03 | Cloudflare Web Analytics: CSP, política de privacidad nueva y cierre de AT-168 | S | E210-I02 | [x] Terminada (08-12-2026; cierra AT-168; política `2026-12-08`, `DESIGN.md` 11.14 aplicado, UE excluida, ajuste comprobado por Felipe con captura del panel (08-12-2026), revisión visual hecha) |
 
 ## Backlog no agendado
 Estas tareas **no están agendadas** en ninguna iteración. Se agendan con una iteración nueva o se descartan con una entrada en `decisiones.md`.

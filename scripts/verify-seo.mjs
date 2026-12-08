@@ -3108,7 +3108,12 @@ console.log('\nVersión única de la política');
       .filter((f) => f.isFile())
       .map((f) => join(f.parentPath, f.name)),
   );
-  const duplicated = files.filter((file) => literal.test(readFileSync(file, 'utf8')));
+  // Solo cuentan los archivos que también nombran la política: una fecha igual en otro contenido
+  // (por ejemplo, `datePublished` de un artículo) no es una copia de la versión (E210-I03).
+  const duplicated = files.filter((file) => {
+    const text = readFileSync(file, 'utf8');
+    return literal.test(text) && /privacy|privacidad/i.test(text);
+  });
   check(
     duplicated.length === 0,
     `la versión no se repite fuera de la constante (${duplicated.length})`,
