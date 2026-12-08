@@ -1,5 +1,5 @@
 # E210-I02 · Recursos: categoría «Inteligencia Artificial» y artículo pedagógico de la SKILL especs
-- **Estado:** [x] Terminada (08-12-2026; tramo A y tramo B, pendiente del merge de Felipe)
+- **Estado:** [x] Terminada (08-12-2026; tramo A y tramo B; mergeada en `main`, `0ac54cb`)
 - **Épica:** E210 · Mejora continua · **Tipo:** Nueva · **Prioridad:** P1 · **Tamaño:** M (no se parte: una sola iteración con dos tramos, A · modelo y temática y B · página del artículo, y un solo merge al final; decisión de Felipe, 08-12-2026)
 - **Depende de:** E210-I01 · **Hallazgos que cierra:** — (registra AT-172) · **ADR relacionados:** ADR-017, ADR-020, ADR-023, ADR-025, ADR-069, ADR-079, ADR-081, ADR-082, ADR-092, ADR-094, ADR-095, ADR-122, ADR-129; registra ADR-130 · **Backlog:** abre BL-09 (primer artículo de la bóveda)
 
@@ -112,7 +112,7 @@ Patrones existentes de `DESIGN.md` 11.2, sin inventar otros sin documentarlos pr
 ## Verificación
 - Comandos de arriba.
 - Navegador de ADR-109 en local: Recursos y el artículo en la matriz de la épica, sin JavaScript y con movimiento reducido.
-- Después del merge, PageSpeed Insights del artículo en producción (sin línea base previa: queda como la suya).
+- Después del merge, PageSpeed Insights del artículo en producción (sin línea base previa: queda como la suya). Hecho el 08-12-2026 (ver «Resultado»).
 
 ## ADR a registrar (texto para `decisiones.md`)
 
@@ -146,4 +146,6 @@ Patrones existentes de `DESIGN.md` 11.2, sin inventar otros sin documentarlos pr
 
 ## Resultado (08-12-2026)
 - Bitácora: `99_bitacora/2026-12-08_E210-I02.md` (fuentes del contenido, mediciones de primera pantalla, bloques para `DESIGN.md` 8, 11.2 y 11.11, y textos `en-US` para validar).
-- Pendiente de producción: PageSpeed Insights del artículo tras el merge (sin línea base previa).
+- **PageSpeed Insights del artículo (hecho, 08-12-2026, 15:37 GMT-3, Lighthouse 13.7.0, dicho por Felipe):** `/es/recursos/articulos/especs/`, móvil (4G lenta) 100 · 100 · 92 · 100 (rendimiento, accesibilidad, recomendaciones, SEO), LCP 1,5 s (el h1), CLS 0, TBT 0 ms; escritorio 100 · 100 · 92 · 100, LCP 0,4 s, CLS 0, TBT 0 ms. Cumple ADR-015 (LCP ≤ 2,5 s y CLS ≤ 0,1; INP no se mide en laboratorio). Sin línea base previa: queda como la suya. Recomendaciones (92) marca «errores del navegador en la consola» y problemas en el panel Issues; el único error de consola que se reproduce es el de AT-168, presente en todas las páginas revisadas (actualización de AT-168 del 08-12-2026). Que sea la única causa del 92 no está verificado.
+- **Textos `en-US`:** aprobados por Felipe el 08-12-2026 (ADR-017), según la lista de la bitácora.
+- **Sigue no verificado:** los pasos de instalación en Claude (requieren una cuenta con skills para probarlos; se publican tal como los dicen el `README.md` y las notas de `v1.0.0`) y el panel Issues de DevTools (Playwright no tiene acceso a él).

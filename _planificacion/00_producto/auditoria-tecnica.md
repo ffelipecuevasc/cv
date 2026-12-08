@@ -1364,6 +1364,12 @@ Severidades: Crítica · Alta · Media · Baja. Estados: Abierto · Resuelto (co
 - **Impacto:** un error en consola y una petición bloqueada; el sitio funciona y no se envían datos de analítica.
 - **Opciones:** (a) apagar la inyección automática de Web Analytics en el panel de Cloudflare; o (b) permitir el script en la CSP de `public/_headers`. Esto agrega un tercero, así que exige un ADR y una nueva versión de la política de privacidad (ADR-035, ADR-087 y ADR-092). Sin decidir.
 
+### AT-168 · Actualización (cierre documental de E210-I02, 08-12-2026)
+- **Evidencia nueva (08-12-2026, Chromium de Playwright, solo lectura en producción):** la consola de `/es/recursos/articulos/especs/`, `/en/resources/articles/especs/`, `/es/recursos/` y `/es/agradecimiento/` muestra el mismo error: la CSP (`script-src`) bloquea `https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092` (petición fallida por `csp`). No se limita a Agradecimiento: aparece en todas las páginas revisadas, y es el único error de consola que se reproduce en el artículo, cuyo informe de PageSpeed Insights marca «errores del navegador en la consola» (recomendaciones 92 en móvil y escritorio; que sea la única causa del 92 no está verificado).
+- **Origen:** el script no está en `src/`, `public/` ni `dist/` (0 coincidencias de `cloudflareinsights`), pero sí en el HTML que producción entrega a un navegador (`<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/…" integrity="sha512-…">`). Esto respalda que lo inyecta Cloudflare en el borde. Sigue sin verificar qué opción del panel lo activa.
+- **Panel Issues de DevTools:** no verificado (Playwright no tiene acceso a él).
+- Estado y opciones sin cambios: la decisión sigue siendo de Felipe.
+
 ### AT-169 · Chrome avisa «Unrecognized feature: browsing-topics» por la Permissions-Policy (cierre de E200)
 - **Severidad:** Baja · **Estado:** Resuelto en el commit `322f4e7` (26-11-2026, ADR-126): `browsing-topics=()` salió de `Permissions-Policy`; verificado con `curl` en producción · **Resuelve:** cierre final de E200
 - **Evidencia (26-11-2026, dicho por Felipe, consola de Chrome en producción):** el aviso sale de `Permissions-Policy` en `public/_headers`, línea 7: `camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()`.

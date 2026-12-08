@@ -408,7 +408,7 @@ Etiqueta visible sobre el campo (Work Sans 600, 12,5 px, mayúsculas, `text-soft
 | Instructor | `CoursesMosaic`; `PlansTimeline`; `TeachingGrid` | `TitularBand` |
 | Talento Digital | `BootcampsZigzag` desde la 2.ª; `Achievements` (variante cifra) | Hero |
 | Foro | `CategoriesGrid` | `StepsBand` (queda en la primera pantalla), Giscus |
-| Recursos | `ThemeGrid` | `RouteCatalog` (queda en la primera pantalla) y página de ruta |
+| Recursos | `ThemeGrid`; artículo de la bóveda: secciones 2 a 9 (salvo la de niveles) y tarjetas de niveles | `RouteCatalog` (queda en la primera pantalla), página de ruta, y en el artículo la cabecera, el índice y la sección 1 |
 | Contacto | Ninguno | `ChannelsBand` (queda en la primera pantalla), formulario, botón y Calendly |
 | Privacidad, Agradecimiento y 404 | Ninguno | Todo |
 
@@ -455,7 +455,8 @@ Todas las páginas comparten el sistema común (paleta, tipografía, espaciado, 
 | Línea de tiempo | Hitos en secuencia. Versión compacta: lista ordenada vertical con riel de 1 px y marcadores circulares con ícono. Versión horizontal (ADR-115): tarjetas de hito en 3 columnas desde 1.024 px bajo una línea con nodos, años y un final «Hoy»; vertical bajo esa medida. En Instructor (ADR-118), las tarjetas de cada hito van a todo el ancho y en dos columnas desde 1.024 px | Experiencia (resumen, versión horizontal), Instructor (planes SENCE agrupados por fecha, tarjetas en dos columnas) |
 | Lista a dos columnas con regla superior | Entradas con regla de 1 px `border-strong` y tramo dorado de 48 px, ícono de 32 px, h3 en Sora y texto con énfasis; una columna bajo 768 px | Desarrollador (aspectos técnicos), Talento Digital (alianzas de Logros, sin h3: frase en Sora) |
 | Confirmación centrada | Encabezado centrado (7.5) con un ícono entre el rótulo y el `<h1>`, texto y dos botones, todo sobre `bg`, sin tarjeta ni animación | Agradecimiento, 404 |
-| Documento con índice | Cabecera alineada a la izquierda con ficha de versión y vigencia, índice de anclas (lateral y pegajoso desde 1.024 px, arriba bajo esa medida) y secciones de texto con h2 | Privacidad, página de cada ruta de Recursos (variante: el índice muestra el avance de cada etapa y solo se ve la etapa elegida, con enlaces de etapa anterior y siguiente) |
+| Documento con índice | Cabecera alineada a la izquierda con ficha de versión y vigencia, índice de anclas (lateral y pegajoso desde 1.024 px, arriba bajo esa medida) y secciones de texto con h2 | Privacidad, página de cada ruta de Recursos (variante: el índice muestra el avance de cada etapa y solo se ve la etapa elegida, con enlaces de etapa anterior y siguiente) y página de cada artículo de la bóveda (variante: cabecera con campo de puntos y halo, enlace «Más recursos», `dl` de 3 datos y nota de versión; el cuerpo admite h3, listas, bloques de código, tarjetas y preguntas en `<details>`) |
+| Bloque de código | `<pre><code>` en IBM Plex Mono 400 de 14 px, interlineado 1,7, fondo `surface`, contorno `border`, sin radio, relleno de 16 × 20 px y desplazamiento horizontal propio (`overflow-x: auto`); región con nombre (`role="region"` y `aria-label`) y foco de teclado (`tabindex="0"`). Sin botón de copiar ni JavaScript. El código en línea va en IBM Plex Mono 400 a 0,88 em con contorno `border-strong` | Artículo de la bóveda (ADR-130) |
 | **Reservados** (prototipo): pestañas verticales de trayectoria, cita destacada entre reglas, tarjeta de contacto | Patrones del prototipo que no están en el index | **Solo con aprobación de Felipe** para cada página |
 
 ### 11.3 Inicio
@@ -560,12 +561,12 @@ Bóveda mixta (ADR-079): un catálogo de rutas, cada ruta en su página, y recur
    - Dos columnas desde 1.024 px; una bajo esa medida.
    - `?ruta=<id>` lleva a la página de la ruta.
 3. **Temáticas:** sección «Más recursos» sobre `bg-alt`, encabezado 7.5 a la izquierda («Por temática» / «More resources»).
-   - Hay un bloque por grupo: Empleabilidad, Python y Java. Su encabezado lleva:
-     - a la izquierda, el logo oficial: placa de 44 px `--tech-plate-bg` con contorno `border`, `aria-hidden`; el ícono de LinkedIn en `orient-600`, y los SVG de Python y Java tal cual;
+   - Hay un bloque por grupo: Empleabilidad, Python, Java e Inteligencia Artificial (ADR-130). Su encabezado lleva:
+     - a la izquierda, el logo oficial o un ícono: placa de 44 px `--tech-plate-bg` con contorno `border`, `aria-hidden`; los íconos de LinkedIn y `ai-chip` en `orient-600` (6,35:1 en claro y 5,61:1 en oscuro), y los SVG de Python y Java tal cual. Inteligencia Artificial no usa el logo de Claude;
      - el h3 en Sora 1,3 rem;
      - a la derecha, la cantidad en texto de 13 px `text-soft` («2 materiales» / «2 resources»; «1 material»). No hay insignia.
    - Debajo va una grilla simétrica de tarjetas: 1 columna, 2 desde 768 px y 3 desde 1.024 px, con separación de 24 y 32 px.
-   - Cada tarjeta es `surface`, con contorno `border` y relleno de 24 px. Lleva chips de formato, nivel y tecnología, h4 en Sora 1,1 rem, descripción de 15 px y enlace con su tipo y peso.
+   - Cada tarjeta es `surface`, con contorno `border` y relleno de 24 px. Lleva chips de formato, nivel y tecnología, h4 en Sora 1,1 rem, descripción de 15 px y enlace con su tipo y peso; la tarjeta de un artículo enlaza a su página del mismo idioma, en la misma pestaña, con «Leer» / «Read».
    - Sin progreso ni JavaScript.
 
 Ritmo de fondos: `bg` con puntos → `band` con curvas en collado → `bg-alt`. Sin JSON-LD.
@@ -590,7 +591,18 @@ Ritmo de fondos: `bg` con puntos → `band` con curvas en collado → `bg-alt`. 
    - Sin JavaScript se ven todas las etapas seguidas, sin casillas ni contadores.
 3. JSON-LD `Course` de la ruta (ADR-082).
 
-Sin conversación de Giscus (ADR-122). Los controles que solo existen con JavaScript llevan `data-js-only`: se ocultan con `@media (scripting: none)` y están desde el primer pintado (CLS 0). Sin AOS; aparición al hacer scroll solo en `ThemeGrid` (ADR-129, 8); `RouteCatalog` no, porque queda en la primera pantalla; además cambian el color del borde y el ancho de la barra.
+**Página de cada artículo** (`/es/recursos/articulos/<id>/` ↔ `/en/resources/articles/<id>/`; se genera desde `articles.json`, ADR-130):
+1. **Cabecera** sobre `bg` con el campo de puntos y el halo (4.5):
+   - enlace «Más recursos» a la sección de temáticas;
+   - rótulo con la temática, `<h1>` con el título del artículo y bajada;
+   - `dl` de 3 datos (en especs: Para quién, Qué necesitas y Licencia), 3 columnas desde 768 px;
+   - nota de versión de 14 px `text-soft` (versión y commit que describe; en `/en/`, aviso de que la SKILL trabaja en español).
+2. **Documento con índice** sobre `bg` (11.2): índice «En este artículo» pegajoso a la izquierda desde 1.024 px y arriba bajo esa medida; secciones con h2, regla superior y tramo dorado de 48 px; h3 en Sora 1,15 rem; listas con viñeta o número en `icon`; bloques de código; tarjetas de niveles `surface` (1 columna, 3 desde 768 px); preguntas frecuentes en `<details>` con `<summary>` de 44 px; enlaces externos con su aviso.
+3. JSON-LD `TechArticle` (autor = Person por `@id`, `inLanguage` por idioma, `datePublished` y `about` = `SoftwareSourceCode`).
+
+Sin Giscus ni JavaScript propio. Animación (8): nunca en la cabecera, el índice ni la sección 1.
+
+Sin conversación de Giscus (ADR-122). Los controles que solo existen con JavaScript llevan `data-js-only`: se ocultan con `@media (scripting: none)` y están desde el primer pintado (CLS 0). Sin AOS; aparición al hacer scroll solo en `ThemeGrid` y en el cuerpo de los artículos (ADR-129, 8); `RouteCatalog` no, porque queda en la primera pantalla; además cambian el color del borde y el ancho de la barra.
 
 ### 11.12 Contacto
 Composición A (ADR-083).

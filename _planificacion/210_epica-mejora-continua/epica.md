@@ -46,7 +46,7 @@ E200 terminada (26-11-2026) y la limpieza de ADR-127 (`b77a4fb`, en `main`).
 |---|---|---|---|---|---|---|
 | [E210-I00](E210-I00-registro.md) | Registro de E210 y puesta al día documental tras E200 y ADR-127 (solo documentos) | Corrección | P0 | S | — | [x] Terminada (08-12-2026) |
 | [E210-I01](E210-I01-animaciones-scroll.md) | Animaciones de aparición y salida al hacer scroll, solo con CSS y Tailwind | Mejora | P1 | M | E210-I00 | [x] Terminada (08-12-2026) |
-| [E210-I02](E210-I02-recursos-ia-especs.md) | Recursos: categoría «Inteligencia Artificial» y artículo pedagógico de la SKILL especs | Nueva | P1 | M | E210-I01 | [x] Terminada (08-12-2026) |
+| [E210-I02](E210-I02-recursos-ia-especs.md) | Recursos: categoría «Inteligencia Artificial» y artículo pedagógico de la SKILL especs | Nueva | P1 | M | E210-I01 | [x] Terminada (08-12-2026; mergeada en `0ac54cb`; PageSpeed del artículo hecho: 100 en móvil y escritorio) |
 
 Orden de ejecución: el de la tabla. E210-I02 va después de E210-I01 para que la página nueva nazca con la utilidad de animación ya definida y no haya que volver sobre ella.
 
