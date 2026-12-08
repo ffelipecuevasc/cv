@@ -29,6 +29,8 @@ interface Props {
   labelWithLead?: boolean;
   /** Fondo decorativo: 'contour' solo con tono band y 'dots' solo con tono bg (ADR-114). */
   texture?: 'grid' | 'contour' | 'dots';
+  /** Aparición y salida al hacer scroll del contenido (ADR-129); el fondo de la franja queda quieto. */
+  reveal?: boolean;
 }
 const {
   kicker,
@@ -41,6 +43,7 @@ const {
   mirror = false,
   labelWithLead = false,
   texture = 'grid',
+  reveal = false,
 } = Astro.props;
 if ((texture === 'contour' && tone !== 'band') || (texture === 'dots' && tone !== 'bg')) {
   throw new Error(`ThemeStripe ${id}: la textura ${texture} no corresponde al tono ${tone}`);
@@ -58,7 +61,7 @@ const labelledBy = labelWithLead && lead ? `${id}-title ${id}-lead` : `${id}-tit
   {texture === 'contour' && <slot name="decor" />}
   {texture === 'dots' && <div class="texture-dots layer" aria-hidden="true" />}
   {texture === 'dots' && <div class="texture-halo layer" aria-hidden="true" />}
-  <Container class="stripe-grid">
+  <Container class:list={['stripe-grid', { 'scroll-reveal': reveal }]}>
     <div class="stripe-title">
       <SectionHeader
         kicker={kicker}

@@ -40,8 +40,8 @@ const items = stats.items.map((item) => {
     ]}
   />
   <dl class="stats">
-    {items.map((item) => (
-      <div class="stat">
+    {items.map((item, index) => (
+      <div class="stat scroll-reveal-figure" style={`--reveal-index: ${index}`}>
         <dt>{item.label}</dt>
         <dd>
           <span class="figure">

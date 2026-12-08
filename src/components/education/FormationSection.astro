@@ -68,8 +68,8 @@ const cells = (['major', 'standard', 'minor'] as const).flatMap((weight) => {
       id="education-formation-title"
     />
     <ul class="grid" aria-label={page.formation.listLabel[lang]}>
-      {cells.map(({ item, md, lg }) => (
-        <li class={`cell md-${md} lg-${lg}`}>
+      {cells.map(({ item, md, lg }, index) => (
+        <li class:list={[`cell md-${md} lg-${lg}`, { 'scroll-reveal': index > 0 }]}>
           <FormationCard item={item} />
         </li>
       ))}

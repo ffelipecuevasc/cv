@@ -27,10 +27,12 @@ const { categories } = await getForumPage();
       data-categories
     >
       {categories.items.map((item) => (
-        <Card as="li">
-          <h3 class="category-title">{item.title[lang]}</h3>
-          <p class="text">{item.text[lang]}</p>
-        </Card>
+        <li class="scroll-reveal grid">
+          <Card as="div">
+            <h3 class="category-title">{item.title[lang]}</h3>
+            <p class="text">{item.text[lang]}</p>
+          </Card>
+        </li>
       ))}
     </ul>
   </Container>

@@ -38,7 +38,7 @@ const countText = (n: number) =>
       id="themes-title"
     />
     {themes.groups.map((group) => (
-      <div class="group" data-theme={group.id}>
+      <div class="group scroll-reveal" data-theme={group.id}>
         <div class="group-head">
           <span class="logo" aria-hidden="true" data-theme-logo={group.logo}>
             {logoUrl(group.logo) ? (

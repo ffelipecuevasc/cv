@@ -90,6 +90,42 @@
   /* Cambio de tema con barrido diagonal (ADR-110). */
   --duration-theme: 700ms;
   --ease-expo-out: cubic-bezier(0.16, 1, 0.3, 1);
+  /*
+   * Aparición y salida al hacer scroll (ADR-129). La duración de 1 ms no controla nada (el
+   * avance lo da el scroll), pero Firefox exige que no sea cero. fill-mode none: en reposo no
+   * hay animación aplicada, así que el translate del hover de las tarjetas sigue funcionando.
+   */
+  --animate-scroll-reveal-in: scroll-reveal-in 1ms linear none;
+  --animate-scroll-reveal-out: scroll-reveal-out 1ms linear none;
+  --animate-scroll-reveal-figure-in: scroll-reveal-figure-in 1ms linear none;
+  --animate-scroll-reveal-figure-out: scroll-reveal-figure-out 1ms linear none;
+
+  @keyframes scroll-reveal-in {
+    from {
+      opacity: 0;
+      translate: 0 12px;
+    }
+  }
+  @keyframes scroll-reveal-out {
+    to {
+      opacity: 0;
+      translate: 0 -12px;
+    }
+  }
+  @keyframes scroll-reveal-figure-in {
+    from {
+      opacity: 0;
+      translate: 0 12px;
+      scale: 0.98;
+    }
+  }
+  @keyframes scroll-reveal-figure-out {
+    to {
+      opacity: 0;
+      translate: 0 -12px;
+      scale: 0.98;
+    }
+  }
 
   /* 6 Contenedor (1.280 px) y punto de quiebre propio cards (1.100 px). */
   --container-page: 80rem;
@@ -214,6 +250,8 @@
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    /* AT-171: una animación vinculada al scroll ignora la duración; volverla al tiempo la apaga. */
+    animation-timeline: auto !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
@@ -267,6 +305,52 @@
   ::view-transition-group(root),
   ::view-transition-old(root),
   ::view-transition-new(root) {
+    animation: none;
+  }
+}
+
+/*
+ * 8 Aparición y salida al hacer scroll (ADR-129, E210-I01). Solo CSS: la animación existe
+ * únicamente con movimiento permitido y con soporte de animation-timeline y animation-range.
+ * Sin soporte, con movimiento reducido (AT-171), sin JavaScript o al imprimir, el elemento
+ * queda en reposo y visible. Va en el envoltorio (li o celda), nunca en la primera pantalla.
+ * animation-timeline se declara después del atajo animation, que lo reinicia.
+ * scroll-reveal-figure escalona con --reveal-index (6 % del rango por índice).
+ */
+@utility scroll-reveal {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      animation: var(--animate-scroll-reveal-in), var(--animate-scroll-reveal-out);
+      animation-timeline: view(), view();
+      animation-range:
+        entry 0% entry 60%,
+        exit 40% exit 100%;
+
+      &:focus-within {
+        animation: none;
+      }
+    }
+  }
+  @media print {
+    animation: none;
+  }
+}
+
+@utility scroll-reveal-figure {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      animation: var(--animate-scroll-reveal-figure-in), var(--animate-scroll-reveal-figure-out);
+      animation-timeline: view(), view();
+      animation-range:
+        entry calc(var(--reveal-index, 0) * 6%) entry calc(60% + var(--reveal-index, 0) * 6%),
+        exit 40% exit 100%;
+
+      &:focus-within {
+        animation: none;
+      }
+    }
+  }
+  @media print {
     animation: none;
   }
 }

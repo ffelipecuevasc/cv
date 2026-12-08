@@ -1,5 +1,5 @@
 # E210-I01 · Animaciones de aparición y salida al hacer scroll, solo con CSS y Tailwind
-- **Estado:** [ ] Pendiente
+- **Estado:** [x] Terminada (08-12-2026; PageSpeed Insights en producción pendiente tras el merge)
 - **Épica:** E210 · Mejora continua · **Tipo:** Mejora · **Prioridad:** P1 · **Tamaño:** M (transversal: toca casi todas las páginas)
 - **Depende de:** E210-I00 · **Hallazgos que cierra:** — (registra AT-171) · **ADR relacionados:** ADR-004, ADR-015, ADR-016, ADR-045, ADR-092, ADR-110, ADR-115, ADR-121, ADR-127; registra ADR-129
 
@@ -90,15 +90,15 @@ Criterio: solo bloques que dan identidad a la sección, nunca lo que está en la
 - Cambiar el hero, la navbar, el logotipo o el barrido del cambio de tema.
 
 ## Tareas
-- [ ] **Diseño de la solución (esperar el visto bueno de Felipe):** confirmar el mapa de elementos, la amplitud (12 px y escala 0,98), el rango de entrada y salida y el nombre de las utilidades. Si ayuda, mostrar una demostración en local en dos páginas (Inicio y Foro) antes de aplicarla al resto.
-- [ ] **Registrar ADR-129** con el texto de abajo, ajustado a lo aprobado.
-- [ ] **Utilidad:** animaciones en `@theme`, utilidad propia con `motion-safe` y `@supports`, escalonado y regla de impresión, en `src/styles/global.css`.
-- [ ] **AT-171:** comprobar con `prefers-reduced-motion: reduce` emulado en el navegador (ADR-109) que ningún elemento se mueve ni cambia de opacidad al hacer scroll. Registrar el resultado en el hallazgo.
-- [ ] **Aplicación** en los componentes del mapa aprobado.
-- [ ] **Controles:** si `verify:seo` mide el tamaño de las hojas o la cantidad de hojas por página, comprobar que nada sube de su tope; agregar una comprobación de que la utilidad solo existe dentro de `prefers-reduced-motion: no-preference` y de `@supports`, y probar que falla ante un caso roto.
-- [ ] **Revisión visual** con el protocolo de la épica, más: scroll lento y rápido, subir y bajar, un navegador sin soporte (o el soporte desactivado) y la vista de impresión.
+- [x] **Diseño de la solución (esperar el visto bueno de Felipe):** confirmar el mapa de elementos, la amplitud (12 px y escala 0,98), el rango de entrada y salida y el nombre de las utilidades. Si ayuda, mostrar una demostración en local en dos páginas (Inicio y Foro) antes de aplicarla al resto.
+- [x] **Registrar ADR-129** con el texto de abajo, ajustado a lo aprobado.
+- [x] **Utilidad:** animaciones en `@theme`, utilidad propia con `motion-safe` y `@supports`, escalonado y regla de impresión, en `src/styles/global.css`.
+- [x] **AT-171:** comprobar con `prefers-reduced-motion: reduce` emulado en el navegador (ADR-109) que ningún elemento se mueve ni cambia de opacidad al hacer scroll. Registrar el resultado en el hallazgo.
+- [x] **Aplicación** en los componentes del mapa aprobado.
+- [x] **Controles:** si `verify:seo` mide el tamaño de las hojas o la cantidad de hojas por página, comprobar que nada sube de su tope; agregar una comprobación de que la utilidad solo existe dentro de `prefers-reduced-motion: no-preference` y de `@supports`, y probar que falla ante un caso roto.
+- [x] **Revisión visual** con el protocolo de la épica, más: scroll lento y rápido, subir y bajar, un navegador sin soporte (o el soporte desactivado) y la vista de impresión.
 - [ ] **Medición:** PageSpeed Insights de Inicio, Desarrollador y Foro en producción después del merge, comparado con la línea base de E190-I04.
-- [ ] **Bloques para `DESIGN.md`** en la bitácora (1.5, 8 y 11.x).
+- [x] **Bloques para `DESIGN.md`** en la bitácora (1.5, 8 y 11.x).
 
 ## Archivos previstos
 - `src/styles/global.css` (utilidad, animaciones y regla de impresión).
@@ -106,15 +106,15 @@ Criterio: solo bloques que dan identidad a la sección, nunca lo que está en la
 - `scripts/verify-seo.mjs` si se suma la comprobación.
 
 ## Criterios de aceptación (verificables)
-- [ ] En un navegador con soporte, cada elemento del mapa aparece al entrar en pantalla y se desvanece al salir, en `/es/` y `/en/`, claro y oscuro, a 360, 768, 1.366 y 1.920 px.
-- [ ] En Inicio, las 5 cifras aparecen escalonadas con opacidad, 12 px de desplazamiento y escala de 0,98 a 1.
-- [ ] Con `prefers-reduced-motion: reduce`, nada se mueve ni cambia de opacidad al hacer scroll.
-- [ ] Sin soporte de `animation-timeline`, sin JavaScript y al imprimir, todo el contenido se ve completo y quieto.
-- [ ] El hero, la primera pantalla de cada página y la matriz sin scroll de ADR-016 no cambian.
-- [ ] Cero scripts nuevos y cero hashes nuevos en `public/_headers`; sin dependencias nuevas.
+- [x] En un navegador con soporte, cada elemento del mapa aparece al entrar en pantalla y se desvanece al salir, en `/es/` y `/en/`, claro y oscuro, a 360, 768, 1.366 y 1.920 px.
+- [x] En Inicio, las 5 cifras aparecen escalonadas con opacidad, 12 px de desplazamiento y escala de 0,98 a 1.
+- [x] Con `prefers-reduced-motion: reduce`, nada se mueve ni cambia de opacidad al hacer scroll.
+- [x] Sin soporte de `animation-timeline`, sin JavaScript y al imprimir, todo el contenido se ve completo y quieto.
+- [x] El hero, la primera pantalla de cada página y la matriz sin scroll de ADR-016 no cambian.
+- [x] Cero scripts nuevos y cero hashes nuevos en `public/_headers`; sin dependencias nuevas.
 - [ ] CLS 0 en las páginas tocadas; LCP y TBT sin regresión frente a la línea base de E190-I04.
-- [ ] El foco con teclado sigue visible y ningún control queda transparente mientras recibe el foco (una tarjeta que entra con foco no debe quedar a medio aparecer).
-- [ ] `pnpm build`, `pnpm check`, `pnpm lint`, `pnpm format:check`, `pnpm verify`, `pnpm check:i18n`, `pnpm verify:seo` y `pnpm check:redirects` sin errores.
+- [x] El foco con teclado sigue visible y ningún control queda transparente mientras recibe el foco (una tarjeta que entra con foco no debe quedar a medio aparecer).
+- [x] `pnpm build`, `pnpm check`, `pnpm lint`, `pnpm format:check`, `pnpm verify`, `pnpm check:i18n`, `pnpm verify:seo` y `pnpm check:redirects` sin errores.
 - [ ] Cumple la Definition of Done global.
 
 ## Verificación
@@ -149,7 +149,7 @@ Criterio: solo bloques que dan identidad a la sección, nunca lo que está en la
 - **Elegancia vs. ruido:** si al revisar todas las páginas el efecto se siente repetitivo, Felipe puede recortar el mapa en la misma iteración, sin ADR nuevo.
 
 ## Cierre obligatorio
-- [ ] Actualizar estado en este archivo, en `epica.md`, en `_planificacion/README.md` y en `00_producto/registro-log.md`
-- [ ] Registrar hallazgos nuevos en `auditoria-tecnica.md` y decisiones nuevas en `decisiones.md`
-- [ ] Escribir la bitácora en `99_bitacora/`
-- [ ] Sugerir mensaje de commit (máx. 200 caracteres)
+- [x] Actualizar estado en este archivo, en `epica.md`, en `_planificacion/README.md` y en `00_producto/registro-log.md`
+- [x] Registrar hallazgos nuevos en `auditoria-tecnica.md` y decisiones nuevas en `decisiones.md`
+- [x] Escribir la bitácora en `99_bitacora/`
+- [x] Sugerir mensaje de commit (máx. 200 caracteres)

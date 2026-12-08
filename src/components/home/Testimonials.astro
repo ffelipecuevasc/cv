@@ -49,12 +49,14 @@ const status = section.carousel.page[lang]
 
 <section class="testimonials" aria-labelledby="home-testimonials-title">
   <Container>
-    <SectionHeader
-      variant="center"
-      kicker={section.kicker[lang]}
-      title={section.title[lang]}
-      id="home-testimonials-title"
-    />
+    <div class="scroll-reveal">
+      <SectionHeader
+        variant="center"
+        kicker={section.kicker[lang]}
+        title={section.title[lang]}
+        id="home-testimonials-title"
+      />
+    </div>
 
     <div class="carousel" data-carousel data-page-template={section.carousel.page[lang]}>
       <ul class="track" data-carousel-track aria-label={section.carousel.label[lang]}>

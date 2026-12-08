@@ -51,8 +51,8 @@ const { closing } = page;
           </p>
         </div>
         <dl class="reuf-figures" data-reuf-figures>
-          {figures.map((item) => (
-            <div class="reuf-figure">
+          {figures.map((item, index) => (
+            <div class="reuf-figure scroll-reveal-figure" style={`--reveal-index: ${index}`}>
               <dt>{item.label}</dt>
               <dd>
                 {item.plus && <span class="sign">+</span>}

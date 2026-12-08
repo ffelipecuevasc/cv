@@ -1,6 +1,6 @@
 # DESIGN.md · felipecuevas.dev
 
-> **Estado: v1 (E20-I01, 29-10-2026); actualizado el 12-11-2026 con los bloques de E100, E110, E120, E130, E140-I01, E150-I01, E155-I01, E160-I01 y E170-I01, después con los de E200 (hasta el 26-11-2026) y el 08-12-2026 con el retiro de la utilidad de aparición (ADR-127).** Plasma los prototipos aprobados por Felipe Cuevas (ADR-039), que están en `_planificacion/20_epica-sistema-diseno/prototipos/`.
+> **Estado: v1 (E20-I01, 29-10-2026); actualizado el 12-11-2026 con los bloques de E100, E110, E120, E130, E140-I01, E150-I01, E155-I01, E160-I01 y E170-I01, después con los de E200 (hasta el 26-11-2026) y el 08-12-2026 con el retiro de la utilidad de aparición (ADR-127) y con la aparición y salida al hacer scroll (ADR-129).** Plasma los prototipos aprobados por Felipe Cuevas (ADR-039), que están en `_planificacion/20_epica-sistema-diseno/prototipos/`.
 > Este archivo es la **única fuente de verdad del diseño** (ADR-010). Si un prototipo y este archivo difieren, **prevalece este archivo**.
 > Las secciones "Restricciones cerradas" y "Logotipo que se conserva" son **vinculantes** y solo cambian con un ADR nuevo.
 > Nombres de tokens en inglés (ADR-025); textos en español de Chile.
@@ -10,7 +10,7 @@
 2. **Paleta original.** Escala `orient`, `primary`, `vibrant` y dorado del sitio actual, con dos tonos de apoyo (ADR-040). El dorado es un acento escaso: reglas, comillas, estrellas, cifras y un botón; nunca texto pequeño sobre fondo claro.
 3. **Geometría recta.** Sin esquinas redondeadas, salvo puntos, avatares e indicadores circulares. Contornos de 1 px y sombras largas y difusas.
 4. **Jerarquía por rótulo.** Toda sección abre con regla dorada + rótulo en mayúsculas + titular.
-5. **Movimiento discreto.** Solo respuestas a la interacción (color, subrayado, elevación leve), incluido el barrido diagonal al cambiar de tema (ADR-110). Sin animaciones de entrada en Inicio. Única excepción en bucle: el pulso del punto vivo de la línea de tiempo de Experiencia (ADR-115) y el trazo del botón «Enviar mensaje» de Contacto mientras se envía (ADR-121), ambos en 8.
+5. **Movimiento discreto.** Respuestas a la interacción (color, subrayado, elevación leve), el barrido diagonal al cambiar de tema (ADR-110) y la aparición y salida al hacer scroll, solo con CSS y solo en los elementos del mapa de 8 (ADR-129); nunca en la primera pantalla. Única excepción en bucle: el pulso del punto vivo de la línea de tiempo de Experiencia (ADR-115) y el trazo del botón «Enviar mensaje» de Contacto mientras se envía (ADR-121), ambos en 8.
 6. **Dos temas al mismo nivel.** Cada componente se especifica en claro y oscuro.
 7. **Holgura para el inglés.** Ningún componente depende del largo del texto en español.
 
@@ -383,20 +383,34 @@ Etiqueta visible sobre el campo (Work Sans 600, 12,5 px, mayúsculas, `text-soft
 
 ## 8. Movimiento y accesibilidad
 - **Obligatorio:**
-  - respetar `prefers-reduced-motion` (sin animaciones de entrada ni de tecleo);
+  - respetar `prefers-reduced-motion` (sin aparición al hacer scroll ni tecleo);
   - el contenido es visible sin JavaScript;
   - sin CLS por animaciones;
   - foco siempre visible;
   - contraste AA.
 - **Duraciones (tokens):** `fast` 200 ms (globos, chevron), `base` 250 ms (color y borde), `medium` 350 ms (subrayado de la navbar), `slow` 400 ms (elevación de tarjetas), `theme` 700 ms (barrido del cambio de tema, ADR-110).
 - **Curvas:** `ease` estándar para color; `cubic-bezier(.2, .7, .2, 1)` para desplazamientos y elevación; `cubic-bezier(.16, 1, .3, 1)` (*expo out*) para el barrido del cambio de tema.
-- **Permitido:** cambios de color, borde y opacidad; desplazamientos de 2 a 4 px; escalado del subrayado; giro del chevron; desplazamiento suave entre anclas; las máquinas de escribir del logotipo y del hero; el barrido diagonal al cambiar de tema (ADR-110), durante el cual se apagan las transiciones propias de los componentes; el pulso del punto vivo de Experiencia (ADR-115); el trazo del botón de envío de Contacto mientras se envía (ADR-121).
-- **No permitido:** animaciones de entrada al hacer scroll en Inicio; parallax; animaciones en bucle salvo el cursor de la máquina de escribir, el pulso del punto vivo de Experiencia y el trazo del botón de envío de Contacto; animar el fondo de la página al cambiar de tema, salvo el barrido diagonal de ADR-110.
+- **Permitido:** cambios de color, borde y opacidad; desplazamientos de 2 a 4 px (12 px en la aparición al hacer scroll); escalado del subrayado; giro del chevron; desplazamiento suave entre anclas; las máquinas de escribir del logotipo y del hero; el barrido diagonal al cambiar de tema (ADR-110), durante el cual se apagan las transiciones propias de los componentes; el pulso del punto vivo de Experiencia (ADR-115); la aparición y salida al hacer scroll de los elementos del mapa (ADR-129); el trazo del botón de envío de Contacto mientras se envía (ADR-121).
+- **No permitido:** aparición al hacer scroll fuera del mapa de 8 o en la primera pantalla; parallax; animaciones en bucle salvo el cursor de la máquina de escribir, el pulso del punto vivo de Experiencia y el trazo del botón de envío de Contacto; animar el fondo de la página al cambiar de tema, salvo el barrido diagonal de ADR-110.
 - **Excepción acotada (ADR-115):** el punto vivo del final de la línea de tiempo de Experiencia pulsa en bucle (pseudoelemento de 10 px que crece hasta 2,6 veces y se desvanece, 2,4 s, `--ease-out-soft`). Es la única animación infinita de la página, solo CSS, decorativa (`aria-hidden`) y sin CLS. No sienta precedente: otra animación en bucle necesita su propio ADR. Riesgo aceptado: no tiene control de pausa propio (WCAG 2.2.2, AT-164).
 - **Excepción acotada (ADR-121):** el trazo `gold` → `vibrant` recorre en bucle el perímetro del botón «Enviar mensaje» de Contacto (1,3 s, lineal) solo mientras dura el envío (`data-state="sending"`); termina con la respuesta del servidor. Es decorativo (`aria-hidden`), solo CSS y sin CLS. No sienta precedente.
-- **Con `prefers-reduced-motion: reduce`:** se anulan transiciones, desplazamiento suave y el barrido del cambio de tema (el tema cambia al instante), las máquinas de escribir no arrancan, el punto vivo de Experiencia queda quieto con un halo fijo, el trazo del botón de envío de Contacto queda fijo alrededor del botón y la redirección a Agradecimiento es inmediata.
+- **Con `prefers-reduced-motion: reduce`:** se anulan transiciones, desplazamiento suave y el barrido del cambio de tema (el tema cambia al instante), las máquinas de escribir no arrancan, el punto vivo de Experiencia queda quieto con un halo fijo, el trazo del botón de envío de Contacto queda fijo alrededor del botón la redirección a Agradecimiento es inmediata y la aparición y salida al hacer scroll no corre (los elementos se ven completos y quietos).
 - Zona táctil mínima de 44 × 44 px en todo control.
-- No se usa AOS (E20-I04). La utilidad de aparición al hacer scroll se retiró (ADR-127): si una página la necesita, se define con un ADR nuevo.
+- No se usa AOS (E20-I04). Aparición y salida al hacer scroll con `scroll-reveal` y `scroll-reveal-figure` (ADR-129): opacidad y 12 px de desplazamiento vertical (las cifras, además, con escala 0,98 a 1), entrada `entry 0 %–60 %` y salida `exit 40 %–100 %`, solo con `prefers-reduced-motion: no-preference` y `@supports`, y nada queda oculto sin soporte, al imprimir ni sin JavaScript. La clase va en el envoltorio (`li` o celda), nunca en la tarjeta, y se anula con `:focus-within`. Las cifras se escalonan con `--reveal-index` (6 % por índice). Mapa de elementos animados:
+
+| Página | Con aparición y salida | Sin animación |
+|---|---|---|
+| Inicio | `StatsBand` (cifras, escalonadas); encabezado de `Testimonials` | Hero y carril |
+| Educación | `FormationSection` desde la 2.ª fila; encabezado de `CertificationsSection`; cifras de `ReufClosing` | Hero |
+| Experiencia | `ProfilesGrid` | `ExperienceTimeline` |
+| Desarrollador | `TechnologyWall`; `Portfolio` | `TechnicalAspects` y filtros |
+| Docente | `InstitutionsZigzag`; `SpecialRoles` | `CoursesGrid` |
+| Instructor | `CoursesMosaic`; `PlansTimeline`; `TeachingGrid` | `TitularBand` |
+| Talento Digital | `BootcampsZigzag` desde la 2.ª; `Achievements` (variante cifra) | Hero |
+| Foro | `CategoriesGrid` | `StepsBand` (queda en la primera pantalla), Giscus |
+| Recursos | `RouteCatalog`; `ThemeGrid` | Página de ruta |
+| Contacto | `ChannelsBand` | Formulario, botón y Calendly |
+| Privacidad, Agradecimiento y 404 | Ninguno | Todo |
 
 ## 9. Reglas de Tailwind CSS v4
 - Los tokens se declaran en `@theme`, en la hoja global. No hay `tailwind.config.js`.
@@ -477,7 +491,7 @@ La página abre con el `<h1>` y su bajada, alineados a la izquierda, sobre el ca
 - El párrafo no cambia y repite la cifra de módulos a propósito (lectura completa frente a lectura rápida).
 
 ### 11.5 Experiencia
-La página abre con el `<h1>` «Experiencia Laboral» (`en-US`: «Work Experience»), centrado, con rótulo «Resumen de experiencia» y bajada, sobre fondo `bg` con el campo de puntos y el halo del hero (4.5), que cubren el encabezado y la línea de tiempo como una sola capa (ADR-115). Sigue la **línea de tiempo horizontal** y luego los tres perfiles en el patrón **grilla simétrica de tarjetas** (11.2, ADR-065 y ADR-066). Sin JavaScript, sin animación de entrada y sin «Descargar CV» (ADR-057). No lleva subtítulo h2: el `<h1>` y la bajada ya presentan la página.
+La página abre con el `<h1>` «Experiencia Laboral» (`en-US`: «Work Experience»), centrado, con rótulo «Resumen de experiencia» y bajada, sobre fondo `bg` con el campo de puntos y el halo del hero (4.5), que cubren el encabezado y la línea de tiempo como una sola capa (ADR-115). Sigue la **línea de tiempo horizontal** y luego los tres perfiles en el patrón **grilla simétrica de tarjetas** (11.2, ADR-065 y ADR-066). Sin JavaScript y sin «Descargar CV» (ADR-057); solo los tres perfiles aparecen al hacer scroll (ADR-129, 8), no la línea de tiempo. No lleva subtítulo h2: el `<h1>` y la bajada ya presentan la página.
 
 **Línea de tiempo** (ADR-115, que sustituye en parte a ADR-066; continuación del encabezado, sobre el campo de puntos): lista ordenada sin título visible y con nombre accesible «Hitos de mi trayectoria» (`en-US`: «Career milestones»). Tres hitos en orden cronológico, de izquierda a derecha: Desarrollador Full Stack · INACAP (2011), Docente Universitario · INACAP | Duoc UC | IPLACEX (2013) e Instructor Certificado · Talento Digital para Chile (2023). El año, la modalidad y el estado salen del periodo y la modalidad de la tarjeta de su perfil (AT-081); un periodo sin año de 4 dígitos al inicio corta el build. Sin cifras de tiempo transcurrido.
 - **Tarjeta de hito:** fondo `bg` con contorno `border` y relleno de 24 px (20 px bajo 768 px; 44 px extra abajo). Arriba, el ícono (`terminal`, `graduation-cap` o `certificate`, ADR-063) de 22 px en una caja circular de 40 px (`bg`, contorno `border-strong`, `icon`) y el rótulo «Desde {año}» / «Since {año}» (IBM Plex Mono 500, 12 px, 0,14 em, mayúsculas; `gold-deep` en claro y `gold` en oscuro, `--timeline-since`). Debajo, título (Sora 600, 1,15 rem), instituciones (`text-muted`, 15 px) y «modalidad · estado» (13 px, mayúsculas, `text-soft`). El año de inicio va grande y translúcido como fondo tipográfico (Sora 300, 5,25 rem, `accent` al 12 %, decorativo), cortado por el borde inferior derecho y sin cruzar el texto.
@@ -502,7 +516,7 @@ La página abre con el `<h1>` «Experiencia Laboral» (`en-US`: «Work Experienc
 4. **Tutor de alumnos:** banda (7.8) con curvas de nivel en loma en lugar de la retícula (4.5, ADR-117) y encabezado de banda; texto «Docente Tutor» (h3) y 3 cifras en `dl` (+10 años, +2.000 alumnos y 1 hackatón), separadas por barras de 2 px con degradado `gold` → `vibrant`; 5/7 desde 1.024 px.
 5. **Cargos especiales:** fondo `bg-alt`, encabezado centrado y 2 entradas (`surface`, contorno `border`, ícono de 32 px, h3 en Sora, detalle y «año · INACAP» en mayúsculas). Desde 1.024 px, una fila de dos columnas iguales y de igual alto, con 64 rem de ancho máximo; bajo esa medida, una columna de 52 rem como máximo (ADR-117). El año va en `data-role-year`, no en `data-year`, que es del script del pie (AT-163).
 
-Sin JavaScript ni animaciones de entrada.
+Sin JavaScript; solo `InstitutionsZigzag` y `SpecialRoles` aparecen al hacer scroll (ADR-129, 8).
 
 ### 11.8 Instructor
 1. **Cabecera** alineada a la izquierda, fondo `bg` con el campo de puntos y el halo del hero (4.5, ADR-118): rótulo «Perfil profesional», `<h1>` «Instructor REUF» (`en-US`: «REUF Instructor») y bajada con énfasis (ADR-072).
@@ -511,14 +525,14 @@ Sin JavaScript ni animaciones de entrada.
 4. **Relatoría:** encabezado alineado a la izquierda («Relatorías», «Otros Cursos, Capacitaciones y Bootcamps impartidos»), fondo `bg-alt`. Grilla simétrica de 6 tarjetas compactas (7.6) en una lista, 2 columnas desde 1.024 px (separación de 32 px; 24 px y una columna bajo esa medida), de la más reciente a la más antigua. Cada tarjeta: caja de ícono de 44 px, institución en h3 (Sora 1,15 rem), cargo en chip (7.7), periodo · modalidad (13 px, mayúsculas, `text-soft`) con ícono `event` de 16 px y texto con énfasis (ADR-073).
 5. **Planes SENCE:** encabezado alineado a la izquierda, fondo `bg` con el campo de puntos y el halo del hero (ADR-118). Línea de tiempo compacta (riel de 1 px y marcadores de 44 px con `medal`), un hito por fecha (h3 de 13 px en mayúsculas) y, bajo él, los planes a todo el ancho del contenedor: en dos columnas iguales desde 1.024 px, con tarjetas de igual alto por fila (un plan impar ocupa una columna), y en una columna bajo esa medida. Cada plan es un bloque `surface` con contorno `border` y borde izquierdo de 2 px (`border-strong`; `gold` en el destacado), h4 en Sora con ícono `task-alt` (`new-releases` en el destacado) y texto de 15 px con un ancho máximo de 35 em (74 caracteres por línea o menos).
 
-Ritmo de fondos: `bg` con puntos → `band` con curvas en valle → `bg` con puntos → `bg-alt` → `bg` con puntos. Sin JavaScript ni animaciones de entrada.
+Ritmo de fondos: `bg` con puntos → `band` con curvas en valle → `bg` con puntos → `bg-alt` → `bg` con puntos. Sin JavaScript; aparición al hacer scroll solo en `CoursesMosaic`, `PlansTimeline` y `TeachingGrid` (ADR-129, 8).
 
 ### 11.9 Talento Digital
 1. **Cabecera** alineada a la izquierda, fondo `bg` con el campo de puntos y el halo del hero (4.5, ADR-119), sin foto: rótulo «Instructor Senior» (`en-US`: «Senior Instructor»), `<h1>` «Talento Digital para Chile» (no se traduce), bajada con énfasis cuyo «2.000 horas» sale de `stats.json` (`class-hours`), y 3 insignias como chips (7.7) con ícono de 18 px: «Certificaciones Profesionales» y «Relator REUF» (`verified`) y el nombre largo del diplomado de Educación (`graduation-cap`), que ocupa dos renglones a 375 px (aceptado, ADR-076).
 2. **Bootcamps realizados:** encabezado alineado a la izquierda sobre `bg` con bajada con énfasis, y 6 franjas (7.8) en zigzag, en el orden de `main`, con fondos `bg` / `band` y espejo en las pares (como Docente). El encabezado y la franja de Java comparten una sola capa del campo de puntos; las otras franjas `bg` (`pf1164-1` y `pf1479`) llevan su propio campo de puntos, y las `band` llevan curvas de nivel en lugar de la retícula: dunas (`pf1487`), dos cimas (`pf1164-2`) y quebrada (`pf1163`) (4.5, ADR-119). Rótulo: pastilla de tecnologías; titular h3: bootcamp; bajada: «Plan formativo {plan} · {OTEC}» (`en-US`: «Training plan {plan} · {OTEC}»; las OTEC no se traducen), que se suma al nombre accesible. Las OTEC son Edutecno (`pf1162`), OTEC ECAS (`pf1487` y `pf1164-2`), Skillnest (`pf1164-1`), ISEG Chile (`pf1479`) y Posiciona Capacitación (`pf1163`). Contenido: portada SVG 5:2 con contorno `border` (sobre la textura), texto con énfasis, etiquetas (7.7), «Logros» (h4 en Sora 1,1 rem) con su texto y una línea `timer` · «horas | años» (13 px, mayúsculas, `text-soft`, números tabulares) bajo una regla `border`. Las horas salen de `src/data/training-plans.ts` (ADR-074).
 3. **Logros:** encabezado alineado a la izquierda sobre `bg` con el campo de puntos («Alianzas Estratégicas», h2 «Logros») con bajada con énfasis; 3 alianzas en lista a dos columnas con regla superior (ícono de 32 px y frase en Sora 1,15 rem; una columna bajo 768 px). Al cierre, una banda (7.8) sin encabezado con curvas de nivel en espolones en lugar de la retícula y un `dl` de 3 cifras de `stats.json` («+2.000» horas de clase, «+5» bootcamps y «+150» módulos REUF), centradas, con el rótulo arriba y la cifra debajo en filas comunes, signo en `--metric-sign` y barras degradadas `gold` → `vibrant` entre cifras (ADR-076 y ADR-119; detalle en 7.8).
 
-Ritmo de fondos: `bg` con puntos → `bg` con puntos (encabezado y Java) / `band` con curvas, alternos en las 6 franjas → `bg` con puntos → `band` con curvas. Sin JavaScript ni animaciones de entrada. Sin JSON-LD (AT-093).
+Ritmo de fondos: `bg` con puntos → `bg` con puntos (encabezado y Java) / `band` con curvas, alternos en las 6 franjas → `bg` con puntos → `band` con curvas. Sin JavaScript; aparición al hacer scroll solo en `BootcampsZigzag` (desde la 2.ª franja) y `Achievements` (ADR-129, 8). Sin JSON-LD (AT-093).
 
 ### 11.10 Foro
 1. **Cabecera** alineada a la izquierda, fondo `bg` con el campo de puntos y el halo del hero (4.5, ADR-120): rótulo «Comunidad» (`en-US`: «Community»), `<h1>` «Foro de Aprendizaje» («Learning Forum») y bajada (ADR-078).
@@ -526,7 +540,7 @@ Ritmo de fondos: `bg` con puntos → `bg` con puntos (encabezado y Java) / `band
 3. **Dónde publicar cada cosa:** fondo `bg-alt`, encabezado centrado y 4 tarjetas base (7.6) en 2 columnas desde 1.024 px, sin foto, con h3 en Sora y texto.
 4. **Conversación:** fondo `bg`, encabezado alineado a la izquierda («Hilo general» / «Conversación»), con el campo de puntos y el halo detrás del encabezado y del aviso, desvanecidos antes del panel (4.5, ADR-120). Aviso de transparencia (fondo `bg-alt`, contorno `border`, ícono `info` de 20 px, 15 px, ancho máximo de 62 caracteres), con enlace a la política de privacidad (E155-I01). Panel `surface` sólido con contorno `border` y sombra `card`, alto mínimo de 520 px, con un marcador estático (ícono `forum` y «Cargando la conversación…», `role="status"`), sin spinner: los comentarios nunca van sobre los puntos. Giscus se carga a 400 px de la pantalla, con tema `light` / `transparent_dark` sincronizado en vivo. Debajo, «Abrir la conversación completa en GitHub», centrado. Sin JavaScript, el panel se oculta y un bloque `surface` enlaza a las discusiones.
 
-Ritmo de fondos: `bg` con puntos → `band` con curvas en sendero → `bg-alt` → `bg` con puntos arriba. Sin AOS ni animaciones de entrada.
+Ritmo de fondos: `bg` con puntos → `band` con curvas en sendero → `bg-alt` → `bg` con puntos arriba. Sin AOS; aparición al hacer scroll solo en `CategoriesGrid` (ADR-129, 8); `StepsBand` no, porque queda en la primera pantalla.
 
 ### 11.11 Recursos
 Bóveda mixta (ADR-079): un catálogo de rutas, cada ruta en su página, y recursos por temática (ADR-122, que sustituye en parte a ADR-080 y ADR-081).
@@ -576,7 +590,7 @@ Ritmo de fondos: `bg` con puntos → `band` con curvas en collado → `bg-alt`. 
    - Sin JavaScript se ven todas las etapas seguidas, sin casillas ni contadores.
 3. JSON-LD `Course` de la ruta (ADR-082).
 
-Sin conversación de Giscus (ADR-122). Los controles que solo existen con JavaScript llevan `data-js-only`: se ocultan con `@media (scripting: none)` y están desde el primer pintado (CLS 0). Sin AOS ni animaciones de entrada; solo cambian el color del borde y el ancho de la barra.
+Sin conversación de Giscus (ADR-122). Los controles que solo existen con JavaScript llevan `data-js-only`: se ocultan con `@media (scripting: none)` y están desde el primer pintado (CLS 0). Sin AOS; aparición al hacer scroll solo en `RouteCatalog` y `ThemeGrid` (ADR-129, 8); además cambian el color del borde y el ancho de la barra.
 
 ### 11.12 Contacto
 Composición A (ADR-083).
@@ -586,7 +600,7 @@ Composición A (ADR-083).
    - **Formulario** («Formulario» / «Envíame un mensaje»): ficha con ubicación (`location-on`) y tiempo de respuesta (`schedule`), íconos de 20 px en `icon` y texto de 15 px en `text-muted`; debajo, panel `surface` con contorno `border` y sombra `card` (relleno de 40 × 34 px desde 768 px; 32 × 20 px bajo esa medida). Campos de 7.10: nombre y correo en dos columnas desde 640 px; asunto y mensaje (160 px de alto mínimo) a todo el ancho. Checkbox de 22 px con el texto «Leí y acepto la política de privacidad» (15 px, `text`) y el enlace en `accent`, 600 y subrayado. Turnstile, aviso sin JavaScript (`bg-alt`, contorno `border`), región de estado (solo visible con un error) y botón primario «Enviar mensaje» con ícono `send`, nunca deshabilitado (ADR-035), que muestra el envío con el contorno trazado y, al terminar bien, el relleno dorado y el ✓ (7.3, ADR-121); la redirección a Agradecimiento espera 600 ms (inmediata con movimiento reducido).
    - **Agenda** («Videollamada» / «Agenda una reunión (15 min)»): panel `surface` con contorno `border` y sombra `card` que reserva 700 px de alto. Antes de cargar muestra el ícono `event` de 32 px, el aviso de servicio externo y el botón secundario «Cargar el calendario»; al pulsarlo carga Calendly. Debajo, enlace externo «Abrir el calendario en Calendly», siempre visible, en `text`, 600 y subrayado (no `accent`: sobre `bg-alt` da 4,37:1 y 4.4 lo limita a texto grande, AT-110). Sin JavaScript se oculta el botón.
 
-Ritmo de fondos: `bg` con puntos → `band` con curvas en lóbulos → `bg-alt`. Sin AOS ni animaciones de entrada; la única animación es el trazo del botón mientras se envía (8). Sin JSON-LD.
+Ritmo de fondos: `bg` con puntos → `band` con curvas en lóbulos → `bg-alt`. Sin AOS; aparición al hacer scroll solo en `ChannelsBand` (ADR-129, 8); la otra animación es el trazo del botón mientras se envía (8). Sin JSON-LD.
 
 ### 11.13 Agradecimiento
 Composición B «Confirmación centrada» (ADR-086). Página `noindex, follow` y fuera del sitemap, a la que redirige el formulario de Contacto tras un envío correcto.

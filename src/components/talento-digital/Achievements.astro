@@ -70,8 +70,8 @@ const stats = await Promise.all(
       mask="none"
     />
     <dl class="stats" aria-label={achievements.statsLabel[lang]} data-achievement-stats>
-      {stats.map((stat) => (
-        <div class="stat">
+      {stats.map((stat, index) => (
+        <div class="stat scroll-reveal-figure" style={`--reveal-index: ${index}`}>
           <dt>{stat.label}</dt>
           <dd>
             {stat.plus && <span class="sign">+</span>}

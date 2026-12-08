@@ -1375,3 +1375,26 @@ Severidades: Crítica · Alta · Media · Baja. Estados: Abierto · Resuelto (co
 - **Evidencia:** `_planificacion/README.md:10` y `registro-log.md:6` (producción en `322f4e7`), `AGENTS.md` secciones 2 y 3 (rama larga, `preview_urls: true`, ADR reservados de E200), `DESIGN.md:3` (fecha) y `DESIGN.md:399` (utilidad retirada por ADR-127). `main` está en `b77a4fb`.
 - **Riesgo:** un agente que lee estos documentos al empezar una iteración (AGENTS.md sección 1) parte de un estado falso: puede buscar una rama que ya no se usa o una utilidad que ya no existe.
 - **Avance (E210-I00, 08-12-2026; sigue ABIERTO hasta que Felipe aplique los bloques):** resuelto en `_planificacion/README.md` y `registro-log.md` (producción en `b77a4fb`, E210 registrada). Pendiente de Felipe: `AGENTS.md` secciones 2 y 3, y `DESIGN.md` líneas 3 y 399, con los bloques de `99_bitacora/2026-12-08_E210-I00.md`.
+
+### AT-170 · Cierre (mantenimiento previo de E210-I01, 08-12-2026)
+- **Estado:** Resuelto. Felipe aplicó los 7 bloques de `99_bitacora/2026-12-08_E210-I00.md` en el commit `e53f470` (`git diff --stat c41beb1 e53f470`: `AGENTS.md` y `DESIGN.md`, 7 líneas cambiadas). Verificado: `AGENTS.md:27`, `:29`, `:35`, `:37` y `:45` (bloques 1 a 5) y `DESIGN.md:3` y `:399` (bloques 6 y 7). La entrada original de AT-170 se conserva.
+
+### AT-171 · La regla global de movimiento reducido podría no apagar las animaciones vinculadas al scroll
+- **Severidad:** Media · **Estado:** Abierto (se mide en E210-I01) · **Resuelve:** E210-I01
+- **Evidencia:** `src/styles/global.css:211-218` solo fuerza `animation-duration: 0.01ms` y `animation-iteration-count: 1`. En una animación con `animation-timeline: view()` el avance lo da el scroll, no el tiempo, y una duración distinta de cero la deja activa (nota de MDN sobre Firefox 159). Hipótesis inferida, pendiente de medir.
+- **Mitigación prevista:** las animaciones de ADR-129 solo existen dentro de `prefers-reduced-motion: no-preference`.
+
+### AT-171 · Medición y corrección (E210-I01, fase 2A, 08-12-2026)
+- **Estado:** Resuelto en E210-I01 (pendiente del commit de Felipe).
+- **Medición (Chromium de Playwright MCP, ADR-109, `pnpm preview`, 1.280 × 800, `/es/`):** se inyectó una animación de prueba **sin** el guardia `no-preference` (`animation: scroll-reveal-in 1ms linear none; animation-timeline: view(); animation-range: entry 0% entry 60%`) en la primera cifra de `StatsBand`, ubicada al 30 % de su entrada. Con `prefers-reduced-motion: reduce` emulado: opacidad `0.498`, `translate: 0px 6.02px`, `animation-duration: 1e-05s`. **Hipótesis confirmada:** la regla global reduce la duración, pero la animación sigue avanzando con el scroll.
+- **Corrección:** `src/styles/global.css:254` agrega `animation-timeline: auto !important` a la regla global de movimiento reducido; la animación vuelve al tiempo, dura 0,01 ms y, con `fill-mode: none`, deja el elemento en reposo. Después del cambio, la misma prueba da opacidad `1`, `translate: none` y `animation-timeline: auto`.
+- **Doble defensa:** las utilidades `scroll-reveal` y `scroll-reveal-figure` solo existen dentro de `no-preference` y `@supports`. Con `reduce`, las 5 cifras de Inicio y los 3 pasos de Foro dan opacidad `1`, `translate: none` y `scale: none` a mitad de la entrada.
+
+### AT-171 · Cierre (E210-I01, fase 2B, 08-12-2026)
+- **Estado:** Resuelto en E210-I01. La corrección de `src/styles/global.css:254` (`animation-timeline: auto !important` en la regla de movimiento reducido) y la doble guarda de las utilidades se mantienen. Medición final: con `reduce` emulado, la prueba sin guarda da opacidad `1` y `animation-timeline: auto`, y las cifras y las tarjetas del mapa dan opacidad `1`, `translate: none` y `scale: none` a mitad de la entrada. `scripts/verify-seo.mjs` (sección «Aparición al hacer scroll») falla si una regla con `animation-timeline` distinto de `auto`, o una `.scroll-reveal*` con `animation` distinto de `none`, queda fuera de `no-preference` y `@supports`. Se comprobó con un caso roto (`@utility scroll-reveal-roto` sin guarda: «1278 de 1279», código de salida 1), que después se revirtió (1279 de 1279).
+
+### AT-173 · En ventanas muy altas, algunos elementos animados quedan en la primera pantalla (E210-I01)
+- **Severidad:** Baja · **Estado:** Abierto · **Resuelve:** decisión de Felipe
+- **Evidencia (08-12-2026, Chromium, `pnpm preview`):** fuera de los tamaños de la regla de ADR-129 (que se cumplen todos), a 1.920 × 1.080 la 2.ª y la 3.ª celda de `FormationSection` (Educación) empiezan en 1.029 px con opacidad 0,19 al cargar, y la pieza destacada de `CoursesMosaic` (Instructor) en 1.011–1.033 px con 0,22–0,30. A 2.560 × 1.300, las celdas de Educación cargan con 0,87; en Instructor y Foro empiezan en la primera pantalla pero cargan con opacidad 1.
+- **Impacto:** al cargar en pantallas de 1.080 px o más de alto, el borde inferior muestra una tarjeta a medio aparecer, que se completa al hacer scroll. Nada queda oculto: al seguir bajando, el elemento llega a reposo.
+- **Opciones:** (a) aceptarlo; (b) sacar del mapa la 2.ª y la 3.ª celda de Educación y la pieza destacada de Instructor; (c) sumar 1.920 × 1.080 a los tamaños de la regla.

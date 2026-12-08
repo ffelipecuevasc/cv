@@ -38,7 +38,7 @@ const textureOf = (index: number) => (index % 2 === 1 ? 'contour' : 'dots');
     <InstitutionStripe item={first} index={0} texture="grid" />
   </div>
   {rest.map((item, i) => (
-    <InstitutionStripe item={item} index={i + 1} texture={textureOf(i + 1)} />
+    <InstitutionStripe item={item} index={i + 1} texture={textureOf(i + 1)} reveal />
   ))}
 </section>
 

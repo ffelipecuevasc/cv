@@ -27,52 +27,56 @@ const { featured } = courses;
   <Container>
     <SectionHeader kicker={courses.kicker[lang]} title={courses.title[lang]} id="courses-title" />
     <div class="mosaic" data-courses>
-      <Card class="featured" as="article">
-        <div data-featured-course>
-          <p class="badge">
-            <Icon name="new-releases" size={18} />
-            <span>{featured.badge[lang]}</span>
-            <span class="code">· {featured.code[lang]}</span>
-          </p>
-          <h3 class="featured-title">{featured.title[lang]}</h3>
-          <p class="text featured-text">
-            {parseEmphasis(featured.text[lang]).map((part) =>
-              part.strong ? <strong>{part.text}</strong> : part.text,
-            )}
-          </p>
-          <dl class="facts">
-            {featured.facts.map((fact) => (
-              <div class="fact">
-                <dt>{fact.label[lang]}</dt>
-                <dd>{fact.value}</dd>
-              </div>
-            ))}
-          </dl>
-          <ul class="tags">
-            {featured.tags[lang].map((tag) => (
-              <li>
-                <Tag>{tag}</Tag>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Card>
-      {courses.items.map((item) => (
-        <Card size="compact" class="course" as="article">
-          <div class="course-body" data-course>
-            <span class="icon-box">
-              <Icon name={item.icon} size={24} />
-            </span>
-            <div>
-              <h3 class="course-title">{item.title[lang]}</h3>
-              <p class="text">
-                {parseEmphasis(item.text[lang]).map((part) =>
-                  part.strong ? <strong>{part.text}</strong> : part.text,
-                )}
-              </p>
-            </div>
+      <div class="featured tile scroll-reveal">
+        <Card as="article">
+          <div data-featured-course>
+            <p class="badge">
+              <Icon name="new-releases" size={18} />
+              <span>{featured.badge[lang]}</span>
+              <span class="code">· {featured.code[lang]}</span>
+            </p>
+            <h3 class="featured-title">{featured.title[lang]}</h3>
+            <p class="text featured-text">
+              {parseEmphasis(featured.text[lang]).map((part) =>
+                part.strong ? <strong>{part.text}</strong> : part.text,
+              )}
+            </p>
+            <dl class="facts">
+              {featured.facts.map((fact) => (
+                <div class="fact">
+                  <dt>{fact.label[lang]}</dt>
+                  <dd>{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <ul class="tags">
+              {featured.tags[lang].map((tag) => (
+                <li>
+                  <Tag>{tag}</Tag>
+                </li>
+              ))}
+            </ul>
           </div>
         </Card>
+      </div>
+      {courses.items.map((item) => (
+        <div class="course tile scroll-reveal">
+          <Card size="compact" as="article">
+            <div class="course-body" data-course>
+              <span class="icon-box">
+                <Icon name={item.icon} size={24} />
+              </span>
+              <div>
+                <h3 class="course-title">{item.title[lang]}</h3>
+                <p class="text">
+                  {parseEmphasis(item.text[lang]).map((part) =>
+                    part.strong ? <strong>{part.text}</strong> : part.text,
+                  )}
+                </p>
+              </div>
+            </div>
+          </Card>
+        </div>
       ))}
     </div>
   </Container>
@@ -91,6 +95,10 @@ const { featured } = courses;
     inset: 0;
     z-index: -1;
     pointer-events: none;
+  }
+  /* ADR-129: cada pieza va en un envoltorio (.tile) que lleva la aparición; la tarjeta lo llena. */
+  .tile {
+    display: grid;
   }
   .mosaic {
     display: grid;

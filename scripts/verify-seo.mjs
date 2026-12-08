@@ -3355,6 +3355,99 @@ if (!existsSync(headersPath)) {
   }
 }
 
+// --- Aparición al hacer scroll (E210-I01, ADR-129 y AT-171): solo con movimiento permitido y soporte ---
+{
+  console.log('\nAparición al hacer scroll (ADR-129)');
+  /**
+   * Devuelve las reglas del CSS que animan con el scroll o aplican scroll-reveal sin la doble guarda:
+   * un @media con prefers-reduced-motion:no-preference y un @supports con animation-timeline y
+   * animation-range entre sus antepasados. Se permiten `animation: none` (impresión y foco) y
+   * `animation-timeline: auto` (regla global de movimiento reducido, AT-171).
+   */
+  const scrollGuardViolations = (css) => {
+    const found = [];
+    const stack = [];
+    let buffer = '';
+    for (const char of css.replace(/\/\*[\s\S]*?\*\//g, '')) {
+      if (char === '{') {
+        stack.push({ prelude: buffer.trim(), body: '' });
+        buffer = '';
+      } else if (char === '}') {
+        const frame = stack.pop();
+        if (!frame) continue;
+        const body = frame.body + buffer;
+        buffer = '';
+        if (frame.prelude.startsWith('@')) continue;
+        const ancestors = stack.map((item) => item.prelude.replace(/\s+/g, ''));
+        const guarded =
+          ancestors.some(
+            (p) => p.startsWith('@media') && /prefers-reduced-motion:no-preference/.test(p),
+          ) &&
+          ancestors.some(
+            (p) =>
+              p.startsWith('@supports') &&
+              /animation-timeline:view\(\)/.test(p) &&
+              /animation-range/.test(p),
+          );
+        const timeline = [...body.matchAll(/animation-timeline\s*:\s*([^;]+)/g)].some(
+          (m) => !/^auto\b/.test(m[1].trim()),
+        );
+        const reveal =
+          /\.scroll-reveal\b/.test(frame.prelude) &&
+          [...body.matchAll(/(?:^|;|\s)animation\s*:\s*([^;]+)/g)].some(
+            (m) => !/^none\b/.test(m[1].trim()),
+          );
+        if ((timeline || reveal) && !guarded) found.push(frame.prelude.slice(0, 80));
+      } else if (char === ';' && stack.length > 0) {
+        stack[stack.length - 1].body += `${buffer};`;
+        buffer = '';
+      } else {
+        buffer += char;
+      }
+    }
+    return found;
+  };
+  // Prueba negativa: un caso roto conocido debe detectarse (si no, la comprobación no sirve).
+  const broken = '.scroll-reveal{animation:a 1ms;animation-timeline:view()}';
+  const guardedSample =
+    '@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()) and (animation-range:entry){.scroll-reveal{animation:a 1ms;animation-timeline:view()}}}';
+  check(
+    scrollGuardViolations(broken).length === 1 && scrollGuardViolations(guardedSample).length === 0,
+    'el verificador de la guarda detecta un caso roto y acepta uno guardado',
+  );
+  const cssSources = [];
+  const astroDir = join(DIST, '_astro');
+  for (const name of readdirSync(astroDir).filter((n) => n.endsWith('.css'))) {
+    cssSources.push([`_astro/${name}`, readFileSync(join(astroDir, name), 'utf8')]);
+  }
+  const htmlFiles = (dir) =>
+    readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
+      entry.isDirectory()
+        ? htmlFiles(join(dir, entry.name))
+        : entry.name.endsWith('.html')
+          ? [join(dir, entry.name)]
+          : [],
+    );
+  for (const file of htmlFiles(DIST)) {
+    for (const m of readFileSync(file, 'utf8').matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)) {
+      cssSources.push([file.slice(DIST.length), m[1]]);
+    }
+  }
+  const all = cssSources.map(([, css]) => css).join('\n');
+  check(
+    /\.scroll-reveal\{/.test(all) && /\.scroll-reveal-figure\{/.test(all),
+    'las utilidades scroll-reveal y scroll-reveal-figure existen en el CSS del dist',
+  );
+  const violations = cssSources.flatMap(([source, css]) =>
+    scrollGuardViolations(css).map((rule) => `${source}: ${rule}`),
+  );
+  check(
+    violations.length === 0,
+    `toda animación con el scroll está dentro de no-preference y @supports (${violations.length} fuera)`,
+  );
+  for (const v of violations.slice(0, 10)) console.log(`  fuera de la guarda: ${v}`);
+}
+
 console.log(`\n${checks - failures} de ${checks} comprobaciones correctas`);
 if (failures > 0) {
   console.error(`${failures} con error`);

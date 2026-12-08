@@ -42,7 +42,7 @@ const iconUrl = (icon: string): string => {
   <ContourLines slot="decor" pieces={[{ corner: 'top-center', shape: 'summit' }]} mask="none" />
   <div class="wall" data-technologies>
     {technologies.categories.map((category) => (
-      <div class="category">
+      <div class="category scroll-reveal">
         <h3 class="category-title" id={`tech-${category.id}`}>
           {category.title[lang]}
         </h3>

@@ -29,7 +29,7 @@ const { plans } = await getInstructorPage();
     <SectionHeader kicker={plans.kicker[lang]} title={plans.title[lang]} id="plans-title" />
     <ol class="list" data-plans>
       {plans.groups.map((group) => (
-        <li class="milestone">
+        <li class="milestone scroll-reveal">
           <span class="marker">
             <Icon name="medal" size={22} />
           </span>

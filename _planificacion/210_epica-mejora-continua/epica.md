@@ -45,7 +45,7 @@ E200 terminada (26-11-2026) y la limpieza de ADR-127 (`b77a4fb`, en `main`).
 | ID | Iteración | Tipo | Prioridad | Tamaño | Depende de | Estado |
 |---|---|---|---|---|---|---|
 | [E210-I00](E210-I00-registro.md) | Registro de E210 y puesta al día documental tras E200 y ADR-127 (solo documentos) | Corrección | P0 | S | — | [x] Terminada (08-12-2026) |
-| [E210-I01](E210-I01-animaciones-scroll.md) | Animaciones de aparición y salida al hacer scroll, solo con CSS y Tailwind | Mejora | P1 | M | E210-I00 | [ ] Pendiente |
+| [E210-I01](E210-I01-animaciones-scroll.md) | Animaciones de aparición y salida al hacer scroll, solo con CSS y Tailwind | Mejora | P1 | M | E210-I00 | [x] Terminada (08-12-2026) |
 | [E210-I02](E210-I02-recursos-ia-especs.md) | Recursos: categoría «Inteligencia Artificial» y artículo pedagógico de la SKILL especs | Nueva | P1 | M | E210-I01 | [ ] Pendiente |
 
 Orden de ejecución: el de la tabla. E210-I02 va después de E210-I01 para que la página nueva nazca con la utilidad de animación ya definida y no haya que volver sobre ella.
@@ -54,8 +54,10 @@ Orden de ejecución: el de la tabla. E210-I02 va después de E210-I01 para que l
 | ADR | Tema | Iteración |
 |---|---|---|
 | ADR-128 | Épica permanente E210 · Mejora continua (sustituye en parte a ADR-056 y extiende la idea de ADR-107) | E210-I00 |
-| ADR-129 | Animaciones de aparición y salida al hacer scroll con CSS (sustituye en parte a ADR-127, a la sección 8 y al principio 5 de `DESIGN.md`) | E210-I01 |
+| ADR-129 | Animaciones de aparición y salida al hacer scroll con CSS (sustituye en parte a ADR-127, a la sección 8 y al principio 5 de `DESIGN.md`) | E210-I01 (registrado el 08-12-2026) |
 | ADR-130 | Recursos: categoría «Inteligencia Artificial», enlaces internos y páginas de artículo de la bóveda (sustituye en parte a ADR-079 y ADR-122) | E210-I02 |
+
+**Hallazgos reservados:** AT-172 queda reservado para E210-I02 (reservado el 08-12-2026 en E210-I01, que registró AT-171 y AT-173).
 
 Los números se verifican contra `decisiones.md` al ejecutar cada iteración (en ese archivo los ADR no siempre están en orden). Al 07-12-2026 el último registrado es ADR-127 y el último hallazgo es AT-169. Un número reservado aquí no lo usa otra iteración.
 
@@ -72,7 +74,8 @@ Copiados de `registro-log.md` y `auditoria-tecnica.md`. Cada uno se convierte en
 | BL-10 | HSTS a 6 meses | Felipe | Desde el 08-12-2026 (panel de Cloudflare) |
 | ADR-037 | Retiro del proyecto Pages `felipe-cuevas-cv` y de su dominio en Turnstile | Felipe | Sin código |
 | ADR-026 | Ramas viejas del remoto | Felipe | Opcional |
-| AT-170 | Desfase documental tras el cierre de E200 y ADR-127 | Felipe | Registrado en E210-I00; `_planificacion/` corregido. Falta que Felipe aplique los bloques de `AGENTS.md` y `DESIGN.md` (bitácora `99_bitacora/2026-12-08_E210-I00.md`) |
+| AT-173 | Elementos animados en la primera pantalla de ventanas de 1.080 px o más de alto | Felipe decide | Registrado en E210-I01; opciones en la auditoría |
+| AT-170 | Desfase documental tras el cierre de E200 y ADR-127 | — | Resuelto: Felipe aplicó los bloques en `e53f470`; cierre en la auditoría (08-12-2026) |
 
 ### Otros `AT-###` con estado «Abierto» (revisados en E210-I00, 08-12-2026)
 Método: `grep` de cada ID en `00_producto/auditoria-tecnica.md` buscando una entrada posterior que lo cierre. **Ninguno de los 25 tiene una entrada posterior que lo cierre**, así que todos siguen abiertos en la auditoría. «No verificado» significa que la iteración que debía resolverlo ya terminó y es probable que esté superado en el código, pero la auditoría no lo registra y E210-I00 (solo documentos) no lo comprobó. Se cierran con una entrada nueva en una iteración futura, nunca editando la original.

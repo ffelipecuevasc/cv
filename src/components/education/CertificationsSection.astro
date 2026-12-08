@@ -77,12 +77,14 @@ const stripes = certificationCategories.map((category) => ({
 <section class="certifications" aria-labelledby="education-certs-title" data-certs>
   <div class="certs-intro">
     <Container>
-      <SectionHeader
-        kicker={text.kicker[lang]}
-        title={text.title[lang]}
-        lead={text.lead[lang]}
-        id="education-certs-title"
-      />
+      <div class="scroll-reveal">
+        <SectionHeader
+          kicker={text.kicker[lang]}
+          title={text.title[lang]}
+          lead={text.lead[lang]}
+          id="education-certs-title"
+        />
+      </div>
     </Container>
   </div>
 

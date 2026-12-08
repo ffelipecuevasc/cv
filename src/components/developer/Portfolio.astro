@@ -125,7 +125,7 @@ const filterOptions = [
         const action = isRepository ? actions.repository[lang] : actions.site[lang];
         return (
           <li
-            class="cell"
+            class="cell scroll-reveal"
             data-category={project.category}
             data-project={project.id}
             style={`--span: ${MOSAIC_SPANS[index % MOSAIC_SPANS.length]}`}

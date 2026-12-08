@@ -23,10 +23,12 @@ interface Props {
   item: Bootcamp;
   index: number;
   texture: 'grid' | 'contour' | 'dots';
+  /** Aparición al hacer scroll (ADR-129): solo desde la 2.ª franja. */
+  reveal?: boolean;
   pieces?: ContourPiece[];
 }
 
-const { item, index, texture, pieces = [] } = Astro.props;
+const { item, index, texture, pieces = [], reveal = false } = Astro.props;
 if (texture === 'contour' && pieces.length === 0) {
   throw new Error(`BootcampStripe ${item.id}: la textura contour necesita su composición`);
 }
@@ -46,6 +48,7 @@ const odd = index % 2 === 1;
   reverse={odd}
   mirror={odd}
   texture={texture}
+  {reveal}
 >
   {texture === 'contour' && <ContourLines slot="decor" pieces={pieces} mask="none" />}
   <div class="bootcamp" data-bootcamp={item.plan}>

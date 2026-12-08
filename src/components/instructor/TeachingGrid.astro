@@ -29,28 +29,30 @@ const { teaching } = await getInstructorPage();
     />
     <ul class="grid" data-teaching>
       {teaching.items.map((item) => (
-        <Card as="li" size="compact" class="experience">
-          <div id={item.id} class="body" data-experience={item.id}>
-            <div class="head">
-              <span class="icon-box">
-                <Icon name={item.icon} size={24} />
-              </span>
-              <h3 class="institution">{item.institution}</h3>
-              <Tag class="role">{item.role[lang]}</Tag>
+        <li class="scroll-reveal [display:grid]">
+          <Card as="div" size="compact" class="experience">
+            <div id={item.id} class="body" data-experience={item.id}>
+              <div class="head">
+                <span class="icon-box">
+                  <Icon name={item.icon} size={24} />
+                </span>
+                <h3 class="institution">{item.institution}</h3>
+                <Tag class="role">{item.role[lang]}</Tag>
+              </div>
+              <p class="meta">
+                <Icon name="event" size={16} />
+                <span>
+                  {item.period[lang]} · {item.modality[lang]}
+                </span>
+              </p>
+              <p class="text">
+                {parseEmphasis(item.text[lang]).map((part) =>
+                  part.strong ? <strong>{part.text}</strong> : part.text,
+                )}
+              </p>
             </div>
-            <p class="meta">
-              <Icon name="event" size={16} />
-              <span>
-                {item.period[lang]} · {item.modality[lang]}
-              </span>
-            </p>
-            <p class="text">
-              {parseEmphasis(item.text[lang]).map((part) =>
-                part.strong ? <strong>{part.text}</strong> : part.text,
-              )}
-            </p>
-          </div>
-        </Card>
+          </Card>
+        </li>
       ))}
     </ul>
   </Container>

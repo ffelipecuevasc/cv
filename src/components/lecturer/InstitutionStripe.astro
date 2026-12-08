@@ -21,9 +21,11 @@ interface Props {
   item: Institution;
   index: number;
   texture: 'grid' | 'contour' | 'dots';
+  /** Aparición al hacer scroll (ADR-129): solo desde la 2.ª franja. */
+  reveal?: boolean;
 }
 
-const { item, index, texture } = Astro.props;
+const { item, index, texture, reveal = false } = Astro.props;
 const lang = langFromLocale(Astro.currentLocale);
 const { institutions } = await getLecturerPage();
 const odd = index % 2 === 1;
@@ -38,6 +40,7 @@ const odd = index % 2 === 1;
   reverse={odd}
   mirror={odd}
   texture={texture}
+  {reveal}
 >
   {texture === 'contour' && (
     <ContourLines slot="decor" pieces={[{ corner: 'top-left', shape: 'slope' }]} mask="none" />
