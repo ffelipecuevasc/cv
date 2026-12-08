@@ -1506,3 +1506,16 @@ Reglas del registro:
 - **Sustituye:** en parte a ADR-045, solo en la «utilidad de aparición» (el módulo, el atributo `data-reveal`, la clase `reveal-ready` y su punto de prueba de impresión). El resto de ADR-045 (sin AOS, movimiento reducido y tokens) sigue vigente. ADR-045 no se edita.
 - **Consecuencias:** si una página necesita aparición al hacer scroll, se vuelve a diseñar con un ADR nuevo. Felipe actualiza `DESIGN.md` 8 (ADR-033) con el bloque de la bitácora `99_bitacora/2026-11-26_limpieza-proyecto.md`. No se quitó ninguna dependencia: la auditoría confirmó que las 14 declaradas en `package.json` tienen uso.
 - **Origen:** auditoría de limpieza, decisión de Felipe, 26-11-2026. **Estado:** Aceptada.
+
+## ADR-128 · Épica permanente E210 · Mejora continua (sustituye en parte a ADR-056)
+- **Contexto:** E200 cerró el 26-11-2026. Desde entonces los pendientes quedan «fuera de épica» y cada mejora o página nueva que pida Felipe no tiene dónde vivir con las reglas del plan (iteración, criterios, bitácora y ADR).
+- **Decisión (de Felipe, 07-12-2026):**
+    - se crea **E210 · Mejora continua** (`210_epica-mejora-continua/`), que **nunca se cierra**;
+    - recibe tres tipos de iteración: corrección (bugs y pendientes), mejora (visual o estructural) y nueva (funcionalidad o página);
+    - cada encargo es una iteración `E210-I<NN>` correlativa, con complementos `b` si no cabe en una sesión;
+    - las iteraciones cerradas y sus bitácoras no se editan;
+    - **rama corta por iteración** desde `main`, revisión en local y sin URL de preview (ADR-124 sigue vigente);
+    - los pendientes fuera de épica pasan al backlog de E210.
+- **Sustituye en parte:** ADR-056 en «No se crea una épica de arreglos», para el trabajo posterior a E200. ADR-107 no cambia: sus reglas eran solo para E200.
+- **Consecuencias:** el contador del plan crece con cada iteración de E210; `registro-log.md` deja de tener «pendientes fuera de épica»; `AGENTS.md` sección 2 cambia (bloque en la bitácora, lo aplica Felipe por ADR-033).
+- **Origen:** E210-I00, decisión de Felipe, 07-12-2026. **Estado:** Aceptada.

@@ -1,5 +1,5 @@
 # E210-I00 · Registro de E210 y puesta al día documental tras E200 y ADR-127
-- **Estado:** [ ] Pendiente
+- **Estado:** [x] Terminada (08-12-2026)
 - **Épica:** E210 · Mejora continua · **Tipo:** Corrección · **Prioridad:** P0 · **Tamaño:** S (solo documentos)
 - **Depende de:** — · **Hallazgos que cierra:** AT-170 (lo registra esta iteración) · **ADR relacionados:** ADR-033, ADR-056, ADR-107, ADR-124, ADR-127
 
@@ -29,12 +29,12 @@ Dejar E210 registrada en los documentos de planificación y corregir el desfase 
 - Resolver los pendientes del backlog: solo se listan.
 
 ## Tareas
-- [ ] Confirmar con Felipe el commit de `main` en producción y la autorización para crear la rama `e210-i00-registro`.
-- [ ] Copiar la carpeta de la épica y verificar los enlaces.
-- [ ] Actualizar `_planificacion/README.md` (estado, lista de épicas, carpetas) y `registro-log.md` (tabla de E210, resumen, backlog).
-- [ ] Registrar ADR-128 y AT-170 con el texto de abajo, comprobando antes que 128 y 170 sigan libres.
-- [ ] Revisar los `AT-###` abiertos y actualizar la tabla de backlog de `epica.md`.
-- [ ] Escribir en la bitácora los bloques para `AGENTS.md` y `DESIGN.md`.
+- [x] Confirmar con Felipe el commit de `main` en producción y la autorización para crear la rama `e210-i00-registro`.
+- [x] Copiar la carpeta de la épica y verificar los enlaces.
+- [x] Actualizar `_planificacion/README.md` (estado, lista de épicas, carpetas) y `registro-log.md` (tabla de E210, resumen, backlog).
+- [x] Registrar ADR-128 y AT-170 con el texto de abajo, comprobando antes que 128 y 170 sigan libres.
+- [x] Revisar los `AT-###` abiertos y actualizar la tabla de backlog de `epica.md`.
+- [x] Escribir en la bitácora los bloques para `AGENTS.md` y `DESIGN.md`.
 
 ## Archivos previstos
 - Crear: `_planificacion/210_epica-mejora-continua/` (3 iteraciones y `epica.md`, ya redactados).
@@ -42,12 +42,12 @@ Dejar E210 registrada en los documentos de planificación y corregir el desfase 
 - Bitácora: `_planificacion/99_bitacora/AAAA-MM-DD_E210-I00.md`.
 
 ## Criterios de aceptación (verificables)
-- [ ] `README.md` y `registro-log.md` muestran E210 con sus 3 iteraciones y el mismo estado en los dos.
-- [ ] Ninguna línea de «Producción» nombra un commit que no sea el de `main`.
-- [ ] ADR-128 y AT-170 existen una sola vez en sus archivos.
-- [ ] El backlog de `epica.md` coincide con el de `registro-log.md`.
-- [ ] La bitácora trae los bloques exactos para `AGENTS.md` y `DESIGN.md`.
-- [ ] `git diff --stat` solo muestra archivos de `_planificacion/` y ninguno quedó vacío.
+- [x] `README.md` y `registro-log.md` muestran E210 con sus 3 iteraciones y el mismo estado en los dos.
+- [x] Ninguna línea de «Producción» nombra un commit que no sea el de `main`.
+- [x] ADR-128 y AT-170 existen una sola vez en sus archivos.
+- [x] El backlog de `epica.md` coincide con el de `registro-log.md`.
+- [x] La bitácora trae los bloques exactos para `AGENTS.md` y `DESIGN.md`.
+- [x] `git diff --stat` solo muestra archivos de `_planificacion/` y ninguno quedó vacío.
 
 ## Verificación
 - `pnpm format:check` sin errores (los `.md` y `_planificacion/` están en `.prettierignore`, así que se revisan a mano: tablas completas y enlaces relativos que abren).
@@ -80,7 +80,7 @@ Dejar E210 registrada en los documentos de planificación y corregir el desfase 
 - `AGENTS.md` y `DESIGN.md` los edita solo Felipe: si no aplica los bloques antes de E210-I01, el agente de I01 debe leer la bitácora de I00 junto con esos archivos.
 
 ## Cierre obligatorio
-- [ ] Actualizar estado en este archivo, en `epica.md`, en `_planificacion/README.md` y en `00_producto/registro-log.md`
-- [ ] Registrar hallazgos nuevos en `auditoria-tecnica.md` y decisiones nuevas en `decisiones.md`
-- [ ] Escribir la bitácora en `99_bitacora/`
-- [ ] Sugerir mensaje de commit (máx. 200 caracteres)
+- [x] Actualizar estado en este archivo, en `epica.md`, en `_planificacion/README.md` y en `00_producto/registro-log.md`
+- [x] Registrar hallazgos nuevos en `auditoria-tecnica.md` y decisiones nuevas en `decisiones.md`
+- [x] Escribir la bitácora en `99_bitacora/`
+- [x] Sugerir mensaje de commit (máx. 200 caracteres)

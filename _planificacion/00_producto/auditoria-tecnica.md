@@ -1369,3 +1369,9 @@ Severidades: Crítica · Alta · Media · Baja. Estados: Abierto · Resuelto (co
 - **Evidencia (26-11-2026, dicho por Felipe, consola de Chrome en producción):** el aviso sale de `Permissions-Policy` en `public/_headers`, línea 7: `camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()`.
 - **Impacto:** solo un aviso en consola; el resto de la política se aplica.
 - **Opción:** quitar `browsing-topics=()` de esa línea. Es un cambio en `public/_headers` que aplica Felipe (ADR-033). `verify:seo` no revisa `browsing-topics`. Sin decidir.
+
+### AT-170 · Los documentos de estado no reflejan `main` tras el cierre de E200 y ADR-127
+- **Severidad:** Baja · **Estado:** Abierto · **Resuelve:** E210-I00 (documentos de `_planificacion/`) y Felipe (`AGENTS.md` y `DESIGN.md`, ADR-033)
+- **Evidencia:** `_planificacion/README.md:10` y `registro-log.md:6` (producción en `322f4e7`), `AGENTS.md` secciones 2 y 3 (rama larga, `preview_urls: true`, ADR reservados de E200), `DESIGN.md:3` (fecha) y `DESIGN.md:399` (utilidad retirada por ADR-127). `main` está en `b77a4fb`.
+- **Riesgo:** un agente que lee estos documentos al empezar una iteración (AGENTS.md sección 1) parte de un estado falso: puede buscar una rama que ya no se usa o una utilidad que ya no existe.
+- **Avance (E210-I00, 08-12-2026; sigue ABIERTO hasta que Felipe aplique los bloques):** resuelto en `_planificacion/README.md` y `registro-log.md` (producción en `b77a4fb`, E210 registrada). Pendiente de Felipe: `AGENTS.md` secciones 2 y 3, y `DESIGN.md` líneas 3 y 399, con los bloques de `99_bitacora/2026-12-08_E210-I00.md`.

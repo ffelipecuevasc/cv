@@ -2,11 +2,11 @@
 
 **Fuente única de verdad** del trabajo pendiente. Si discrepa con `_planificacion/README.md`, prevalece este archivo.
 
-- **Épica actual:** ninguna. **E200 · Ajustes visuales `[x]` terminada el 26-11-2026** (cierre final: `99_bitacora/2026-11-26_E200-cierre.md`); 81 de 81 iteraciones terminadas; 17 iteraciones (E200-I00 a E200-I15). `preview_urls` apagado en `main` (`322f4e7`, ADR-124) y Turnstile sin workers.dev (AT-100).
-- **Producción:** `main` en `322f4e7` (26-11-2026), con E200 hasta I14b y el cierre de ADR-124. E200-I15 y el cierre final viven en `ajustes-visuales` hasta que Felipe los mergee.
-- **Resumen:** 21 épicas · 81 iteraciones · 81 terminadas · 21 épicas terminadas (E200 cerrada el 26-11-2026).
-- **Pendientes fuera de épica:** AT-131 (sitemap en Search Console), AT-157 (reenvío redundante del tema a Giscus, backlog), AT-168 (CSP y Web Analytics en Agradecimiento, abierto y sin decidir), BL-02 (Node 26), BL-09 (artículos en la bóveda), BL-10 (HSTS a 6 meses, desde el 08-12-2026), ramas viejas del remoto (las borra Felipe si quiere, ADR-026) y el retiro del proyecto Pages `felipe-cuevas-cv` de reversa (ADR-037; al retirarlo, también sale `felipe-cuevas-cv.pages.dev` del widget de Turnstile).
-- **Orden de ejecución de épicas:** E10 → E20 → E30 → E40 → E50 → E60 → E70 → E80 → E90 → E100 → E110 → E120 → E130 → E140 → E150 → E155 → E160 → E170 → E180 → E190 → E200. Dentro de cada épica se respetan las dependencias declaradas. E155 depende de E140-I02; la constante de versión de la política la define E140-I01 (ADR-083, sustituye en ese punto a ADR-035).
+- **Épica actual:** **E210 · Mejora continua** (`210_epica-mejora-continua/`, épica permanente que nunca se cierra, ADR-128); E210-I00 `[x]` terminada el 08-12-2026; siguiente: E210-I01 `[ ]`. Antes: **E200 · Ajustes visuales `[x]` terminada el 26-11-2026** (cierre final: `99_bitacora/2026-11-26_E200-cierre.md`; 17 iteraciones, E200-I00 a E200-I15). `preview_urls` apagado en `main` (ADR-124) y Turnstile sin workers.dev (AT-100).
+- **Producción:** `main` en `b77a4fb` (confirmado con `git log -1 --format=%h main` el 08-12-2026), con E200 completa (I15 en `ca28e69`, cierre en `c8f07b7` y `51e57d1`) y la limpieza de ADR-127. La rama larga `ajustes-visuales` ya no se usa: E210 trabaja en ramas cortas por iteración (ADR-128).
+- **Resumen:** 22 épicas · 84 iteraciones · 82 terminadas · 21 épicas terminadas (E200 cerrada el 26-11-2026; E210 es permanente y no se cierra, ADR-128).
+- **Backlog de E210** (ADR-128; antes «Pendientes fuera de épica»): AT-131 (sitemap en Search Console), AT-157 (reenvío redundante del tema a Giscus, backlog), AT-168 (CSP y Web Analytics en Agradecimiento, abierto y sin decidir), BL-02 (Node 26), BL-09 (artículos en la bóveda), BL-10 (HSTS a 6 meses, desde el 08-12-2026), ramas viejas del remoto (las borra Felipe si quiere, ADR-026) y el retiro del proyecto Pages `felipe-cuevas-cv` de reversa (ADR-037; al retirarlo, también sale `felipe-cuevas-cv.pages.dev` del widget de Turnstile). AT-170 se registró y resolvió en E210-I00 en lo que toca a `_planificacion/`; queda que Felipe aplique los bloques de `AGENTS.md` y `DESIGN.md` (bitácora `99_bitacora/2026-12-08_E210-I00.md`). Detalle y AT abiertos revisados en `210_epica-mejora-continua/epica.md` (E210-I00).
+- **Orden de ejecución de épicas:** E10 → E20 → E30 → E40 → E50 → E60 → E70 → E80 → E90 → E100 → E110 → E120 → E130 → E140 → E150 → E155 → E160 → E170 → E180 → E190 → E200 → E210 (épica permanente, al final). Dentro de cada épica se respetan las dependencias declaradas. E155 depende de E140-I02; la constante de versión de la política la define E140-I01 (ADR-083, sustituye en ese punto a ADR-035).
 - Estados: [ ] Pendiente · [~] En curso · [x] Terminada · [!] Bloqueada
 
 ## Iteraciones por épica (ordenadas por prioridad)
@@ -179,6 +179,15 @@ Orden de ejecución (ADR-090): I01, I05, I02, I03, I04. Los IDs no se renumeran.
 | P1 | E200-I14 | Recursos: catálogo de rutas con página propia por ruta, «Más recursos» con logos y fondos de la épica | M | E200-I13 | [x] Terminada |
 | P1 | E200-I14b | Recursos: «Más recursos» con logos, campo de puntos en la cabecera y cierre de la épica | S | E200-I14 | [x] Terminada |
 | P1 | E200-I15 | Miniatura Open Graph: retrato en panel tipo ventana, «> whoami», nombre e insignias | S | E200-I14b | [x] Terminada |
+
+### E210 · Mejora continua (`210_epica-mejora-continua/`)
+Épica permanente: nunca se cierra (ADR-128). Una iteración `E210-I<NN>` por encargo (corrección, mejora o nueva), rama corta por iteración desde `main` y revisión en local, sin URL de preview (ADR-124). Backlog en `epica.md`.
+
+| Prioridad | ID | Iteración | Tamaño | Depende de | Estado |
+|---|---|---|---|---|---|
+| P0 | E210-I00 | Registro de E210 y puesta al día documental tras E200 y ADR-127 | S | — | [x] Terminada (08-12-2026) |
+| P1 | E210-I01 | Animaciones de aparición y salida al hacer scroll, solo con CSS y Tailwind | M | E210-I00 | [ ] Pendiente |
+| P1 | E210-I02 | Recursos: categoría «Inteligencia Artificial» y artículo pedagógico de la SKILL especs | M | E210-I01 | [ ] Pendiente |
 
 ## Backlog no agendado
 Estas tareas **no están agendadas** en ninguna iteración. Se agendan con una iteración nueva o se descartan con una entrada en `decisiones.md`.

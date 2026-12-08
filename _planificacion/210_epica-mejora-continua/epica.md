@@ -1,5 +1,5 @@
 # E210 · Mejora continua
-- **Prioridad de la épica:** P1 · **Estado:** [ ] Pendiente · **Tipo:** épica permanente (nunca se cierra; ADR-128, propuesto)
+- **Prioridad de la épica:** P1 · **Estado:** [ ] Pendiente · **Tipo:** épica permanente (nunca se cierra; ADR-128, aceptada el 08-12-2026 en E210-I00)
 - **Creada:** 07-12-2026, a pedido de Felipe, sobre `main` en `b77a4fb` (cierre de E200 y limpieza de ADR-127).
 
 > Estados posibles: [ ] Pendiente · [~] En curso · [x] Terminada · [!] Bloqueada
@@ -44,7 +44,7 @@ E200 terminada (26-11-2026) y la limpieza de ADR-127 (`b77a4fb`, en `main`).
 ## Iteraciones
 | ID | Iteración | Tipo | Prioridad | Tamaño | Depende de | Estado |
 |---|---|---|---|---|---|---|
-| [E210-I00](E210-I00-registro.md) | Registro de E210 y puesta al día documental tras E200 y ADR-127 (solo documentos) | Corrección | P0 | S | — | [ ] Pendiente |
+| [E210-I00](E210-I00-registro.md) | Registro de E210 y puesta al día documental tras E200 y ADR-127 (solo documentos) | Corrección | P0 | S | — | [x] Terminada (08-12-2026) |
 | [E210-I01](E210-I01-animaciones-scroll.md) | Animaciones de aparición y salida al hacer scroll, solo con CSS y Tailwind | Mejora | P1 | M | E210-I00 | [ ] Pendiente |
 | [E210-I02](E210-I02-recursos-ia-especs.md) | Recursos: categoría «Inteligencia Artificial» y artículo pedagógico de la SKILL especs | Nueva | P1 | M | E210-I01 | [ ] Pendiente |
 
@@ -72,9 +72,38 @@ Copiados de `registro-log.md` y `auditoria-tecnica.md`. Cada uno se convierte en
 | BL-10 | HSTS a 6 meses | Felipe | Desde el 08-12-2026 (panel de Cloudflare) |
 | ADR-037 | Retiro del proyecto Pages `felipe-cuevas-cv` y de su dominio en Turnstile | Felipe | Sin código |
 | ADR-026 | Ramas viejas del remoto | Felipe | Opcional |
-| AT-170 (lo registra E210-I00) | Desfase documental tras el cierre de E200 y ADR-127 | Agente | Lo resuelve E210-I00 |
+| AT-170 | Desfase documental tras el cierre de E200 y ADR-127 | Felipe | Registrado en E210-I00; `_planificacion/` corregido. Falta que Felipe aplique los bloques de `AGENTS.md` y `DESIGN.md` (bitácora `99_bitacora/2026-12-08_E210-I00.md`) |
 
-Otros `AT-###` con estado «Abierto» en la auditoría (por ejemplo AT-091, AT-093, AT-097, AT-124, AT-137 y AT-148) se revisan en E210-I00: algunos pueden haberse cerrado en entradas posteriores del mismo archivo. **No verificado** uno por uno al redactar esta épica.
+### Otros `AT-###` con estado «Abierto» (revisados en E210-I00, 08-12-2026)
+Método: `grep` de cada ID en `00_producto/auditoria-tecnica.md` buscando una entrada posterior que lo cierre. **Ninguno de los 25 tiene una entrada posterior que lo cierre**, así que todos siguen abiertos en la auditoría. «No verificado» significa que la iteración que debía resolverlo ya terminó y es probable que esté superado en el código, pero la auditoría no lo registra y E210-I00 (solo documentos) no lo comprobó. Se cierran con una entrada nueva en una iteración futura, nunca editando la original.
+
+| AT | Línea del estado | Situación según la auditoría | Clasificación |
+|---|---|---|---|
+| AT-026 | `auditoria-tecnica.md:337` | Resuelve E30-I02 y cada épica de página | No verificado |
+| AT-044 | `auditoria-tecnica.md:534` | Mitigado en E10-I04; se reevalúa en cada subida de versión | Vigente (seguimiento) |
+| AT-045 | `auditoria-tecnica.md:540` | Mitigado en E10-I06; revisión continua | Vigente (seguimiento) |
+| AT-046 | `auditoria-tecnica.md:546` | Resuelve E180-I03 | No verificado |
+| AT-053 | `auditoria-tecnica.md:290` | Resuelve E30-I04 | No verificado |
+| AT-063 | `auditoria-tecnica.md:626` | Resuelve E170-I03 | No verificado |
+| AT-066 | `auditoria-tecnica.md:648` | Resuelve E170-I03 | No verificado |
+| AT-070 | `auditoria-tecnica.md:681` | Resuelve E140-I01 | No verificado |
+| AT-074 | `auditoria-tecnica.md:715` | Por decidir con Felipe | Vigente |
+| AT-084 | `auditoria-tecnica.md:779` | Resuelve E170-I02 | No verificado |
+| AT-091 | `auditoria-tecnica.md:825` | Sin agendar | Vigente |
+| AT-093 | `auditoria-tecnica.md:837` | Sin agendar | Vigente |
+| AT-097 | `auditoria-tecnica.md:863` | Valorar con BL-04 | Vigente |
+| AT-104 | `auditoria-tecnica.md:911` | Resuelve E190-I01 (valorar con BL-08) | No verificado |
+| AT-105 | `auditoria-tecnica.md:917` | La validación pasa a BL-08 (ADR-099) | Vigente (BL-08) |
+| AT-108 | `auditoria-tecnica.md:936` y `:942` | Mitigado; «sigue abierto en lo de las 404» | Vigente |
+| AT-124 | `auditoria-tecnica.md:1039` | Revisión manual antes de E190-I01 | No verificado |
+| AT-131 | `auditoria-tecnica.md:1083` y `:1087` | «Sigue ABIERTO» (Search Console) | Vigente (ya en el backlog) |
+| AT-137 | `auditoria-tecnica.md:1128` | Sin iteración (limpieza menor) | Vigente |
+| AT-143 | `auditoria-tecnica.md:1166` | Documental, sin iteración | Vigente |
+| AT-148 | `auditoria-tecnica.md:1202` | Sin iteración asignada | Vigente |
+| AT-150 | `auditoria-tecnica.md:1215` | Documental, sin iteración | Vigente |
+| AT-154 | `auditoria-tecnica.md:1246` | Resuelve E200-I01 (bloque que pega Felipe); `:1208` lo cita sin cerrarlo | No verificado |
+| AT-157 | `auditoria-tecnica.md:1270` | Backlog | Vigente (ya en el backlog) |
+| AT-168 | `auditoria-tecnica.md:1362` | Decisión de Felipe | Vigente (ya en el backlog) |
 
 ## Protocolo de revisión visual (toda iteración de E210 lo hereda)
 - **Dónde:** en local (`pnpm build && pnpm preview`) con el navegador de ADR-109; después del merge, en producción.
