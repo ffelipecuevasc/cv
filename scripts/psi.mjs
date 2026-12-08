@@ -11,6 +11,7 @@
  *   node scripts/psi.mjs                         # mide producción (https://felipecuevas.dev)
  *   node scripts/psi.mjs --base https://otro.host
  *   node scripts/psi.mjs --category performance  # rendimiento: puntaje, LCP, CLS, TBT y peso
+ *   node scripts/psi.mjs --category best-practices  # recomendaciones (E210-I03)
  *   node scripts/psi.mjs --only /es/foro/,/en/forum/
  *   node scripts/psi.mjs --json resultados.json  # además guarda el detalle (sin la clave)
  */
@@ -46,10 +47,11 @@ const option = (name) => {
   return i === -1 ? undefined : args[i + 1];
 };
 
-// Categoría a medir: `accessibility` (por defecto) o `performance` (E170-I02).
+// Categoría a medir: `accessibility` (por defecto), `performance` (E170-I02) o `best-practices`
+// (Recomendaciones, E210-I03).
 const category = option('--category') ?? 'accessibility';
-if (!['accessibility', 'performance'].includes(category)) {
-  console.error('--category debe ser accessibility o performance');
+if (!['accessibility', 'performance', 'best-practices'].includes(category)) {
+  console.error('--category debe ser accessibility, performance o best-practices');
   process.exit(1);
 }
 const base = (option('--base') ?? DEFAULT_BASE).replace(/\/$/, '');
@@ -152,7 +154,7 @@ const pad = (s, n) => String(s).padEnd(n);
 const width = Math.max(...paths.map((p) => p.length)) + 2;
 
 console.log(
-  `\n${category === 'performance' ? 'Rendimiento' : 'Accesibilidad'} (PageSpeed Insights) · ${base}\n`,
+  `\n${{ performance: 'Rendimiento', 'best-practices': 'Recomendaciones' }[category] ?? 'Accesibilidad'} (PageSpeed Insights) · ${base}\n`,
 );
 console.log(`${pad('Página', width)}${pad('Móvil', 10)}${pad('Escritorio', 12)}Fallas`);
 for (const [path, r] of byPath) {

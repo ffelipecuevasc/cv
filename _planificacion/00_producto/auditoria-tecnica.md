@@ -1423,3 +1423,9 @@ Severidades: Crítica · Alta · Media · Baja. Estados: Abierto · Resuelto (co
 - **Evidencia (08-12-2026, dicha por Felipe; PageSpeed Insights en producción, Lighthouse 13.7.0, `/es/desarrollador/` en escritorio):** la oportunidad «Mejora la entrega de imágenes» estima un ahorro de 49 KiB en las portadas del portafolio; entre ellas, la de «API REST con OAuth2, JWT y 2FA» pesa 28,2 KiB, con 20,7 KiB de ahorro, y se sirve más grande que su tamaño visible. No tiene puntaje: el rendimiento es 100.
 - **Impacto:** bytes de más en escritorio; sin efecto medido en LCP (0,5 s) ni en el puntaje.
 - **No verificado:** el detalle del resto de las portadas y si ocurre en móvil o en `/en/developer/` (no se midió).
+
+### AT-168 · Cierre en código (E210-I03, tramo A, 08-12-2026)
+- **Estado:** Resuelto en código en E210-I03 (ADR-131); la evidencia en producción queda para el tramo B, tras el despliegue del 09-12-2026. Si el tramo B encuentra el error, esta entrada se sustituye por otra.
+- **Evidencia corregida (08-12-2026, agente, `curl` con cabeceras de navegador):** el beacon se inyecta en todas las páginas revisadas (`/es/`, `/en/`, `/es/agradecimiento/`, `/es/recursos/articulos/especs/`, `/es/desarrollador/`, `/es/foro/`), no solo en Agradecimiento. La causa ya no es «probable»: es la inyección automática de Web Analytics en el borde, bloqueada por `script-src` (`public/_headers:5`).
+- **Cambio:** bloque de `public/_headers` con `https://static.cloudflareinsights.com` en `script-src` (lo pega Felipe, ADR-033); `connect-src 'self'` ya cubre `/cdn-cgi/rum`. La política de privacidad (versión `2026-12-09`) declara la analítica. `verify:seo` con el bloque: 1373 de 1373; caso roto (un hash menos): falla y lista los hashes esperados.
+- **Pendiente (tramo B):** consola sin errores en las 10 URL, beacon cargado y `/cdn-cgi/rum` con 2xx, cookies y `localStorage`, y PageSpeed con `best-practices`.

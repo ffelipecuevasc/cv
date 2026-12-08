@@ -2976,6 +2976,7 @@ const PRIVACY_ROUTES = { es: 'es/privacidad', en: 'en/privacy' };
 const PRIVACY_SECTIONS = [
   'responsable',
   'datos',
+  'analitica',
   'formulario',
   'turnstile',
   'agenda',
@@ -2990,6 +2991,7 @@ const PRIVACY_TERMS = [
   'giscus',
   'github',
   'cloudflare',
+  'web analytics',
   'theme',
   'perfil-hero',
   'rutas-progreso',

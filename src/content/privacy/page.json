@@ -41,8 +41,38 @@
           "en": "You can read the site without creating an account or giving me your data. I receive personal data only if you send it: when you write to me through the form, book a meeting or comment in a conversation."
         },
         {
-          "es": "El sitio no instala cookies propias y no usa herramientas de analítica ni de publicidad. Se sirve desde Cloudflare, que recibe datos técnicos de tu visita, como tu dirección IP, para entregarte las páginas, y los trata según su propia política.",
-          "en": "The site does not set its own cookies and does not use analytics or advertising tools. It is served from Cloudflare, which receives technical data about your visit, such as your IP address, in order to deliver the pages, and handles it under its own policy."
+          "es": "El sitio no instala cookies propias y no usa herramientas de publicidad. Usa Cloudflare Web Analytics para contar visitas (ver «Estadísticas de visitas»). Se sirve desde Cloudflare, que recibe datos técnicos de tu visita, como tu dirección IP, para entregarte las páginas, y los trata según su propia política.",
+          "en": "The site does not set its own cookies and does not use advertising tools. It uses Cloudflare Web Analytics to count visits (see “Visit statistics”). It is served from Cloudflare, which receives technical data about your visit, such as your IP address, in order to deliver the pages, and handles it under its own policy."
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "es": "Política de privacidad de Cloudflare",
+            "en": "Cloudflare privacy policy"
+          },
+          "href": "https://www.cloudflare.com/privacypolicy/"
+        }
+      ]
+    },
+    {
+      "id": "analitica",
+      "title": {
+        "es": "Estadísticas de visitas (Cloudflare Web Analytics)",
+        "en": "Visit statistics (Cloudflare Web Analytics)"
+      },
+      "paragraphs": [
+        {
+          "es": "El sitio usa Cloudflare Web Analytics, un servicio de Cloudflare, para saber cuántas visitas reciben las páginas, de dónde llegan y cuánto tardan en cargar, y así mejorar el sitio. Cloudflare recibe estos datos y los trata según su propia política.",
+          "en": "The site uses Cloudflare Web Analytics, a Cloudflare service, to learn how many visits the pages receive, where they come from and how long they take to load, in order to improve the site. Cloudflare receives this data and handles it under its own policy."
+        },
+        {
+          "es": "Los datos son: la página visitada, el sitio desde el que llegas, tu país, el tipo de dispositivo, el navegador y el sistema operativo, y métricas de rendimiento de la carga. Con ellos veo estadísticas agregadas, no a personas.",
+          "en": "The data is: the page visited, the site you arrive from, your country, the device type, the browser and operating system, and page load performance metrics. With it I see aggregated statistics, not individual people."
+        },
+        {
+          "es": "No se carga para visitantes de la Unión Europea. Según Cloudflare, no usa cookies ni almacenamiento local en tu navegador.",
+          "en": "It is not loaded for visitors from the European Union. According to Cloudflare, it does not use cookies or local storage in your browser."
         }
       ],
       "links": [
@@ -192,8 +222,8 @@
       "title": { "es": "Versión y cambios", "en": "Version and changes" },
       "paragraphs": [
         {
-          "es": "Si cambia el texto de esta política o se agrega un servicio de terceros, publicaré una versión nueva y actualizaré la fecha de vigencia. La versión y la fecha aparecen al inicio de esta página.",
-          "en": "If the text of this policy changes or a third-party service is added, I will publish a new version and update the effective date. The version and the date appear at the top of this page."
+          "es": "Si cambia el texto de esta política o se agrega un servicio de terceros, publicaré una versión nueva y actualizaré la fecha de vigencia. La versión y la fecha aparecen al inicio de esta página. La versión del 9 de diciembre de 2026 agrega Cloudflare Web Analytics (sección «Estadísticas de visitas»).",
+          "en": "If the text of this policy changes or a third-party service is added, I will publish a new version and update the effective date. The version and the date appear at the top of this page. The version of December 9, 2026 adds Cloudflare Web Analytics (“Visit statistics” section)."
         }
       ]
     }

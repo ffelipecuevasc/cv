@@ -1,5 +1,5 @@
 # E210-I03 · Cloudflare Web Analytics: CSP, política de privacidad y cierre de AT-168
-- **Estado:** [ ] Pendiente (redactada el 08-12-2026 en la rama `e210-i03-registro`, con las decisiones de Felipe del mismo día; solo documentos)
+- **Estado:** [~] En curso (tramo A hecho el 08-12-2026 en la rama `e210-i03-web-analytics`, creada desde `e210-i03-registro`; tramo B, verificación en producción, tras el despliegue del 09-12-2026)
 - **Épica:** E210 · Mejora continua · **Tipo:** Mejora · **Prioridad:** P1 · **Tamaño:** S
 - **Depende de:** E210-I02 (terminada y mergeada, `0ac54cb`) y las decisiones de Felipe de este archivo · **Hallazgos que cierra:** AT-168 · **ADR relacionados:** ADR-033, ADR-035, ADR-083, ADR-087, ADR-092, ADR-099, ADR-101, ADR-126; registra ADR-131 (reservado) · **Backlog:** BL-08 (validación legal, sigue abierto)
 
@@ -125,3 +125,15 @@ Un AT nuevo solo corresponde si la verificación encuentra algo fuera del alcanc
 
 ## Cierre obligatorio
 Estado `[x]` (o `[!]` con motivo) en este archivo, `epica.md`, `README.md` y `registro-log.md`; AT-168 cerrado con entrada nueva; ADR-131 aceptado; bitácora con la plantilla, con el bloque de `public/_headers` y el de `DESIGN.md` 11.14 para Felipe; `git diff --stat` antes y después; lista completa de archivos y mensaje de commit de 200 caracteres o menos. Luego se espera a Felipe.
+
+## Decisiones de Felipe al implementar (08-12-2026)
+- Fecha de despliegue y de la política: **2026-12-09**.
+- `public/_headers`: **solo el bloque** en la bitácora; lo pega Felipe (ADR-033).
+- Rama `e210-i03-web-analytics` creada **desde `e210-i03-registro`** (un solo merge a `main`).
+
+## Resultado del tramo A (08-12-2026)
+- Política (`page.json`): frase de «datos» corregida, sección `analitica` nueva (9 secciones por idioma) y nota de la versión en «cambios»; `PRIVACY_POLICY_VERSION = '2026-12-09'`.
+- `scripts/psi.mjs`: categoría `best-practices` (y su rótulo «Recomendaciones»); la lectura de la clave no cambió.
+- `scripts/verify-seo.mjs`: sección `analitica` en `PRIVACY_SECTIONS` y término `web analytics` en `PRIVACY_TERMS` (sin esto el control del índice fallaba con 9 secciones).
+- Verificación: `format:check`, `build`, `check` (0 errores), `lint`, `check:i18n` (381, paridad correcta), `check:redirects` (331/331), `verify` y `verify:seo` (1373/1373; con el bloque de `_headers` también 1373/1373; caso roto con exit 1). Sitemap idéntico antes y después.
+- Pendiente: tramo B y la revisión visual de Privacidad en la matriz de la épica.
