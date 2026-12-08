@@ -1370,6 +1370,10 @@ Severidades: Crítica · Alta · Media · Baja. Estados: Abierto · Resuelto (co
 - **Panel Issues de DevTools:** no verificado (Playwright no tiene acceso a él).
 - Estado y opciones sin cambios: la decisión sigue siendo de Felipe.
 
+### AT-168 · Actualización (cierre de PageSpeed de E210-I01, 08-12-2026)
+- **Evidencia nueva (dicha por Felipe, PageSpeed Insights en producción, Lighthouse 13.7.0):** los informes de `/es/`, `/es/desarrollador/` y `/es/foro/`, en móvil y escritorio, dan Recomendaciones 92 por «errores del navegador en la consola» y problemas en el panel Issues, igual que el artículo de especs. No se abrió la consola de esas 3 páginas: que el error sea el mismo bloqueo del beacon de Cloudflare es probable, pero **no verificado** para ellas.
+- Estado y opciones sin cambios: la decisión sigue siendo de Felipe.
+
 ### AT-169 · Chrome avisa «Unrecognized feature: browsing-topics» por la Permissions-Policy (cierre de E200)
 - **Severidad:** Baja · **Estado:** Resuelto en el commit `322f4e7` (26-11-2026, ADR-126): `browsing-topics=()` salió de `Permissions-Policy`; verificado con `curl` en producción · **Resuelve:** cierre final de E200
 - **Evidencia (26-11-2026, dicho por Felipe, consola de Chrome en producción):** el aviso sale de `Permissions-Policy` en `public/_headers`, línea 7: `camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()`.
@@ -1413,3 +1417,9 @@ Severidades: Crítica · Alta · Media · Baja. Estados: Abierto · Resuelto (co
 
 ### AT-172 · Cierre (E210-I02, tramo B, 08-12-2026)
 - Las páginas `/es/recursos/articulos/especs/` y `/en/resources/articles/especs/` existen y se generan desde `articles.json` (`src/pages/*/[slug].astro` y `ArticlePage.astro`); la tarjeta de Recursos las enlaza en la misma pestaña. `pnpm verify`, `pnpm check:i18n` y `pnpm verify:seo` (1.373 de 1.373) en verde; sitemap con 26 URL. Probado con casos rotos (página en inglés ausente, nota sin commit, sección 1 animada): fallan `check:i18n` o `verify:seo`.
+
+### AT-174 · Desarrollador: PageSpeed Insights sugiere mejorar la entrega de las portadas del portafolio (E210-I01)
+- **Severidad:** Baja · **Estado:** Abierto · **Resuelve:** sin iteración asignada (backlog de E210)
+- **Evidencia (08-12-2026, dicha por Felipe; PageSpeed Insights en producción, Lighthouse 13.7.0, `/es/desarrollador/` en escritorio):** la oportunidad «Mejora la entrega de imágenes» estima un ahorro de 49 KiB en las portadas del portafolio; entre ellas, la de «API REST con OAuth2, JWT y 2FA» pesa 28,2 KiB, con 20,7 KiB de ahorro, y se sirve más grande que su tamaño visible. No tiene puntaje: el rendimiento es 100.
+- **Impacto:** bytes de más en escritorio; sin efecto medido en LCP (0,5 s) ni en el puntaje.
+- **No verificado:** el detalle del resto de las portadas y si ocurre en móvil o en `/en/developer/` (no se midió).

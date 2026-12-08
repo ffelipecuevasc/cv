@@ -45,7 +45,7 @@ E200 terminada (26-11-2026) y la limpieza de ADR-127 (`b77a4fb`, en `main`).
 | ID | Iteración | Tipo | Prioridad | Tamaño | Depende de | Estado |
 |---|---|---|---|---|---|---|
 | [E210-I00](E210-I00-registro.md) | Registro de E210 y puesta al día documental tras E200 y ADR-127 (solo documentos) | Corrección | P0 | S | — | [x] Terminada (08-12-2026) |
-| [E210-I01](E210-I01-animaciones-scroll.md) | Animaciones de aparición y salida al hacer scroll, solo con CSS y Tailwind | Mejora | P1 | M | E210-I00 | [x] Terminada (08-12-2026) |
+| [E210-I01](E210-I01-animaciones-scroll.md) | Animaciones de aparición y salida al hacer scroll, solo con CSS y Tailwind | Mejora | P1 | M | E210-I00 | [x] Terminada (08-12-2026; PageSpeed de Inicio, Desarrollador y Foro hecho, sin regresión) |
 | [E210-I02](E210-I02-recursos-ia-especs.md) | Recursos: categoría «Inteligencia Artificial» y artículo pedagógico de la SKILL especs | Nueva | P1 | M | E210-I01 | [x] Terminada (08-12-2026; mergeada en `0ac54cb`; PageSpeed del artículo hecho: 100 en móvil y escritorio) |
 
 Orden de ejecución: el de la tabla. E210-I02 va después de E210-I01 para que la página nueva nazca con la utilidad de animación ya definida y no haya que volver sobre ella.
@@ -57,7 +57,7 @@ Orden de ejecución: el de la tabla. E210-I02 va después de E210-I01 para que l
 | ADR-129 | Animaciones de aparición y salida al hacer scroll con CSS (sustituye en parte a ADR-127, a la sección 8 y al principio 5 de `DESIGN.md`) | E210-I01 (registrado el 08-12-2026) |
 | ADR-130 | Recursos: categoría «Inteligencia Artificial», enlaces internos y páginas de artículo de la bóveda (sustituye en parte a ADR-079 y ADR-122) | E210-I02 |
 
-**Hallazgos reservados:** AT-172 queda reservado para E210-I02 (reservado el 08-12-2026 en E210-I01, que registró AT-171 y AT-173); registrado el 08-12-2026 en el tramo A de E210-I02. El siguiente libre es AT-174.
+**Hallazgos reservados:** AT-172 queda reservado para E210-I02 (reservado el 08-12-2026 en E210-I01, que registró AT-171 y AT-173); registrado el 08-12-2026 en el tramo A de E210-I02. El siguiente libre era AT-174; lo usó el cierre de PageSpeed de E210-I01 (08-12-2026). El siguiente libre es AT-175.
 
 **E210-I02 (decisión de Felipe, 08-12-2026):** no se parte en `E210-I02b`; se hace en dos tramos (A · modelo y temática, B · página del artículo) con un solo merge al final. La temática usa el ícono genérico `ai-chip`, no el logo de Claude (ADR-130).
 

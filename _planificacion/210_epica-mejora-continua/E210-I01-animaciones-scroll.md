@@ -1,5 +1,5 @@
 # E210-I01 · Animaciones de aparición y salida al hacer scroll, solo con CSS y Tailwind
-- **Estado:** [x] Terminada (08-12-2026; PageSpeed Insights en producción pendiente tras el merge)
+- **Estado:** [x] Terminada (08-12-2026; PageSpeed Insights en producción hecho el 08-12-2026, sin regresión)
 - **Épica:** E210 · Mejora continua · **Tipo:** Mejora · **Prioridad:** P1 · **Tamaño:** M (transversal: toca casi todas las páginas)
 - **Depende de:** E210-I00 · **Hallazgos que cierra:** — (registra AT-171) · **ADR relacionados:** ADR-004, ADR-015, ADR-016, ADR-045, ADR-092, ADR-110, ADR-115, ADR-121, ADR-127; registra ADR-129
 
@@ -97,7 +97,7 @@ Criterio: solo bloques que dan identidad a la sección, nunca lo que está en la
 - [x] **Aplicación** en los componentes del mapa aprobado.
 - [x] **Controles:** si `verify:seo` mide el tamaño de las hojas o la cantidad de hojas por página, comprobar que nada sube de su tope; agregar una comprobación de que la utilidad solo existe dentro de `prefers-reduced-motion: no-preference` y de `@supports`, y probar que falla ante un caso roto.
 - [x] **Revisión visual** con el protocolo de la épica, más: scroll lento y rápido, subir y bajar, un navegador sin soporte (o el soporte desactivado) y la vista de impresión.
-- [ ] **Medición:** PageSpeed Insights de Inicio, Desarrollador y Foro en producción después del merge, comparado con la línea base de E190-I04.
+- [x] **Medición:** PageSpeed Insights de Inicio, Desarrollador y Foro en producción después del merge, comparado con la línea base de E190-I04. Hecho el 08-12-2026 (dicho por Felipe): `/es/` 99 y 100, LCP 1,7 s y 0,5 s; `/es/desarrollador/` 99 y 100, LCP 1,7 s y 0,5 s; `/es/foro/` 99 y 100, LCP 1,7 s y 0,5 s, CLS 0,001 en móvil. Sin regresión; detalle en la bitácora (sección del 08-12-2026, cierre de PageSpeed). Registra AT-174.
 - [x] **Bloques para `DESIGN.md`** en la bitácora (1.5, 8 y 11.x).
 
 ## Archivos previstos
