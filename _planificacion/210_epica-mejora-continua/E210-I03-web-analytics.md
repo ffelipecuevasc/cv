@@ -1,5 +1,5 @@
 # E210-I03 · Cloudflare Web Analytics: CSP, política de privacidad y cierre de AT-168
-- **Estado:** [~] En curso (tramo A hecho el 08-12-2026 en la rama `e210-i03-web-analytics`, creada desde `e210-i03-registro`; tramo B, verificación en producción, tras el despliegue del 09-12-2026)
+- **Estado:** [x] Terminada (08-12-2026; tramo A en la rama `e210-i03-web-analytics` y tramo B verificado en producción tras el despliegue)
 - **Épica:** E210 · Mejora continua · **Tipo:** Mejora · **Prioridad:** P1 · **Tamaño:** S
 - **Depende de:** E210-I02 (terminada y mergeada, `0ac54cb`) y las decisiones de Felipe de este archivo · **Hallazgos que cierra:** AT-168 · **ADR relacionados:** ADR-033, ADR-035, ADR-083, ADR-087, ADR-092, ADR-099, ADR-101, ADR-126; registra ADR-131 (reservado) · **Backlog:** BL-08 (validación legal, sigue abierto)
 
@@ -137,3 +137,10 @@ Estado `[x]` (o `[!]` con motivo) en este archivo, `epica.md`, `README.md` y `re
 - `scripts/verify-seo.mjs`: sección `analitica` en `PRIVACY_SECTIONS` y término `web analytics` en `PRIVACY_TERMS` (sin esto el control del índice fallaba con 9 secciones).
 - Verificación: `format:check`, `build`, `check` (0 errores), `lint`, `check:i18n` (381, paridad correcta), `check:redirects` (331/331), `verify` y `verify:seo` (1373/1373; con el bloque de `_headers` también 1373/1373; caso roto con exit 1). Sitemap idéntico antes y después.
 - Pendiente: tramo B y la revisión visual de Privacidad en la matriz de la épica.
+
+## Resultado del tramo B (08-12-2026, producción)
+- Despliegue comprobado con `curl`: CSP con `https://static.cloudflareinsights.com` y política `2026-12-09` (sección `analitica`) en `/es/privacidad/` y `/en/privacy/`.
+- Consola sin errores ni avisos en las 10 URL; beacon 200 y `POST /cdn-cgi/rum` 204.
+- Sin cookies ni `Set-Cookie`, y sin claves de `localStorage` ni `sessionStorage` tras la visita: coincide con lo que afirma Cloudflare.
+- PageSpeed (`psi.mjs`): Recomendaciones 100 en móvil y escritorio en las 4 páginas, sin auditorías fallidas. Rendimiento: `/es/` 99 móvil (LCP 1,95 s) y 100 escritorio (0,40 s); Desarrollador y Foro 100/100 (LCP 1,05 s y 0,28 s); especs 100/100 (0,90 s y 0,24 s); CLS 0 o casi 0.
+- No verificado: panel Issues de DevTools; ajuste de la UE en el panel (el navegador del agente no está en la UE); Ley 21.719.

@@ -47,7 +47,7 @@ E200 terminada (26-11-2026) y la limpieza de ADR-127 (`b77a4fb`, en `main`).
 | [E210-I00](E210-I00-registro.md) | Registro de E210 y puesta al día documental tras E200 y ADR-127 (solo documentos) | Corrección | P0 | S | — | [x] Terminada (08-12-2026) |
 | [E210-I01](E210-I01-animaciones-scroll.md) | Animaciones de aparición y salida al hacer scroll, solo con CSS y Tailwind | Mejora | P1 | M | E210-I00 | [x] Terminada (08-12-2026; PageSpeed de Inicio, Desarrollador y Foro hecho, sin regresión) |
 | [E210-I02](E210-I02-recursos-ia-especs.md) | Recursos: categoría «Inteligencia Artificial» y artículo pedagógico de la SKILL especs | Nueva | P1 | M | E210-I01 | [x] Terminada (08-12-2026; mergeada en `0ac54cb`; PageSpeed del artículo hecho: 100 en móvil y escritorio) |
-| [E210-I03](E210-I03-web-analytics.md) | Cloudflare Web Analytics: CSP, política de privacidad nueva y cierre de AT-168 | Mejora | P1 | S | E210-I02 | [~] En curso (tramo A hecho el 08-12-2026; tramo B tras el despliegue del 09-12-2026) |
+| [E210-I03](E210-I03-web-analytics.md) | Cloudflare Web Analytics: CSP, política de privacidad nueva y cierre de AT-168 | Mejora | P1 | S | E210-I02 | [x] Terminada (08-12-2026; verificada en producción: consola limpia, Recomendaciones 100; cierra AT-168) |
 
 Orden de ejecución: el de la tabla. E210-I02 va después de E210-I01 para que la página nueva nazca con la utilidad de animación ya definida y no haya que volver sobre ella. E210-I03 va después de E210-I02 (redactada el 08-12-2026): la CSP y la política de privacidad nueva salen en el mismo merge.
 
@@ -72,7 +72,7 @@ Copiados de `registro-log.md` y `auditoria-tecnica.md`. Cada uno se convierte en
 |---|---|---|---|
 | AT-131 | Sitemap sin enviar ni comprobar en Search Console | Felipe | Sin código |
 | AT-157 | Giscus reenvía el tema al iframe con cada cambio de clase de `<html>` | Agente | Corrección candidata, tamaño S |
-| AT-168 | La CSP bloquea Web Analytics (todas las páginas, no solo Agradecimiento) | Agente + Felipe | Pasa a E210-I03 (08-12-2026): Felipe autorizó Web Analytics; ADR-131 reservado |
+| AT-168 | La CSP bloquea Web Analytics (todas las páginas, no solo Agradecimiento) | — | Resuelto en E210-I03 (08-12-2026, ADR-131) |
 | BL-02 | Node 24 → Node 26 | Agente + Felipe | Verificar primero Workers Builds |
 | BL-09 | Artículos de la bóveda | Felipe + agente | Abierto: E210-I02 publicó el primero (`/es/recursos/articulos/especs/`) y dejó el modelo en `articles.json`; el resto sigue en backlog |
 | BL-10 | HSTS a 6 meses | Felipe | Desde el 08-12-2026 (panel de Cloudflare) |
