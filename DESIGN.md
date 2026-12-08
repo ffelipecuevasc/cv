@@ -396,20 +396,20 @@ Etiqueta visible sobre el campo (Work Sans 600, 12,5 px, mayúsculas, `text-soft
 - **Excepción acotada (ADR-121):** el trazo `gold` → `vibrant` recorre en bucle el perímetro del botón «Enviar mensaje» de Contacto (1,3 s, lineal) solo mientras dura el envío (`data-state="sending"`); termina con la respuesta del servidor. Es decorativo (`aria-hidden`), solo CSS y sin CLS. No sienta precedente.
 - **Con `prefers-reduced-motion: reduce`:** se anulan transiciones, desplazamiento suave y el barrido del cambio de tema (el tema cambia al instante), las máquinas de escribir no arrancan, el punto vivo de Experiencia queda quieto con un halo fijo, el trazo del botón de envío de Contacto queda fijo alrededor del botón la redirección a Agradecimiento es inmediata y la aparición y salida al hacer scroll no corre (los elementos se ven completos y quietos).
 - Zona táctil mínima de 44 × 44 px en todo control.
-- No se usa AOS (E20-I04). Aparición y salida al hacer scroll con `scroll-reveal` y `scroll-reveal-figure` (ADR-129): opacidad y 12 px de desplazamiento vertical (las cifras, además, con escala 0,98 a 1), entrada `entry 0 %–60 %` y salida `exit 40 %–100 %`, solo con `prefers-reduced-motion: no-preference` y `@supports`, y nada queda oculto sin soporte, al imprimir ni sin JavaScript. La clase va en el envoltorio (`li` o celda), nunca en la tarjeta, y se anula con `:focus-within`. Las cifras se escalonan con `--reveal-index` (6 % por índice). Mapa de elementos animados:
+- No se usa AOS (E20-I04). Aparición y salida al hacer scroll con `scroll-reveal` y `scroll-reveal-figure` (ADR-129): opacidad y 12 px de desplazamiento vertical (las cifras, además, con escala 0,98 a 1), entrada `entry 0 %–60 %` y salida `exit 40 %–100 %`, solo con `prefers-reduced-motion: no-preference` y `@supports`, y nada queda oculto sin soporte, al imprimir ni sin JavaScript. La clase va en el envoltorio (`li` o celda), nunca en la tarjeta, y se anula con `:focus-within`. Las cifras se escalonan con `--reveal-index` (6 % por índice). «Nunca en la primera pantalla» se mide en la matriz de ADR-016 y a 360, 768 y 1.280 px; en ventanas más altas algunas piezas pueden cargar a medio aparecer y llegan a reposo al bajar (AT-173, aceptado). Mapa de elementos animados:
 
 | Página | Con aparición y salida | Sin animación |
 |---|---|---|
 | Inicio | `StatsBand` (cifras, escalonadas); encabezado de `Testimonials` | Hero y carril |
 | Educación | `FormationSection` desde la 2.ª fila; encabezado de `CertificationsSection`; cifras de `ReufClosing` | Hero |
-| Experiencia | `ProfilesGrid` | `ExperienceTimeline` |
+| Experiencia | Ninguno | `ProfilesGrid` (empieza en la primera pantalla a 1.920 × 950) y `ExperienceTimeline` |
 | Desarrollador | `TechnologyWall`; `Portfolio` | `TechnicalAspects` y filtros |
 | Docente | `InstitutionsZigzag`; `SpecialRoles` | `CoursesGrid` |
 | Instructor | `CoursesMosaic`; `PlansTimeline`; `TeachingGrid` | `TitularBand` |
 | Talento Digital | `BootcampsZigzag` desde la 2.ª; `Achievements` (variante cifra) | Hero |
 | Foro | `CategoriesGrid` | `StepsBand` (queda en la primera pantalla), Giscus |
-| Recursos | `RouteCatalog`; `ThemeGrid` | Página de ruta |
-| Contacto | `ChannelsBand` | Formulario, botón y Calendly |
+| Recursos | `ThemeGrid` | `RouteCatalog` (queda en la primera pantalla) y página de ruta |
+| Contacto | Ninguno | `ChannelsBand` (queda en la primera pantalla), formulario, botón y Calendly |
 | Privacidad, Agradecimiento y 404 | Ninguno | Todo |
 
 ## 9. Reglas de Tailwind CSS v4
@@ -491,7 +491,7 @@ La página abre con el `<h1>` y su bajada, alineados a la izquierda, sobre el ca
 - El párrafo no cambia y repite la cifra de módulos a propósito (lectura completa frente a lectura rápida).
 
 ### 11.5 Experiencia
-La página abre con el `<h1>` «Experiencia Laboral» (`en-US`: «Work Experience»), centrado, con rótulo «Resumen de experiencia» y bajada, sobre fondo `bg` con el campo de puntos y el halo del hero (4.5), que cubren el encabezado y la línea de tiempo como una sola capa (ADR-115). Sigue la **línea de tiempo horizontal** y luego los tres perfiles en el patrón **grilla simétrica de tarjetas** (11.2, ADR-065 y ADR-066). Sin JavaScript y sin «Descargar CV» (ADR-057); solo los tres perfiles aparecen al hacer scroll (ADR-129, 8), no la línea de tiempo. No lleva subtítulo h2: el `<h1>` y la bajada ya presentan la página.
+La página abre con el `<h1>` «Experiencia Laboral» (`en-US`: «Work Experience»), centrado, con rótulo «Resumen de experiencia» y bajada, sobre fondo `bg` con el campo de puntos y el halo del hero (4.5), que cubren el encabezado y la línea de tiempo como una sola capa (ADR-115). Sigue la **línea de tiempo horizontal** y luego los tres perfiles en el patrón **grilla simétrica de tarjetas** (11.2, ADR-065 y ADR-066). Sin JavaScript, sin animación de entrada y sin «Descargar CV» (ADR-057): `ProfilesGrid` queda en la primera pantalla en ventanas altas (ADR-129, 8). No lleva subtítulo h2: el `<h1>` y la bajada ya presentan la página.
 
 **Línea de tiempo** (ADR-115, que sustituye en parte a ADR-066; continuación del encabezado, sobre el campo de puntos): lista ordenada sin título visible y con nombre accesible «Hitos de mi trayectoria» (`en-US`: «Career milestones»). Tres hitos en orden cronológico, de izquierda a derecha: Desarrollador Full Stack · INACAP (2011), Docente Universitario · INACAP | Duoc UC | IPLACEX (2013) e Instructor Certificado · Talento Digital para Chile (2023). El año, la modalidad y el estado salen del periodo y la modalidad de la tarjeta de su perfil (AT-081); un periodo sin año de 4 dígitos al inicio corta el build. Sin cifras de tiempo transcurrido.
 - **Tarjeta de hito:** fondo `bg` con contorno `border` y relleno de 24 px (20 px bajo 768 px; 44 px extra abajo). Arriba, el ícono (`terminal`, `graduation-cap` o `certificate`, ADR-063) de 22 px en una caja circular de 40 px (`bg`, contorno `border-strong`, `icon`) y el rótulo «Desde {año}» / «Since {año}» (IBM Plex Mono 500, 12 px, 0,14 em, mayúsculas; `gold-deep` en claro y `gold` en oscuro, `--timeline-since`). Debajo, título (Sora 600, 1,15 rem), instituciones (`text-muted`, 15 px) y «modalidad · estado» (13 px, mayúsculas, `text-soft`). El año de inicio va grande y translúcido como fondo tipográfico (Sora 300, 5,25 rem, `accent` al 12 %, decorativo), cortado por el borde inferior derecho y sin cruzar el texto.
@@ -590,7 +590,7 @@ Ritmo de fondos: `bg` con puntos → `band` con curvas en collado → `bg-alt`. 
    - Sin JavaScript se ven todas las etapas seguidas, sin casillas ni contadores.
 3. JSON-LD `Course` de la ruta (ADR-082).
 
-Sin conversación de Giscus (ADR-122). Los controles que solo existen con JavaScript llevan `data-js-only`: se ocultan con `@media (scripting: none)` y están desde el primer pintado (CLS 0). Sin AOS; aparición al hacer scroll solo en `RouteCatalog` y `ThemeGrid` (ADR-129, 8); además cambian el color del borde y el ancho de la barra.
+Sin conversación de Giscus (ADR-122). Los controles que solo existen con JavaScript llevan `data-js-only`: se ocultan con `@media (scripting: none)` y están desde el primer pintado (CLS 0). Sin AOS; aparición al hacer scroll solo en `ThemeGrid` (ADR-129, 8); `RouteCatalog` no, porque queda en la primera pantalla; además cambian el color del borde y el ancho de la barra.
 
 ### 11.12 Contacto
 Composición A (ADR-083).
@@ -600,7 +600,7 @@ Composición A (ADR-083).
    - **Formulario** («Formulario» / «Envíame un mensaje»): ficha con ubicación (`location-on`) y tiempo de respuesta (`schedule`), íconos de 20 px en `icon` y texto de 15 px en `text-muted`; debajo, panel `surface` con contorno `border` y sombra `card` (relleno de 40 × 34 px desde 768 px; 32 × 20 px bajo esa medida). Campos de 7.10: nombre y correo en dos columnas desde 640 px; asunto y mensaje (160 px de alto mínimo) a todo el ancho. Checkbox de 22 px con el texto «Leí y acepto la política de privacidad» (15 px, `text`) y el enlace en `accent`, 600 y subrayado. Turnstile, aviso sin JavaScript (`bg-alt`, contorno `border`), región de estado (solo visible con un error) y botón primario «Enviar mensaje» con ícono `send`, nunca deshabilitado (ADR-035), que muestra el envío con el contorno trazado y, al terminar bien, el relleno dorado y el ✓ (7.3, ADR-121); la redirección a Agradecimiento espera 600 ms (inmediata con movimiento reducido).
    - **Agenda** («Videollamada» / «Agenda una reunión (15 min)»): panel `surface` con contorno `border` y sombra `card` que reserva 700 px de alto. Antes de cargar muestra el ícono `event` de 32 px, el aviso de servicio externo y el botón secundario «Cargar el calendario»; al pulsarlo carga Calendly. Debajo, enlace externo «Abrir el calendario en Calendly», siempre visible, en `text`, 600 y subrayado (no `accent`: sobre `bg-alt` da 4,37:1 y 4.4 lo limita a texto grande, AT-110). Sin JavaScript se oculta el botón.
 
-Ritmo de fondos: `bg` con puntos → `band` con curvas en lóbulos → `bg-alt`. Sin AOS; aparición al hacer scroll solo en `ChannelsBand` (ADR-129, 8); la otra animación es el trazo del botón mientras se envía (8). Sin JSON-LD.
+Ritmo de fondos: `bg` con puntos → `band` con curvas en lóbulos → `bg-alt`. Sin AOS ni animación de entrada (`ChannelsBand` queda en la primera pantalla, ADR-129); la única animación es el trazo del botón mientras se envía (8). Sin JSON-LD.
 
 ### 11.13 Agradecimiento
 Composición B «Confirmación centrada» (ADR-086). Página `noindex, follow` y fuera del sitemap, a la que redirige el formulario de Contacto tras un envío correcto.

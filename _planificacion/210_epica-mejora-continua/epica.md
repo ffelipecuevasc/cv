@@ -74,7 +74,7 @@ Copiados de `registro-log.md` y `auditoria-tecnica.md`. Cada uno se convierte en
 | BL-10 | HSTS a 6 meses | Felipe | Desde el 08-12-2026 (panel de Cloudflare) |
 | ADR-037 | Retiro del proyecto Pages `felipe-cuevas-cv` y de su dominio en Turnstile | Felipe | Sin código |
 | ADR-026 | Ramas viejas del remoto | Felipe | Opcional |
-| AT-173 | Elementos animados en la primera pantalla de ventanas de 1.080 px o más de alto | Felipe decide | Registrado en E210-I01; opciones en la auditoría |
+| AT-173 | Elementos animados en la primera pantalla de ventanas de 1.080 px o más de alto | — | Aceptado por Felipe (08-12-2026); documentado en `DESIGN.md` 8 y ADR-129 |
 | AT-170 | Desfase documental tras el cierre de E200 y ADR-127 | — | Resuelto: Felipe aplicó los bloques en `e53f470`; cierre en la auditoría (08-12-2026) |
 
 ### Otros `AT-###` con estado «Abierto» (revisados en E210-I00, 08-12-2026)
