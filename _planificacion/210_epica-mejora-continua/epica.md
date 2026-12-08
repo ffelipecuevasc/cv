@@ -1,0 +1,95 @@
+# E210 · Mejora continua
+- **Prioridad de la épica:** P1 · **Estado:** [ ] Pendiente · **Tipo:** épica permanente (nunca se cierra; ADR-128, propuesto)
+- **Creada:** 07-12-2026, a pedido de Felipe, sobre `main` en `b77a4fb` (cierre de E200 y limpieza de ADR-127).
+
+> Estados posibles: [ ] Pendiente · [~] En curso · [x] Terminada · [!] Bloqueada
+
+## Objetivo
+Dar un lugar fijo, con las mismas reglas que el resto del plan, a todo el trabajo posterior a E200:
+1. **Correcciones:** bugs y pendientes de iteraciones anteriores o que hoy viven fuera de toda épica (los `AT-###` abiertos y el backlog `BL-##`).
+2. **Mejoras visuales o estructurales** que dicte Felipe.
+3. **Funcionalidades y páginas nuevas** que dicte Felipe.
+
+Todo cambio respeta `DESIGN.md`, los ADR vigentes y la Definition of Done global, en `es-CL` y `en-US` y en claro y oscuro.
+
+## Por qué una épica permanente
+- E200 cerró el 26-11-2026 (ADR-107) y desde entonces los pendientes quedan como «fuera de épica» en `registro-log.md` (AT-131, AT-157, AT-168, BL-02, BL-09, BL-10 y el retiro del proyecto Pages de reversa).
+- ADR-056 descartó en su día una épica de arreglos porque duplicaba a E170; ADR-107 lo sustituyó en parte solo para E200. Una épica permanente necesita su propio ADR (ADR-128), que la registra E210-I00.
+
+## Reglas de la épica (las fija ADR-128)
+- **Nunca se cierra.** El estado de la épica es `[~] En curso` mientras tenga una iteración abierta y `[ ] Pendiente` cuando no. El contador de iteraciones del plan crece con cada iteración nueva.
+- **Una iteración por encargo.** Cada pedido de Felipe o cada pendiente que se decida atacar se convierte en una iteración `E210-I<NN>` correlativa, con su archivo, criterios verificables y bitácora. Los IDs nunca se reutilizan ni se renumeran. Si una iteración no cabe en una sesión, se parte en un complemento (`E210-I<NN>b`), como E200-I14b.
+- **Tres tipos de iteración**, que se indican en la tabla: `Corrección`, `Mejora` o `Nueva`.
+- **Prioridad:** la fija Felipe. Por defecto, una corrección de seguridad o accesibilidad va antes que una mejora, y una mejora antes que una página nueva.
+- **Las iteraciones cerradas y sus bitácoras no se editan** (se mantiene de ADR-056 y ADR-107).
+- **Backlog de la épica:** los pendientes fuera de épica pasan a la tabla «Backlog de E210» de este archivo. `registro-log.md` sigue siendo la fuente única de verdad; esta tabla es su vista para la épica.
+
+## Rama y despliegue (decisión de Felipe, 07-12-2026)
+- **Rama corta por iteración**, creada desde `main` con autorización de Felipe (nombre sugerido: `e210-i<NN>-<slug>`). Nunca se trabaja en `main`.
+- **Sin URL de preview:** `"preview_urls": false` sigue vigente (ADR-124, AT-155). La revisión visual se hace en local con `pnpm build && pnpm preview` y el navegador de ADR-109. No se toca `wrangler.jsonc`.
+- **Merge:** Felipe mergea cada rama a `main` cuando aprueba la iteración; producción se verifica después del merge en `https://felipecuevas.dev`.
+- Si una iteración necesitara preview pública, se decide con un ADR nuevo que sustituya en esa parte a ADR-124.
+
+## Fuera de alcance
+- Cambiar la barra de navegación contra `DESIGN.md` 2.1, el logotipo (sección 3) o la matriz sin scroll del hero (ADR-016) sin un ADR nuevo.
+- Dependencias nuevas sin ADR (ADR-003 y regla 6 del proyecto).
+- Cambios de despliegue que no ejecute Felipe (ADR-033).
+
+## Páginas cubiertas
+Todas (12 por idioma, las páginas de ruta, la 404 y las que se creen en la épica).
+
+## Dependencias
+E200 terminada (26-11-2026) y la limpieza de ADR-127 (`b77a4fb`, en `main`).
+
+## Iteraciones
+| ID | Iteración | Tipo | Prioridad | Tamaño | Depende de | Estado |
+|---|---|---|---|---|---|---|
+| [E210-I00](E210-I00-registro.md) | Registro de E210 y puesta al día documental tras E200 y ADR-127 (solo documentos) | Corrección | P0 | S | — | [ ] Pendiente |
+| [E210-I01](E210-I01-animaciones-scroll.md) | Animaciones de aparición y salida al hacer scroll, solo con CSS y Tailwind | Mejora | P1 | M | E210-I00 | [ ] Pendiente |
+| [E210-I02](E210-I02-recursos-ia-especs.md) | Recursos: categoría «Inteligencia Artificial» y artículo pedagógico de la SKILL especs | Nueva | P1 | M | E210-I01 | [ ] Pendiente |
+
+Orden de ejecución: el de la tabla. E210-I02 va después de E210-I01 para que la página nueva nazca con la utilidad de animación ya definida y no haya que volver sobre ella.
+
+## ADR previstos
+| ADR | Tema | Iteración |
+|---|---|---|
+| ADR-128 | Épica permanente E210 · Mejora continua (sustituye en parte a ADR-056 y extiende la idea de ADR-107) | E210-I00 |
+| ADR-129 | Animaciones de aparición y salida al hacer scroll con CSS (sustituye en parte a ADR-127, a la sección 8 y al principio 5 de `DESIGN.md`) | E210-I01 |
+| ADR-130 | Recursos: categoría «Inteligencia Artificial», enlaces internos y páginas de artículo de la bóveda (sustituye en parte a ADR-079 y ADR-122) | E210-I02 |
+
+Los números se verifican contra `decisiones.md` al ejecutar cada iteración (en ese archivo los ADR no siempre están en orden). Al 07-12-2026 el último registrado es ADR-127 y el último hallazgo es AT-169. Un número reservado aquí no lo usa otra iteración.
+
+## Backlog de E210 (pendientes fuera de épica al 07-12-2026)
+Copiados de `registro-log.md` y `auditoria-tecnica.md`. Cada uno se convierte en iteración solo cuando Felipe lo pide.
+
+| Origen | Pendiente | Responsable | Nota |
+|---|---|---|---|
+| AT-131 | Sitemap sin enviar ni comprobar en Search Console | Felipe | Sin código |
+| AT-157 | Giscus reenvía el tema al iframe con cada cambio de clase de `<html>` | Agente | Corrección candidata, tamaño S |
+| AT-168 | La CSP bloquea Web Analytics en Agradecimiento | Felipe decide | Requiere ADR si cambia la CSP |
+| BL-02 | Node 24 → Node 26 | Agente + Felipe | Verificar primero Workers Builds |
+| BL-09 | Artículos de la bóveda | Felipe + agente | E210-I02 crea el primer artículo y deja el modelo; el resto sigue en backlog |
+| BL-10 | HSTS a 6 meses | Felipe | Desde el 08-12-2026 (panel de Cloudflare) |
+| ADR-037 | Retiro del proyecto Pages `felipe-cuevas-cv` y de su dominio en Turnstile | Felipe | Sin código |
+| ADR-026 | Ramas viejas del remoto | Felipe | Opcional |
+| AT-170 (lo registra E210-I00) | Desfase documental tras el cierre de E200 y ADR-127 | Agente | Lo resuelve E210-I00 |
+
+Otros `AT-###` con estado «Abierto» en la auditoría (por ejemplo AT-091, AT-093, AT-097, AT-124, AT-137 y AT-148) se revisan en E210-I00: algunos pueden haberse cerrado en entradas posteriores del mismo archivo. **No verificado** uno por uno al redactar esta épica.
+
+## Protocolo de revisión visual (toda iteración de E210 lo hereda)
+- **Dónde:** en local (`pnpm build && pnpm preview`) con el navegador de ADR-109; después del merge, en producción.
+- **Matriz:** 360, 768, 1.366 y 1.920 px × tema claro y oscuro × `/es/` y `/en/`, en cada página que toque la iteración.
+- **Estados:** reposo, hover, foco con teclado (`:focus-visible`), `prefers-reduced-motion: reduce` y sin JavaScript cuando aplique.
+- **Hero:** si la iteración afecta a la portada, se repite la matriz sin scroll de ADR-016.
+- **Antes y después:** cada cambio se describe en la bitácora, en ambos temas. Las capturas no se versionan.
+
+## Criterios de aceptación de la épica (se revisan en cada iteración, no al cierre)
+- [ ] Cada iteración cumple sus criterios, el protocolo de revisión visual y la Definition of Done global.
+- [ ] Ningún cambio queda en un solo idioma.
+- [ ] Core Web Vitals sin regresión frente a la línea base de E190-I04 (`_planificacion/00_producto/linea-base/2026-11-16/`, ADR-015 y ADR-105).
+- [ ] La tabla de iteraciones y el backlog de este archivo coinciden con `registro-log.md`.
+
+## Riesgos
+- **Épica sin fin = documentos sin fin.** Se mitiga con una iteración por encargo, la tabla de backlog y la regla de no editar lo cerrado.
+- **Sin preview pública,** Felipe no puede revisar desde el celular antes del merge. Se mitiga con la revisión local a 360 px y la verificación en producción tras el merge.
+- **Cambios transversales** (como E210-I01) obligan a revisar todas las páginas: van antes que los cambios de una sola página.
