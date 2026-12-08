@@ -47,8 +47,9 @@ E200 terminada (26-11-2026) y la limpieza de ADR-127 (`b77a4fb`, en `main`).
 | [E210-I00](E210-I00-registro.md) | Registro de E210 y puesta al día documental tras E200 y ADR-127 (solo documentos) | Corrección | P0 | S | — | [x] Terminada (08-12-2026) |
 | [E210-I01](E210-I01-animaciones-scroll.md) | Animaciones de aparición y salida al hacer scroll, solo con CSS y Tailwind | Mejora | P1 | M | E210-I00 | [x] Terminada (08-12-2026; PageSpeed de Inicio, Desarrollador y Foro hecho, sin regresión) |
 | [E210-I02](E210-I02-recursos-ia-especs.md) | Recursos: categoría «Inteligencia Artificial» y artículo pedagógico de la SKILL especs | Nueva | P1 | M | E210-I01 | [x] Terminada (08-12-2026; mergeada en `0ac54cb`; PageSpeed del artículo hecho: 100 en móvil y escritorio) |
+| [E210-I03](E210-I03-web-analytics.md) | Cloudflare Web Analytics: CSP, política de privacidad nueva y cierre de AT-168 | Mejora | P1 | S | E210-I02 | [ ] Pendiente (redactada el 08-12-2026; espera las decisiones D1–D5 y P1 de Felipe) |
 
-Orden de ejecución: el de la tabla. E210-I02 va después de E210-I01 para que la página nueva nazca con la utilidad de animación ya definida y no haya que volver sobre ella.
+Orden de ejecución: el de la tabla. E210-I02 va después de E210-I01 para que la página nueva nazca con la utilidad de animación ya definida y no haya que volver sobre ella. E210-I03 va después de E210-I02 (redactada el 08-12-2026): la CSP y la política de privacidad nueva salen en el mismo merge.
 
 ## ADR previstos
 | ADR | Tema | Iteración |
@@ -56,8 +57,9 @@ Orden de ejecución: el de la tabla. E210-I02 va después de E210-I01 para que l
 | ADR-128 | Épica permanente E210 · Mejora continua (sustituye en parte a ADR-056 y extiende la idea de ADR-107) | E210-I00 |
 | ADR-129 | Animaciones de aparición y salida al hacer scroll con CSS (sustituye en parte a ADR-127, a la sección 8 y al principio 5 de `DESIGN.md`) | E210-I01 (registrado el 08-12-2026) |
 | ADR-130 | Recursos: categoría «Inteligencia Artificial», enlaces internos y páginas de artículo de la bóveda (sustituye en parte a ADR-079 y ADR-122) | E210-I02 |
+| ADR-131 | Cloudflare Web Analytics con inyección automática, CSP y política nueva (sustituye en parte a ADR-101 y ADR-092) | E210-I03 (reservado el 08-12-2026) |
 
-**Hallazgos reservados:** AT-172 queda reservado para E210-I02 (reservado el 08-12-2026 en E210-I01, que registró AT-171 y AT-173); registrado el 08-12-2026 en el tramo A de E210-I02. El siguiente libre era AT-174; lo usó el cierre de PageSpeed de E210-I01 (08-12-2026). El siguiente libre es AT-175.
+**Hallazgos reservados:** AT-172 queda reservado para E210-I02 (reservado el 08-12-2026 en E210-I01, que registró AT-171 y AT-173); registrado el 08-12-2026 en el tramo A de E210-I02. El siguiente libre era AT-174; lo usó el cierre de PageSpeed de E210-I01 (08-12-2026). AT-175 queda reservado para E210-I03 (08-12-2026), solo si su verificación encuentra un hallazgo nuevo; si no se usa, sigue libre. El siguiente libre después de él es AT-176.
 
 **E210-I02 (decisión de Felipe, 08-12-2026):** no se parte en `E210-I02b`; se hace en dos tramos (A · modelo y temática, B · página del artículo) con un solo merge al final. La temática usa el ícono genérico `ai-chip`, no el logo de Claude (ADR-130).
 
@@ -70,7 +72,7 @@ Copiados de `registro-log.md` y `auditoria-tecnica.md`. Cada uno se convierte en
 |---|---|---|---|
 | AT-131 | Sitemap sin enviar ni comprobar en Search Console | Felipe | Sin código |
 | AT-157 | Giscus reenvía el tema al iframe con cada cambio de clase de `<html>` | Agente | Corrección candidata, tamaño S |
-| AT-168 | La CSP bloquea Web Analytics en Agradecimiento | Felipe decide | Requiere ADR si cambia la CSP |
+| AT-168 | La CSP bloquea Web Analytics (todas las páginas, no solo Agradecimiento) | Agente + Felipe | Pasa a E210-I03 (08-12-2026): Felipe autorizó Web Analytics; ADR-131 reservado |
 | BL-02 | Node 24 → Node 26 | Agente + Felipe | Verificar primero Workers Builds |
 | BL-09 | Artículos de la bóveda | Felipe + agente | Abierto: E210-I02 publicó el primero (`/es/recursos/articulos/especs/`) y dejó el modelo en `articles.json`; el resto sigue en backlog |
 | BL-10 | HSTS a 6 meses | Felipe | Desde el 08-12-2026 (panel de Cloudflare) |
@@ -108,7 +110,7 @@ Método: `grep` de cada ID en `00_producto/auditoria-tecnica.md` buscando una en
 | AT-150 | `auditoria-tecnica.md:1215` | Documental, sin iteración | Vigente |
 | AT-154 | `auditoria-tecnica.md:1246` | Resuelve E200-I01 (bloque que pega Felipe); `:1208` lo cita sin cerrarlo | No verificado |
 | AT-157 | `auditoria-tecnica.md:1270` | Backlog | Vigente (ya en el backlog) |
-| AT-168 | `auditoria-tecnica.md:1362` | Decisión de Felipe | Vigente (ya en el backlog) |
+| AT-168 | `auditoria-tecnica.md:1362` | Decisión de Felipe | Vigente; asignado a E210-I03 (08-12-2026) |
 
 ## Protocolo de revisión visual (toda iteración de E210 lo hereda)
 - **Dónde:** en local (`pnpm build && pnpm preview`) con el navegador de ADR-109; después del merge, en producción.
