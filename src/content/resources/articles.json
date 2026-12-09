@@ -75,8 +75,15 @@
         {
           "kind": "text",
           "text": {
-            "es": "Un CV online con portafolio, en HTML y CSS",
-            "en": "An online CV with a portfolio (HTML, CSS)"
+            "es": "Un CV online con portafolio,",
+            "en": "An online CV with a portfolio"
+          }
+        },
+        {
+          "kind": "text",
+          "text": {
+            "es": "en HTML y CSS",
+            "en": "(HTML, CSS)"
           }
         },
         {
