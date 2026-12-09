@@ -61,15 +61,22 @@
         {
           "kind": "muted",
           "text": {
-            "es": "¿Qué tipo de proyecto es? ¿Qué tecnología usarás?",
-            "en": "What kind of project is it? Which technology will you use?"
+            "es": "¿Qué tipo de proyecto es?",
+            "en": "What type of project?"
+          }
+        },
+        {
+          "kind": "muted",
+          "text": {
+            "es": "¿Qué tecnología usarás?",
+            "en": "Which technology?"
           }
         },
         {
           "kind": "text",
           "text": {
             "es": "Un CV online con portafolio, en HTML y CSS",
-            "en": "An online CV with a portfolio, in HTML and CSS"
+            "en": "An online CV with a portfolio (HTML, CSS)"
           }
         },
         {

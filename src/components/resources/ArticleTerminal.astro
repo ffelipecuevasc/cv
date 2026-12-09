@@ -30,7 +30,12 @@ const { terminal } = Astro.props;
       </span>
       <span class="session">{terminal.session[lang]}</span>
     </div>
-    <pre class="terminal-body" tabindex="0" role="region" aria-label={terminal.label[lang]}><code>{
+    <pre
+      class="terminal-body scrollbar-thin"
+      tabindex="0"
+      role="region"
+      aria-label={terminal.label[lang]}
+    ><code>{
       terminal.lines.map((line) => (
         <span class:list={['line', `kind-${line.kind}`]}>
           {line.kind === 'prompt' && <span class="sign" aria-hidden="true">›</span>}
@@ -86,6 +91,9 @@ const { terminal } = Astro.props;
     margin: 0;
     padding: 20px;
     overflow-x: auto;
+    /* Pulgar de la barra en la terminal (11.2): orient-50 al 25 %, también al pasar. */
+    --scrollbar-thumb: color-mix(in srgb, var(--color-orient-50) 25%, transparent);
+    --scrollbar-thumb-hover: var(--scrollbar-thumb);
     color: var(--terminal-text);
     font-family: var(--font-mono);
     font-size: 14px;

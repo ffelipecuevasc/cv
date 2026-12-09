@@ -1587,3 +1587,4 @@ Reglas del registro:
     - **Línea de tiempo vertical:** número 4,62 / 6,65; último sobre `gold` 12,43 / 12,43; cita 17,86 / 15,79.
     - **Cabecera:** `dt` 5,01 / 6,05; `dd` 18,90 / 14,75; nota de versión 5,01 / 6,44; botón primario 18,90 / 16,71; secundario 18,90 / 16,71. Índice: enlace 7,23 / 9,52.
     - Todo texto cumple 4,5:1 y todo elemento no textual informativo, 3:1.
+- **Barra de desplazamiento (decisión de Felipe, 09-12-2026; `DESIGN.md` 11.2, fila «Bloque de código»):** todo `overflow-x: auto` del artículo (bloques de código y terminal) usa la utilidad `scrollbar-thin` de la hoja global: `scrollbar-width: thin`, pista transparente y pulgar `border-strong` (al pasar, `accent`: `primary` en claro y `vibrant` en oscuro), sin radio, con `::-webkit-scrollbar` de 6 px para Safari; en la terminal, el pulgar es `orient-50` al 25 % (`--scrollbar-thumb`). El foco con teclado y el desplazamiento con flechas no cambian.

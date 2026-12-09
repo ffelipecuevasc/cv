@@ -12,7 +12,12 @@ interface Props {
 const { code, label } = Astro.props;
 ---
 
-<pre class="code-block" tabindex="0" role="region" aria-label={label}><code>{code}</code></pre>
+<pre
+  class="code-block scrollbar-thin"
+  tabindex="0"
+  role="region"
+  aria-label={label}
+><code>{code}</code></pre>
 
 <style>
   .code-block {

@@ -494,6 +494,29 @@
   --meter-empty: color-mix(in srgb, var(--color-orient-50) 10%, transparent);
 }
 
+/*
+ * 11.2 Barra de desplazamiento del artículo (ADR-132): fina, sin radio, pista transparente y
+ * pulgar `border-strong` (al pasar, `primary` en claro y `vibrant` en oscuro). La terminal (7.15)
+ * fija su propio pulgar con --scrollbar-thumb. Chromium 121+ y Firefox usan scrollbar-width y
+ * scrollbar-color; Safari, ::-webkit-scrollbar (6 px de alto).
+ */
+@utility scrollbar-thin {
+  --scrollbar-current: var(--scrollbar-thumb, var(--color-border-strong));
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-current) transparent;
+  &:hover {
+    --scrollbar-current: var(--scrollbar-thumb-hover, var(--color-accent));
+  }
+  &::-webkit-scrollbar {
+    height: 6px;
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    border-radius: 0;
+    background-color: var(--scrollbar-current);
+  }
+}
+
 /* 7.3 Foco de todos los controles: 2 px `focus`, separación de 2 px, solo con teclado. */
 @layer base {
   :focus-visible {
