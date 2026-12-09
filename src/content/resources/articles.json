@@ -4,12 +4,26 @@
     "theme": "inteligencia-artificial",
     "datePublished": "2026-12-08",
     "title": {
-      "es": "especs: planifica tu proyecto web antes de pedirle a una IA que lo programe",
-      "en": "especs: plan your web project before you ask an AI to build it"
+      "es": "SKILL especs: primero el plan, después el código",
+      "en": "especs SKILL: plan first, code second"
+    },
+    "kind": {
+      "es": "SKILL para Claude",
+      "en": "SKILL for Claude"
     },
     "seoTitle": {
       "es": "especs, la SKILL que planifica tu proyecto web | Felipe Cuevas",
       "en": "especs, the skill that plans your web project | Felipe Cuevas"
+    },
+    "actions": {
+      "download": {
+        "es": "Descargar especs.zip",
+        "en": "Download especs.zip"
+      },
+      "repository": {
+        "es": "Ver en GitHub",
+        "en": "View on GitHub"
+      }
     },
     "lead": {
       "es": "Una SKILL para Claude que te entrevista, decide cuánta documentación necesita tu proyecto y la genera lista para trabajar con agentes de IA.",
@@ -23,10 +37,78 @@
       "es": "Felipe Cuevas, autor de la SKILL especs para planificar proyectos web",
       "en": "Felipe Cuevas, author of the especs skill for planning web projects"
     },
+    "terminal": {
+      "session": {
+        "es": "claude · especs",
+        "en": "claude · especs"
+      },
+      "label": {
+        "es": "Ejemplo ilustrativo de una sesión con especs",
+        "en": "Illustrative example of a session with especs"
+      },
+      "caption": {
+        "es": "Ejemplo ilustrativo de una sesión; las preguntas reales cambian según tu proyecto.",
+        "en": "Illustrative example of a session; the real questions depend on your project."
+      },
+      "lines": [
+        {
+          "kind": "prompt",
+          "text": {
+            "es": "quiero planificar mi sitio web",
+            "en": "I want to plan my website"
+          }
+        },
+        {
+          "kind": "muted",
+          "text": {
+            "es": "¿Qué tipo de proyecto es? ¿Qué tecnología usarás?",
+            "en": "What kind of project is it? Which technology will you use?"
+          }
+        },
+        {
+          "kind": "text",
+          "text": {
+            "es": "Un CV online con portafolio, en HTML y CSS",
+            "en": "An online CV with a portfolio, in HTML and CSS"
+          }
+        },
+        {
+          "kind": "muted",
+          "text": {
+            "es": "Nivel propuesto: pequeño. ¿Lo confirmas?",
+            "en": "Proposed level: small. Do you confirm?"
+          }
+        },
+        {
+          "kind": "ok",
+          "text": {
+            "es": "AGENTS.md, DESIGN.md, README.md",
+            "en": "AGENTS.md, DESIGN.md, README.md"
+          }
+        },
+        {
+          "kind": "ok",
+          "text": {
+            "es": ".claude/ y _planificacion/",
+            "en": ".claude/ and _planificacion/"
+          }
+        },
+        {
+          "kind": "ok",
+          "text": {
+            "es": "Revisado con el validador",
+            "en": "Checked with the validator"
+          }
+        }
+      ]
+    },
     "facts": [
       {
         "icon": "account-circle",
-        "label": { "es": "Para quién", "en": "Who it's for" },
+        "label": {
+          "es": "Para quién",
+          "en": "Who it's for"
+        },
         "text": {
           "es": "Quienes empiezan un proyecto web, sin experiencia previa con IA ni con skills.",
           "en": "Anyone starting a web project, with no prior experience with AI or skills."
@@ -34,7 +116,10 @@
       },
       {
         "icon": "checklist",
-        "label": { "es": "Qué necesitas", "en": "What you need" },
+        "label": {
+          "es": "Qué necesitas",
+          "en": "What you need"
+        },
         "text": {
           "es": "Claude con ejecución de código. En Claude Code: Python 3 y, en Windows, Git Bash.",
           "en": "Claude with code execution. In Claude Code: Python 3 and, on Windows, Git Bash."
@@ -42,7 +127,10 @@
       },
       {
         "icon": "verified",
-        "label": { "es": "Licencia", "en": "License" },
+        "label": {
+          "es": "Licencia",
+          "en": "License"
+        },
         "text": {
           "es": "MIT: gratis, y puedes usarla, modificarla y compartirla.",
           "en": "MIT: free, and you can use, modify and share it."
@@ -57,12 +145,16 @@
       "repository": "https://github.com/ffelipecuevasc/especs",
       "version": "v1.0.0",
       "commit": "230869e",
-      "download": "https://github.com/ffelipecuevasc/especs/releases/download/v1.0.0/especs.zip"
+      "download": "https://github.com/ffelipecuevasc/especs/releases/download/v1.0.0/especs.zip",
+      "downloadSize": 171749
     },
     "sections": [
       {
         "id": "problema",
-        "title": { "es": "El problema que resuelve", "en": "The problem it solves" },
+        "title": {
+          "es": "El problema que resuelve",
+          "en": "The problem it solves"
+        },
         "blocks": [
           {
             "type": "p",
@@ -72,6 +164,59 @@
             }
           },
           {
+            "type": "compare",
+            "items": [
+              {
+                "label": {
+                  "es": "Sin plan",
+                  "en": "Without a plan"
+                },
+                "command": {
+                  "es": "«haz una página de contacto»",
+                  "en": "“make a contact page”"
+                },
+                "points": [
+                  {
+                    "es": "Decide solo los campos y qué pasa si el envío falla.",
+                    "en": "It decides the fields and what happens if sending fails on its own."
+                  },
+                  {
+                    "es": "Elige colores o agrega una librería por su cuenta.",
+                    "en": "It picks colors or adds a library on its own."
+                  },
+                  {
+                    "es": "En la sesión siguiente olvidó lo acordado.",
+                    "en": "In the next session it has forgotten what you agreed on."
+                  }
+                ]
+              },
+              {
+                "label": {
+                  "es": "Con especs",
+                  "en": "With especs"
+                },
+                "command": {
+                  "es": "«quiero planificar mi sitio web»",
+                  "en": "“I want to plan my website”"
+                },
+                "points": [
+                  {
+                    "es": "Las reglas quedan escritas en tu repositorio.",
+                    "en": "The rules are written down in your repository."
+                  },
+                  {
+                    "es": "El agente las lee al empezar cada sesión.",
+                    "en": "The agent reads them at the start of every session."
+                  },
+                  {
+                    "es": "Lo que no sabes queda anotado como pendiente.",
+                    "en": "What you don’t know is noted as pending."
+                  }
+                ]
+              }
+            ]
+          },
+          {
             "type": "p",
             "text": {
               "es": "especs ataca ese problema con documentos que viven en tu repositorio y que el agente lee al empezar cada sesión:",
@@ -79,19 +224,37 @@
             }
           },
           {
-            "type": "ul",
+            "type": "features",
             "items": [
               {
-                "es": "Reglas estables (`AGENTS.md` y `DESIGN.md`): cómo se trabaja en el proyecto y qué no se puede hacer.",
-                "en": "Stable rules (`AGENTS.md` and `DESIGN.md`): how work is done in the project and what is not allowed."
+                "title": {
+                  "es": "Reglas estables",
+                  "en": "Stable rules"
+                },
+                "text": {
+                  "es": "`AGENTS.md` y `DESIGN.md`: cómo se trabaja en el proyecto y qué no se puede hacer.",
+                  "en": "`AGENTS.md` and `DESIGN.md`: how work is done in the project and what is not allowed."
+                }
               },
               {
-                "es": "Intención explícita (lista de pendientes, especificaciones y criterios de aceptación): qué se va a construir y cómo se sabe que quedó bien.",
-                "en": "Explicit intent (backlog, specifications and acceptance criteria): what will be built and how you know it's done right."
+                "title": {
+                  "es": "Intención explícita",
+                  "en": "Explicit intent"
+                },
+                "text": {
+                  "es": "Lista de pendientes, especificaciones y criterios de aceptación: qué se va a construir y cómo se sabe que quedó bien.",
+                  "en": "Backlog, specifications and acceptance criteria: what will be built and how you know it’s done right."
+                }
               },
               {
-                "es": "Memoria del proyecto (decisiones, bitácoras e historial): qué se decidió, qué se hizo y cómo se comprobó.",
-                "en": "Project memory (decisions, logs and history): what was decided, what was done and how it was checked."
+                "title": {
+                  "es": "Memoria del proyecto",
+                  "en": "Project memory"
+                },
+                "text": {
+                  "es": "Decisiones, bitácoras e historial: qué se decidió, qué se hizo y cómo se comprobó.",
+                  "en": "Decisions, logs and history: what was decided, what was done and how it was checked."
+                }
               }
             ]
           }
@@ -99,27 +262,33 @@
       },
       {
         "id": "skill",
-        "title": { "es": "Qué es una skill", "en": "What a skill is" },
+        "title": {
+          "es": "Qué es una skill",
+          "en": "What a skill is"
+        },
         "blocks": [
           {
-            "type": "p",
-            "text": {
-              "es": "Una skill es una carpeta con instrucciones que Claude lee cuando una tarea las necesita. Piénsala como un manual de procedimientos: no tienes que explicarle a Claude cómo planificar un proyecto cada vez, porque la skill ya se lo explica.",
-              "en": "A skill is a folder of instructions that Claude reads when a task needs them. Think of it as a procedures manual: you don't have to explain to Claude how to plan a project every time, because the skill already does."
-            }
-          },
-          {
-            "type": "p",
-            "text": {
-              "es": "Es solo texto y algunos scripts. Se instala una vez y Claude la usa sola cuando le pides algo relacionado.",
-              "en": "It's just text and a few scripts. You install it once and Claude uses it on its own when you ask for something related."
-            }
+            "type": "definition",
+            "icon": "description",
+            "text": [
+              {
+                "es": "Una skill es una carpeta con instrucciones que Claude lee cuando una tarea las necesita. Piénsala como un manual de procedimientos: no tienes que explicarle a Claude cómo planificar un proyecto cada vez, porque la skill ya se lo explica.",
+                "en": "A skill is a folder of instructions that Claude reads when a task needs them. Think of it as a procedures manual: you don't have to explain to Claude how to plan a project every time, because the skill already does."
+              },
+              {
+                "es": "Es solo texto y algunos scripts. Se instala una vez y Claude la usa sola cuando le pides algo relacionado.",
+                "en": "It's just text and a few scripts. You install it once and Claude uses it on its own when you ask for something related."
+              }
+            ]
           }
         ]
       },
       {
         "id": "como-trabaja",
-        "title": { "es": "Cómo trabaja", "en": "How it works" },
+        "title": {
+          "es": "Cómo trabaja",
+          "en": "How it works"
+        },
         "blocks": [
           {
             "type": "p",
@@ -129,23 +298,47 @@
             }
           },
           {
-            "type": "ol",
+            "type": "flow",
             "items": [
               {
-                "es": "Te entrevista con preguntas cortas: tipo de proyecto, tecnología y alcance.",
-                "en": "Interviews you with short questions: project type, technology and scope."
+                "title": {
+                  "es": "Te entrevista",
+                  "en": "Interviews you"
+                },
+                "text": {
+                  "es": "Con preguntas cortas: tipo de proyecto, tecnología y alcance.",
+                  "en": "With short questions: project type, technology and scope."
+                }
               },
               {
-                "es": "Decide cuánto proceso necesitas: un CV online no necesita lo mismo que una tienda con pagos.",
-                "en": "Decides how much process you need: an online CV doesn't need the same as a store with payments."
+                "title": {
+                  "es": "Decide cuánto proceso necesitas",
+                  "en": "Decides how much process you need"
+                },
+                "text": {
+                  "es": "Un CV online no necesita lo mismo que una tienda con pagos.",
+                  "en": "An online CV doesn’t need the same as a store with payments."
+                }
               },
               {
-                "es": "Genera la documentación en un `.zip`, o directo en tu repositorio si usas Claude Code.",
-                "en": "Generates the documentation in a `.zip`, or straight into your repository if you use Claude Code."
+                "title": {
+                  "es": "Genera la documentación",
+                  "en": "Generates the documentation"
+                },
+                "text": {
+                  "es": "En un `.zip`, o directo en tu repositorio si usas Claude Code.",
+                  "en": "In a `.zip`, or straight into your repository if you use Claude Code."
+                }
               },
               {
-                "es": "La revisa con un validador automático antes de entregártela.",
-                "en": "Checks it with an automatic validator before handing it to you."
+                "title": {
+                  "es": "La revisa",
+                  "en": "Checks it"
+                },
+                "text": {
+                  "es": "Con un validador automático, antes de entregártela.",
+                  "en": "With an automatic validator, before handing it to you."
+                }
               }
             ]
           },
@@ -160,7 +353,10 @@
       },
       {
         "id": "niveles",
-        "title": { "es": "Los tres niveles", "en": "The three levels" },
+        "title": {
+          "es": "Los tres niveles",
+          "en": "The three levels"
+        },
         "blocks": [
           {
             "type": "p",
@@ -173,7 +369,11 @@
             "type": "levels",
             "items": [
               {
-                "name": { "es": "Pequeño", "en": "Small" },
+                "name": {
+                  "es": "Pequeño",
+                  "en": "Small"
+                },
+                "meter": 1,
                 "for": {
                   "es": "Sitio informativo, CV o landing.",
                   "en": "Informational site, CV or landing page."
@@ -184,7 +384,11 @@
                 }
               },
               {
-                "name": { "es": "Mediano", "en": "Medium" },
+                "name": {
+                  "es": "Mediano",
+                  "en": "Medium"
+                },
+                "meter": 2,
                 "for": {
                   "es": "App con base de datos o inicio de sesión.",
                   "en": "App with a database or sign-in."
@@ -195,7 +399,11 @@
                 }
               },
               {
-                "name": { "es": "Complejo", "en": "Complex" },
+                "name": {
+                  "es": "Complejo",
+                  "en": "Complex"
+                },
+                "meter": 3,
                 "for": {
                   "es": "Pagos, datos sensibles o varios tipos de usuario.",
                   "en": "Payments, sensitive data or several user types."
@@ -211,7 +419,10 @@
       },
       {
         "id": "entrega",
-        "title": { "es": "Qué te entrega", "en": "What you get" },
+        "title": {
+          "es": "Qué te entrega",
+          "en": "What you get"
+        },
         "blocks": [
           {
             "type": "p",
@@ -221,7 +432,7 @@
             }
           },
           {
-            "type": "code",
+            "type": "delivery",
             "label": {
               "es": "Archivos y carpetas que genera especs",
               "en": "Files and folders that especs generates"
@@ -229,20 +440,26 @@
             "code": {
               "es": "tu-proyecto/\n├── AGENTS.md          Reglas para el agente de IA (lo primero que lee)\n├── DESIGN.md          Colores y tipografía (solo si hay interfaz)\n├── README.md          Presentación de tu proyecto\n├── .claude/           Permisos y protecciones para Claude Code\n└── _planificacion/    Qué se construye, en qué orden y qué se decidió",
               "en": "your-project/\n├── AGENTS.md          Rules for the AI agent (the first thing it reads)\n├── DESIGN.md          Colors and typography (only if there is an interface)\n├── README.md          Your project's introduction\n├── .claude/           Permissions and safeguards for Claude Code\n└── _planificacion/    What gets built, in what order and what was decided"
-            }
-          },
-          {
-            "type": "p",
-            "text": {
-              "es": "Los documentos importantes quedan protegidos: el agente no puede cambiarlos sin que tú lo decidas, ni leer tus archivos con secretos, como `.env`.",
-              "en": "The key documents are protected: the agent can't change them unless you decide so, and it can't read your files with secrets, such as `.env`."
+            },
+            "aside": {
+              "title": {
+                "es": "Protegido por defecto",
+                "en": "Protected by default"
+              },
+              "text": {
+                "es": "Los documentos importantes quedan protegidos: el agente no puede cambiarlos sin que tú lo decidas, ni leer tus archivos con secretos, como `.env`.",
+                "en": "The key documents are protected: the agent can't change them unless you decide so, and it can't read your files with secrets, such as `.env`."
+              }
             }
           }
         ]
       },
       {
         "id": "instalacion",
-        "title": { "es": "Instalación", "en": "Installation" },
+        "title": {
+          "es": "Instalación",
+          "en": "Installation"
+        },
         "blocks": [
           {
             "type": "p",
@@ -252,98 +469,128 @@
             }
           },
           {
-            "type": "h3",
-            "text": {
-              "es": "En Claude (web, escritorio o móvil)",
-              "en": "In Claude (web, desktop or mobile)"
-            }
-          },
-          {
-            "type": "ol",
+            "type": "paths",
             "items": [
               {
-                "es": "Descarga `especs.zip` de la versión v1.0.0 (enlace más abajo).",
-                "en": "Download `especs.zip` from version v1.0.0 (link below)."
+                "kicker": {
+                  "es": "Camino A",
+                  "en": "Path A"
+                },
+                "title": {
+                  "es": "En Claude (web, escritorio o móvil)",
+                  "en": "In Claude (web, desktop or mobile)"
+                },
+                "steps": [
+                  {
+                    "es": "Descarga `especs.zip` de la versión v1.0.0 (botón más abajo).",
+                    "en": "Download `especs.zip` from version v1.0.0 (button below)."
+                  },
+                  {
+                    "es": "En Claude, abre Customize → Skills.",
+                    "en": "In Claude, open Customize → Skills."
+                  },
+                  {
+                    "es": "Pulsa + → Create skill → Upload a skill y sube el `.zip`.",
+                    "en": "Click + → Create skill → Upload a skill and upload the `.zip`."
+                  }
+                ],
+                "download": true
               },
               {
-                "es": "En Claude, abre Customize → Skills.",
-                "en": "In Claude, open Customize → Skills."
-              },
-              {
-                "es": "Pulsa + → Create skill → Upload a skill y sube el `.zip`.",
-                "en": "Click + → Create skill → Upload a skill and upload the `.zip`."
-              }
-            ]
-          },
-          {
-            "type": "links",
-            "items": [
-              {
-                "href": "https://github.com/ffelipecuevasc/especs/releases/download/v1.0.0/especs.zip",
-                "label": {
-                  "es": "Descargar especs.zip (v1.0.0, 168 KB)",
-                  "en": "Download especs.zip (v1.0.0, 168 KB)"
+                "kicker": {
+                  "es": "Camino B",
+                  "en": "Path B"
+                },
+                "title": {
+                  "es": "En Claude Code",
+                  "en": "In Claude Code"
+                },
+                "intro": {
+                  "es": "Necesitas Python 3 (compruébalo con `python3 --version`; en Windows, con `python --version`) y, en Windows, Git Bash, que viene con Git para Windows: los hooks de seguridad que genera la skill lo necesitan. Desde una terminal (en Windows, desde Git Bash):",
+                  "en": "You need Python 3 (check it with `python3 --version`; on Windows, with `python --version`) and, on Windows, Git Bash, which comes with Git for Windows: the security hooks the skill generates need it. From a terminal (on Windows, from Git Bash):"
+                },
+                "code": {
+                  "label": {
+                    "es": "Comandos para instalar especs en Claude Code",
+                    "en": "Commands to install especs in Claude Code"
+                  },
+                  "code": {
+                    "es": "git clone https://github.com/ffelipecuevasc/especs.git\nmkdir -p ~/.claude/skills\ncp -r especs/skills/especs ~/.claude/skills/",
+                    "en": "git clone https://github.com/ffelipecuevasc/especs.git\nmkdir -p ~/.claude/skills\ncp -r especs/skills/especs ~/.claude/skills/"
+                  }
+                },
+                "after": {
+                  "es": "Para comprobar que quedó instalada, abre Claude Code y escribe `/especs`.",
+                  "en": "To check that it's installed, open Claude Code and type `/especs`."
                 }
               }
             ]
-          },
-          {
-            "type": "h3",
-            "text": { "es": "En Claude Code", "en": "In Claude Code" }
-          },
-          {
-            "type": "p",
-            "text": {
-              "es": "Necesitas Python 3 (compruébalo con `python3 --version`; en Windows, con `python --version`) y, en Windows, Git Bash, que viene con Git para Windows: los hooks de seguridad que genera la skill lo necesitan. Desde una terminal (en Windows, desde Git Bash):",
-              "en": "You need Python 3 (check it with `python3 --version`; on Windows, with `python --version`) and, on Windows, Git Bash, which comes with Git for Windows: the security hooks the skill generates need it. From a terminal (on Windows, from Git Bash):"
-            }
-          },
-          {
-            "type": "code",
-            "label": {
-              "es": "Comandos para instalar especs en Claude Code",
-              "en": "Commands to install especs in Claude Code"
-            },
-            "code": {
-              "es": "git clone https://github.com/ffelipecuevasc/especs.git\nmkdir -p ~/.claude/skills\ncp -r especs/skills/especs ~/.claude/skills/",
-              "en": "git clone https://github.com/ffelipecuevasc/especs.git\nmkdir -p ~/.claude/skills\ncp -r especs/skills/especs ~/.claude/skills/"
-            }
-          },
-          {
-            "type": "p",
-            "text": {
-              "es": "Para comprobar que quedó instalada, abre Claude Code y escribe `/especs`.",
-              "en": "To check that it's installed, open Claude Code and type `/especs`."
-            }
           }
         ]
       },
       {
         "id": "primera-vez",
-        "title": { "es": "Tu primera vez, en 5 pasos", "en": "Your first time, in 5 steps" },
+        "title": {
+          "es": "Tu primera vez, en 5 pasos",
+          "en": "Your first time, in 5 steps"
+        },
         "blocks": [
           {
-            "type": "ol",
+            "type": "timeline",
             "items": [
               {
-                "es": "Abre un chat nuevo y cuéntale tu proyecto con tus palabras. Por ejemplo: «Quiero crear mi CV online con portafolio: un sitio estático en HTML y CSS, publicado en GitHub Pages. Tiene secciones sobre mí, proyectos y contacto. Ayúdame a planificarlo».",
-                "en": "Open a new chat and describe your project in your own words, in Spanish. For example: «Quiero crear mi CV online con portafolio: un sitio estático en HTML y CSS, publicado en GitHub Pages. Tiene secciones sobre mí, proyectos y contacto. Ayúdame a planificarlo» (“I want to build my online CV with a portfolio: a static HTML and CSS site, published on GitHub Pages. It has sections about me, projects and contact. Help me plan it”)."
+                "title": {
+                  "es": "Cuéntale tu proyecto",
+                  "en": "Describe your project"
+                },
+                "text": {
+                  "es": "Abre un chat nuevo y cuéntale tu proyecto con tus palabras. Por ejemplo:",
+                  "en": "Open a new chat and describe your project in your own words, in Spanish. For example:"
+                },
+                "quote": {
+                  "es": "«Quiero crear mi CV online con portafolio: un sitio estático en HTML y CSS, publicado en GitHub Pages. Tiene secciones sobre mí, proyectos y contacto. Ayúdame a planificarlo».",
+                  "en": "«Quiero crear mi CV online con portafolio: un sitio estático en HTML y CSS, publicado en GitHub Pages. Tiene secciones sobre mí, proyectos y contacto. Ayúdame a planificarlo» (“I want to build my online CV with a portfolio: a static HTML and CSS site, published on GitHub Pages. It has sections about me, projects and contact. Help me plan it”)."
+                }
               },
               {
-                "es": "Responde las preguntas. Si no sabes algo, dilo: queda anotado como pendiente y no bloquea nada. En Claude Code las preguntas aparecen como opciones para elegir.",
-                "en": "Answer the questions. If you don't know something, say so: it's noted as pending and doesn't block anything. In Claude Code the questions appear as options to choose from."
+                "title": {
+                  "es": "Responde las preguntas",
+                  "en": "Answer the questions"
+                },
+                "text": {
+                  "es": "Responde las preguntas. Si no sabes algo, dilo: queda anotado como pendiente y no bloquea nada. En Claude Code las preguntas aparecen como opciones para elegir.",
+                  "en": "Answer the questions. If you don't know something, say so: it's noted as pending and doesn't block anything. In Claude Code the questions appear as options to choose from."
+                }
               },
               {
-                "es": "Confirma el nivel (pequeño, mediano o complejo) que Claude te propone.",
-                "en": "Confirm the level (small, medium or complex) that Claude proposes."
+                "title": {
+                  "es": "Confirma el nivel",
+                  "en": "Confirm the level"
+                },
+                "text": {
+                  "es": "Confirma el nivel (pequeño, mediano o complejo) que Claude te propone.",
+                  "en": "Confirm the level (small, medium or complex) that Claude proposes."
+                }
               },
               {
-                "es": "Descarga el `.zip` y descomprímelo en la carpeta principal de tu proyecto, donde está la carpeta `.git`.",
-                "en": "Download the `.zip` and unzip it in your project's main folder, where the `.git` folder is."
+                "title": {
+                  "es": "Descarga y descomprime",
+                  "en": "Download and unzip"
+                },
+                "text": {
+                  "es": "Descarga el `.zip` y descomprímelo en la carpeta principal de tu proyecto, donde está la carpeta `.git`.",
+                  "en": "Download the `.zip` and unzip it in your project's main folder, where the `.git` folder is."
+                }
               },
               {
-                "es": "Empieza a construir con tu agente de IA. Lo primero que lee es `AGENTS.md`.",
-                "en": "Start building with your AI agent. The first thing it reads is `AGENTS.md`."
+                "title": {
+                  "es": "Empieza a construir",
+                  "en": "Start building"
+                },
+                "text": {
+                  "es": "Empieza a construir con tu agente de IA. Lo primero que lee es `AGENTS.md`.",
+                  "en": "Start building with your AI agent. The first thing it reads is `AGENTS.md`."
+                }
               }
             ]
           },
@@ -358,20 +605,29 @@
       },
       {
         "id": "preguntas",
-        "title": { "es": "Preguntas frecuentes", "en": "Frequently asked questions" },
+        "title": {
+          "es": "Preguntas frecuentes",
+          "en": "Frequently asked questions"
+        },
         "blocks": [
           {
             "type": "faq",
             "items": [
               {
-                "q": { "es": "¿Cuesta algo?", "en": "Does it cost anything?" },
+                "q": {
+                  "es": "¿Cuesta algo?",
+                  "en": "Does it cost anything?"
+                },
                 "a": {
                   "es": "La skill es gratis (licencia MIT). Usarla consume tu plan de Claude como cualquier conversación.",
                   "en": "The skill is free (MIT license). Using it counts against your Claude plan like any conversation."
                 }
               },
               {
-                "q": { "es": "¿En qué idioma trabaja?", "en": "What language does it work in?" },
+                "q": {
+                  "es": "¿En qué idioma trabaja?",
+                  "en": "What language does it work in?"
+                },
                 "a": {
                   "es": "En español, con la variante regional que acuerdes en la entrevista: la documentación, los archivos de `.claude/` y sus explicaciones van siempre en español. Si la interfaz de tu producto va en otro idioma, es un dato del producto y no cambia el idioma de la documentación.",
                   "en": "In Spanish, in the regional variant you agree on during the interview: the documentation, the `.claude/` files and its explanations are always in Spanish. If your product's interface is in another language, that's a product detail and doesn't change the documentation language."
@@ -398,14 +654,20 @@
                 }
               },
               {
-                "q": { "es": "¿Puede equivocarse?", "en": "Can it get things wrong?" },
+                "q": {
+                  "es": "¿Puede equivocarse?",
+                  "en": "Can it get things wrong?"
+                },
                 "a": {
                   "es": "Sí. Revisa lo que genera, sobre todo `AGENTS.md`. Para eso existe el validador, pero no reemplaza tu criterio.",
                   "en": "Yes. Review what it generates, especially `AGENTS.md`. That's what the validator is for, but it doesn't replace your judgment."
                 }
               },
               {
-                "q": { "es": "¿Puedo cambiarla?", "en": "Can I change it?" },
+                "q": {
+                  "es": "¿Puedo cambiarla?",
+                  "en": "Can I change it?"
+                },
                 "a": {
                   "es": "Sí. Es texto: edita `SKILL.md` y los archivos de `references/` para ajustar convenciones.",
                   "en": "Yes. It's text: edit `SKILL.md` and the files in `references/` to adjust conventions."
@@ -417,7 +679,10 @@
       },
       {
         "id": "licencia",
-        "title": { "es": "Licencia y enlaces", "en": "License and links" },
+        "title": {
+          "es": "Licencia y enlaces",
+          "en": "License and links"
+        },
         "blocks": [
           {
             "type": "p",
@@ -445,7 +710,10 @@
               },
               {
                 "href": "https://github.com/ffelipecuevasc/especs/releases/tag/v1.0.0",
-                "label": { "es": "Versión v1.0.0 en Releases", "en": "Version v1.0.0 on Releases" }
+                "label": {
+                  "es": "Versión v1.0.0 en Releases",
+                  "en": "Version v1.0.0 on Releases"
+                }
               }
             ]
           }

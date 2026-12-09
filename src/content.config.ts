@@ -832,7 +832,68 @@ const articleBlock = z.discriminatedUnion('type', [
   z.object({ type: z.literal('code'), label: localized(), code: localized() }),
   z.object({
     type: z.literal('levels'),
-    items: z.array(z.object({ name: localized(), for: localized(), docs: localized() })).min(1),
+    items: z
+      .array(
+        z.object({
+          name: localized(),
+          /** Tramos llenos del medidor de niveles (ADR-132), de 1 a 3. */
+          meter: z.number().int().min(1).max(3),
+          for: localized(),
+          docs: localized(),
+        }),
+      )
+      .min(1),
+  }),
+  /* Patrones de ADR-132 (DESIGN.md 11.2 y 11.11). */
+  z.object({
+    type: z.literal('compare'),
+    items: z
+      .array(
+        z.object({
+          label: localized(),
+          command: localized(),
+          points: z.array(localized()).length(3),
+        }),
+      )
+      .length(2),
+  }),
+  z.object({
+    type: z.literal('features'),
+    items: z.array(z.object({ title: localized(), text: localized() })).min(1),
+  }),
+  z.object({ type: z.literal('definition'), icon: z.string(), text: z.array(localized()).min(1) }),
+  z.object({
+    type: z.literal('flow'),
+    items: z.array(z.object({ title: localized(), text: localized() })).min(2),
+  }),
+  z.object({
+    type: z.literal('delivery'),
+    label: localized(),
+    code: localized(),
+    aside: z.object({ title: localized(), text: localized() }),
+  }),
+  z.object({
+    type: z.literal('paths'),
+    items: z
+      .array(
+        z.object({
+          kicker: localized(),
+          title: localized(),
+          intro: localized().optional(),
+          steps: z.array(localized()).optional(),
+          /** Lleva el botón primario de descarga (source.download). */
+          download: z.boolean().optional(),
+          code: z.object({ label: localized(), code: localized() }).optional(),
+          after: localized().optional(),
+        }),
+      )
+      .length(2),
+  }),
+  z.object({
+    type: z.literal('timeline'),
+    items: z
+      .array(z.object({ title: localized(), text: localized(), quote: localized().optional() }))
+      .min(2),
   }),
   z.object({
     type: z.literal('faq'),
@@ -850,9 +911,28 @@ const articles = defineCollection({
     /** Temática de «Más recursos» del artículo; su nombre es el rótulo de la cabecera. */
     theme: z.string().regex(/^[a-z-]+$/),
     datePublished: z.iso.date(),
+    /** <h1> y `headline` del JSON-LD (ADR-132). */
     title: localized(),
+    /** Tipo de recurso que sigue a la temática en el rótulo de la cabecera (ADR-132). */
+    kind: localized(),
     /** Título corto para <title> y Open Graph. */
     seoTitle: localized(),
+    /** Textos visibles de los botones de la cabecera (ADR-132). */
+    actions: z.object({ download: localized(), repository: localized() }),
+    /** Terminal ilustrativa de la cabecera (DESIGN.md 7.15): solo lo que el artículo afirma. */
+    terminal: z.object({
+      session: localized(),
+      label: localized(),
+      caption: localized(),
+      lines: z
+        .array(
+          z.object({
+            kind: z.enum(['prompt', 'text', 'muted', 'ok']),
+            text: localized(),
+          }),
+        )
+        .min(1),
+    }),
     lead: localized(),
     description: localized(),
     ogAlt: localized(),
@@ -865,6 +945,8 @@ const articles = defineCollection({
       version: z.string().min(1),
       commit: z.string().regex(/^[0-9a-f]{7,40}$/),
       download: z.url().startsWith('https://').optional(),
+      /** Peso del zip en bytes, medido en Releases (ADR-132); se muestra en KB. */
+      downloadSize: z.number().int().positive().optional(),
     }),
     sections: z
       .array(

@@ -90,6 +90,16 @@ export function formatBytes(bytes: number, lang: 'es' | 'en'): string {
 
 export type Article = CollectionEntry<'articles'>['data'] & { id: string };
 
+/**
+ * Nombre accesible del botón de descarga del artículo (E210-I04, ADR-132; DESIGN.md 7.3): empieza
+ * con el texto visible y suma versión y peso en KB (de los bytes medidos en Releases).
+ */
+export function downloadName(article: Article, lang: 'es' | 'en'): string {
+  const { version, downloadSize } = article.source;
+  const size = downloadSize ? `, ${Math.round(downloadSize / 1024)} KB` : '';
+  return `${article.actions.download[lang]} (${version}${size})`;
+}
+
 /** Artículos de la bóveda (E210-I02, ADR-130), en el orden de articles.json. */
 export async function getArticles(): Promise<Article[]> {
   const entries = await getCollection('articles');

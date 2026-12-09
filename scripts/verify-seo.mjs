@@ -2247,16 +2247,24 @@ const ARTICLE = {
   repo: 'https://github.com/ffelipecuevasc/especs',
   text: {
     es: {
-      h1: 'especs: planifica tu proyecto web antes de pedirle a una IA que lo programe',
+      h1: 'SKILL especs: primero el plan, después el código',
       title: 'especs, la SKILL que planifica tu proyecto web | Felipe Cuevas',
       back: 'Más recursos',
-      kicker: 'Inteligencia Artificial',
+      kicker: 'Inteligencia Artificial · SKILL para Claude',
+      download: 'Descargar especs.zip',
+      downloadName: 'Descargar especs.zip (v1.0.0, 168 KB)',
+      repository: 'Ver en GitHub',
+      notice: '(se abre en una pestaña nueva)',
     },
     en: {
-      h1: 'especs: plan your web project before you ask an AI to build it',
+      h1: 'especs SKILL: plan first, code second',
       title: 'especs, the skill that plans your web project | Felipe Cuevas',
       back: 'More resources',
-      kicker: 'Artificial Intelligence',
+      kicker: 'Artificial Intelligence · SKILL for Claude',
+      download: 'Download especs.zip',
+      downloadName: 'Download especs.zip (v1.0.0, 168 KB)',
+      repository: 'View on GitHub',
+      notice: '(opens in a new tab)',
     },
   },
 };
@@ -2359,6 +2367,47 @@ for (const [lang, info] of Object.entries(LANGS)) {
       : 'nota en español',
   );
   check(!/scroll-reveal/.test(header), 'la cabecera no se anima (ADR-129)');
+  // E210-I04 (ADR-132): terminal ilustrativa (DESIGN.md 7.15) y botones de la cabecera (7.3).
+  const terminal =
+    /<figure class="terminal[^"]*"[^>]*data-article-terminal[^>]*>([\s\S]*?)<\/figure>/.exec(
+      header,
+    )?.[1];
+  const termPre = /<pre class="terminal-body[^"]*"([^>]*)>/.exec(terminal ?? '')?.[1] ?? '';
+  check(
+    Boolean(terminal) &&
+      /<figcaption[^>]*>[^<]{20,}<\/figcaption>/.test(terminal) &&
+      /tabindex="0"/.test(termPre) &&
+      /role="region"/.test(termPre) &&
+      /aria-label="[^"]{10,}"/.test(termPre),
+    'terminal: <figure> con <figcaption>, y <pre> con role="region", aria-label y tabindex="0"',
+  );
+  check(
+    [...(terminal ?? '').matchAll(/<span class="sign[^"]*"([^>]*)>/g)].every((m) =>
+      /aria-hidden="true"/.test(m[1]),
+    ) && /class="bar[^"]*"[^>]*aria-hidden="true"/.test(terminal ?? ''),
+    'terminal: signos y barra decorativos (aria-hidden)',
+  );
+  const headerLinks = tags(header, 'a');
+  const headerZip = headerLinks.find((a) => a.href === ARTICLE.zip);
+  check(
+    Boolean(headerZip) &&
+      /<a [^>]*href="[^"]*especs\.zip"[^>]*\sdownload[=\s>]/.test(header) &&
+      decode(headerZip['aria-label'] ?? '') === text.downloadName &&
+      /class="button primary/.test(header),
+    `cabecera: botón primario «${text.download}» con atributo download y nombre «${text.downloadName}»`,
+  );
+  const headerRepo =
+    /<a href="https:\/\/github\.com\/ffelipecuevasc\/especs"([^>]*)>([\s\S]*?)<\/a>/.exec(header);
+  check(
+    Boolean(headerRepo) &&
+      /class="button secondary/.test(headerRepo[1]) &&
+      /target="_blank"/.test(headerRepo[1]) &&
+      /rel="noopener/.test(headerRepo[1]) &&
+      plain(headerRepo[2]).includes(text.repository) &&
+      plain(headerRepo[2]).includes(text.notice),
+    `cabecera: botón secundario «${text.repository}», externo y avisado`,
+  );
+  check(!/class="button gold/.test(mainHtml), 'sin botón dorado en el artículo (7.3, ADR-112)');
   // Índice y secciones (documento con índice, 11.2).
   const nav = /<nav class="index[^"]*"[^>]*>([\s\S]*?)<\/nav>/.exec(mainHtml);
   const anchors = tags(nav?.[1] ?? '', 'a').map((a) => a.href);
@@ -2381,9 +2430,30 @@ for (const [lang, info] of Object.entries(LANGS)) {
     '9 secciones con h2 y su ancla',
   );
   check(sections[0]?.[1] === false, 'la sección 1 nunca se anima (ADR-129)');
+  const PIECE_SECTIONS = ['como-trabaja', 'niveles', 'instalacion', 'primera-vez'];
   check(
-    sections.every(([id, reveal], i) => i === 0 || reveal === (id !== 'niveles')),
-    'las secciones 2 a 9 se animan, salvo la de niveles (se animan sus tarjetas)',
+    sections.every(([id, reveal], i) => i === 0 || reveal === !PIECE_SECTIONS.includes(id)),
+    'secciones 2 a 9 animadas: en la sección (2, 5, 8 y 9) o en cada pieza (3, 4, 6 y 7), mapa de 8',
+  );
+  const pieces = (name) =>
+    (
+      new RegExp(`data-article-${name}[^>]*>([\\s\\S]*?)</${name === 'paths' ? 'ul' : 'ol'}>`).exec(
+        mainHtml,
+      )?.[1] ?? ''
+    ).match(/<li class="scroll-reveal/g)?.length ?? 0;
+  check(pieces('flow') === 4, 'flujo de pasos: 4 pasos animados en su li');
+  check(pieces('paths') === 2, 'dos caminos de instalación, animados en su li');
+  check(pieces('timeline') === 5, '«Tu primera vez»: 5 pasos animados en su li');
+  check(
+    /data-article-compare/.test(mainHtml) &&
+      !/scroll-reveal/.test(
+        /data-article-compare[^>]*>([\s\S]*?)<\/ul>\s*<\/li>\s*<\/ul>/.exec(mainHtml)?.[0] ?? '',
+      ),
+    '«Antes y después» en la sección 1, sin animación',
+  );
+  check(
+    /href="#problema"/.test(nav?.[1] ?? '') && /:target\) \.index a\[href="#problema"\]/.test(html),
+    'índice con estado activo solo por :target, sin JavaScript (B1)',
   );
   check(
     (mainHtml.match(/<li class="scroll-reveal[^"]*"[^>]*data-article-level/g) ?? []).length === 3,
@@ -2408,22 +2478,24 @@ for (const [lang, info] of Object.entries(LANGS)) {
     '6 preguntas frecuentes en <details> nativo',
   );
   // Enlaces externos con aviso de pestaña nueva; descarga de especs.zip v1.0.0.
-  const external = tags(mainHtml, 'a').filter((a) => a.href?.startsWith('https://'));
+  const remote = tags(mainHtml, 'a').filter((a) => a.href?.startsWith('https://'));
+  const downloads = remote.filter((a) => a.href === ARTICLE.zip);
+  const external = remote.filter((a) => a.href !== ARTICLE.zip);
   check(
     external.length === 4 &&
       external.every((a) => a.target === '_blank' && /noopener/.test(a.rel ?? '')),
-    '4 enlaces externos en pestaña nueva con rel noopener',
+    '4 enlaces externos en pestaña nueva con rel noopener (GitHub de la cabecera y 3 de Licencia)',
   );
   check(
-    (mainHtml.match(/class="external-link/g) ?? []).length === external.length,
-    'cada enlace externo lleva el aviso de ExternalLink',
+    (mainHtml.match(/class="external-link/g) ?? []).length === 3 &&
+      mainHtml.split(text.notice).length - 1 === external.length,
+    'cada enlace externo lleva su aviso de pestaña nueva',
   );
-  const zip = new RegExp(
-    `<a href="${ARTICLE.zip.replace(/\./g, '\\.')}"[^>]*>([\\s\\S]*?)</a>`,
-  ).exec(mainHtml);
   check(
-    Boolean(zip) && plain(zip[1]).includes('v1.0.0'),
-    'descarga de especs.zip con la versión v1.0.0 a la vista',
+    downloads.length === 2 &&
+      downloads.every((a) => !a.target && decode(a['aria-label'] ?? '') === text.downloadName) &&
+      (mainHtml.match(/<a [^>]*href="[^"]*especs\.zip"[^>]*\sdownload[=\s>]/g) ?? []).length === 2,
+    'descarga de especs.zip en la cabecera y en el camino A, con versión y peso en el nombre accesible',
   );
   check(
     external.some((a) => a.href === ARTICLE.repo),

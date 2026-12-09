@@ -19,6 +19,8 @@ interface Props {
   title?: string;
   full?: boolean;
   class?: string;
+  /** Enlace externo (E210-I04): pestaña nueva, rel noopener y aviso en el idioma de la página. */
+  external?: 'es' | 'en';
 }
 const {
   variant = 'primary',
@@ -30,14 +32,26 @@ const {
   title,
   full = false,
   class: className,
+  external,
 } = Astro.props;
 const classes = ['button', variant, { full }, className];
+const notice = external === 'es' ? '(se abre en una pestaña nueva)' : '(opens in a new tab)';
 ---
 
 {href ? (
-  <a href={href} download={download} aria-label={label} title={title} class:list={classes}>
+  <a
+    href={href}
+    download={download}
+    aria-label={label}
+    title={title}
+    class:list={classes}
+    target={external ? '_blank' : undefined}
+    rel={external ? 'noopener noreferrer' : undefined}
+  >
     {icon && <Icon name={icon} size={16} />}
     <slot />
+    {external && <Icon name="external-link" size={14} />}
+    {external && <span class="sr-only">{notice}</span>}
   </a>
 ) : (
   <button type={type} aria-label={label} title={title} class:list={classes}>

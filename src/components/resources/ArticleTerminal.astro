@@ -1,0 +1,132 @@
+---
+/*
+ * Terminal ilustrativa de la cabecera del artículo (E210-I04, ADR-132; DESIGN.md 7.15).
+ * Figura con su pie visible, que la declara ejemplo. Única superficie oscura del tema claro: sus
+ * colores son variables de componente (--terminal-*, ADR-046). El cuerpo es una región con
+ * nombre y foco de teclado, como el bloque de código, para desplazarla sin ratón.
+ * Los signos «›» y «✓» son decorativos; el texto de cada línea se lee en orden.
+ * El marcado no depende de los espacios: cada línea es flex y solo su texto es pre.
+ * Queda en la primera pantalla: no anima. Su alto lo fija el interlineado en px (sin CLS si
+ * IBM Plex Mono llega después del primer pintado).
+ */
+import { langFromLocale } from '../../i18n/lang';
+import type { Article } from './resources-data';
+
+interface Props {
+  terminal: Article['terminal'];
+}
+
+const lang = langFromLocale(Astro.currentLocale);
+const { terminal } = Astro.props;
+---
+
+<figure class="terminal" data-article-terminal>
+  <div class="panel">
+    <div class="bar" aria-hidden="true">
+      <span class="dots">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+      <span class="session">{terminal.session[lang]}</span>
+    </div>
+    <pre class="terminal-body" tabindex="0" role="region" aria-label={terminal.label[lang]}><code>{
+      terminal.lines.map((line) => (
+        <span class:list={['line', `kind-${line.kind}`]}>
+          {line.kind === 'prompt' && <span class="sign" aria-hidden="true">›</span>}
+          {line.kind === 'ok' && <span class="sign" aria-hidden="true">✓</span>}
+          <span class="text">{line.text[lang]}</span>
+        </span>
+      ))
+    }</code></pre>
+  </div>
+  <figcaption>{terminal.caption[lang]}</figcaption>
+</figure>
+
+<style>
+  .terminal {
+    margin: 0;
+    min-width: 0;
+  }
+  .panel {
+    position: relative;
+    border: 1px solid var(--terminal-border);
+    border-top: 2px solid var(--color-gold);
+    background-color: var(--terminal-bg);
+    box-shadow: var(--shadow-card);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 20px;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-orient-50) 10%, transparent);
+  }
+  .dots {
+    display: inline-flex;
+    gap: 6px;
+  }
+  .dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background-color: var(--terminal-muted);
+  }
+  .dots span:last-child {
+    background-color: var(--color-gold);
+  }
+  .session {
+    color: var(--terminal-muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.4;
+  }
+  .terminal-body {
+    margin: 0;
+    padding: 20px;
+    overflow-x: auto;
+    color: var(--terminal-text);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 400;
+    /* 14 × 1,75 en px: el alto no depende de la fuente que esté cargada. */
+    line-height: 24.5px;
+  }
+  /* Las líneas son flex: el espacio del marcado entre piezas no se pinta; solo el texto es pre. */
+  .terminal-body,
+  .terminal-body code {
+    white-space: normal;
+  }
+  .terminal-body code {
+    display: block;
+    width: max-content;
+    min-width: 100%;
+    font: inherit;
+  }
+  .line {
+    display: flex;
+  }
+  .sign {
+    flex: none;
+    width: 2ch;
+  }
+  .text {
+    white-space: pre;
+  }
+  .kind-muted {
+    color: var(--terminal-muted);
+  }
+  .kind-prompt .sign {
+    color: var(--terminal-prompt);
+  }
+  .kind-ok .sign {
+    color: var(--terminal-ok);
+  }
+  figcaption {
+    margin-top: 10px;
+    color: var(--color-text-soft);
+    font-size: 13px;
+    line-height: 1.4;
+  }
+</style>

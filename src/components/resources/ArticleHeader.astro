@@ -1,17 +1,23 @@
 ---
 /*
- * Cabecera de un artículo de la bóveda (E210-I02, ADR-130): alineada a la izquierda sobre `bg`,
- * con el campo de puntos y el halo de Recursos (DESIGN.md 4.5). Enlace para volver a «Más
- * recursos», rótulo con la temática, el único <h1>, bajada, `dl` de 3 datos y la nota de versión.
+ * Cabecera de un artículo de la bóveda (E210-I02, ADR-130; composición de E210-I04, ADR-132):
+ * sobre `bg` con el campo de puntos y el halo de Recursos (DESIGN.md 4.5), en 7 + 5 desde
+ * 1.024 px y apilada bajo esa medida, texto primero (DESIGN.md 11.11).
+ * Columna de texto: enlace «Más recursos», rótulo con temática y tipo, el único <h1>, bajada,
+ * botón primario de descarga (con versión y peso en el nombre accesible) y secundario «Ver en
+ * GitHub» (externo y avisado), y la nota de versión. Columna de la figura: terminal ilustrativa
+ * (7.15). Debajo, el `dl` de 3 datos en una tira con bordes. Sin botón dorado (7.3, ADR-112).
  * Sin animación de scroll (ADR-129) ni JavaScript.
  */
+import Button from '../ui/Button.astro';
 import Container from '../ui/Container.astro';
 import Icon from '../ui/Icon.astro';
 import type { IconName } from '../ui/icons';
 import SectionHeader from '../ui/SectionHeader.astro';
+import ArticleTerminal from './ArticleTerminal.astro';
 import { langFromLocale } from '../../i18n/lang';
 import { getRoute } from '../../i18n/routes';
-import { getResourcesPage, type Article } from './resources-data';
+import { downloadName, getResourcesPage, type Article } from './resources-data';
 
 interface Props {
   article: Article;
@@ -32,13 +38,41 @@ if (!theme) throw new Error(`El artículo ${article.id} tiene una temática que 
       <Icon name="arrow-left" size={18} />
       {ui.articleBack[lang]}
     </a>
-    <SectionHeader
-      level={1}
-      kicker={theme.title[lang]}
-      title={article.title[lang]}
-      lead={article.lead[lang]}
-      id="article-title"
-    />
+    <div class="grid">
+      <div class="text">
+        <SectionHeader
+          level={1}
+          kicker={`${theme.title[lang]} · ${article.kind[lang]}`}
+          title={article.title[lang]}
+          lead={article.lead[lang]}
+          id="article-title"
+        />
+        <div class="actions">
+          {article.source.download && (
+            <Button
+              href={article.source.download}
+              download
+              icon="download"
+              label={downloadName(article, lang)}
+            >
+              {article.actions.download[lang]}
+            </Button>
+          )}
+          <Button
+            href={article.source.repository}
+            variant="secondary"
+            icon="github"
+            external={lang}
+          >
+            {article.actions.repository[lang]}
+          </Button>
+        </div>
+        <p class="note" data-article-note>
+          {article.note[lang]}
+        </p>
+      </div>
+      <ArticleTerminal terminal={article.terminal} />
+    </div>
     <dl class="facts">
       {article.facts.map((fact) => (
         <div class="fact">
@@ -50,9 +84,6 @@ if (!theme) throw new Error(`El artículo ${article.id} tiene una temática que 
         </div>
       ))}
     </dl>
-    <p class="note" data-article-note>
-      {article.note[lang]}
-    </p>
   </Container>
 </div>
 
@@ -78,15 +109,50 @@ if (!theme) throw new Error(`El artículo ${article.id} tiene una temática que 
   .back :global(svg) {
     color: var(--color-icon);
   }
+  .grid {
+    display: grid;
+    gap: 40px;
+  }
+  .text {
+    min-width: 0;
+  }
+  /* h1 de artículo de la bóveda (DESIGN.md 5.2, ADR-132). */
+  .text :global(h1.title) {
+    max-width: 16ch;
+    font-size: clamp(2.25rem, 4.2vw, 3.5rem);
+    line-height: 1.08;
+  }
+  .text :global(.lead) {
+    max-width: 56ch;
+    color: var(--color-text-muted);
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+  .note {
+    margin: 24px 0 0;
+    max-width: 62ch;
+    color: var(--color-text-soft);
+    font-size: 14px;
+    line-height: 1.6;
+  }
   .facts {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-    margin: 40px 0 0;
+    margin: 48px 0 0;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
   }
   .fact {
-    padding-top: 16px;
-    border-top: 1px solid var(--color-border-strong);
+    padding: 20px 24px;
+  }
+  .fact + .fact {
+    border-top: 1px solid var(--color-border);
   }
   dt {
     display: flex;
@@ -107,15 +173,8 @@ if (!theme) throw new Error(`El artículo ${article.id} tiene una temática que 
   dd {
     margin: 10px 0 0;
     color: var(--color-text);
-    font-size: 16px;
+    font-size: 15.5px;
     font-weight: 400;
-    line-height: 1.6;
-  }
-  .note {
-    margin: 28px 0 0;
-    max-width: 72ch;
-    color: var(--color-text-soft);
-    font-size: 14px;
     line-height: 1.6;
   }
   @media (min-width: 48rem) {
@@ -124,7 +183,23 @@ if (!theme) throw new Error(`El artículo ${article.id} tiene una temática que 
     }
     .facts {
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 32px;
+    }
+    .fact + .fact {
+      border-top: 0;
+      border-left: 1px solid var(--color-border);
+    }
+  }
+  @media (min-width: 64rem) {
+    .grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 48px;
+      align-items: center;
+    }
+    .text {
+      grid-column: span 7;
+    }
+    .grid > :global(.terminal) {
+      grid-column: span 5;
     }
   }
 </style>

@@ -2,7 +2,8 @@
 
 - **Épica:** E210 · Mejora continua
 - **Tipo:** Mejora · **Prioridad:** P1 · **Tamaño:** M · **Depende de:** E210-I03
-- **Estado:** `[~]` En curso (09-12-2026): revisión previa hecha y Tramo A (documentos) hecho; el Tramo B espera la instrucción de Felipe.
+- **Estado:** `[~]` En curso (09-12-2026): revisión previa, Tramo A y Tramo B hechos (format:check, check, lint, check:i18n, verify, verify:seo 1.393/1.393 y build en verde; sitemap con 26 URL). El Tramo C espera la instrucción de Felipe.
+- **Peso del zip (Tramo B):** 171.749 bytes (168 KB), medido el 09-12-2026 en la API pública de GitHub Releases (`repos/ffelipecuevasc/especs/releases/tags/v1.0.0`, recurso `especs.zip`); coincide con los «168 KB» que ya mostraba el artículo.
 - **Rama:** `e210-i04-articulo-especs` (creada desde `main` el 09-12-2026 con autorización de Felipe; nunca en `main`)
 - **Redactada por:** Claude (chat del proyecto), a pedido de Felipe, 09-12-2026; ajustada por el agente en el Tramo A con las decisiones de Felipe del mismo día.
 - **Numeración:** ADR-132 (registrado en el Tramo A; era el siguiente libre después de ADR-131). AT-175 pasa a esta iteración (E210-I03 no lo usó) y se usa solo si aparece un hallazgo nuevo; candidato anotado: M2 (sección 7).
@@ -88,6 +89,14 @@ Resultado de la revisión previa: con un bloqueo (B1, resuelto por Felipe) y obs
 4. **Tamaños fuera de la escala 5.2:** h1 del artículo `clamp(2.25rem, 4.2vw, 3.5rem)`, h2 de la definición 1,6 rem, h3 de los caminos 1,25 rem, textos de 15,5 px y pie de figura de 13 px. DESIGN.md 9 exige que los tamaños fuera de los tokens estén justificados. **Recomendación:** una fila «h1 del artículo» en 5.2 y llevar 15,5 px a 15 o 16 px; o anotar la justificación en el ADR-132 (hecho: el ADR los recoge como parte del patrón).
 5. **Rótulo de la cabecera:** 11.11 escribe «Inteligencia artificial · SKILL para Claude», con minúscula, pero la temática se llama «Inteligencia Artificial» (`themes`, ADR-130) y `verify:seo` comprueba ese texto. **Recomendación:** «Inteligencia Artificial · SKILL para Claude» / «Artificial Intelligence · SKILL for Claude», tomando la temática del dato.
 6. **Animación de las secciones 2, 5, 8 y 9:** con el mapa nuevo de 8, la clase va en el `li` o la tarjeta de los patrones listados (flujo, niveles, caminos y «Tu primera vez»); la definición (2), «Qué te entrega» (5), las preguntas (8) y la licencia (9) quedan sin animación. Es coherente, pero cambia el comportamiento de E210-I02. **Recomendación:** confirmarlo; si se quiere conservar, agregar esas secciones al mapa.
+
+**Decisiones de Felipe sobre los 6 puntos (09-12-2026, aplicadas por él en `DESIGN.md`):**
+1. El fondo `band` de «Los tres niveles» va solo dentro de la columna del cuerpo, con relleno de 40 × 32 px.
+2. La lista con regla superior queda disponible en el artículo (11.2).
+3. «Antes y después» son dos tarjetas en paralelo («Sin plan» sobre `bg-alt`; «Con especs» sobre `surface`).
+4. 5.2 suma la fila «h1 de artículo de la bóveda».
+5. Rótulo «Inteligencia Artificial · SKILL para Claude» / «Artificial Intelligence · SKILL for Claude».
+6. Las secciones 2 a 9 siguen animadas: la clase va en cada pieza (flujo, niveles, caminos y «Tu primera vez») o en la sección (2, 5, 8 y 9), según el mapa de 8.
 
 ## 8. Orden de trabajo
 Revisión previa del agente (hecha) → respuestas de Felipe (hechas) → Tramo A (hecho) → aprobación de Felipe y respuestas a la sección 7 → Tramo B → Tramo C → cierre (README, registro-log, auditoría, decisiones y bitácora).

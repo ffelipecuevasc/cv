@@ -455,6 +455,15 @@
   /* Placa del logo de tecnología (Desarrollador, ADR-069): en claro, `bg`, como antes; en
      oscuro, `orient-50`, para que los logos de marca oscuros se distingan (AT-083). */
   --tech-plate-bg: var(--color-bg);
+  /* 7.15 Terminal ilustrativa (ADR-132): única superficie oscura del tema claro. */
+  --terminal-bg: var(--color-orient-950);
+  --terminal-border: transparent;
+  --terminal-text: var(--color-orient-50);
+  --terminal-muted: color-mix(in srgb, var(--color-orient-50) 75%, transparent);
+  --terminal-prompt: var(--color-gold);
+  --terminal-ok: var(--color-vibrant);
+  /* 11.2 Medidor de niveles (ADR-132): tramo vacío. «Con especs»: los valores del chip (7.7). */
+  --meter-empty: color-mix(in srgb, var(--color-orient-950) 8%, transparent);
 }
 
 .dark {
@@ -480,6 +489,9 @@
   --rail-hover-fg: var(--color-white);
   --metric-sign: var(--color-gold);
   --tech-plate-bg: var(--color-orient-50);
+  --terminal-bg: var(--color-orient-900);
+  --terminal-border: color-mix(in srgb, var(--color-orient-50) 10%, transparent);
+  --meter-empty: color-mix(in srgb, var(--color-orient-50) 10%, transparent);
 }
 
 /* 7.3 Foco de todos los controles: 2 px `focus`, separación de 2 px, solo con teclado. */
