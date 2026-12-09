@@ -2,11 +2,11 @@
 
 - **Épica:** E210 · Mejora continua
 - **Tipo:** Mejora · **Prioridad:** P1 · **Tamaño:** M · **Depende de:** E210-I03
-- **Estado:** `[~]` En curso (09-12-2026): revisión previa, Tramo A y Tramo B hechos (format:check, check, lint, check:i18n, verify, verify:seo 1.393/1.393 y build en verde; sitemap con 26 URL). Tramo C (verificación en local) hecho el 09-12-2026: ver la bitácora `99_bitacora/2026-12-09_E210-I04.md`. Pendientes para cerrar: aprobación de los textos por Felipe (ADR-017) y PageSpeed después del despliegue.
+- **Estado:** `[x]` Terminada (09-12-2026). Revisión previa y tramos A, B y C hechos; ajustes de la barra de desplazamiento y de la terminal aprobados y commiteados; Felipe revisó y aprobó el rediseño en la Preview (dicho por Felipe, 09-12-2026). Abre AT-175. Pendiente: PageSpeed del artículo en producción tras el merge, contra su línea base del 08-12-2026 (rendimiento 100, LCP 1,5 s en móvil y 0,4 s en escritorio, CLS 0). Bitácora: `99_bitacora/2026-12-09_E210-I04.md`.
 - **Peso del zip (Tramo B):** 171.749 bytes (168 KB), medido el 09-12-2026 en la API pública de GitHub Releases (`repos/ffelipecuevasc/especs/releases/tags/v1.0.0`, recurso `especs.zip`); coincide con los «168 KB» que ya mostraba el artículo.
 - **Rama:** `e210-i04-articulo-especs` (creada desde `main` el 09-12-2026 con autorización de Felipe; nunca en `main`)
 - **Redactada por:** Claude (chat del proyecto), a pedido de Felipe, 09-12-2026; ajustada por el agente en el Tramo A con las decisiones de Felipe del mismo día.
-- **Numeración:** ADR-132 (registrado en el Tramo A; era el siguiente libre después de ADR-131). AT-175 pasa a esta iteración (E210-I03 no lo usó) y se usa solo si aparece un hallazgo nuevo; candidato anotado: M2 (sección 7).
+- **Numeración:** ADR-132 (registrado en el Tramo A; era el siguiente libre después de ADR-131). AT-175 pasa a esta iteración (E210-I03 no lo usó) y se registró al cerrar (09-12-2026): M2 (sección 7).
 
 ## 1. Problema
 
