@@ -1,6 +1,6 @@
 # DESIGN.md · felipecuevas.dev
 
-> **Estado: v1 (E20-I01, 29-10-2026); actualizado el 12-11-2026 con los bloques de E100, E110, E120, E130, E140-I01, E150-I01, E155-I01, E160-I01 y E170-I01, después con los de E200 (hasta el 26-11-2026) y el 08-12-2026 con el retiro de la utilidad de aparición (ADR-127) con la aparición y salida al hacer scroll (ADR-129) y con la novena sección de la política de privacidad, por la analítica de Cloudflare (ADR-131).** Plasma los prototipos aprobados por Felipe Cuevas (ADR-039), que están en `_planificacion/20_epica-sistema-diseno/prototipos/`.
+> **Estado: v1 (E20-I01, 29-10-2026); actualizado el 12-11-2026 con los bloques de E100, E110, E120, E130, E140-I01, E150-I01, E155-I01, E160-I01 y E170-I01, después con los de E200 (hasta el 26-11-2026) y el 08-12-2026 con el retiro de la utilidad de aparición (ADR-127), con la aparición y salida al hacer scroll (ADR-129) y con la novena sección de la política de privacidad, por la analítica de Cloudflare (ADR-131); el 09-12-2026 con los patrones del artículo de la bóveda (ADR-132).** Plasma los prototipos aprobados por Felipe Cuevas (ADR-039), que están en `_planificacion/20_epica-sistema-diseno/prototipos/`.
 > Este archivo es la **única fuente de verdad del diseño** (ADR-010). Si un prototipo y este archivo difieren, **prevalece este archivo**.
 > Las secciones "Restricciones cerradas" y "Logotipo que se conserva" son **vinculantes** y solo cambian con un ADR nuevo.
 > Nombres de tokens en inglés (ADR-025); textos en español de Chile.
@@ -207,7 +207,7 @@ Donde el texto pasa sobre el campo de puntos (hero, cabecera de Educación y fra
 |---|---|---|---|---|
 | `font-display` | **Sora** (OFL 1.1), variable | 300 a 600 | Titulares, cifras, nombres en tarjetas, nombre del logotipo, frase destacada del hero | system-ui, sans-serif |
 | `font-sans` | **Work Sans** (OFL 1.1), variable | 400 a 600 | Texto, navegación, botones, citas, selector de idioma | system-ui, sans-serif |
-| `font-mono` | **IBM Plex Mono** (OFL 1.1), estáticas | 400 y 500 | Rótulos (kicker), `dt` de cifras, etiquetas (chips), pestañas del hero, renglón 2 del logotipo | ui-monospace, monospace |
+| `font-mono` | **IBM Plex Mono** (OFL 1.1), estáticas | 400 y 500 | Rótulos (kicker), `dt` de cifras, etiquetas (chips), pestañas del hero, renglón 2 del logotipo, bloques de código y terminal ilustrativa (ADR-130 y ADR-132) | ui-monospace, monospace |
 
 - Las tres se autoalojan con la API de fuentes de Astro y el proveedor local, con subconjunto latino; nada se carga desde Google Fonts (ADR-043). Suman 110,9 KiB, bajo el tope de 120 KB de `verify:seo`.
 - Se precargan Sora y Work Sans; IBM Plex Mono no. No se cargan cursivas.
@@ -381,6 +381,21 @@ Etiqueta visible sobre el campo (Work Sans 600, 12,5 px, mayúsculas, `text-soft
 ### 7.14 Iconografía
 Íconos de contorno de **Material Symbols Light** (Google, licencia Apache 2.0; ADR-063), de la colección `material-symbols-light` de Iconify: peso 200, tamaño óptico 24, grado 0, variantes «-outline», con el mismo nombre que tenían en el sitio antiguo. Las rutas SVG se copian a `icons.ts` y se pintan rellenas en SVG en línea, con `viewBox="0 0 24 24"` y color `currentColor`. No hay paquetes ni fuentes de íconos (AT-016). Son decorativos (`aria-hidden`) salvo que sean el único contenido de un control (entonces el control lleva nombre accesible). Las redes y los SVG de tecnologías conservan sus SVG de marca propios, sin cambios. El trazo de 1 px se validó a simple vista en Educación; el contraste de los íconos se midió en E170-I01 (12-11-2026): todos cumplen 3:1 sobre fondo plano; los controles que son solo ícono tienen 6,35:1 como mínimo en claro y 12,43:1 en oscuro; los íconos sobre degradados (hero y logotipo) no se midieron. **Excepción:** el ícono `ai-chip` (chip con «AI», temática Inteligencia Artificial de Recursos, ADR-130) no viene de Material Symbols; lo creó Felipe y es de su autoría. Sigue la misma retícula de 24 px y el relleno con `currentColor`.
 
+### 7.15 Terminal ilustrativa (ADR-132)
+- `<figure>` con `<figcaption>` visible: «Ejemplo ilustrativo de una sesión; las preguntas reales cambian según tu proyecto.» (`en-US`: «Illustrative example of a session; the real questions depend on your project.»), 13 px, `text-soft`, a 10 px bajo el panel. Solo muestra lo que el artículo ya afirma (entrevista, nivel propuesto, archivos generados y validador); nunca una salida inventada como real.
+- **Panel:** sin radio, línea superior de 2 px `gold`, sombra `card`. Es la única superficie oscura del tema claro y se declara con variables de componente (ADR-046):
+  | Variable | Claro | Oscuro |
+  |---|---|---|
+  | `--terminal-bg` | `orient-950` | `orient-900` |
+  | `--terminal-border` | ninguno | 1 px `orient-50` al 10 % |
+  | `--terminal-text` | `orient-50` (16,71:1) | `orient-50` (14,75:1) |
+  | `--terminal-muted` | `orient-50` al 75 % (9,60:1) | `orient-50` al 75 % (8,74:1) |
+  | `--terminal-prompt` | `gold` (12,43:1) | `gold` |
+  | `--terminal-ok` | `vibrant` (7,54:1) | `vibrant` (6,65:1) |
+- **Barra superior:** 12 × 20 px de relleno, borde inferior `orient-50` al 10 %, nombre de la sesión en IBM Plex Mono 400 de 12 px en `--terminal-muted` y tres puntos decorativos de 8 px (`rounded-full`, el último `gold`), `aria-hidden`.
+- **Cuerpo:** `<pre><code>` en IBM Plex Mono 400 de **14 px**, interlineado 1,75, relleno de 20 × 20 px, con `overflow-x: auto`, `role="region"`, `aria-label` y `tabindex="0"`, como el bloque de código (11.2). El signo `›` del prompt va en `--terminal-prompt` y es decorativo; las marcas ✓ van en `--terminal-ok` con su texto legible.
+- Queda en la primera pantalla: no anima (8). IBM Plex Mono no se precarga (5.1): el panel reserva su alto para que el cambio de fuente no produzca CLS, y el LCP de la cabecera se mide en la iteración.
+
 ## 8. Movimiento y accesibilidad
 - **Obligatorio:**
   - respetar `prefers-reduced-motion` (sin aparición al hacer scroll ni tecleo);
@@ -408,7 +423,7 @@ Etiqueta visible sobre el campo (Work Sans 600, 12,5 px, mayúsculas, `text-soft
 | Instructor | `CoursesMosaic`; `PlansTimeline`; `TeachingGrid` | `TitularBand` |
 | Talento Digital | `BootcampsZigzag` desde la 2.ª; `Achievements` (variante cifra) | Hero |
 | Foro | `CategoriesGrid` | `StepsBand` (queda en la primera pantalla), Giscus |
-| Recursos | `ThemeGrid`; artículo de la bóveda: secciones 2 a 9 (salvo la de niveles) y tarjetas de niveles | `RouteCatalog` (queda en la primera pantalla), página de ruta, y en el artículo la cabecera, el índice y la sección 1 |
+| Recursos | `ThemeGrid`; artículo de la bóveda: secciones 2 a 9, con la clase en cada `li` o tarjeta de sus patrones (pasos del flujo, tarjetas de niveles, caminos de instalación y pasos de «Tu primera vez») y no en la sección | `RouteCatalog` (queda en la primera pantalla), página de ruta, y en el artículo la cabecera (con la terminal), el índice y la sección 1 (con «Antes y después») |
 | Contacto | Ninguno | `ChannelsBand` (queda en la primera pantalla), formulario, botón y Calendly |
 | Privacidad, Agradecimiento y 404 | Ninguno | Todo |
 
@@ -452,10 +467,14 @@ Todas las páginas comparten el sistema común (paleta, tipografía, espaciado, 
 | Grilla simétrica de tarjetas | Encabezado centrado y tarjetas iguales en 3 columnas desde 1.024 px (una bajo esa medida), sin JavaScript. Cada tarjeta lleva foto, rótulo, título, instituciones, periodo y modalidad, texto, etiquetas y enlaces al pie | Experiencia (resumen), Docente (asignaturas, variante 2 × 2 sin foto: 2 columnas desde 1.024 px), Instructor (relatoría, variante sin foto: tarjetas compactas en 2 columnas desde 1.024 px), Foro (categorías, variante 2 × 2 sin foto, como Docente), Recursos (temáticas, una grilla por grupo) |
 | Carril con ajuste | Fila desplazable con `scroll-snap`, 1, 2 o 3 tarjetas por página según el ancho | Inicio (testimonios, todos los anchos) |
 | Mosaico por peso | Retícula de piezas de tamaños distintos según su peso (mayor, intermedio, menor), sin JavaScript | Educación (formación), Desarrollador (portafolio, ritmo 7/5), Instructor (cursos: destacada a todo el ancho y ritmo 7/5, 5/7, 6/6, 12) |
-| Línea de tiempo | Hitos en secuencia. Versión compacta: lista ordenada vertical con riel de 1 px y marcadores circulares con ícono. Versión horizontal (ADR-115): tarjetas de hito en 3 columnas desde 1.024 px bajo una línea con nodos, años y un final «Hoy»; vertical bajo esa medida. En Instructor (ADR-118), las tarjetas de cada hito van a todo el ancho y en dos columnas desde 1.024 px | Experiencia (resumen, versión horizontal), Instructor (planes SENCE agrupados por fecha, tarjetas en dos columnas) |
+| Línea de tiempo | Hitos en secuencia. Versión compacta: lista ordenada vertical con riel de 1 px y marcadores circulares con ícono. Versión horizontal (ADR-115): tarjetas de hito en 3 columnas desde 1.024 px bajo una línea con nodos, años y un final «Hoy»; vertical bajo esa medida. En Instructor (ADR-118), las tarjetas de cada hito van a todo el ancho y en dos columnas desde 1.024 px | Experiencia (resumen, versión horizontal), Instructor (planes SENCE agrupados por fecha, tarjetas en dos columnas), artículo de la bóveda (flujo de pasos, ADR-132: horizontal, sin tarjetas ni punto vivo; y lista vertical de «Tu primera vez») |
 | Lista a dos columnas con regla superior | Entradas con regla de 1 px `border-strong` y tramo dorado de 48 px, ícono de 32 px, h3 en Sora y texto con énfasis; una columna bajo 768 px | Desarrollador (aspectos técnicos), Talento Digital (alianzas de Logros, sin h3: frase en Sora) |
 | Confirmación centrada | Encabezado centrado (7.5) con un ícono entre el rótulo y el `<h1>`, texto y dos botones, todo sobre `bg`, sin tarjeta ni animación | Agradecimiento, 404 |
 | Documento con índice | Cabecera alineada a la izquierda con ficha de versión y vigencia, índice de anclas (lateral y pegajoso desde 1.024 px, arriba bajo esa medida) y secciones de texto con h2 | Privacidad, página de cada ruta de Recursos (variante: el índice muestra el avance de cada etapa y solo se ve la etapa elegida, con enlaces de etapa anterior y siguiente) y página de cada artículo de la bóveda (variante: cabecera con campo de puntos y halo, enlace «Más recursos», `dl` de 3 datos y nota de versión; el cuerpo admite h3, listas, bloques de código, tarjetas y preguntas en `<details>`) |
+| Antes y después (ADR-132) | Dos tarjetas `surface` en paralelo (una columna bajo 640 px), sin degradado superior ni elevación: «Sin plan» sobre `bg-alt` con contorno `border`; «Con especs» sobre `surface` con contorno `primary` al 25 % (oscuro: `vibrant` al 30 %, los valores del chip, 7.7) y sombra `card`. Cada una: rótulo en IBM Plex Mono 400 de 12 px (`text-soft` / `kicker`), una orden de ejemplo en IBM Plex Mono 400 de 14 px y una lista de 3 puntos en 15,5 px `text-muted`. No anima | Artículo de la bóveda |
+| Medidor de niveles (ADR-132) | En cada tarjeta de nivel, tres tramos de 6 px separados por 4 px: los llenos con el degradado `gold` → `vibrant` de la barra de progreso de Recursos y los vacíos en `orient-950` al 8 % (oscuro: `orient-50` al 10 %). Decorativo (`aria-hidden`): el h3 y el texto ya dicen el nivel | Artículo de la bóveda (niveles) |
+| Dos caminos (ADR-132) | Dos tarjetas `surface` en paralelo desde 768 px (una columna bajo esa medida), contorno `border`, sin elevación, con línea superior de 2 px: `gold` en el primer camino y `vibrant` en el segundo. Rótulo kicker, h3 en Sora 1,25 rem, pasos en `<ol>`, y botón primario o bloque de código según el camino | Artículo de la bóveda (instalación) |
+| Definición destacada (ADR-132) | Bloque `bg-alt` con contorno `border` y relleno de 32 px: caja de ícono de 64 px (`surface`, contorno `border-strong`, ícono de 30 px en `icon`), h2 en Sora 1,6 rem y un párrafo con énfasis en `text` | Artículo de la bóveda («Qué es una skill») |
 | Bloque de código | `<pre><code>` en IBM Plex Mono 400 de 14 px, interlineado 1,7, fondo `surface`, contorno `border`, sin radio, relleno de 16 × 20 px y desplazamiento horizontal propio (`overflow-x: auto`); región con nombre (`role="region"` y `aria-label`) y foco de teclado (`tabindex="0"`). Sin botón de copiar ni JavaScript. El código en línea va en IBM Plex Mono 400 a 0,88 em con contorno `border-strong` | Artículo de la bóveda (ADR-130) |
 | **Reservados** (prototipo): pestañas verticales de trayectoria, cita destacada entre reglas, tarjeta de contacto | Patrones del prototipo que no están en el index | **Solo con aprobación de Felipe** para cada página |
 
@@ -591,16 +610,27 @@ Ritmo de fondos: `bg` con puntos → `band` con curvas en collado → `bg-alt`. 
    - Sin JavaScript se ven todas las etapas seguidas, sin casillas ni contadores.
 3. JSON-LD `Course` de la ruta (ADR-082).
 
-**Página de cada artículo** (`/es/recursos/articulos/<id>/` ↔ `/en/resources/articles/<id>/`; se genera desde `articles.json`, ADR-130):
-1. **Cabecera** sobre `bg` con el campo de puntos y el halo (4.5):
+**Página de cada artículo** (`/es/recursos/articulos/<id>/` ↔ `/en/resources/articles/<id>/`; se genera desde `articles.json`, ADR-130; composición de ADR-132, que sustituye en parte a ADR-130):
+1. **Cabecera** sobre `bg` con el campo de puntos y el halo (4.5), en 7 + 5 desde 1.024 px (48 px de separación, centrada en vertical) y apilada bajo esa medida, texto primero:
    - enlace «Más recursos» a la sección de temáticas;
-   - rótulo con la temática, `<h1>` con el título del artículo y bajada;
-   - `dl` de 3 datos (en especs: Para quién, Qué necesitas y Licencia), 3 columnas desde 768 px;
-   - nota de versión de 14 px `text-soft` (versión y commit que describe; en `/en/`, aviso de que la SKILL trabaja en español).
-2. **Documento con índice** sobre `bg` (11.2): índice «En este artículo» pegajoso a la izquierda desde 1.024 px y arriba bajo esa medida; secciones con h2, regla superior y tramo dorado de 48 px; h3 en Sora 1,15 rem; listas con viñeta o número en `icon`; bloques de código; tarjetas de niveles `surface` (1 columna, 3 desde 768 px); preguntas frecuentes en `<details>` con `<summary>` de 44 px; enlaces externos con su aviso.
-3. JSON-LD `TechArticle` (autor = Person por `@id`, `inLanguage` por idioma, `datePublished` y `about` = `SoftwareSourceCode`).
+   - **columna de texto:** rótulo con la temática y el tipo («Inteligencia artificial · SKILL para Claude» / «Artificial intelligence · SKILL for Claude»), `<h1>` corto en Sora 600 (`clamp(2.25rem, 4.2vw, 3.5rem)`, interlineado 1,08, máximo 16 caracteres por línea y 3 líneas; en especs: «SKILL especs: primero el plan, después el código» / «especs SKILL: plan first, code second»), bajada de 1,125 rem en `text-muted` con énfasis, y dos botones de 46 px (7.3) a 32 px: **primario** «Descargar especs.zip» con ícono de descarga y el peso en el nombre accesible, y **secundario** «Ver en GitHub», externo y avisado. No se usa el botón dorado (7.3, ADR-112). Debajo, la nota de versión de 14 px `text-soft` (versión, commit, fecha, peso y licencia; en `/en/`, aviso de que la SKILL trabaja en español);
+   - **columna de la figura:** terminal ilustrativa (7.15);
+   - a 48 px, el `dl` de 3 datos (en especs: Para quién, Qué necesitas y Licencia) en una tira `surface` con contorno `border` y divisores verticales `border`, en 3 columnas desde 768 px y apilada bajo esa medida; `dt` en IBM Plex Mono 400 de 12 px en mayúsculas `text-soft` y `dd` de 15,5 px.
+2. **Documento con índice** sobre `bg` (11.2):
+   - índice «En este artículo» pegajoso a la izquierda desde 1.024 px y arriba bajo esa medida. Sin JavaScript: el estado activo es solo el de `:target` (la sección a la que se llegó por el índice), con regla de 2 px `accent` y texto `text` 600; no hay seguimiento del scroll;
+   - secciones con h2 de sección (5.2), separadas por 80 px, en este orden y con estos patrones:
+     1. **El problema:** párrafo, **Antes y después** (11.2) y, debajo, los 3 tipos de documento en la lista con regla superior (11.2), en 3 columnas desde 1.024 px;
+     2. **Qué es una skill:** **definición destacada** (11.2);
+     3. **Cómo trabaja:** **flujo de pasos** (11.2, línea de tiempo): `<ol>` de 4 pasos en 4 columnas desde 1.024 px, 2 desde 640 px y una bajo esa medida; sobre ellos, desde 1.024 px, una línea de 2 px con el degradado `gold` → `vibrant` (decorativa) que une nodos circulares de 40 px (`surface`, contorno `border-strong`, número en Sora 600 `accent`; el último, relleno `gold` con número `orient-950`, 12,43:1). Los números son decorativos (`aria-hidden`): el orden lo da la `<ol>`. Cada paso: h3 en Sora 1,1 rem y texto de 15 px `text-muted`. Debajo, un párrafo de contexto;
+     4. **Los tres niveles:** banda (7.8) con retícula, 3 tarjetas `surface` (1 columna, 3 desde 768 px) con h3, **medidor de niveles** (11.2), ejemplo de proyecto en 14 px `text-soft` y qué incluye;
+     5. **Qué te entrega:** bloque de código del árbol de archivos (3 partes del ancho) junto a un bloque `bg-alt` «Protegido por defecto» con ícono `lock` de 28 px en `icon` (2 partes); apilados bajo 768 px;
+     6. **Instalación:** **dos caminos** (11.2): Claude (web, escritorio o móvil), con el botón primario de descarga, y Claude Code, con su bloque de código y la comprobación con `/especs`. Ninguna condición de instalación se omite (Python 3, Git Bash en Windows, ejecución de código activada);
+     7. **Tu primera vez, en 5 pasos:** línea de tiempo vertical compacta (riel de 1 px `border-strong`, marcadores circulares de 30 px; el último relleno `gold`), con h3 por paso y el ejemplo de prompt del paso 1 en un `<blockquote>` `bg-alt` con contorno `border`;
+     8. **Preguntas frecuentes** en `<details>` con `<summary>` de 44 px como mínimo y un signo «+» decorativo en `icon`;
+     9. **Licencia y enlaces**, con los enlaces externos avisados.
+3. JSON-LD `TechArticle` (autor = Person por `@id`, `inLanguage` por idioma, `datePublished`, `headline` = el `<h1>` del idioma y `about` = `SoftwareSourceCode`). El `<title>` no cambia.
 
-Sin Giscus ni JavaScript propio. Animación (8): nunca en la cabecera, el índice ni la sección 1.
+Sin Giscus ni JavaScript propio. Animación (8): nunca en la cabecera, la terminal, el índice ni la sección 1.
 
 Sin conversación de Giscus (ADR-122). Los controles que solo existen con JavaScript llevan `data-js-only`: se ocultan con `@media (scripting: none)` y están desde el primer pintado (CLS 0). Sin AOS; aparición al hacer scroll solo en `ThemeGrid` y en el cuerpo de los artículos (ADR-129, 8); `RouteCatalog` no, porque queda en la primera pantalla; además cambian el color del borde y el ancho de la barra.
 

@@ -48,6 +48,7 @@ E200 terminada (26-11-2026) y la limpieza de ADR-127 (`b77a4fb`, en `main`).
 | [E210-I01](E210-I01-animaciones-scroll.md) | Animaciones de aparición y salida al hacer scroll, solo con CSS y Tailwind | Mejora | P1 | M | E210-I00 | [x] Terminada (08-12-2026; PageSpeed de Inicio, Desarrollador y Foro hecho, sin regresión) |
 | [E210-I02](E210-I02-recursos-ia-especs.md) | Recursos: categoría «Inteligencia Artificial» y artículo pedagógico de la SKILL especs | Nueva | P1 | M | E210-I01 | [x] Terminada (08-12-2026; mergeada en `0ac54cb`; PageSpeed del artículo hecho: 100 en móvil y escritorio) |
 | [E210-I03](E210-I03-web-analytics.md) | Cloudflare Web Analytics: CSP, política de privacidad nueva y cierre de AT-168 | Mejora | P1 | S | E210-I02 | [x] Terminada (08-12-2026; verificada en producción: consola limpia, Recomendaciones 100; cierra AT-168) |
+| [E210-I04](E210-I04-rediseno-articulo-especs.md) | Rediseño del artículo de la SKILL especs: cabecera 7 + 5, terminal ilustrativa y patrones nuevos (ADR-132) | Mejora | P1 | M | E210-I03 | [~] En curso (09-12-2026; Tramo A hecho, Tramo B pendiente de la instrucción de Felipe) |
 
 Orden de ejecución: el de la tabla. E210-I02 va después de E210-I01 para que la página nueva nazca con la utilidad de animación ya definida y no haya que volver sobre ella. E210-I03 va después de E210-I02 (redactada el 08-12-2026): la CSP y la política de privacidad nueva salen en el mismo merge.
 
@@ -58,8 +59,9 @@ Orden de ejecución: el de la tabla. E210-I02 va después de E210-I01 para que l
 | ADR-129 | Animaciones de aparición y salida al hacer scroll con CSS (sustituye en parte a ADR-127, a la sección 8 y al principio 5 de `DESIGN.md`) | E210-I01 (registrado el 08-12-2026) |
 | ADR-130 | Recursos: categoría «Inteligencia Artificial», enlaces internos y páginas de artículo de la bóveda (sustituye en parte a ADR-079 y ADR-122) | E210-I02 |
 | ADR-131 | Cloudflare Web Analytics con inyección automática, CSP y política nueva (sustituye en parte a ADR-101 y ADR-092) | E210-I03 (reservado el 08-12-2026) |
+| ADR-132 | Patrones del artículo de la bóveda: terminal ilustrativa, antes y después, flujo de pasos, medidor, dos caminos y definición destacada (sustituye en parte a ADR-115 y ADR-130) | E210-I04 (registrado el 09-12-2026, Tramo A) |
 
-**Hallazgos reservados:** AT-172 queda reservado para E210-I02 (reservado el 08-12-2026 en E210-I01, que registró AT-171 y AT-173); registrado el 08-12-2026 en el tramo A de E210-I02. El siguiente libre era AT-174; lo usó el cierre de PageSpeed de E210-I01 (08-12-2026). AT-175 queda reservado para E210-I03 (08-12-2026), solo si su verificación encuentra un hallazgo nuevo; si no se usa, sigue libre. El siguiente libre después de él es AT-176.
+**Hallazgos reservados:** AT-172 queda reservado para E210-I02 (reservado el 08-12-2026 en E210-I01, que registró AT-171 y AT-173); registrado el 08-12-2026 en el tramo A de E210-I02. El siguiente libre era AT-174; lo usó el cierre de PageSpeed de E210-I01 (08-12-2026). AT-175 quedó reservado para E210-I03 (08-12-2026), que no lo usó; pasa a E210-I04 (09-12-2026), solo si aparece un hallazgo nuevo. Candidato anotado, sin abrir: el título de la tarjeta del artículo en `items.json` («especs: la SKILL que planifica tu proyecto web») no coincide con el `<h1>` nuevo (M2 de la revisión previa). El siguiente libre después de él es AT-176.
 
 **E210-I02 (decisión de Felipe, 08-12-2026):** no se parte en `E210-I02b`; se hace en dos tramos (A · modelo y temática, B · página del artículo) con un solo merge al final. La temática usa el ícono genérico `ai-chip`, no el logo de Claude (ADR-130).
 
