@@ -138,8 +138,8 @@
       }
     ],
     "note": {
-      "es": "Este artículo describe la versión v1.0.0 de especs (commit 230869e, del 04-12-2026).",
-      "en": "This article describes especs version v1.0.0 (commit 230869e, December 4, 2026). The skill works in Spanish: its questions, explanations and every document it generates are in Spanish."
+      "es": "Este artículo describe la versión v1.0.0 de especs (commit 230869e, del 04-12-2026). Descarga de 168 KB; licencia MIT.",
+      "en": "This article describes especs version v1.0.0 (commit 230869e, December 4, 2026). 168 KB download; MIT license. The skill works in Spanish: its questions, explanations and every document it generates are in Spanish."
     },
     "source": {
       "repository": "https://github.com/ffelipecuevasc/especs",

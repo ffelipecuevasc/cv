@@ -1575,3 +1575,15 @@ Reglas del registro:
 - **Sustituye en parte:** ADR-115, en la disponibilidad de la línea de tiempo (se suma el artículo de la bóveda: flujo de pasos horizontal y lista vertical de «Tu primera vez»); ADR-130, en la composición de la página del artículo (cabecera, patrones del cuerpo, animación por elemento y `headline`). El resto de ambos sigue vigente.
 - **Consecuencias:** `src/content.config.ts` suma tipos de bloque con textos `es`/`en`; `articles.json` suma los datos (incluido el peso del zip); `scripts/verify-seo.mjs` cambia sus aserciones del artículo y suma las de la terminal y los botones. Sin JavaScript nuevo, sin dependencias y sin cambios de URL. Felipe aplicó en `DESIGN.md` 5.1, 7.15, 8, 11.2 y 11.11 el bloque de este ADR (ADR-033). Los contrastes medidos en la implementación se anotan en este ADR al cierre.
 - **Origen:** E210-I04, decisiones de Felipe del 09-12-2026 (D1–D3, B1, P1–P4, I1–I3). **Estado:** Aceptada; registrado el 09-12-2026 en el tramo A de E210-I04.
+- **Contrastes medidos (tramo C, 09-12-2026):** fórmula de WCAG 2.2 sobre los colores computados por el navegador (Playwright, `browser_evaluate` autorizado por Felipe), con la transparencia compuesta sobre el fondo real, a 1.280 px en `/es/`. Claro / oscuro:
+    - **Terminal (7.15):** texto 16,71 / 14,75; atenuado y nombre de sesión 9,52 / 8,70 (7.15 anotaba 9,60 / 8,74, calculado desde los tokens; la diferencia es del redondeo del color compuesto); `›` en `gold` 12,43 / 10,97; `✓` en `vibrant` 7,54 / 6,65. Pie de figura 5,01 / 6,44. Foco con teclado: 2 px `focus` con separación de 2 px, sobre el panel y sobre la página.
+    - **Antes y después:** rótulo de «Sin plan» 4,89 / 6,28; orden 17,86 / 15,79; viñetas 7,06 / 9,15 («Sin plan») y 7,23 / 8,70 («Con especs»); rótulo kicker de «Con especs» 6,35 / 4,92. Contorno `primary` al 25 % (oscuro: `vibrant` al 30 %): 1,40 / 1,73, decorativo como todo borde de 1 px (4.4).
+    - **Lista con regla superior:** texto 7,23 / 9,52.
+    - **Definición destacada:** énfasis 17,86 / 15,79; párrafo 7,06 / 9,15; ícono 6,35 / 4,92.
+    - **Flujo de pasos:** número del nodo 4,62 / 6,65; número del último nodo sobre `gold` 12,43 / 12,43; texto 7,23 / 9,52.
+    - **Niveles (banda en la columna):** ejemplo `text-soft` 5,01 / 6,05; qué incluye 7,23 / 8,70. Tramo vacío del medidor 1,18 / 1,31: decorativo (`aria-hidden`), el nivel lo dice el texto.
+    - **Entrega:** «Protegido por defecto» 7,06 / 9,15; ícono `lock` 6,00 / 5,26.
+    - **Dos caminos:** rótulo kicker 6,35 / 4,92.
+    - **Línea de tiempo vertical:** número 4,62 / 6,65; último sobre `gold` 12,43 / 12,43; cita 17,86 / 15,79.
+    - **Cabecera:** `dt` 5,01 / 6,05; `dd` 18,90 / 14,75; nota de versión 5,01 / 6,44; botón primario 18,90 / 16,71; secundario 18,90 / 16,71. Índice: enlace 7,23 / 9,52.
+    - Todo texto cumple 4,5:1 y todo elemento no textual informativo, 3:1.
