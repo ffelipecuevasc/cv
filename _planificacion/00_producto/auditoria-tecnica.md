@@ -1456,3 +1456,17 @@ Severidades: Crítica · Alta · Media · Baja. Estados: Abierto · Resuelto (co
 - **Corrección propuesta (sin aplicar):** pedir a las empresas una versión de isotipo (sin texto ni fondo), o subir la caja compacta a 64 px. Cualquiera de las dos necesita una decisión de Felipe y cambia `DESIGN.md` 11.8.4 y ADR-133. Los SVG no se modifican (ADR-133).
 
 > **Estado de la numeración (cierre de E210-I05, 10-12-2026):** AT-175 sigue abierto (backlog de E210). AT-176 queda registrado arriba. El siguiente libre es **AT-177**.
+
+### AT-177 · Instructor: la tarjeta destacada de Alun dejaba vacía la mitad derecha en escritorio (E210-I05)
+- **Severidad:** Baja · **Estado:** Resuelto en E210-I05, ajuste posterior al merge (`b57fb8e`) · **Detectado:** 10-12-2026 · **Cerrado:** 10-12-2026.
+- **Hallazgo:** en `/es/instructor/`, desde 1.024 px, la tarjeta destacada de Alun ocupa todo el ancho, pero el contenido (texto, 4 datos y chips) quedaba apilado a la izquierda y dejaba vacía la mitad derecha.
+- **Cómo se detectó:** en la revisión de Felipe en producción, después del merge de E210-I05. Las verificaciones de la iteración (desborde con `scrollWidth`/`clientWidth`, `check`, `lint`, `verify:seo` y `build`) estaban en verde y no lo detectaron.
+- **Causa:** el tope de 62 ch del texto de `DESIGN.md` 11.8.4 (heredado del destacado de Principales cursos) se aplicó a una tarjeta a todo el ancho sin pensar la composición del contenido en anchos de escritorio.
+- **Corrección:** `b57fb8e` (según `git log`), solo CSS en `src/components/instructor/TeachingGrid.astro`. Desde 1.024 px, el contenido va en dos columnas `minmax(0, 3fr) minmax(0, 2fr)` con 32 px de separación: el texto (tope de 62 ch) a la izquierda; los 4 datos en 2 × 2 y los chips, a la derecha. Bajo 1.024 px y en PF1822 no cambia nada. Sigue `DESIGN.md` 11.8.4 («Composición del contenido»), que actualizó Felipe, y la nota del ajuste en ADR-133.
+- **Verificación:**
+    - Medidas de la bitácora (`99_bitacora/2026-12-10_E210-I05.md`, «Ajuste posterior al merge»): sin desborde en las 20 combinaciones (es/en, claro/oscuro, a 360, 768, 1.024, 1.280 y 1.920 px). Desde 1.024 px, el borde superior del `dl` coincide con el del texto (0 px), los datos van en 2 × 2 sin cortes y la columna derecha mide 338 px a 1.024 px y 440 px a 1.280 y 1.920 px. PF1822 queda igual antes y después.
+    - PageSpeed en producción (10-12-2026, `scripts/psi.mjs`): `/es/instructor/` y `/en/instructor/` con 100 en rendimiento, accesibilidad y recomendaciones, en móvil y escritorio.
+- **No verificado:** revisión en Safari y Firefox, y a 1.366 px.
+- **Lección:** las verificaciones automáticas medían desborde, no composición ni espacio vacío en anchos de escritorio. Una tarjeta a todo el ancho con un tope de medida de línea necesita una revisión a la vista de su composición desde 1.024 px antes del merge.
+
+> **Estado de la numeración (10-12-2026):** AT-177 queda registrado arriba. El siguiente libre es **AT-178**. La tabla tentativa de E220 se corre desde AT-178 (antes apuntaba a AT-177).

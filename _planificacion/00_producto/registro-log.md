@@ -199,8 +199,10 @@ Orden de ejecución (ADR-090): I01, I05, I02, I03, I04. Los IDs no se renumeran.
 - Movimiento reducido en la tarjeta destacada; usa la misma utilidad `scroll-reveal` (ADR-129), pero no se comprobó (no verificado).
 - Texto «Gemini Notebook» del certificado de Capacita Tu Futuro: se mantiene tal como dice el certificado; no está confirmado si es NotebookLM (Felipe).
 - Validación de marca de los logos de OpenAI y Claude en Instructor: riesgo aceptado por Felipe (ADR-133); no es asesoría legal (Felipe).
-- E220: su tabla tentativa de ADR y AT se corre desde ADR-134 y AT-177 al iniciar la épica.
+- E220: su tabla tentativa de ADR y AT se corre desde ADR-134 y AT-178 al iniciar la épica (era AT-177; corregido el 10-12-2026 porque AT-177 registra el ajuste de Alun).
 - AT-176 (abierto): legibilidad de los logos de institución a 44 px y su fondo en tema oscuro.
+
+**Hallazgos cerrados de E210-I05:** AT-177 (resuelto el 10-12-2026 en el ajuste posterior, `b57fb8e`): la tarjeta destacada de Alun dejaba vacía la mitad derecha en escritorio.
 | P1 | E210-I04 | Rediseño del artículo de la SKILL especs: cabecera 7 + 5, terminal ilustrativa y patrones nuevos (ADR-132) | M | E210-I03 | [x] Terminada (09-12-2026; rama `e210-i04-articulo-especs`; aprobada por Felipe en la Preview; abre AT-175; pendiente: PageSpeed del artículo en producción tras el merge, contra su línea base del 08-12-2026 (rendimiento 100, LCP 1,5 s en móvil y 0,4 s en escritorio, CLS 0)) |
 
 ## Backlog no agendado
