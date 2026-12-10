@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000" role="img" aria-label="a LATAM Logo">
+  <title>a LATAM</title>
+  <defs>
+    <!-- Luz ambiental cian superior izquierda -->
+    <radialGradient id="glow-top-left" cx="4%" cy="0%" r="58%" fx="0%" fy="0%">
+      <stop offset="0%" stop-color="#228CA3" stop-opacity="0.95"/>
+      <stop offset="22%" stop-color="#125C6E" stop-opacity="0.82"/>
+      <stop offset="50%" stop-color="#072B36" stop-opacity="0.55"/>
+      <stop offset="78%" stop-color="#031117" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#02090D" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Luz ambiental turquesa inferior derecha -->
+    <radialGradient id="glow-bottom-right" cx="98%" cy="88%" r="44%" fx="100%" fy="90%">
+      <stop offset="0%" stop-color="#1B7589" stop-opacity="0.85"/>
+      <stop offset="28%" stop-color="#0D4351" stop-opacity="0.62"/>
+      <stop offset="62%" stop-color="#041B23" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#02090D" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Fondo con iluminación ambiental -->
+  <g id="background">
+    <rect width="1000" height="1000" fill="#02090D"/>
+    <rect width="1000" height="1000" fill="url(#glow-top-left)"/>
+    <rect width="1000" height="1000" fill="url(#glow-bottom-right)"/>
+  </g>
+
+  <!-- Isotipo y tipografía en blanco puro -->
+  <g id="logo" fill="#FFFFFF">
+    <!-- Isotipo: letra "a" estilizada -->
+    <path id="monogram-a" fill-rule="evenodd" d="
+      M 372 280
+      V 266
+      C 372 200, 417 174, 500 174
+      C 583 174, 628 200, 628 266
+      V 482
+      C 628 550, 583 578, 500 578
+      C 417 578, 372 550, 372 482
+      V 448
+      C 372 402, 399 377, 441 362
+      L 521 334
+      C 549 324, 565 308, 565 276
+      C 565 240, 545 231, 500 231
+      C 455 231, 435 240, 435 276
+      V 280
+      Q 435 284, 431 284
+      H 376
+      Q 372 284, 372 280
+      Z
+      M 565 372
+      C 553 384, 519 394, 473 411
+      C 451 419, 435 434, 435 464
+      V 474
+      C 435 510, 455 520, 500 520
+      C 545 520, 565 510, 565 474
+      V 372
+      Z
+    "/>
+
+    <!-- Texto: LATAM -->
+    <g id="wordmark-latam">
+      <!-- L -->
+      <path d="
+        M 207 642
+        H 226
+        Q 230 642, 230 646
+        V 750
+        Q 230 752, 232 752
+        H 280
+        Q 284 752, 284 756
+        V 774
+        Q 284 778, 280 778
+        H 207
+        Q 203 778, 203 774
+        V 646
+        Q 203 642, 207 642
+        Z
+      "/>
+
+      <!-- A (primera) -->
+      <path fill-rule="evenodd" d="
+        M 354.5 648
+        Q 360 636, 365.5 648
+        L 424.2 774.2
+        Q 426 778, 421.8 778
+        H 402.5
+        Q 398.5 778, 397 774.8
+        L 387.8 755
+        H 332.2
+        L 323 774.8
+        Q 321.5 778, 317.5 778
+        H 298.2
+        Q 294 778, 295.8 774.2
+        Z
+        M 360 695
+        L 342.9 732
+        H 377.1
+        Z
+      "/>
+
+      <!-- T -->
+      <path d="
+        M 421 642
+        H 509
+        Q 513 642, 513 646
+        V 664
+        Q 513 668, 509 668
+        H 480.5
+        Q 478.5 668, 478.5 670
+        V 774
+        Q 478.5 778, 474.5 778
+        H 455.5
+        Q 451.5 778, 451.5 774
+        V 670
+        Q 451.5 668, 449.5 668
+        H 421
+        Q 417 668, 417 664
+        V 646
+        Q 417 642, 421 642
+        Z
+      "/>
+
+      <!-- A (segunda) -->
+      <path fill-rule="evenodd" d="
+        M 564.5 648
+        Q 570 636, 575.5 648
+        L 634.2 774.2
+        Q 636 778, 631.8 778
+        H 612.5
+        Q 608.5 778, 607 774.8
+        L 597.8 755
+        H 542.2
+        L 533 774.8
+        Q 531.5 778, 527.5 778
+        H 508.2
+        Q 504 778, 505.8 774.2
+        Z
+        M 570 695
+        L 552.9 732
+        H 587.1
+        Z
+      "/>
+
+      <!-- M -->
+      <path d="
+        M 670.4 645.5
+        Q 673.5 639, 678 646
+        L 720 714
+        Q 721.5 717, 723 714
+        L 765 646
+        Q 769.5 639, 772.6 645.5
+        L 796.3 774.1
+        Q 797 778, 793 778
+        H 774
+        Q 770 778, 769.3 774.2
+        L 756.5 703
+        L 724.2 761.5
+        Q 721.5 766.5, 718.8 761.5
+        L 686.5 703
+        L 673.7 774.2
+        Q 673 778, 669 778
+        H 650
+        Q 646 778, 646.7 774.1
+        Z
+      "/>
+    </g>
+  </g>
+</svg>
