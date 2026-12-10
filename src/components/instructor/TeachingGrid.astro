@@ -303,5 +303,35 @@ const { featured } = teaching;
     .grid > .featured {
       grid-column: 1 / -1;
     }
+    /*
+     * Composición del contenido de Alun (DESIGN.md 11.8.4, ajuste de ADR-133): el encabezado
+     * (rótulo, fila de logo y h3, periodo) a todo el ancho; debajo, el texto (tope de 62 ch) a la
+     * izquierda (3fr) y, a la derecha (2fr), los 4 datos en 2 × 2 y los chips, alineados con el borde superior
+     * del texto. El orden del DOM no cambia: texto, datos, chips.
+     */
+    [data-featured-experience] {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      grid-template-rows: auto auto auto auto 1fr;
+      column-gap: 32px;
+    }
+    [data-featured-experience] > :is(.badge, .head, .meta) {
+      grid-column: 1 / -1;
+    }
+    [data-featured-experience] > .featured-text {
+      grid-column: 1;
+      grid-row: 4 / span 2;
+    }
+    [data-featured-experience] > .facts {
+      grid-column: 2;
+      grid-row: 4;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 16px;
+    }
+    [data-featured-experience] > .tags {
+      grid-column: 2;
+      grid-row: 5;
+      align-self: start;
+    }
   }
 </style>
