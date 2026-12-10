@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000" role="img" aria-label="ALUN Logo">
+  <title>ALUN</title>
+  <!-- Fondo negro -->
+  <rect width="1000" height="1000" fill="#000000"/>
+
+  <!-- Logotipo ALUN -->
+  <g fill="#FFFFFF">
+    <!-- Letra A -->
+    <path fill-rule="evenodd" d="
+      M 116 593
+      V 463
+      A 56 56 0 0 1 172 407
+      H 248
+      V 447
+      H 288
+      V 593
+      H 248
+      V 539
+      H 156
+      V 593
+      Z
+      M 248 447
+      H 170
+      A 14 14 0 0 0 156 461
+      V 499
+      H 248
+      Z
+    "/>
+
+    <!-- Letra L -->
+    <path d="
+      M 328 407
+      H 368
+      V 539
+      A 14 14 0 0 0 382 553
+      H 460
+      V 593
+      H 384
+      A 56 56 0 0 1 328 537
+      Z
+    "/>
+
+    <!-- Letra U -->
+    <path d="
+      M 500 407
+      H 540
+      V 539
+      A 14 14 0 0 0 554 553
+      H 618
+      A 14 14 0 0 0 632 539
+      V 407
+      H 672
+      V 537
+      A 56 56 0 0 1 616 593
+      H 556
+      A 56 56 0 0 1 500 537
+      Z
+    "/>
+
+    <!-- Letra N -->
+    <path d="
+      M 712 447
+      H 752
+      V 593
+      H 712
+      Z
+      M 752 407
+      H 828
+      A 56 56 0 0 1 884 463
+      V 593
+      H 844
+      V 461
+      A 14 14 0 0 0 830 447
+      H 752
+      Z
+    "/>
+  </g>
+</svg>

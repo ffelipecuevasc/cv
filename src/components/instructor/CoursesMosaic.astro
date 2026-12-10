@@ -6,6 +6,9 @@
  * Encabezado alineado a la izquierda, fondo `bg`, sin JavaScript.
  * E200-I10 (ADR-118): campo de puntos y halo del hero detrás del mosaico; las tarjetas (`surface`)
  * quedan por encima de la capa.
+ * E210-I05 (ADR-133): cada bootcamp lleva el logo de su tecnología sobre la placa de ADR-069
+ * (44 px, `--tech-plate-bg`) como <img> decorativo de 28 px; en la destacada, la fila placa + h3
+ * ocupa la posición del h3.
  */
 import Card from '../ui/Card.astro';
 import Container from '../ui/Container.astro';
@@ -15,6 +18,7 @@ import Tag from '../ui/Tag.astro';
 import { parseEmphasis } from '../home/hero-text';
 import { langFromLocale } from '../../i18n/lang';
 import { getInstructorPage } from './instructor-data';
+import { technologyLogoUrl } from './logos';
 
 const lang = langFromLocale(Astro.currentLocale);
 const { courses } = await getInstructorPage();
@@ -35,7 +39,19 @@ const { featured } = courses;
               <span>{featured.badge[lang]}</span>
               <span class="code">· {featured.code[lang]}</span>
             </p>
-            <h3 class="featured-title">{featured.title[lang]}</h3>
+            <div class="featured-head">
+              <span class="plate">
+                <img
+                  src={technologyLogoUrl(featured.logo)}
+                  alt=""
+                  width="28"
+                  height="28"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
+              <h3 class="featured-title">{featured.title[lang]}</h3>
+            </div>
             <p class="text featured-text">
               {parseEmphasis(featured.text[lang]).map((part) =>
                 part.strong ? <strong>{part.text}</strong> : part.text,
@@ -63,8 +79,15 @@ const { featured } = courses;
         <div class="course tile scroll-reveal">
           <Card size="compact" as="article">
             <div class="course-body" data-course>
-              <span class="icon-box">
-                <Icon name={item.icon} size={24} />
+              <span class="plate">
+                <img
+                  src={technologyLogoUrl(item.logo)}
+                  alt=""
+                  width="28"
+                  height="28"
+                  loading="lazy"
+                  decoding="async"
+                />
               </span>
               <div>
                 <h3 class="course-title">{item.title[lang]}</h3>
@@ -127,8 +150,14 @@ const { featured } = courses;
     color: var(--color-text-soft);
     font-weight: 400;
   }
-  .featured-title {
+  .featured-head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
     margin-top: 16px;
+  }
+  .featured-title {
+    min-width: 0;
     color: var(--color-heading);
     font-family: var(--font-display);
     font-size: clamp(1.5rem, 2.6vw, 2rem);
@@ -193,13 +222,21 @@ const { featured } = courses;
     gap: 16px;
     height: 100%;
   }
-  .icon-box {
+  /* Placa del logo (ADR-069 y ADR-133): los SVG de marca no cambian. */
+  .plate {
     display: grid;
+    flex: none;
     place-items: center;
     width: 44px;
     height: 44px;
+    background-color: var(--tech-plate-bg);
     box-shadow: 0 0 0 1px var(--color-border-strong);
-    color: var(--color-icon);
+  }
+  .plate img {
+    display: block;
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
   }
   .course-title {
     margin-bottom: 8px;

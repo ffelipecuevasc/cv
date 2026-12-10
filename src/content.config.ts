@@ -514,6 +514,43 @@ const lecturerPage = defineCollection({
 });
 
 /*
+ * Logos de Instructor (E210-I05, ADR-133): nombre de archivo sin extensión. Solo se leen las
+ * claves del glob (sin cargar los SVG), para que el build falle si falta el archivo.
+ */
+const assetNames = (paths: string[]) =>
+  new Set(paths.map((path) => path.replace(/^.*\//, '').replace(/\.svg$/, '')));
+const TECHNOLOGY_LOGOS = assetNames(Object.keys(import.meta.glob('./assets/technologies/*.svg')));
+const INSTITUTION_LOGOS = assetNames(Object.keys(import.meta.glob('./assets/institutions/*.svg')));
+const technologyLogo = () =>
+  z.string().refine((name) => TECHNOLOGY_LOGOS.has(name), {
+    error: (issue) => `Falta src/assets/technologies/${String(issue.input)}.svg`,
+  });
+const institutionLogo = () =>
+  z.string().refine((name) => INSTITUTION_LOGOS.has(name), {
+    error: (issue) => `Falta src/assets/institutions/${String(issue.input)}.svg`,
+  });
+
+/*
+ * Experiencia de la relatoría (E90-I02, ADR-073; ADR-133): lleva exactamente uno de `icon`
+ * (Material Symbols) o `logo` (archivo de src/assets/institutions/).
+ */
+const teachingFields = {
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  start: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/),
+  institution: z.string().trim().min(1),
+  icon: z.enum(SYMBOL_NAMES).optional(),
+  logo: institutionLogo().optional(),
+  role: localized(),
+  period: localized(),
+  modality: localized(),
+  text: localized(),
+};
+const oneIconOrLogo = (item: { icon?: string; logo?: string }) =>
+  (item.icon === undefined) !== (item.logo === undefined);
+const ICON_OR_LOGO =
+  'Cada experiencia lleva exactamente uno de icon (Material Symbols) o logo (src/assets/institutions/)';
+
+/*
  * Página Instructor (E90-I01, ADR-072): cabecera, banda del instructor titular con las cifras
  * «+3 años» y «+150 módulos» (de src/content/home/stats.json, ADR-053) y el certificado,
  * principales cursos en mosaico por peso, relatoría en grilla de 2 columnas (E90-I02, ADR-073) y
@@ -542,46 +579,57 @@ const instructorPage = defineCollection({
       featured: z.object({
         badge: localized(),
         code: localized(),
+        /** Logo de src/assets/technologies/ (ADR-133). */
+        logo: technologyLogo(),
         title: localized(),
         text: localized(),
         facts: z.array(z.object({ value: z.string().trim().min(1), label: localized() })).length(4),
         tags: localizedList(),
       }),
       items: z
-        .array(z.object({ icon: z.enum(SYMBOL_NAMES), title: localized(), text: localized() }))
+        .array(z.object({ logo: technologyLogo(), title: localized(), text: localized() }))
         .length(7),
     }),
     /*
-     * Relatoría (E90-I02, ADR-073): 6 experiencias, de la más reciente a la más antigua.
-     * `start` (AAAA-MM) solo sirve para exigir ese orden; no se muestra. La institución es un
-     * nombre propio y no se traduce (ADR-025).
+     * Relatoría (E90-I02, ADR-073; ADR-133): una experiencia destacada y 7 compactas, de la más
+     * reciente a la más antigua. `start` (AAAA-MM) solo sirve para exigir ese orden, también entre
+     * la destacada y la primera de la lista; no se muestra. La institución es un nombre propio y
+     * no se traduce (ADR-025).
      */
-    teaching: z.object({
-      kicker: localized(),
-      title: localized(),
-      items: z
-        .array(
-          z.object({
-            id: z.string().regex(/^[a-z0-9-]+$/),
-            start: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/),
-            institution: z.string().trim().min(1),
-            icon: z.enum(SYMBOL_NAMES),
-            role: localized(),
-            period: localized(),
-            modality: localized(),
-            text: localized(),
-          }),
-        )
-        .length(6)
-        .refine(
-          (items) => items.every((item, i) => i === 0 || items[i - 1].start >= item.start),
-          'La relatoría va en orden cronológico descendente (campo start)',
-        )
-        .refine(
-          (items) => new Set(items.map((item) => item.id)).size === items.length,
-          'Los id de la relatoría no se repiten',
-        ),
-    }),
+    teaching: z
+      .object({
+        kicker: localized(),
+        title: localized(),
+        featured: z
+          .object({
+            ...teachingFields,
+            badge: localized(),
+            facts: z
+              .array(z.object({ value: z.string().trim().min(1), label: localized() }))
+              .length(4),
+            tags: localizedList(),
+          })
+          .refine(oneIconOrLogo, ICON_OR_LOGO),
+        items: z
+          .array(z.object(teachingFields).refine(oneIconOrLogo, ICON_OR_LOGO))
+          .length(7)
+          .refine(
+            (items) => items.every((item, i) => i === 0 || items[i - 1].start >= item.start),
+            'La relatoría va en orden cronológico descendente (campo start)',
+          )
+          .refine(
+            (items) => new Set(items.map((item) => item.id)).size === items.length,
+            'Los id de la relatoría no se repiten',
+          ),
+      })
+      .refine(
+        (t) => t.featured.start >= t.items[0].start,
+        'La experiencia destacada es la más reciente (featured.start >= items[0].start)',
+      )
+      .refine(
+        (t) => t.items.every((item) => item.id !== t.featured.id),
+        'El id de la experiencia destacada no repite ningún id de la lista',
+      ),
     plans: z.object({
       kicker: localized(),
       title: localized(),

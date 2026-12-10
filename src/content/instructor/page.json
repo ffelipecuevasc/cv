@@ -46,6 +46,7 @@
     "featured": {
       "badge": { "es": "Recién aprobado", "en": "Newly approved" },
       "code": { "es": "Plan Formativo 1822", "en": "Training Plan 1822" },
+      "logo": "openai",
       "title": {
         "es": "Especialización en Desarrollo con IA",
         "en": "Specialization in AI Development"
@@ -81,7 +82,7 @@
     },
     "items": [
       {
-        "icon": "terminal",
+        "logo": "java",
         "title": { "es": "Full Stack Java", "en": "Full Stack Java" },
         "text": {
           "es": "Principal bootcamp que imparto para **Talento Digital** ya que tengo certificaciones oficiales de **Oracle** como instructor REUF.",
@@ -89,7 +90,7 @@
         }
       },
       {
-        "icon": "terminal",
+        "logo": "python",
         "title": { "es": "Full Stack Python", "en": "Full Stack Python" },
         "text": {
           "es": "Otro importante bootcamp que imparto para **Talento Digital** ya que soy instructor REUF con certificación oficial de **Python**.",
@@ -97,7 +98,7 @@
         }
       },
       {
-        "icon": "storage",
+        "logo": "apache-spark",
         "title": { "es": "Ingeniería de Datos", "en": "Data Engineering" },
         "text": {
           "es": "Imparto este bootcamp para **Talento Digital** como instructor REUF donde además cuento con certificaciones oficiales de **AWS**.",
@@ -105,7 +106,7 @@
         }
       },
       {
-        "icon": "query-stats",
+        "logo": "anaconda",
         "title": { "es": "Ciencia de Datos", "en": "Data Science" },
         "text": {
           "es": "Imparto este bootcamp para **Talento Digital** como instructor REUF donde tengo certificaciones oficiales de **AWS**.",
@@ -113,7 +114,7 @@
         }
       },
       {
-        "icon": "cloud",
+        "logo": "aws",
         "title": { "es": "Tecnología de la Nube", "en": "Cloud Technology" },
         "text": {
           "es": "Estoy habilitado como instructor para este bootcamp de **Talento Digital** el cual apoyo con certificaciones oficiales de **AWS** y **OCI**.",
@@ -121,7 +122,7 @@
         }
       },
       {
-        "icon": "api",
+        "logo": "claude",
         "title": { "es": "Inteligencia Artificial", "en": "Artificial Intelligence" },
         "text": {
           "es": "Soy instructor de varios cursos relacionados a inteligencia artificial como instructor REUF para **Talento Digital**.",
@@ -129,7 +130,7 @@
         }
       },
       {
-        "icon": "code-blocks",
+        "logo": "javascript",
         "title": { "es": "Full Stack JavaScript", "en": "Full Stack JavaScript" },
         "text": {
           "es": "Bootcamp de **Node Express** y APIs backend con JWT, dictado en dos cohortes paralelas para las OTEC **ISEG Chile** y **Posiciona Capacitación**.",
@@ -144,12 +145,66 @@
       "es": "Otros Cursos, Capacitaciones y Bootcamps impartidos",
       "en": "Other Courses, Trainings and Bootcamps Taught"
     },
+    "featured": {
+      "id": "alun",
+      "start": "2026-11",
+      "institution": "Alun",
+      "logo": "alun",
+      "badge": { "es": "Experiencia internacional", "en": "International experience" },
+      "role": { "es": "Instructor", "en": "Instructor" },
+      "period": { "es": "Noviembre 2026", "en": "November 2026" },
+      "modality": { "es": "Presencial (Santiago de Chile)", "en": "On-site (Santiago, Chile)" },
+      "text": {
+        "es": "Instructor del programa corporativo **Desarrollando con Inteligencia: IA para Desarrolladores**, por encargo de **Alun** y **Vela LATAM** (Brasil), centrado en el ecosistema de **Anthropic**: Claude, Claude Code y arneses agénticos. Dicté 30 horas presenciales en Santiago de Chile y desarrollé el material de sus 10 unidades, desde el desarrollo agéntico y Spec-Driven Development hasta la modernización de sistemas legados, la IA en pruebas y CI/CD, y la gobernanza de la IA, para ingenieros, jefes técnicos, directores y CEOs de empresas de Chile, Argentina, Colombia y Costa Rica.",
+        "en": "Instructor of the corporate program **Desarrollando con Inteligencia: IA para Desarrolladores** (Developing with Intelligence: AI for Developers), commissioned by **Alun** and **Vela LATAM** (Brazil) and focused on the **Anthropic** ecosystem: Claude, Claude Code and agentic harnesses. I taught 30 on-site hours in Santiago, Chile, and developed the materials for its 10 units, from agentic development and Spec-Driven Development to legacy system modernization, AI in testing and CI/CD, and AI governance, for engineers, technical leads, directors and CEOs from companies in Chile, Argentina, Colombia and Costa Rica."
+      },
+      "facts": [
+        { "value": "30", "label": { "es": "Horas de clase", "en": "Teaching hours" } },
+        { "value": "8", "label": { "es": "Horas de material", "en": "Hours of material" } },
+        { "value": "10", "label": { "es": "Unidades", "en": "Units" } },
+        { "value": "4", "label": { "es": "Países", "en": "Countries" } }
+      ],
+      "tags": {
+        "es": [
+          "Claude",
+          "Claude Code",
+          "Arneses agénticos",
+          "Spec-Driven Development",
+          "Sistemas legados",
+          "Gobernanza de IA"
+        ],
+        "en": [
+          "Claude",
+          "Claude Code",
+          "Agentic harnesses",
+          "Spec-Driven Development",
+          "Legacy systems",
+          "AI governance"
+        ]
+      }
+    },
     "items": [
+      {
+        "id": "otec-capacita-tu-futuro",
+        "start": "2026-10",
+        "institution": "OTEC Capacita Tu Futuro",
+        "icon": "cast-for-education",
+        "role": {
+          "es": "Relator y Diseñador Instruccional",
+          "en": "Trainer and Instructional Designer"
+        },
+        "period": { "es": "Octubre 2026 – Diciembre 2026", "en": "October 2026 – December 2026" },
+        "modality": { "es": "Remoto (sincrónico)", "en": "Remote (synchronous)" },
+        "text": {
+          "es": "Relator y diseñador instruccional del curso **IA Gemini y Google Workspace en entornos laborales** para la empresa **Gtd Chile**, en dos ediciones de 8 y 40 horas (48 en total): IA generativa e ingeniería de prompts; Gemini, Gemas, Canvas y Gemini Notebook; creación de **Skills** para automatizar el trabajo diario, y contenido interactivo, análisis de datos y reportería con IA.",
+          "en": "Trainer and instructional designer of the course **IA Gemini y Google Workspace en entornos laborales** (Gemini AI and Google Workspace at work) for the company **Gtd Chile**, in two editions of 8 and 40 hours (48 in total): generative AI and prompt engineering; Gemini, Gems, Canvas and Gemini Notebook; creating **Skills** to automate daily work, and interactive content, data analysis and AI reporting."
+        }
+      },
       {
         "id": "skillnest",
         "start": "2026-06",
         "institution": "Skillnest",
-        "icon": "smart-toy",
+        "logo": "skillnest",
         "role": { "es": "Instructor Senior", "en": "Senior Instructor" },
         "period": { "es": "Junio 2026 – Agosto 2026", "en": "June 2026 – August 2026" },
         "modality": { "es": "Remoto", "en": "Remote" },
@@ -162,7 +217,7 @@
         "id": "alura-latam",
         "start": "2026-01",
         "institution": "Alura Latam",
-        "icon": "code-blocks",
+        "logo": "alura-latam",
         "role": { "es": "Instructor Certificado", "en": "Certified Instructor" },
         "period": { "es": "Enero 2026 – Julio 2026", "en": "January 2026 – July 2026" },
         "modality": { "es": "Remoto", "en": "Remote" },
@@ -191,7 +246,7 @@
         "id": "otec-planacap",
         "start": "2025-06",
         "institution": "OTEC Planacap",
-        "icon": "table-chart",
+        "icon": "cast-for-education",
         "role": {
           "es": "Relator y Diseñador Instruccional",
           "en": "Trainer and Instructional Designer"
@@ -207,7 +262,7 @@
         "id": "otec-los-andes",
         "start": "2024-06",
         "institution": "OTEC Los Andes",
-        "icon": "apps",
+        "icon": "cast-for-education",
         "role": { "es": "Relator", "en": "Trainer" },
         "period": { "es": "Junio 2024", "en": "June 2024" },
         "modality": { "es": "Remoto (sincrónico)", "en": "Remote (synchronous)" },
@@ -220,7 +275,7 @@
         "id": "otec-degasa",
         "start": "2023-11",
         "institution": "OTEC DEGASA",
-        "icon": "table-chart",
+        "icon": "cast-for-education",
         "role": {
           "es": "Relator y Diseñador Instruccional",
           "en": "Trainer and Instructional Designer"

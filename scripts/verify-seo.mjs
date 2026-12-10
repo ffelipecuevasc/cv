@@ -16,6 +16,7 @@ import { fileURLToPath } from 'node:url';
 import { certifications, getCountDisplay } from '../src/data/certifications.ts';
 import { socialLinks } from '../src/components/layout/social-links.ts';
 import { PRIVACY_POLICY_VERSION } from '../src/data/privacy-policy.ts';
+import { symbolIcons } from '../src/components/ui/icons.ts';
 
 const SITE = 'https://felipecuevas.dev';
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
@@ -987,8 +988,11 @@ const INSTRUCTOR_TEXT = {
 };
 // La misma URL de main (AT-043): el PDF se copia sin cambios a public/static/.
 const REUF_CERTIFICATE = '/static/Certificado_REUF_Aprobados_Felipe_Cuevas_2026.pdf';
-// Relatoría (E90-I02): ids, instituciones y año de inicio, del más reciente al más antiguo.
+// Relatoría (E90-I02; E210-I05, ADR-133): ids, instituciones y año de inicio, del más reciente
+// al más antiguo. La primera (Alun) es la destacada.
 const TEACHING_IDS = [
+  'alun',
+  'otec-capacita-tu-futuro',
   'skillnest',
   'alura-latam',
   'otec-transversal',
@@ -997,6 +1001,8 @@ const TEACHING_IDS = [
   'otec-degasa',
 ];
 const TEACHING_INSTITUTIONS = [
+  'Alun',
+  'OTEC Capacita Tu Futuro',
   'Skillnest',
   'Alura Latam',
   'OTEC Transversal',
@@ -1004,7 +1010,32 @@ const TEACHING_INSTITUTIONS = [
   'OTEC Los Andes',
   'OTEC DEGASA',
 ];
-const TEACHING_YEARS = ['2026', '2026', '2025', '2025', '2024', '2023'];
+const TEACHING_YEARS = ['2026', '2026', '2026', '2026', '2025', '2025', '2024', '2023'];
+// Logos (ADR-133): de tecnología en los bootcamps (destacada primero) y de institución en la
+// relatoría; las OTEC llevan el ícono `cast-for-education`.
+const COURSE_LOGOS = [
+  'openai',
+  'java',
+  'python',
+  'apache-spark',
+  'anaconda',
+  'aws',
+  'claude',
+  'javascript',
+];
+const TEACHING_LOGOS = { alun: 'alun', skillnest: 'skillnest', 'alura-latam': 'alura-latam' };
+const OTEC_IDS = TEACHING_IDS.filter((id) => id.startsWith('otec-'));
+const iconPath = (name) => symbolIcons[name];
+const CAST_FOR_EDUCATION = iconPath('cast-for-education');
+const NEW_RELEASES = iconPath('new-releases');
+// <img> decorativo de un logo: alt vacío, ancho y alto, y src con el nombre (Astro agrega hash).
+const logoImg = (html, name) =>
+  new RegExp(`<img[^>]*src="/_astro/${name}\\.[^"]*\\.svg"[^>]*>`).exec(html)?.[0] ?? '';
+const decorativeImg = (img, size) =>
+  /\salt=""/.test(img) &&
+  new RegExp(`\\swidth="${size}"`).test(img) &&
+  new RegExp(`\\sheight="${size}"`).test(img) &&
+  /\sloading="lazy"/.test(img);
 const instructor = {};
 console.log('\nCertificado REUF');
 check(existsSync(join(DIST, REUF_CERTIFICATE)), `existe dist${REUF_CERTIFICATE} (AT-043)`);
@@ -1106,6 +1137,36 @@ for (const [lang, info] of Object.entries(LANGS)) {
   check((featured.match(/class="tag[\s"]/g) ?? []).length === 6, 'PF1822 con 6 etiquetas');
   const courses = count(/data-course[\s>]/g);
   check(courses === 7, `7 bootcamps (${courses})`);
+  // Logos de los bootcamps (ADR-133): placa con <img> decorativo de 28 px, sin Material Symbols
+  // (salvo `new-releases` en el rótulo de la destacada).
+  const mosaic = /<div[^>]*data-courses[^>]*>([\s\S]*?)<\/section>/.exec(mainHtml)?.[1] ?? '';
+  const courseImgs = [...mosaic.matchAll(/<img[^>]*>/g)].map((m) => m[0]);
+  const courseLogos = courseImgs.map((img) => /src="\/_astro\/([a-z0-9-]+)\./.exec(img)?.[1]);
+  check(
+    same(courseLogos, COURSE_LOGOS),
+    `logos de los bootcamps en orden (${courseLogos.join(', ')})`,
+  );
+  check(
+    courseImgs.length === 8 && courseImgs.every((img) => decorativeImg(img, 28)),
+    'cada logo de bootcamp es <img> decorativo de 28 px con alt="", ancho, alto y carga diferida',
+  );
+  check(
+    (mosaic.match(/<span class="plate"[^>]*>\s*<img/g) ?? []).length === 8,
+    'cada logo de bootcamp va en la placa (ADR-069)',
+  );
+  const mosaicSymbols = [...mosaic.matchAll(/<path d="([^"]+)"/g)].map((m) => m[1]);
+  check(
+    mosaicSymbols.length === 1 && mosaicSymbols[0] === NEW_RELEASES,
+    `ningún bootcamp usa Material Symbols, salvo new-releases en el rótulo (${mosaicSymbols.length})`,
+  );
+  const instructorCss =
+    [...html.matchAll(/href="(\/_astro\/[^"]+\.css)"/g)]
+      .map((m) => readFileSync(join(DIST, m[1]), 'utf8'))
+      .join('') + [...html.matchAll(/<style>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('');
+  check(
+    /background-color:var\(--tech-plate-bg\)/.test(instructorCss),
+    'la placa de Instructor usa --tech-plate-bg (ADR-069)',
+  );
 
   // Planes SENCE: 2 fechas (agosto 2026 y octubre 2025) y 6 planes, PF1822 destacado.
   const plans = /<ol[^>]*data-plans[^>]*>([\s\S]*?)<\/ol>/.exec(mainHtml)?.[1] ?? '';
@@ -1135,16 +1196,17 @@ for (const [lang, info] of Object.entries(LANGS)) {
   );
   check(!/<button|<input|<select|<script|<dialog/.test(mainHtml), 'sin controles ni scripts');
 
-  // Relatoría (E90-I02, ADR-073): 6 experiencias en orden descendente, con instituciones sin
-  // traducir, un periodo cada una y énfasis sin clases (ADR-068).
-  const teachingHtml = /<ul[^>]*data-teaching[^>]*>([\s\S]*?)<\/ul>/.exec(mainHtml)?.[1];
+  // Relatoría (E90-I02, ADR-073; ADR-133): 8 experiencias en orden descendente (la destacada
+  // primero), con instituciones sin traducir, un periodo cada una y énfasis sin clases (ADR-068).
+  // La destacada lleva su propia lista de chips: se lee hasta el cierre de la sección.
+  const teachingHtml = /<ul[^>]*data-teaching[^>]*>([\s\S]*?)<\/section>/.exec(mainHtml)?.[1];
   check(teachingHtml !== undefined, 'existe la sección de relatoría');
   const experiences = [...(teachingHtml ?? '').matchAll(/data-experience="([^"]+)"/g)].map(
     (m) => m[1],
   );
   check(
     same(experiences, TEACHING_IDS),
-    `6 experiencias en orden descendente (${experiences.join(', ')})`,
+    `8 experiencias en orden descendente (${experiences.join(', ')})`,
   );
   const institutions = [...(teachingHtml ?? '').matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>/g)].map((m) =>
     text(m[1]),
@@ -1153,11 +1215,11 @@ for (const [lang, info] of Object.entries(LANGS)) {
     same(institutions, TEACHING_INSTITUTIONS),
     `instituciones sin traducir (${institutions.join(', ')})`,
   );
-  const periods = [...(teachingHtml ?? '').matchAll(/<p class="meta"[^>]*>([\s\S]*?)<\/p>/g)].map(
-    (m) => text(m[1]),
-  );
+  const periods = [
+    ...(teachingHtml ?? '').matchAll(/<p class="meta(?:\s[^"]*)?"[^>]*>([\s\S]*?)<\/p>/g),
+  ].map((m) => text(m[1]));
   check(
-    periods.length === 6 && periods.every((p, i) => p.includes(TEACHING_YEARS[i])),
+    periods.length === 8 && periods.every((p, i) => p.includes(TEACHING_YEARS[i])),
     `periodo con el año correcto en cada experiencia (${periods.map((p) => /\d{4}/.exec(p)?.[0]).join(', ')})`,
   );
   check(
@@ -1173,7 +1235,49 @@ for (const [lang, info] of Object.entries(LANGS)) {
     'cada experiencia conserva su ancla de main (#skillnest, #alura-latam…)',
   );
 
+  // Destacada (ADR-133): primera, con 4 datos, 6 chips y el rótulo con `public`.
+  const featuredExp =
+    /data-featured-experience[^>]*>([\s\S]*?)data-experience="/.exec(teachingHtml ?? '')?.[1] ?? '';
+  const expFacts = [...featuredExp.matchAll(/<dd[^>]*>([\s\S]*?)<\/dd>/g)].map((m) => text(m[1]));
+  check(
+    experiences[0] === 'alun' && featuredExp !== '',
+    'Alun es la experiencia destacada y va primera',
+  );
+  check(same(expFacts, ['30', '8', '10', '4']), `Alun: 30, 8, 10 y 4 (${expFacts.join(' / ')})`);
+  check(
+    (featuredExp.match(/class="tag"/g) ?? []).length === 6,
+    'Alun con 6 etiquetas (sin contar el chip del cargo)',
+  );
+  check(
+    featuredExp.includes(`<path d="${iconPath('public')}"`),
+    'el rótulo de Alun lleva el ícono public',
+  );
+  // Logos de institución sin placa (ADR-133): 64 px en la destacada y 44 px en las compactas.
+  const cards = Object.fromEntries(
+    [
+      ...(teachingHtml ?? '').matchAll(
+        /data-experience="([^"]+)"([\s\S]*?)(?=data-experience="|$)/g,
+      ),
+    ].map((m) => [m[1], m[2]]),
+  );
+  const instLogos = Object.entries(TEACHING_LOGOS).map(([id, name]) => {
+    const img = logoImg(cards[id] ?? '', name);
+    return decorativeImg(img, id === 'alun' ? 64 : 44) && !/class="plate"/.test(cards[id] ?? '');
+  });
+  check(
+    instLogos.every(Boolean),
+    'Alun, Skillnest y Alura Latam llevan su logo sin placa (<img> decorativo de 64 y 44 px)',
+  );
+  check(
+    OTEC_IDS.length === 5 &&
+      OTEC_IDS.every((id) => (cards[id] ?? '').includes(`<path d="${CAST_FOR_EDUCATION}"`)),
+    `las 5 OTEC usan cast-for-education (${OTEC_IDS.length})`,
+  );
+
   instructor[lang] = {
+    courseLogos,
+    expFacts,
+    instLogos,
     levels,
     figures,
     facts,

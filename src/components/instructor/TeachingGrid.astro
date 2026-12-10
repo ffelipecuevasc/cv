@@ -6,6 +6,10 @@
  * periodo · modalidad con ícono `event` y texto con énfasis (ADR-068). Se renderiza al
  * construir: sin JavaScript ni animaciones (reemplaza a relatoria.js y AOS de main).
  * Encabezado alineado a la izquierda, fondo `bg-alt`.
+ * E210-I05 (ADR-133): la experiencia destacada (Alun) es el primer `li`, a todo el ancho, con los
+ * estilos del destacado de Principales cursos (rótulo con `public`, `dl` de 4 datos y chips). Los
+ * logos de institución van sin placa (traen fondo propio): caja de 44 px (64 px en la destacada)
+ * con contorno `border-strong`. Sin logo, el ícono de Material Symbols. 8 experiencias en total.
  */
 import Card from '../ui/Card.astro';
 import Container from '../ui/Container.astro';
@@ -15,9 +19,11 @@ import Tag from '../ui/Tag.astro';
 import { parseEmphasis } from '../home/hero-text';
 import { langFromLocale } from '../../i18n/lang';
 import { getInstructorPage } from './instructor-data';
+import { institutionLogoUrl } from './logos';
 
 const lang = langFromLocale(Astro.currentLocale);
 const { teaching } = await getInstructorPage();
+const { featured } = teaching;
 ---
 
 <section class="teaching" aria-labelledby="teaching-title">
@@ -28,14 +34,87 @@ const { teaching } = await getInstructorPage();
       id="teaching-title"
     />
     <ul class="grid" data-teaching>
+      <li class="featured scroll-reveal [display:grid]">
+        <Card as="div" class="experience">
+          <div id={featured.id} class="body" data-experience={featured.id} data-featured-experience>
+            <p class="badge">
+              <Icon name="public" size={18} />
+              <span>{featured.badge[lang]}</span>
+            </p>
+            <div class="head featured-head">
+              {featured.logo ? (
+                <span class="logo-box logo-box-lg">
+                  <img
+                    src={institutionLogoUrl(featured.logo)}
+                    alt=""
+                    width="64"
+                    height="64"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </span>
+              ) : (
+                featured.icon && (
+                  <span class="icon-box">
+                    <Icon name={featured.icon} size={24} />
+                  </span>
+                )
+              )}
+              <h3 class="institution featured-institution">{featured.institution}</h3>
+              <Tag class="role">{featured.role[lang]}</Tag>
+            </div>
+            <p class="meta">
+              <Icon name="event" size={16} />
+              <span>
+                {featured.period[lang]} · {featured.modality[lang]}
+              </span>
+            </p>
+            <p class="text featured-text">
+              {parseEmphasis(featured.text[lang]).map((part) =>
+                part.strong ? <strong>{part.text}</strong> : part.text,
+              )}
+            </p>
+            <dl class="facts">
+              {featured.facts.map((fact) => (
+                <div class="fact">
+                  <dt>{fact.label[lang]}</dt>
+                  <dd>{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <ul class="tags">
+              {featured.tags[lang].map((tag) => (
+                <li>
+                  <Tag>{tag}</Tag>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Card>
+      </li>
       {teaching.items.map((item) => (
         <li class="scroll-reveal [display:grid]">
           <Card as="div" size="compact" class="experience">
             <div id={item.id} class="body" data-experience={item.id}>
               <div class="head">
-                <span class="icon-box">
-                  <Icon name={item.icon} size={24} />
-                </span>
+                {item.logo ? (
+                  <span class="logo-box">
+                    <img
+                      src={institutionLogoUrl(item.logo)}
+                      alt=""
+                      width="44"
+                      height="44"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </span>
+                ) : (
+                  item.icon && (
+                    <span class="icon-box">
+                      <Icon name={item.icon} size={24} />
+                    </span>
+                  )
+                )}
                 <h3 class="institution">{item.institution}</h3>
                 <Tag class="role">{item.role[lang]}</Tag>
               </div>
@@ -88,6 +167,24 @@ const { teaching } = await getInstructorPage();
     box-shadow: 0 0 0 1px var(--color-border-strong);
     color: var(--color-icon);
   }
+  /* Logo de institución sin placa (ADR-133): el SVG trae su fondo y llena la caja. */
+  .logo-box {
+    display: block;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    box-shadow: 0 0 0 1px var(--color-border-strong);
+  }
+  .logo-box img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .logo-box-lg {
+    width: 64px;
+    height: 64px;
+  }
   .institution {
     flex: 1 1 auto;
     margin: 0;
@@ -124,6 +221,75 @@ const { teaching } = await getInstructorPage();
     color: var(--color-text);
     font-weight: 600;
   }
+  /* Experiencia destacada: estilos del destacado de Principales cursos (11.8.3 y 11.8.4). */
+  .badge {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    color: var(--color-kicker);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .badge :global(svg) {
+    color: var(--color-accent);
+  }
+  .featured-head {
+    margin-top: 16px;
+  }
+  .featured-institution {
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    line-height: 1.25;
+  }
+  .featured-text {
+    max-width: 62ch;
+    margin-top: 16px;
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 24px;
+    margin: 28px 0 0;
+  }
+  .fact {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 6px;
+  }
+  .fact dt {
+    font-weight: 400;
+    font-family: var(--font-mono);
+    color: var(--color-text-soft);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .fact dd {
+    margin: 0;
+    color: var(--color-heading);
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+    font-size: 1.6rem;
+    font-variant-numeric: tabular-nums lining-nums;
+    line-height: 1;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 28px 0 0;
+    padding: 24px 0 0;
+    border-top: 1px solid var(--color-border);
+    list-style: none;
+  }
+  @media (min-width: 40rem) {
+    .facts {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
   @media (min-width: 48rem) {
     .teaching {
       padding-block: 96px;
@@ -133,6 +299,9 @@ const { teaching } = await getInstructorPage();
     .grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 32px;
+    }
+    .grid > .featured {
+      grid-column: 1 / -1;
     }
   }
 </style>
