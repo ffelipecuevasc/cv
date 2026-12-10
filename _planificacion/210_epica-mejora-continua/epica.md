@@ -1,5 +1,5 @@
 # E210 · Mejora continua
-- **Prioridad de la épica:** P1 · **Estado:** [~] En curso · **Tipo:** épica permanente (nunca se cierra; ADR-128, aceptada el 08-12-2026 en E210-I00)
+- **Prioridad de la épica:** P1 · **Estado:** [ ] Pendiente · **Tipo:** épica permanente (nunca se cierra; ADR-128, aceptada el 08-12-2026 en E210-I00)
 - **Creada:** 07-12-2026, a pedido de Felipe, sobre `main` en `b77a4fb` (cierre de E200 y limpieza de ADR-127).
 
 > Estados posibles: [ ] Pendiente · [~] En curso · [x] Terminada · [!] Bloqueada
@@ -49,7 +49,7 @@ E200 terminada (26-11-2026) y la limpieza de ADR-127 (`b77a4fb`, en `main`).
 | [E210-I02](E210-I02-recursos-ia-especs.md) | Recursos: categoría «Inteligencia Artificial» y artículo pedagógico de la SKILL especs | Nueva | P1 | M | E210-I01 | [x] Terminada (08-12-2026; mergeada en `0ac54cb`; PageSpeed del artículo hecho: 100 en móvil y escritorio) |
 | [E210-I03](E210-I03-web-analytics.md) | Cloudflare Web Analytics: CSP, política de privacidad nueva y cierre de AT-168 | Mejora | P1 | S | E210-I02 | [x] Terminada (08-12-2026; verificada en producción: consola limpia, Recomendaciones 100; cierra AT-168) |
 | [E210-I04](E210-I04-rediseno-articulo-especs.md) | Rediseño del artículo de la SKILL especs: cabecera 7 + 5, terminal ilustrativa y patrones nuevos (ADR-132) | Mejora | P1 | M | E210-I03 | [x] Terminada (09-12-2026; aprobada por Felipe en la Preview; abre AT-175; PageSpeed en producción pendiente) |
-| [E210-I05](E210-I05-instructor-logos-relatoria.md) | Instructor: logos de los bootcamps, experiencia destacada de Alun y relatorías nuevas (ADR-133) | Mejora | P1 | M | E210-I04 | [~] En curso (10-12-2026; Tramo A terminado; AT-176 reservado) |
+| [E210-I05](E210-I05-instructor-logos-relatoria.md) | Instructor: logos de los bootcamps, experiencia destacada de Alun y relatorías nuevas (ADR-133) | Mejora | P1 | M | E210-I04 | [x] Terminada (10-12-2026; mergeada con su ajuste posterior en `b57fb8e`; abre AT-176; PageSpeed de Instructor pendiente) |
 
 Orden de ejecución: el de la tabla. E210-I02 va después de E210-I01 para que la página nueva nazca con la utilidad de animación ya definida y no haya que volver sobre ella. E210-I03 va después de E210-I02 (redactada el 08-12-2026): la CSP y la política de privacidad nueva salen en el mismo merge.
 
@@ -61,9 +61,9 @@ Orden de ejecución: el de la tabla. E210-I02 va después de E210-I01 para que l
 | ADR-130 | Recursos: categoría «Inteligencia Artificial», enlaces internos y páginas de artículo de la bóveda (sustituye en parte a ADR-079 y ADR-122) | E210-I02 |
 | ADR-131 | Cloudflare Web Analytics con inyección automática, CSP y política nueva (sustituye en parte a ADR-101 y ADR-092) | E210-I03 (reservado el 08-12-2026) |
 | ADR-132 | Patrones del artículo de la bóveda: terminal ilustrativa, antes y después, flujo de pasos, medidor, dos caminos y definición destacada (sustituye en parte a ADR-115 y ADR-130) | E210-I04 (registrado el 09-12-2026, Tramo A) |
-| ADR-133 | Instructor: logos de tecnología en los bootcamps, logos de instituciones y experiencia destacada en la relatoría (sustituye en parte a ADR-072 y ADR-073) | E210-I05 (registrado el 10-12-2026, Tramo A) |
+| ADR-133 | Instructor: logos de tecnología en los bootcamps, logos de instituciones y experiencia destacada en la relatoría (sustituye en parte a ADR-072 y ADR-073) | E210-I05 (registrado el 10-12-2026, Tramo A; cierre el 10-12-2026) |
 
-**Hallazgos reservados:** AT-172 queda reservado para E210-I02 (reservado el 08-12-2026 en E210-I01, que registró AT-171 y AT-173); registrado el 08-12-2026 en el tramo A de E210-I02. El siguiente libre era AT-174; lo usó el cierre de PageSpeed de E210-I01 (08-12-2026). AT-175 quedó reservado para E210-I03 (08-12-2026), que no lo usó; pasa a E210-I04 (09-12-2026), que lo registró al cerrar (09-12-2026): el título de la tarjeta del artículo en `items.json` no coincide con el `<h1>` nuevo (M2 de la revisión previa). AT-176 queda reservado para E210-I05 (10-12-2026). El siguiente libre es AT-177.
+**Hallazgos reservados:** AT-172 queda reservado para E210-I02 (reservado el 08-12-2026 en E210-I01, que registró AT-171 y AT-173); registrado el 08-12-2026 en el tramo A de E210-I02. El siguiente libre era AT-174; lo usó el cierre de PageSpeed de E210-I01 (08-12-2026). AT-175 quedó reservado para E210-I03 (08-12-2026), que no lo usó; pasa a E210-I04 (09-12-2026), que lo registró al cerrar (09-12-2026): el título de la tarjeta del artículo en `items.json` no coincide con el `<h1>` nuevo (M2 de la revisión previa). AT-176 quedó reservado para E210-I05 (10-12-2026), que lo registró al cerrar (10-12-2026): legibilidad de los logos de institución a 44 px y su fondo en tema oscuro (decisión de Felipe). El siguiente libre es AT-177.
 
 **E210-I02 (decisión de Felipe, 08-12-2026):** no se parte en `E210-I02b`; se hace en dos tramos (A · modelo y temática, B · página del artículo) con un solo merge al final. La temática usa el ícono genérico `ai-chip`, no el logo de Claude (ADR-130).
 

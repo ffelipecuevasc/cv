@@ -2,7 +2,7 @@
 
 - **Épica:** E210 · Mejora continua
 - **Tipo:** Mejora · **Prioridad:** P1 · **Tamaño:** M · **Depende de:** E210-I04
-- **Estado:** `[~]` En curso. Redactada el 10-12-2026; revisión previa del agente hecha el 10-12-2026 (sin bloqueos) y respondida por Felipe el mismo día; Tramo A (documentación) terminado el 10-12-2026; los tramos B y C esperan la instrucción de Felipe.
+- **Estado:** `[x]` Terminada el 10-12-2026. Mergeada en `main` (`0ef1870` tramos B y C; `b57fb8e` ajuste posterior de la tarjeta de Alun en dos columnas desde 1.024 px). Abre AT-176. Pendientes y no verificado: `registro-log.md`, entre ellos el PageSpeed de Instructor. Historial: redactada el 10-12-2026; revisión previa sin bloqueos y respondida por Felipe el mismo día; Tramo A terminado el 10-12-2026.
 - **Rama sugerida:** `e210-i05-instructor-logos-relatoria`, creada desde `main` con autorización de Felipe; nunca se trabaja en `main`.
 - **Redactada por:** Claude (chat del proyecto), a pedido de Felipe, 10-12-2026, sobre `main` en `122f8a4` (verificado en el repositorio).
 - **Numeración:** ADR-133 (verificado el 10-12-2026: el último registrado era ADR-132; registrado en el Tramo A). AT-176 queda reservado por si la iteración abre un hallazgo.

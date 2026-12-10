@@ -1444,3 +1444,15 @@ Severidades: Crítica · Alta · Media · Baja. Estados: Abierto · Resuelto (co
 - **Impacto:** quien llega desde «Más recursos» lee un título en la tarjeta y otro en el `<h1>` de la página; sin efecto en accesibilidad ni en SEO técnico (`verify:seo` en verde).
 - **No verificado:** si el desalineado afecta el clic o la búsqueda (no hay datos), y cómo muestra Google el título del artículo en producción.
 - **Corrección propuesta (sin aplicar):** alinear la tarjeta con el `<h1>` en `items.json` («SKILL especs: primero el plan, después el código» / «especs SKILL: plan first, code second»), con la aprobación de Felipe de los textos (ADR-017), y decidir aparte si el `<title>` también se alinea (cambia la aserción de `<title>` en `scripts/verify-seo.mjs`). Es una iteración de tamaño S.
+
+### AT-176 · Instructor: logos de institución poco legibles a 44 px y con fondo que se confunde con la tarjeta en tema oscuro (E210-I05)
+- **Severidad:** Baja · **Estado:** Abierto · **Resuelve:** sin iteración asignada (backlog de E210). Registrado al cerrar E210-I05 (10-12-2026), por decisión de Felipe, con el número que estaba reservado para la iteración.
+- **Evidencia (medida por el agente el 10-12-2026; fuente: `99_bitacora/2026-12-10_E210-I05.md`):**
+    - Los SVG de `src/assets/institutions/` (Alun, Alura Latam y Skillnest) son cuadrados con fondo oscuro propio y van sin placa (ADR-133; `DESIGN.md` 7.14 y 11.8.4).
+    - Alto del texto de la marca a 44 px / 64 px: «ALUN» 8,2 / 11,9 px, «LATAM» 6,0 / 8,7 px y «Skillnest» 5,8 / 8,4 px. Las formas grandes sí se leen: la «a» de Alura mide 17,8 px y las barras de Skillnest 12,1 px a 44 px.
+    - Contraste del fondo del logo contra `surface`: en claro, entre 18,9:1 y 21:1; en oscuro, 1,26:1 (Alun), 1,20:1 (Alura Latam) y 1,13:1 (Skillnest). En oscuro, el contorno `border-strong` es lo que dibuja la caja.
+- **Impacto:** visual. Los logos son decorativos (`alt=""`) y el nombre está en el h3, así que no afecta la accesibilidad ni el contenido. En las tarjetas compactas (44 px), el texto chico de Alura Latam y Skillnest casi no se lee.
+- **No verificado:** cómo se percibe en pantallas de alta densidad y en móviles reales; revisión a la vista en es-CL y a 768 px.
+- **Corrección propuesta (sin aplicar):** pedir a las empresas una versión de isotipo (sin texto ni fondo), o subir la caja compacta a 64 px. Cualquiera de las dos necesita una decisión de Felipe y cambia `DESIGN.md` 11.8.4 y ADR-133. Los SVG no se modifican (ADR-133).
+
+> **Estado de la numeración (cierre de E210-I05, 10-12-2026):** AT-175 sigue abierto (backlog de E210). AT-176 queda registrado arriba. El siguiente libre es **AT-177**.
