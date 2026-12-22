@@ -245,7 +245,8 @@ for (const [lang, info] of Object.entries(LANGS)) {
   const expected = `${plus ? '+' : ''}${value}`;
   const shown = [
     ...html.matchAll(/<dt[^>]*>(?:Certificaciones|Certifications)<\/dt><dd[^>]*>(.*?)<\/dd>/g),
-  ].map((m) => m[1].replace(/<span class="context"[^>]*>.*?<\/span>/, '').replace(/<[^>]+>/g, ''));
+    // El valor real va en `sr-only`; la copia visual se revisa en «Cifras del Resumen».
+  ].map((m) => /<span class="sr-only"[^>]*>([^<]*)<\/span>/.exec(m[1])?.[1] ?? '');
   check(
     shown.length >= 1 && shown.every((s) => s === expected),
     `cifra de la banda (${shown.join(', ')}) = derivada de ${credentials.length} credenciales (${expected})`,
@@ -3748,6 +3749,51 @@ console.log('\nSitemap, robots.txt y canónicas');
     nonIndexable > 0,
     `hay páginas noindex en el dist (${nonIndexable}) para las que aplica AT-103`,
   );
+}
+
+// --- Cifras del Resumen de Inicio (E210-I06, ADR-134): valor final en el HTML y copia visual ---
+{
+  console.log('\nCifras del Resumen de Inicio (ADR-134)');
+  const FIGURES = {
+    es: ['+10', '+3', '+150', '+10', '+2.000'],
+    en: ['+10', '+3', '+150', '+10', '+2,000'],
+  };
+  const DATA_VALUES = ['10', '3', '150', '10', '2000'];
+  for (const [lang, expected] of Object.entries(FIGURES)) {
+    const html = read(`${lang}/index.html`);
+    const dl = /<dl\b[^>]*\sdata-stats\b[^>]*>([\s\S]*?)<\/dl>/.exec(html)?.[1] ?? '';
+    const figures = [...dl.matchAll(/<dd\b[^>]*>([\s\S]*?)<span class="context"/g)].map(
+      (m) => m[1],
+    );
+    const pick = (pattern) => figures.map((figure) => pattern.exec(figure)?.[1] ?? '');
+    const real = pick(/<span class="sr-only"[^>]*>([^<]*)<\/span>/);
+    check(
+      same(real, expected),
+      `${lang}: valor real ${expected.join(' / ')} en sr-only (${real.join(' / ')})`,
+    );
+    // La copia que anima el script es la que va dentro del `span` con aria-hidden.
+    const copies = pick(
+      /<\/span><span aria-hidden="true"[^>]*>((?:<span class="sign"[^>]*>\+<\/span>)?<span class="count" [\s\S]*)<\/span>\s*<\/span>/,
+    );
+    const hidden = copies.filter(Boolean).length;
+    check(hidden === 5, `${lang}: las 5 copias visuales llevan aria-hidden="true" (${hidden})`);
+    for (const layer of ['count-measure', 'count-text']) {
+      const shown = figures.map(
+        (figure) =>
+          (/<span class="sign"[^>]*>\+<\/span>/.test(figure) ? '+' : '') +
+          (new RegExp(`<span class="${layer}"[^>]*>([^<]*)</span>`).exec(figure)?.[1] ?? ''),
+      );
+      check(
+        same(shown, expected),
+        `${lang}: copia visual (${layer}) ${expected.join(' / ')} (${shown.join(' / ')})`,
+      );
+    }
+    const values = pick(/\sdata-value="([^"]*)"/);
+    check(
+      same(values, DATA_VALUES),
+      `${lang}: data-value ${DATA_VALUES.join(' / ')} (${values.join(' / ')})`,
+    );
+  }
 }
 
 // --- Cabeceras de seguridad (E170-I03, ADR-092): hashes de la CSP frente a los scripts en línea ---

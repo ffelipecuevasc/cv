@@ -6,7 +6,11 @@
  * medida, con la quinta en la fila completa) separadas por barras con degradado (ADR-058).
  * Dentro de <main>.
  * La cifra de certificaciones sale de src/data/certifications.ts (ADR-053), no de un número
- * escrito a mano. Signo "+" a tamaño de display (4.3). Sin animación de entrada (DESIGN.md 8).
+ * escrito a mano. Signo "+" a tamaño de display (4.3).
+ * Movimiento (DESIGN.md 8): cada celda aparece al hacer scroll con CSS (ADR-129) y, encima, las
+ * cifras cuentan de 0 a su valor una vez, con las barras que se dibujan y un brillo al terminar
+ * (ADR-134, src/scripts/stats-count.ts). El valor final está siempre en el HTML: el real en
+ * `sr-only` y una copia visual `aria-hidden`, la única que el script cambia.
  * Contenido centrado; rótulo, cifra y contexto en tres filas comunes (subgrid) entre celdas.
  */
 import { getEntry } from 'astro:content';
@@ -25,6 +29,7 @@ const items = stats.items.map((item) => {
   return {
     label: item.label[lang],
     context: item.context[lang],
+    raw: value,
     value: formatNumber(value, lang),
     plus,
   };
@@ -39,14 +44,20 @@ const items = stats.items.map((item) => {
       { corner: 'top-right', shape: 'b' },
     ]}
   />
-  <dl class="stats">
+  <dl class="stats" data-stats>
     {items.map((item, index) => (
       <div class="stat scroll-reveal-figure" style={`--reveal-index: ${index}`}>
         <dt>{item.label}</dt>
         <dd>
           <span class="figure">
-            {item.plus && <span class="sign">+</span>}
-            {item.value}
+            <span class="sr-only">{`${item.plus ? '+' : ''}${item.value}`}</span>
+            <span aria-hidden="true">
+              {item.plus && <span class="sign">+</span>}
+              <span class="count" data-value={item.raw}>
+                <span class="count-measure">{item.value}</span>
+                <span class="count-text">{item.value}</span>
+              </span>
+            </span>
           </span>
           <span class="context">{item.context}</span>
         </dd>
@@ -54,6 +65,11 @@ const items = stats.items.map((item) => {
     ))}
   </dl>
 </Band>
+
+<script>
+  import { initStatsCount } from '../../scripts/stats-count';
+  initStatsCount();
+</script>
 
 <style>
   /* 7.8 (ADR-058): sin borde superior ni divisores finos. Cada cifra, salvo la primera de su
@@ -175,5 +191,65 @@ const items = stats.items.map((item) => {
     color: var(--color-text-soft);
     font-size: 14px;
     line-height: 1.5;
+  }
+
+  /* --- Conteo (ADR-134). En reposo no cambia nada: la copia de medida no se dibuja. --------- */
+  .count-measure {
+    display: none;
+  }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    /* CLS 0: la copia invisible con el valor final reserva el ancho (como en typewriter.ts) y
+       la que cuenta queda junto al signo. */
+    .stats[data-count] .count {
+      display: inline-grid;
+    }
+    .stats[data-count] .count > span {
+      grid-area: 1 / 1;
+      justify-self: start;
+    }
+    .stats[data-count] .count-measure {
+      display: inline;
+      visibility: hidden;
+    }
+    /* Barras: se recogen al armar y se dibujan de arriba abajo con el retraso de su cifra. */
+    .stats[data-count] .stat::before {
+      transform-origin: top;
+    }
+    .stats[data-count='armed'] .stat::before {
+      scale: 1 0;
+    }
+    .stats[data-count='run'] .stat::before {
+      transition: scale 1.1s var(--ease-expo-out) calc(var(--reveal-index) * 140ms);
+    }
+    /* Brillo: una pasada dorada recortada al número, al terminar su conteo. */
+    .stats[data-count] .count-text[data-shine] {
+      background: linear-gradient(
+          100deg,
+          var(--color-heading) 35%,
+          var(--color-gold) 50%,
+          var(--color-heading) 65%
+        )
+        0 0 / 300% 100%;
+      background-clip: text;
+      color: transparent;
+      animation: count-shine 1.1s ease both;
+    }
+  }
+  /* Si ya estaba armado al imprimir o al activar el movimiento reducido: valor final. */
+  @media print, (prefers-reduced-motion: reduce) {
+    .stats[data-count] .count-measure {
+      display: inline;
+    }
+    .stats[data-count] .count-text {
+      display: none;
+    }
+  }
+  @keyframes count-shine {
+    from {
+      background-position: 100% 0;
+    }
+    to {
+      background-position: 0 0;
+    }
   }
 </style>

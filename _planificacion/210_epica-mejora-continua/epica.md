@@ -1,5 +1,5 @@
 # E210 · Mejora continua
-- **Prioridad de la épica:** P1 · **Estado:** [ ] Pendiente · **Tipo:** épica permanente (nunca se cierra; ADR-128, aceptada el 08-12-2026 en E210-I00)
+- **Prioridad de la épica:** P1 · **Estado:** [~] En curso · **Tipo:** épica permanente (nunca se cierra; ADR-128, aceptada el 08-12-2026 en E210-I00)
 - **Creada:** 07-12-2026, a pedido de Felipe, sobre `main` en `b77a4fb` (cierre de E200 y limpieza de ADR-127).
 
 > Estados posibles: [ ] Pendiente · [~] En curso · [x] Terminada · [!] Bloqueada
@@ -50,8 +50,10 @@ E200 terminada (26-11-2026) y la limpieza de ADR-127 (`b77a4fb`, en `main`).
 | [E210-I03](E210-I03-web-analytics.md) | Cloudflare Web Analytics: CSP, política de privacidad nueva y cierre de AT-168 | Mejora | P1 | S | E210-I02 | [x] Terminada (08-12-2026; verificada en producción: consola limpia, Recomendaciones 100; cierra AT-168) |
 | [E210-I04](E210-I04-rediseno-articulo-especs.md) | Rediseño del artículo de la SKILL especs: cabecera 7 + 5, terminal ilustrativa y patrones nuevos (ADR-132) | Mejora | P1 | M | E210-I03 | [x] Terminada (09-12-2026; aprobada por Felipe en la Preview; abre AT-175; PageSpeed en producción pendiente) |
 | [E210-I05](E210-I05-instructor-logos-relatoria.md) | Instructor: logos de los bootcamps, experiencia destacada de Alun y relatorías nuevas (ADR-133) | Mejora | P1 | M | E210-I04 | [x] Terminada (10-12-2026; mergeada con su ajuste posterior en `b57fb8e`; abre AT-176; PageSpeed de Instructor pendiente) |
+| [E210-I06](E210-I06-cifras-barras-brillo.md) | Inicio: conteo de las cifras del Resumen con barras doradas y brillo, en JavaScript puro (ADR-134) | Mejora | P1 | S | E210-I05 | [~] En curso (implementada y verificada en local el 22-12-2026; falta la revisión visual de Felipe) |
+| [E210-I07](E210-I07-certificaciones-marco-unico.md) | Educación: franjas de certificaciones dentro de un marco único y Claude Certified Developer – Professional (ADR-135) | Mejora | P1 | M | E210-I05 | [ ] Pendiente (redactada el 22-12-2026; composición elegida por Felipe en la vista previa) |
 
-Orden de ejecución: el de la tabla. E210-I02 va después de E210-I01 para que la página nueva nazca con la utilidad de animación ya definida y no haya que volver sobre ella. E210-I03 va después de E210-I02 (redactada el 08-12-2026): la CSP y la política de privacidad nueva salen en el mismo merge.
+Orden de ejecución: el de la tabla. E210-I02 va después de E210-I01 para que la página nueva nazca con la utilidad de animación ya definida y no haya que volver sobre ella. E210-I03 va después de E210-I02 (redactada el 08-12-2026): la CSP y la política de privacidad nueva salen en el mismo merge. E210-I06 (redactada el 21-12-2026) suma el conteo de las cifras de Inicio sobre la aparición al hacer scroll de E210-I01, que no cambia. E210-I07 (redactada el 22-12-2026) toca solo Educación y no depende de E210-I06: puede ejecutarse antes o después sin cambiar la numeración reservada.
 
 ## ADR previstos
 | ADR | Tema | Iteración |
@@ -62,12 +64,18 @@ Orden de ejecución: el de la tabla. E210-I02 va después de E210-I01 para que l
 | ADR-131 | Cloudflare Web Analytics con inyección automática, CSP y política nueva (sustituye en parte a ADR-101 y ADR-092) | E210-I03 (reservado el 08-12-2026) |
 | ADR-132 | Patrones del artículo de la bóveda: terminal ilustrativa, antes y después, flujo de pasos, medidor, dos caminos y definición destacada (sustituye en parte a ADR-115 y ADR-130) | E210-I04 (registrado el 09-12-2026, Tramo A) |
 | ADR-133 | Instructor: logos de tecnología en los bootcamps, logos de instituciones y experiencia destacada en la relatoría (sustituye en parte a ADR-072 y ADR-073) | E210-I05 (registrado el 10-12-2026, Tramo A; cierre el 10-12-2026) |
+| ADR-134 | Conteo de las cifras de Inicio con barras doradas y brillo, en JavaScript puro (sustituye en parte a ADR-129 y a `DESIGN.md` 8) | E210-I06 (reservado el 21-12-2026) |
+| ADR-135 | Educación: franjas de certificaciones dentro de un marco único y Claude Certified Developer – Professional (sustituye en parte a ADR-061, ADR-062 y ADR-114) | E210-I07 (reservado el 22-12-2026) |
 
-**Hallazgos reservados:** AT-172 queda reservado para E210-I02 (reservado el 08-12-2026 en E210-I01, que registró AT-171 y AT-173); registrado el 08-12-2026 en el tramo A de E210-I02. El siguiente libre era AT-174; lo usó el cierre de PageSpeed de E210-I01 (08-12-2026). AT-175 quedó reservado para E210-I03 (08-12-2026), que no lo usó; pasa a E210-I04 (09-12-2026), que lo registró al cerrar (09-12-2026): el título de la tarjeta del artículo en `items.json` no coincide con el `<h1>` nuevo (M2 de la revisión previa). AT-176 quedó reservado para E210-I05 (10-12-2026), que lo registró al cerrar (10-12-2026): legibilidad de los logos de institución a 44 px y su fondo en tema oscuro (decisión de Felipe). El siguiente libre es AT-177.
+**Hallazgos reservados:** AT-172 queda reservado para E210-I02 (reservado el 08-12-2026 en E210-I01, que registró AT-171 y AT-173); registrado el 08-12-2026 en el tramo A de E210-I02. El siguiente libre era AT-174; lo usó el cierre de PageSpeed de E210-I01 (08-12-2026). AT-175 quedó reservado para E210-I03 (08-12-2026), que no lo usó; pasa a E210-I04 (09-12-2026), que lo registró al cerrar (09-12-2026): el título de la tarjeta del artículo en `items.json` no coincide con el `<h1>` nuevo (M2 de la revisión previa). AT-176 quedó reservado para E210-I05 (10-12-2026), que lo registró al cerrar (10-12-2026): legibilidad de los logos de institución a 44 px y su fondo en tema oscuro (decisión de Felipe). AT-177 lo usó el ajuste posterior de E210-I05 (10-12-2026, tarjeta de Alun, `b57fb8e`). E210-I06 no reserva hallazgo: si necesita uno, toma el siguiente libre al ejecutarse (al 21-12-2026, AT-178) y E220 se corre al siguiente. E210-I07 tampoco reserva hallazgo: si necesita uno, toma el siguiente libre al ejecutarse (al 22-12-2026, AT-178 si E210-I06 no lo usó).
 
 **E210-I02 (decisión de Felipe, 08-12-2026):** no se parte en `E210-I02b`; se hace en dos tramos (A · modelo y temática, B · página del artículo) con un solo merge al final. La temática usa el ícono genérico `ai-chip`, no el logo de Claude (ADR-130).
 
-Los números se verifican contra `decisiones.md` al ejecutar cada iteración (en ese archivo los ADR no siempre están en orden). Al 07-12-2026 el último registrado es ADR-127 y el último hallazgo es AT-169. Un número reservado aquí no lo usa otra iteración.
+Los números se verifican contra `decisiones.md` al ejecutar cada iteración (en ese archivo los ADR no siempre están en orden). Al 07-12-2026 el último registrado es ADR-127 y el último hallazgo es AT-169. Al 21-12-2026 el último ADR registrado es ADR-133 y el último hallazgo es AT-177. Un número reservado aquí no lo usa otra iteración.
+
+**ADR-134 para E210-I06 (21-12-2026):** la tabla tentativa de E220 se iba a correr desde ADR-134 (`registro-log.md`, pendientes de E210-I05). Como E210-I06 lo toma, E220 se corre desde **ADR-135**; `registro-log.md` se actualiza al cerrar E210-I06.
+
+**ADR-135 para E210-I07 (22-12-2026):** E210-I07 toma ADR-135, así que E220 se corre desde **ADR-136**; `registro-log.md` se actualiza al cerrar la que termine última de E210-I06 y E210-I07.
 
 ## Backlog de E210 (pendientes fuera de épica al 07-12-2026)
 Copiados de `registro-log.md` y `auditoria-tecnica.md`. Cada uno se convierte en iteración solo cuando Felipe lo pide.
