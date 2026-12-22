@@ -198,7 +198,7 @@ Orden de ejecución (ADR-090): I01, I05, I02, I03, I04. Los IDs no se renumeran.
 - PageSpeed de `/es/` y `/en/` en producción tras el merge, con `scripts/psi.mjs`, contra la línea base del 16-11-2026 y la medición de E210-I01 (08-12-2026).
 - Lector de pantalla real (NVDA o VoiceOver) leyendo las 5 cifras (no verificado).
 - Safari y Firefox (no verificado).
-- Aplicar en `DESIGN.md` 7.8, 8 y 9 los bloques de la bitácora `99_bitacora/2026-12-22_E210-I06.md` (Felipe).
+- ~~Aplicar en `DESIGN.md` 7.8, 8 y 9 los bloques de la bitácora `99_bitacora/2026-12-22_E210-I06.md` (Felipe).~~ Aplicados por Felipe el 22-12-2026 (7.8, 8 y 9, con la ease-out cúbica y `--metric-shine`).
 - Con E210-I06 entraron (`ad86e6b`, decisión de Felipe) el PDF nuevo del CV y la insignia `claude_developer_professional.png`, que aún no se usa (la usa E210-I07).
 
 **Pendientes abiertos de E210-I05 (10-12-2026):**
