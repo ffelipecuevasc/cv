@@ -1,5 +1,5 @@
 # E210-I07 · Educación: franjas de certificaciones dentro de un marco único y Claude Certified Developer – Professional
-- **Estado:** [x] Terminada (22-12-2026). Pendientes explícitos: revisión visual de Felipe (incluido si se queda el campo de puntos y el halo detrás del panel), textos `en-US` por validar, merge, PageSpeed de Educación tras el merge, lector de pantalla real, Safari y Firefox. Bitácora: `99_bitacora/2026-12-22_E210-I07.md`.
+- **Estado:** [x] Terminada (22-12-2026). Revisada y aprobada por Felipe el 22-12-2026. Pendientes explícitos: merge a `main`, PageSpeed de `/es/educacion/` y `/en/education/` tras el merge, lector de pantalla real, Safari y Firefox. Bitácora: `99_bitacora/2026-12-22_E210-I07.md`.
 - **Épica:** E210 · Mejora continua · **Tipo:** Mejora · **Prioridad:** P1 · **Tamaño:** M (la sección de certificaciones, sus textos, los datos, una insignia nueva y controles de `verify:seo`)
 - **Depende de:** E210-I05 (orden de la tabla). Es independiente de E210-I06 (otra página): puede ejecutarse antes o después, sin cambiar la numeración reservada · **Hallazgos que cierra:** — · **ADR relacionados:** ADR-005, ADR-015, ADR-017, ADR-025, ADR-033, ADR-036, ADR-053, ADR-061, ADR-062, ADR-109, ADR-114, ADR-129; registra ADR-135
 - **Rama sugerida:** `e210-i07-certificaciones-marco-unico`, creada desde `main` con autorización de Felipe; nunca se trabaja en `main`.
@@ -108,13 +108,13 @@ Entrada para `src/data/certifications.ts`, **al final del arreglo** (el orden de
 - [x] **Registrar ADR-135** con el texto de `ADR-135.md`, ajustado a lo que apruebe Felipe. — *aceptado el 22-12-2026*
 - [x] **Rama** `e210-i07-certificaciones-marco-unico` desde `main`, con autorización de Felipe. — *creada desde `main` en `b99ccb2`*
 - [x] **Datos:** entrada nueva al final de `certifications.ts`, `position` de IA corrida, insignia (ya está en `src/assets/badges/` desde E210-I06). — *12 credenciales; la nueva al final del arreglo*
-- [x] **Textos:** `page.json` sin `stripeKicker` y con el conteo por fila (es/en). — *`count.one` y `count.other`; también cambió el esquema en `src/content.config.ts`*
+- [x] **Textos:** `page.json` sin `stripeKicker` y con el conteo por fila (es/en). — *`count.one` y `count.other`; también cambió el esquema en `src/content.config.ts`. Textos de la credencial y del conteo aprobados por Felipe en es-CL y en-US (22-12-2026, ADR-017)*
 - [x] **Marcado y CSS:** panel con línea superior, filas con su tono y textura, título de fila (número decorativo, h3 y conteo), sin zigzag, puntos de quiebre de 1.024 y 768 px. Sin tocar `ThemeStripe`. — *todo en `CertificationsSection.astro`*
 - [x] **Máscaras:** medir `text-soft` sobre las curvas en el panel y ajustar las elipses si hace falta (peor caso ≥ 4,5:1). — *peor caso de `text-soft`: 4,53:1; elipses ajustadas*
 - [x] **Controles en `verify:seo`:** 12 credenciales en las filas, en `/es/` y `/en/`; la nueva con su nombre y su URL; 3 filas `certs-ai`, `certs-cloud` y `certs-dev-data`; el conteo de cada fila igual al número de credenciales de su categoría (6, 2 y 4); `hasCredential` igual a los datos; sin el rótulo «Certificaciones» repetido; encabezados sin saltos. Probar que cada control nuevo falla ante un caso roto. — *1.435 de 1.435; 8 casos rotos, todos detectados*
-- [x] **Revisión visual** con el protocolo de la épica, más: el diálogo de detalle (foco atrapado, Escape y retorno del foco) en la fila nueva, sin JavaScript (los 12 detalles en las filas) y teclado sobre los 12 botones. — *Chromium en local, por el agente; falta la revisión de Felipe*
+- [x] **Revisión visual** con el protocolo de la épica, más: el diálogo de detalle (foco atrapado, Escape y retorno del foco) en la fila nueva, sin JavaScript (los 12 detalles en las filas) y teclado sobre los 12 botones. — *Chromium en local, por el agente (`6ca4ea8`), y revisión de Felipe (22-12-2026): el campo de puntos y el halo detrás del encabezado y del panel se quedan*
 - [ ] **Medición:** PageSpeed Insights de `/es/educacion/` y `/en/education/` en producción después del merge, con `scripts/psi.mjs`, contra la última medición de la página (E200-I06, 25-11-2026: móvil 97–99 y escritorio 100).
-- [x] **Bloques para `DESIGN.md`** en la bitácora. — *en la bitácora: 4.5, 7.8, 11.2 y 11.4*
+- [x] **Bloques para `DESIGN.md`** en la bitácora. — *en la bitácora: 4.5, 7.8, 11.2 y 11.4; aplicados por Felipe el 22-12-2026 (`f279fdb`), que ajustó también 4.4 y la viñeta de fondos de 7.8*
 
 ## Archivos previstos
 - `src/components/education/CertificationsSection.astro` (marcado y CSS; o un componente nuevo en `src/components/education/`).
@@ -160,6 +160,8 @@ Lo que no estaba previsto en la ficha y aprobó Felipe:
 - **Título alineado arriba** en la columna de `4fr`.
 - **Máscaras** en `CertificationsSection.astro`, sin tocar `ContourLines` (AT-165): el relieve queda en una elipse de 110 × 300 px desde 768 px y no se abre desde 1.792 px; la cordillera baja de 820 × 300 a 820 × 200 px desde 1.024 px. Bajo esas medidas no cambian.
 - **Bloques de `DESIGN.md`:** se suman 4.5 y 11.2 a los de 7.8 y 11.4.
+
+Decisiones de Felipe tras la revisión (22-12-2026): el campo de puntos y el halo se quedan; los textos de la credencial y del conteo quedan aprobados en es-CL y en-US (ADR-017); `DESIGN.md` está al día (`f279fdb`).
 
 ## Cierre obligatorio
 - [x] Actualizar estado en este archivo, en `epica.md`, en `_planificacion/README.md` y en `00_producto/registro-log.md` (incluida la línea de E220: ahora se corre desde ADR-136)

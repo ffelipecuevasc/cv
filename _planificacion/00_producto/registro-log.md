@@ -191,14 +191,14 @@ Orden de ejecución (ADR-090): I01, I05, I02, I03, I04. Los IDs no se renumeran.
 | P1 | E210-I03 | Cloudflare Web Analytics: CSP, política de privacidad nueva y cierre de AT-168 | S | E210-I02 | [x] Terminada (08-12-2026; cierra AT-168; política `2026-12-08`, `DESIGN.md` 11.14 aplicado, UE excluida, ajuste comprobado por Felipe con captura del panel (08-12-2026), revisión visual hecha) |
 | P1 | E210-I05 | Instructor: logos de los bootcamps, experiencia destacada de Alun y relatorías nuevas (ADR-133) | M | E210-I04 | [x] Terminada (10-12-2026; rama `e210-i05-instructor-logos-relatoria`, mergeada con su ajuste posterior en `b57fb8e`; abre AT-176; pendientes abajo) |
 | P1 | E210-I06 | Inicio: conteo de las cifras del Resumen con barras doradas y brillo, en JavaScript puro (ADR-134) | S | E210-I05 | [x] Terminada (22-12-2026; rama `e210-i06-cifras-barras-brillo`, mergeada en `8cd0b68`; abre y resuelve AT-178; PageSpeed de Inicio hecho, sin regresión; pendientes abajo) |
-| P1 | E210-I07 | Educación: franjas de certificaciones dentro de un marco único y Claude Certified Developer – Professional (ADR-135) | M | E210-I05 | [x] Terminada (22-12-2026; rama `e210-i07-certificaciones-marco-unico`, sin mergear aún; pendientes abajo) |
+| P1 | E210-I07 | Educación: franjas de certificaciones dentro de un marco único y Claude Certified Developer – Professional (ADR-135) | M | E210-I05 | [x] Terminada (22-12-2026; rama `e210-i07-certificaciones-marco-unico`, sin mergear aún; revisada y aprobada por Felipe; pendientes abajo) |
 
 **Pendientes abiertos de E210-I07 (22-12-2026):**
-- Revisión visual de Felipe, con la decisión de dejar o quitar el campo de puntos y el halo detrás del encabezado y del panel.
-- Validar los textos `en-US` de la credencial nueva y del conteo, y el `es-CL` de la credencial (Felipe, ADR-017).
+- ~~Revisión visual de Felipe, con la decisión de dejar o quitar el campo de puntos y el halo detrás del encabezado y del panel.~~ Hecha el 22-12-2026: el campo de puntos y el halo se quedan.
+- ~~Validar los textos `en-US` de la credencial nueva y del conteo, y el `es-CL` de la credencial (Felipe, ADR-017).~~ Aprobados por Felipe el 22-12-2026, en es-CL y en-US.
 - Merge de `e210-i07-certificaciones-marco-unico` a `main` (Felipe).
 - PageSpeed de `/es/educacion/` y `/en/education/` en producción tras el merge, con `scripts/psi.mjs`, contra E200-I06 (25-11-2026: móvil 97–99 y escritorio 100).
-- Aplicar en `DESIGN.md` 4.5, 7.8, 11.2 y 11.4 los bloques de la bitácora `99_bitacora/2026-12-22_E210-I07.md` (Felipe).
+- ~~Aplicar en `DESIGN.md` 4.5, 7.8, 11.2 y 11.4 los bloques de la bitácora `99_bitacora/2026-12-22_E210-I07.md` (Felipe).~~ Aplicados por Felipe el 22-12-2026 (`f279fdb`; además, 4.4 y la viñeta de fondos de 7.8, por coherencia).
 - Lector de pantalla real, Safari y Firefox (no verificado).
 
 **Pendientes abiertos de E210-I06 (22-12-2026):**
