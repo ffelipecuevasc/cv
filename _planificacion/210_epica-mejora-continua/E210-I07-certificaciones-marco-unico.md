@@ -1,5 +1,5 @@
 # E210-I07 · Educación: franjas de certificaciones dentro de un marco único y Claude Certified Developer – Professional
-- **Estado:** [x] Terminada (22-12-2026). Revisada y aprobada por Felipe el 22-12-2026. Pendientes explícitos: merge a `main`, PageSpeed de `/es/educacion/` y `/en/education/` tras el merge, lector de pantalla real, Safari y Firefox. Bitácora: `99_bitacora/2026-12-22_E210-I07.md`.
+- **Estado:** [x] Terminada (22-12-2026). Revisada y aprobada por Felipe el 22-12-2026. Mergeada en `main` (`c1b540a`) el 22-12-2026; PageSpeed de Educación hecho el mismo día, sin regresión. Pendientes explícitos: lector de pantalla real, Safari y Firefox. Bitácora: `99_bitacora/2026-12-22_E210-I07.md`.
 - **Épica:** E210 · Mejora continua · **Tipo:** Mejora · **Prioridad:** P1 · **Tamaño:** M (la sección de certificaciones, sus textos, los datos, una insignia nueva y controles de `verify:seo`)
 - **Depende de:** E210-I05 (orden de la tabla). Es independiente de E210-I06 (otra página): puede ejecutarse antes o después, sin cambiar la numeración reservada · **Hallazgos que cierra:** — · **ADR relacionados:** ADR-005, ADR-015, ADR-017, ADR-025, ADR-033, ADR-036, ADR-053, ADR-061, ADR-062, ADR-109, ADR-114, ADR-129; registra ADR-135
 - **Rama sugerida:** `e210-i07-certificaciones-marco-unico`, creada desde `main` con autorización de Felipe; nunca se trabaja en `main`.
@@ -113,7 +113,7 @@ Entrada para `src/data/certifications.ts`, **al final del arreglo** (el orden de
 - [x] **Máscaras:** medir `text-soft` sobre las curvas en el panel y ajustar las elipses si hace falta (peor caso ≥ 4,5:1). — *peor caso de `text-soft`: 4,53:1; elipses ajustadas*
 - [x] **Controles en `verify:seo`:** 12 credenciales en las filas, en `/es/` y `/en/`; la nueva con su nombre y su URL; 3 filas `certs-ai`, `certs-cloud` y `certs-dev-data`; el conteo de cada fila igual al número de credenciales de su categoría (6, 2 y 4); `hasCredential` igual a los datos; sin el rótulo «Certificaciones» repetido; encabezados sin saltos. Probar que cada control nuevo falla ante un caso roto. — *1.435 de 1.435; 8 casos rotos, todos detectados*
 - [x] **Revisión visual** con el protocolo de la épica, más: el diálogo de detalle (foco atrapado, Escape y retorno del foco) en la fila nueva, sin JavaScript (los 12 detalles en las filas) y teclado sobre los 12 botones. — *Chromium en local, por el agente (`6ca4ea8`), y revisión de Felipe (22-12-2026): el campo de puntos y el halo detrás del encabezado y del panel se quedan*
-- [ ] **Medición:** PageSpeed Insights de `/es/educacion/` y `/en/education/` en producción después del merge, con `scripts/psi.mjs`, contra la última medición de la página (E200-I06, 25-11-2026: móvil 97–99 y escritorio 100).
+- [x] **Medición:** PageSpeed Insights de `/es/educacion/` y `/en/education/` en producción después del merge, con `scripts/psi.mjs`, contra la última medición de la página (E200-I06, 25-11-2026: móvil 97–99 y escritorio 100). — *hecho el 22-12-2026 en producción (`c1b540a`): rendimiento 100 en móvil y escritorio en las dos páginas, en dos rondas; LCP 1,05 s en móvil y 0,28–0,30 s en escritorio; CLS 0; TBT 0 ms; peso 177–178 KB en móvil y 233–238 KB en escritorio. Sin regresión frente a producción en E200-I06 (25-11-2026: `/es/educacion/` 99 / 99 y `/en/education/` 97 / 99 en móvil; 100 en escritorio). La línea base del 16-11-2026 no incluye Educación. Accesibilidad: 100 en móvil y escritorio (una ronda), con el aviso `label-content-name-mismatch`, que no resta puntaje: relacionado con AT-111 (logotipo), pero no verificado, porque el detalle guardado no indica qué elemento lo provoca; no se abre hallazgo*
 - [x] **Bloques para `DESIGN.md`** en la bitácora. — *en la bitácora: 4.5, 7.8, 11.2 y 11.4; aplicados por Felipe el 22-12-2026 (`f279fdb`), que ajustó también 4.4 y la viñeta de fondos de 7.8*
 
 ## Archivos previstos
@@ -133,9 +133,9 @@ Entrada para `src/data/certifications.ts`, **al final del arreglo** (el orden de
 - [x] `text-soft` mantiene 4,5:1 o más donde lo cruza una curva (peor caso medido y anotado en la bitácora).
 - [x] `ThemeStripe` y las páginas que lo usan quedan idénticas a `main`.
 - [x] Sin JavaScript se ven los 12 detalles y no aparecen los botones; con JavaScript, el diálogo funciona como hoy.
-- [ ] PageSpeed de Educación en producción sin regresión, con CLS 0. — *pendiente: tras el merge (CLS 0 medido en local)*
+- [x] PageSpeed de Educación en producción sin regresión, con CLS 0. — *22-12-2026: 100 en móvil y escritorio, CLS 0 en las 8 mediciones de rendimiento*
 - [x] `pnpm build`, `pnpm check`, `pnpm lint`, `pnpm format:check`, `pnpm verify`, `pnpm check:i18n`, `pnpm verify:seo` y `pnpm check:redirects` sin errores.
-- [ ] Cumple la Definition of Done global. — *queda por medir Core Web Vitals en producción*
+- [x] Cumple la Definition of Done global. — *LCP, CLS y TBT medidos en producción el 22-12-2026*
 
 ## Verificación
 - Comandos de arriba.
