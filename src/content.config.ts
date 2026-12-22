@@ -223,12 +223,13 @@ const educationPage = defineCollection({
       technical: localized(),
       recognition: localized(),
     }),
-    // Certificaciones (E50-I02, ADR-061): encabezado, franjas por categoría y diálogo de detalle.
+    // Certificaciones (ADR-061, ADR-135): encabezado, filas por categoría y diálogo de detalle.
+    // `count` acompaña al número de credenciales de cada fila, que sale de los datos (ADR-053).
     certifications: z.object({
       kicker: localized(),
       title: localized(),
       lead: localized(),
-      stripeKicker: localized(),
+      count: z.object({ one: localized(), other: localized() }),
       categories: z.object({ ai: localized(), cloud: localized(), 'dev-data': localized() }),
       issued: localized(),
       skills: localized(),

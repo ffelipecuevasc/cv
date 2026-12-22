@@ -58,9 +58,15 @@
       "es": "Mi evolución técnica respaldada por certificaciones oficiales y aprendizaje continuo.",
       "en": "My technical growth, backed by official certifications and continuous learning."
     },
-    "stripeKicker": {
-      "es": "Certificaciones",
-      "en": "Certifications"
+    "count": {
+      "one": {
+        "es": "credencial",
+        "en": "credential"
+      },
+      "other": {
+        "es": "credenciales",
+        "en": "credentials"
+      }
     },
     "categories": {
       "ai": {

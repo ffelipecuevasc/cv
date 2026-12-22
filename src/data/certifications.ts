@@ -11,7 +11,7 @@
 
 export type CertificationIssuer = 'oracle' | 'aws' | 'python-institute' | 'anthropic';
 
-/** Categoría de la franja temática de Educación (E50-I02, ADR-036, ADR-061). */
+/** Categoría: fila del marco de certificaciones de Educación (ADR-061, ADR-135). */
 export type CertificationCategory = 'ai' | 'cloud' | 'dev-data';
 
 /** Texto con paridad es-CL / en-US (ADR-001). Los textos `en` los valida Felipe (ADR-017). */
@@ -32,10 +32,10 @@ export interface Certification {
   expiresAt?: string;
   /** Enlace público de verificación. */
   url: string;
-  /** Franja de Educación en la que se muestra (ADR-061, ADR-062). */
+  /** Fila de Educación en la que se muestra (ADR-061, ADR-062, ADR-135). */
   category: CertificationCategory;
   /**
-   * Lugar dentro de su franja (1 es el primero). Define solo el orden de la página: el orden de
+   * Lugar dentro de su fila (1 es el primero). Define solo el orden de la página: el orden de
    * este arreglo no cambia, porque de él salen `hasCredential` y la cifra (ADR-053, ADR-062).
    */
   position: number;
@@ -50,7 +50,7 @@ export interface Certification {
 }
 
 // Las 9 primeras vienen de main:static/js/datos/certificaciones.datos.js (fechas al mes);
-// las 2 últimas las agregó Felipe el 30-10-2026.
+// las 2 siguientes las agregó Felipe el 30-10-2026 y la última, el 22-12-2026 (E210-I07).
 export const certifications: readonly Certification[] = [
   {
     id: 'aws-developer',
@@ -95,7 +95,7 @@ export const certifications: readonly Certification[] = [
     issuedAt: '2026-01',
     url: 'https://www.credly.com/badges/c988f3a8-7022-43cb-9d65-9aa24e88f97f/public_url',
     category: 'ai',
-    position: 4,
+    position: 5,
     badge: 'aws_ai_practitioner',
     skills: {
       es: 'Machine Learning, GenAI, Servicios Cognitivos AWS',
@@ -167,7 +167,7 @@ export const certifications: readonly Certification[] = [
     issuedAt: '2025-09',
     url: 'https://catalog-education.oracle.com/ords/certview/sharebadge?id=D2718C25F892B7E4971471C86FD8B46CB74494922FE11EA5F7CBAB9A064CB45F',
     category: 'ai',
-    position: 2,
+    position: 3,
     badge: 'oracle_ai_associate',
     skills: {
       es: 'Visión Computacional, NLP, Servicios AI OCI',
@@ -185,7 +185,7 @@ export const certifications: readonly Certification[] = [
     issuedAt: '2025-08',
     url: 'https://catalog-education.oracle.com/ords/certview/sharebadge?id=6582C447AEECF465B74B30D01D884790D1DED49B9AE05C578BE6FC5F87FE6F81',
     category: 'ai',
-    position: 3,
+    position: 4,
     badge: 'oracle_ai_professional',
     skills: {
       es: 'IA Generativa, LLMs, Fine-Tuning, Prompt Engineering',
@@ -222,7 +222,7 @@ export const certifications: readonly Certification[] = [
     expiresAt: '2027-10-30',
     url: 'https://www.credly.com/badges/4611d265-46a0-47e7-a03d-14b026828e2d/public_url',
     category: 'ai',
-    position: 1,
+    position: 2,
     badge: 'claude_developer_foundations',
     skills: {
       es: 'Claude API, Prompt Engineering, Uso de Herramientas, Agentes',
@@ -242,7 +242,7 @@ export const certifications: readonly Certification[] = [
     expiresAt: '2028-10-30',
     url: 'https://catalog-education.oracle.com/pls/certview/sharebadge?id=CB0A36191B4730C4946D526E49D1F327469DE1372376326DD6823DBA36E29D50',
     category: 'ai',
-    position: 5,
+    position: 6,
     badge: 'oracle_agentic_ai_foundations',
     skills: {
       es: 'IA Agéntica, Agentes, Orquestación, OCI',
@@ -253,9 +253,28 @@ export const certifications: readonly Certification[] = [
       en: 'Validates the fundamentals of agentic AI at Oracle: agent concepts, tool orchestration and autonomous workflows, and their responsible use in business solutions.',
     },
   },
+  {
+    id: 'claude-developer-professional',
+    name: 'Claude Certified Developer – Professional',
+    issuer: 'anthropic',
+    issuedAt: '2026-12-21',
+    expiresAt: '2027-12-21',
+    url: 'https://www.credly.com/badges/589ffd03-1a2c-47a1-a797-15d8110d3868/public_url',
+    category: 'ai',
+    position: 1,
+    badge: 'claude_developer_professional',
+    skills: {
+      es: 'Sistemas Multiagente, Evaluaciones, Costo y Latencia, Seguridad de Agentes',
+      en: 'Multi-agent Systems, Evaluations, Cost and Latency, Agent Security',
+    },
+    description: {
+      es: 'Acredita la capacidad de llevar a producción sistemas construidos con Claude y responder por su confiabilidad, calidad, costo y seguridad: orquestación de sistemas multiagente, integraciones y recuperación de información, evaluaciones que deciden un lanzamiento, monitoreo, respuesta a incidentes y operación de agentes de código a escala.',
+      en: 'Attests to the ability to take systems built with Claude into production and to answer for their reliability, quality, cost and security: multi-agent orchestration, integrations and retrieval, release-gating evaluations, monitoring, incident response and running coding agents at scale.',
+    },
+  },
 ];
 
-/** Orden de las franjas de Educación (ADR-061). */
+/** Orden de las filas del marco de certificaciones de Educación (ADR-061, ADR-135). */
 export const certificationCategories: readonly CertificationCategory[] = [
   'ai',
   'cloud',

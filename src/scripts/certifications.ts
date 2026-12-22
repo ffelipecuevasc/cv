@@ -1,7 +1,7 @@
 /*
  * Detalle de certificaciones de Educación (E50-I02, ADR-061). Mejora progresiva:
- * - Sin JavaScript (o sin `showModal`), el detalle de cada credencial se ve en su franja.
- * - Con JavaScript, el detalle se oculta en la franja y el botón «Ver detalle» lo abre en un
+ * - Sin JavaScript (o sin `showModal`), el detalle de cada credencial se ve en su fila.
+ * - Con JavaScript, el detalle se oculta en la fila y el botón «Ver detalle» lo abre en un
  *   único <dialog> nativo: `showModal()` deja inerte el resto de la página (foco atrapado),
  *   Escape lo cierra y, al cerrar, el foco vuelve al botón que lo abrió.
  */

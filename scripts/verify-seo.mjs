@@ -13,7 +13,11 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { certifications, getCountDisplay } from '../src/data/certifications.ts';
+import {
+  certifications,
+  certificationCategories,
+  getCountDisplay,
+} from '../src/data/certifications.ts';
 import { socialLinks } from '../src/components/layout/social-links.ts';
 import { PRIVACY_POLICY_VERSION } from '../src/data/privacy-policy.ts';
 import { symbolIcons } from '../src/components/ui/icons.ts';
@@ -353,13 +357,13 @@ for (const [lang, info] of Object.entries(LANGS)) {
     'formación sin controles ni scripts (ADR-060)',
   );
 
-  // --- Certificaciones (E50-I02, ADR-061) ---
+  // --- Certificaciones (E50-I02, ADR-061; marco único de E210-I07, ADR-135) ---
   const certItems = [...mainHtml.matchAll(/<li[^>]*data-cert[\s>][\s\S]*?<\/li>/g)].map(
     (m) => m[0],
   );
   check(
     certItems.length === certifications.length,
-    `${certifications.length} credenciales en las franjas (${certItems.length})`,
+    `${certifications.length} credenciales en la página (${certItems.length})`,
   );
   check(
     certifications.every((c) =>
@@ -378,11 +382,77 @@ for (const [lang, info] of Object.entries(LANGS)) {
   );
   check(
     certItems.every((item) => /data-cert-open[^>]*hidden|hidden[^>]*data-cert-open/.test(item)),
-    'botón de detalle oculto sin JavaScript (el detalle se ve en la franja)',
+    'botón de detalle oculto sin JavaScript (el detalle se ve en la fila)',
+  );
+  const panelStart = mainHtml.indexOf('class="certs-panel"');
+  const panel =
+    panelStart === -1 ? '' : mainHtml.slice(panelStart, mainHtml.indexOf('<dialog', panelStart));
+  const certRows = [
+    ...panel.matchAll(/<section[^>]*\bid="certs-([a-z-]+)"[^>]*>[\s\S]*?<\/section>/g),
+  ].map((m) => ({ category: m[1], html: m[0] }));
+  check(
+    same(
+      certRows.map((row) => row.category),
+      [...certificationCategories],
+    ),
+    `3 filas en el marco único: IA, Cloud y Desarrollo y datos (${certRows.length})`,
   );
   check(
-    (mainHtml.match(/<section[^>]*id="certs-(ai|cloud|dev-data)"/g) ?? []).length === 3,
-    '3 franjas: IA, Cloud y Desarrollo y datos',
+    certRows.length > 0 &&
+      certRows.every(({ category, html: row }) => {
+        const open = row.slice(0, row.indexOf('>') + 1);
+        return (
+          open.includes(`aria-labelledby="certs-${category}-title"`) &&
+          new RegExp(`<h3[^>]*id="certs-${category}-title"`).test(row)
+        );
+      }),
+    'cada fila con su h3 como nombre accesible',
+  );
+  const rowNames = certRows.map(({ html: row }) =>
+    [...row.matchAll(/<h4[^>]*data-cert-name[^>]*>([^<]*)<\/h4>/g)].map((m) => decode(m[1]).trim()),
+  );
+  check(
+    rowNames.flat().length === certifications.length &&
+      certRows.every(({ category }, i) =>
+        same(
+          rowNames[i],
+          certifications
+            .filter((c) => c.category === category)
+            .sort((a, b) => a.position - b.position)
+            .map((c) => c.name),
+        ),
+      ),
+    `${certifications.length} credenciales en las filas, en el orden de los datos (${rowNames.map((n) => n.length).join(', ')})`,
+  );
+  const professional = certifications.find((c) => c.id === 'claude-developer-professional');
+  const firstAi = /<li[^>]*data-cert[\s>][\s\S]*?<\/li>/.exec(certRows[0]?.html ?? '')?.[0] ?? '';
+  check(
+    Boolean(professional) &&
+      firstAi.includes('Claude Certified Developer – Professional') &&
+      firstAi.includes(
+        'href="https://www.credly.com/badges/589ffd03-1a2c-47a1-a797-15d8110d3868/public_url"',
+      ),
+    'Claude Certified Developer – Professional, primera en IA y con su URL de Credly',
+  );
+  const countWords = { es: ['credencial', 'credenciales'], en: ['credential', 'credentials'] }[
+    lang
+  ];
+  const rowCounts = certRows.map(({ html: row }) =>
+    (/data-cert-count[^>]*>([^<]*)</.exec(row)?.[1] ?? '').trim(),
+  );
+  check(
+    same(
+      rowCounts,
+      certificationCategories.map((category) => {
+        const n = certifications.filter((c) => c.category === category).length;
+        return `${n} ${countWords[n === 1 ? 0 : 1]}`;
+      }),
+    ),
+    `conteo de cada fila igual a los datos (${rowCounts.join(', ')})`,
+  );
+  check(
+    panel !== '' && !/>\s*(Certificaciones|Certifications)\s*</.test(panel),
+    'filas sin el rótulo «Certificaciones» repetido',
   );
   check(
     /<dialog[^>]*aria-labelledby="cert-dialog-title"/.test(mainHtml),

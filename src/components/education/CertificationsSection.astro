@@ -1,12 +1,14 @@
 ---
 /*
- * Certificaciones de Educación (E50-I02, DESIGN.md 7.8 y 11.4, ADR-036, ADR-061):
- * encabezado alineado a la izquierda y una franja temática por categoría (IA, Cloud,
- * Desarrollo y datos), en zigzag y con fondo `band` / `bg` alternado. Dentro de <main>.
- * - Datos: src/data/certifications.ts, fuente única (ADR-053). No hay segunda lista.
+ * Certificaciones de Educación (E50-I02, E210-I07; DESIGN.md 7.8 y 11.4, ADR-061, ADR-135):
+ * encabezado alineado a la izquierda y un marco único con una fila por categoría (IA, Cloud,
+ * Desarrollo y datos). Cada fila conserva su tono y su textura (ADR-114), sin zigzag. Las filas
+ * se arman aquí: ThemeStripe no cambia para las demás páginas. Dentro de <main>.
+ * - Datos: src/data/certifications.ts, fuente única (ADR-053). No hay segunda lista, y el conteo
+ *   de cada fila sale de ella.
  * - Insignias de src/assets/badges/ con carga diferida, ancho y alto declarados (AT-013).
  *   Toda credencial declara su insignia (`badge` es obligatorio, AT-079).
- * - Detalle: visible en la franja sin JavaScript; con JavaScript se abre en un <dialog>
+ * - Detalle: visible en la fila sin JavaScript; con JavaScript se abre en un <dialog>
  *   nativo (src/scripts/certifications.ts).
  * - Sin vencimientos: no se muestran ni se filtran (ADR-061).
  */
@@ -15,7 +17,6 @@ import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Container from '../ui/Container.astro';
 import SectionHeader from '../ui/SectionHeader.astro';
-import ThemeStripe from '../ui/ThemeStripe.astro';
 import IconButton from '../ui/IconButton.astro';
 import Icon from '../ui/Icon.astro';
 import ContourLines, { type ContourPiece } from '../ui/ContourLines.astro';
@@ -44,17 +45,18 @@ const monthYear = new Intl.DateTimeFormat(langCodes[lang], {
 });
 
 /*
- * Fondos de las franjas (E200-I06, ADR-114): curvas de nivel en las de tono band, cada una con su
+ * Fondos de las filas (ADR-114, ADR-135): curvas de nivel en las de tono band, cada una con su
  * composición (relieve en el borde derecho y cordillera desde la esquina inferior izquierda), y
- * campo de puntos en la de tono bg.
+ * campo de puntos con halo en la de tono bg.
  */
 const CONTOURS: Partial<Record<(typeof certificationCategories)[number], ContourPiece[]>> = {
   ai: [{ corner: 'center-right', shape: 'hill' }],
   'dev-data': [{ corner: 'bottom-left', shape: 'range' }],
 };
 
-const stripes = certificationCategories.map((category) => ({
+const rows = certificationCategories.map((category, index) => ({
   category,
+  order: String(index + 1).padStart(2, '0'),
   title: text.categories[category][lang],
   contour: CONTOURS[category],
   items: certifications
@@ -72,81 +74,104 @@ const stripes = certificationCategories.map((category) => ({
       image: badgeFor(item.badge),
     })),
 }));
+const total = String(rows.length).padStart(2, '0');
+const countLabel = (count: number) => `${count} ${text.count[count === 1 ? 'one' : 'other'][lang]}`;
 ---
 
 <section class="certifications" aria-labelledby="education-certs-title" data-certs>
-  <div class="certs-intro">
-    <Container>
-      <div class="scroll-reveal">
-        <SectionHeader
-          kicker={text.kicker[lang]}
-          title={text.title[lang]}
-          lead={text.lead[lang]}
-          id="education-certs-title"
-        />
-      </div>
-    </Container>
-  </div>
+  <div class="texture-dots layer" aria-hidden="true"></div>
+  <div class="texture-halo layer" aria-hidden="true"></div>
+  <Container>
+    <div class="scroll-reveal">
+      <SectionHeader
+        kicker={text.kicker[lang]}
+        title={text.title[lang]}
+        lead={text.lead[lang]}
+        id="education-certs-title"
+      />
+    </div>
 
-  {stripes.map((stripe, index) => (
-    <ThemeStripe
-      id={`certs-${stripe.category}`}
-      kicker={text.stripeKicker[lang]}
-      title={stripe.title}
-      level={3}
-      reverse={index % 2 === 1}
-      mirror={index % 2 === 1}
-      tone={index % 2 === 0 ? 'band' : 'bg'}
-      texture={index % 2 === 0 ? 'contour' : 'dots'}
-    >
-      {stripe.contour && <ContourLines slot="decor" mask="none" pieces={stripe.contour} />}
-      <ul class="cert-list">
-        {stripe.items.map((item) => (
-          <li class="cert" data-cert>
-            <Image
-              src={item.image}
-              width={72}
-              densities={[1, 2]}
-              alt=""
-              loading="lazy"
-              decoding="async"
-              class="cert-badge"
-            />
-            <div class="cert-body">
-              <h4 class="cert-name" data-cert-name>
-                {item.name}
-              </h4>
-              <p class="cert-meta">
-                {item.issuer} · {text.issued[lang]}{' '}
-                <time datetime={item.date}>{item.dateLabel}</time>
-              </p>
-              <button
-                type="button"
-                class="cert-open"
-                data-cert-open
-                hidden
-                aria-label={`${text.details[lang]}: ${item.name}`}
-              >
-                {text.details[lang]}
-              </button>
-              <div class="cert-detail" data-cert-detail>
-                <p class="detail-label">{text.skills[lang]}</p>
-                <p class="detail-skills">{item.skills}</p>
-                <p class="detail-description">{item.description}</p>
-                <a class="detail-verify" href={item.url} target="_blank" rel="noopener noreferrer">
-                  <Icon name="external-link" size={16} />
-                  <span>{text.verify[lang]}</span>
-                  <span class="sr-only">
-                    {item.name} {text.newTab[lang]}
-                  </span>
-                </a>
-              </div>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </ThemeStripe>
-  ))}
+    <div class="certs-panel">
+      {rows.map((row) => (
+        <section
+          id={`certs-${row.category}`}
+          aria-labelledby={`certs-${row.category}-title`}
+          class:list={['certs-row', row.contour ? 'texture-band-contour' : 'tone-bg']}
+        >
+          {row.contour ? (
+            <ContourLines mask="none" pieces={row.contour} />
+          ) : (
+            <>
+              <div class="texture-dots layer" aria-hidden="true" />
+              <div class="texture-halo layer" aria-hidden="true" />
+            </>
+          )}
+          <div class="row-title">
+            <p class="row-order" aria-hidden="true">
+              <span class="row-number">{row.order}</span>
+              <span class="row-total">/ {total}</span>
+            </p>
+            <h3 id={`certs-${row.category}-title`} class="row-name">
+              {row.title}
+            </h3>
+            <p class="row-count" data-cert-count>
+              {countLabel(row.items.length)}
+            </p>
+          </div>
+          <ul class="cert-list">
+            {row.items.map((item) => (
+              <li class="cert" data-cert>
+                <Image
+                  src={item.image}
+                  width={72}
+                  densities={[1, 2]}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  class="cert-badge"
+                />
+                <div class="cert-body">
+                  <h4 class="cert-name" data-cert-name>
+                    {item.name}
+                  </h4>
+                  <p class="cert-meta">
+                    {item.issuer} · {text.issued[lang]}{' '}
+                    <time datetime={item.date}>{item.dateLabel}</time>
+                  </p>
+                  <button
+                    type="button"
+                    class="cert-open"
+                    data-cert-open
+                    hidden
+                    aria-label={`${text.details[lang]}: ${item.name}`}
+                  >
+                    {text.details[lang]}
+                  </button>
+                  <div class="cert-detail" data-cert-detail>
+                    <p class="detail-label">{text.skills[lang]}</p>
+                    <p class="detail-skills">{item.skills}</p>
+                    <p class="detail-description">{item.description}</p>
+                    <a
+                      class="detail-verify"
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <Icon name="external-link" size={16} />
+                      <span>{text.verify[lang]}</span>
+                      <span class="sr-only">
+                        {item.name} {text.newTab[lang]}
+                      </span>
+                    </a>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </Container>
 
   <dialog class="cert-dialog" data-cert-dialog aria-labelledby="cert-dialog-title">
     <div class="dialog-head">
@@ -163,13 +188,117 @@ const stripes = certificationCategories.map((category) => ({
 </script>
 
 <style>
-  .certs-intro {
-    padding-block: 80px 24px;
+  .certifications {
+    position: relative;
+    isolation: isolate;
+    padding-block: 80px;
     background-color: var(--color-bg);
   }
+  /* Campo de puntos y halo (4.5): capas decorativas detrás del contenido. */
+  .layer {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  /* Marco único (ADR-135) con el lenguaje de tarjeta de 7.6. No es interactivo: no se eleva. */
+  .certs-panel {
+    position: relative;
+    overflow: hidden;
+    margin-top: 56px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-card);
+  }
+  .certs-panel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    inset-inline: 34px;
+    z-index: 1;
+    height: 2px;
+    background-image: linear-gradient(90deg, var(--color-gold), var(--color-vibrant));
+  }
+  .certs-row {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    gap: 32px;
+    padding: 24px;
+    /* Anula los bordes propios de texture-band-contour: entre filas va solo el divisor. */
+    border-block: 0;
+  }
+  .certs-row + .certs-row {
+    border-top: 1px solid var(--color-border);
+  }
+  .tone-bg {
+    background-color: var(--color-bg);
+  }
+  .row-order {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .row-number {
+    color: var(--metric-sign);
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums lining-nums;
+    line-height: 1;
+  }
+  .row-total {
+    color: var(--color-kicker);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+  .row-name {
+    margin-top: 16px;
+    font-family: var(--font-display);
+    font-size: 1.625rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+  .row-count {
+    margin-top: 8px;
+    color: var(--color-text-soft);
+    font-size: 14px;
+    line-height: 1.4;
+  }
   @media (min-width: 48rem) {
-    .certs-intro {
-      padding-block: 96px 32px;
+    .certifications {
+      padding-block: 96px;
+    }
+    .certs-row {
+      padding: 32px;
+    }
+  }
+  @media (min-width: 64rem) {
+    .certs-row {
+      grid-template-columns: 4fr 8fr;
+      align-items: start;
+      gap: 48px;
+      padding: 48px;
+    }
+  }
+  /* Máscaras medidas dentro del panel (ADR-135): text-soft mantiene 4,5:1 donde lo cruza una
+     curva. El relieve se angosta y no se abre desde 1.792 px, porque el contenido queda siempre
+     cerca del borde (32 o 48 px); la cordillera se achata para no llegar al conteo. Van aquí y no
+     en ContourLines, que comparten otras páginas (AT-165). */
+  @media (min-width: 48rem) {
+    .certs-row :global(.shape-hill) {
+      mask-image: radial-gradient(ellipse 110px 300px at 100% 50%, black 25%, transparent 100%);
+    }
+  }
+  @media (min-width: 64rem) {
+    .certs-row :global(.shape-range) {
+      mask-image: radial-gradient(ellipse 820px 200px at 0 100%, black 30%, transparent 100%);
     }
   }
 
@@ -236,7 +365,7 @@ const stripes = certificationCategories.map((category) => ({
   .cert-detail {
     margin-top: 12px;
   }
-  /* Con JavaScript el detalle vive en el diálogo, no en la franja. */
+  /* Con JavaScript el detalle vive en el diálogo, no en la fila. */
   [data-js] [data-cert] .cert-detail {
     display: none;
   }
