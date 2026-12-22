@@ -14,8 +14,8 @@ import { prefersReducedMotion } from './typewriter';
 
 const DURATION = 1500;
 const STAGGER = 140;
-/** 1 − 2^(−10t): la forma de --ease-expo-out. */
-const expoOut = (t: number) => (t < 1 ? 1 - 2 ** (-10 * t) : 1);
+/** Ease-out cúbica: con ella las cifras chicas no se ven terminadas mucho antes del brillo. */
+const easeOut = (t: number) => 1 - (1 - t) ** 3;
 
 const arm = (list: HTMLElement) => {
   const format = new Intl.NumberFormat(document.documentElement.lang, { useGrouping: 'always' });
@@ -32,7 +32,7 @@ const arm = (list: HTMLElement) => {
       for (let i = done; i < figures.length; i += 1) {
         const { text, value } = figures[i];
         const t = Math.min(Math.max((now - start - i * STAGGER) / DURATION, 0), 1);
-        text.textContent = format.format(Math.round(value * expoOut(t)));
+        text.textContent = format.format(Math.round(value * easeOut(t)));
         if (t === 1) {
           text.dataset.shine = '';
           done = i + 1;

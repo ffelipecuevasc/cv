@@ -1,5 +1,5 @@
 # E210-I06 · Inicio: conteo de las cifras del Resumen con barras doradas y brillo (JavaScript puro)
-- **Estado:** [~] En curso: implementada y verificada en local el 22-12-2026; falta la revisión visual de Felipe. Ajustes aprobados al iniciar (ADR-134, nota): disparo al pasar el 75 % del alto de la ventana (reemplaza al umbral 0,35–0,6) y script externo, sin cambios en `_headers`. Bitácora: `99_bitacora/2026-12-22_E210-I06.md`.
+- **Estado:** [x] Terminada (22-12-2026). Pendientes explícitos: PageSpeed de `/es/` y `/en/` tras el merge, lector de pantalla real, Safari y Firefox. Ajustes aprobados (ADR-134, nota): disparo al pasar el 75 % del alto de la ventana, script externo sin cambios en `_headers`, curva ease-out cúbica y brillo `gold-deep` en claro. Abre y resuelve AT-178. Bitácora: `99_bitacora/2026-12-22_E210-I06.md`.
 - **Épica:** E210 · Mejora continua · **Tipo:** Mejora · **Prioridad:** P1 · **Tamaño:** S (un componente, un script y la hoja del componente)
 - **Depende de:** E210-I05 (orden de la tabla) y E210-I01 (aparición al hacer scroll de las cifras, ADR-129) · **Hallazgos que cierra:** — · **ADR relacionados:** ADR-015, ADR-016, ADR-033, ADR-045, ADR-053, ADR-058, ADR-092, ADR-109, ADR-113, ADR-129; registra ADR-134
 
@@ -61,16 +61,16 @@ Que las 5 cifras de «Trayectoria profesional · Resumen» (`StatsBand`) en Inic
 - Bucles: el brillo ocurre una vez por carga de página.
 
 ## Tareas
-- [x] **Registrar ADR-134** con el texto de abajo, ajustado a lo que apruebe Felipe.
-- [x] **Rama** `e210-i06-cifras-barras-brillo` desde `main`, con autorización de Felipe.
-- [x] **Marcado:** valor real accesible y copia visual `aria-hidden` en cada cifra, `data-value` con el número sin formato y el atributo de estado en el `dl`. Sin cambios en el texto que se ve sin JavaScript.
-- [x] **Script:** disparo único, armado condicionado (movimiento reducido, franja ya visible, impresión), conteo con `requestAnimationFrame` y formato por idioma.
-- [x] **CSS del componente:** barras con `scale` y `transform-origin: top`, brillo único con `background-clip: text`, todo dentro de `prefers-reduced-motion: no-preference`, y reposo idéntico a hoy.
-- [x] **CLS:** reservar el ancho de cada cifra y medirlo con `PerformanceObserver` (`layout-shift`) durante el conteo, a 360 y 1.366 px.
-- [x] **Controles en `verify:seo`:** las 5 cifras de Inicio salen en el HTML con su valor final por idioma (`+10`, `+3`, `+150`, `+10`, `+2.000` / `+2,000`); la copia visual lleva `aria-hidden="true"`; cada cifra tiene `data-value` numérico igual a su valor; la CSP sigue cuadrando con los scripts en línea. Probar que cada control falla ante un caso roto.
-- [ ] **Revisión visual** con el protocolo de la épica, más: scroll lento y rápido, recarga con la franja ya a la vista, pestaña oculta durante el conteo, movimiento reducido, sin JavaScript, vista de impresión y lector de pantalla (NVDA o VoiceOver) leyendo las 5 cifras.
-- [ ] **Medición:** PageSpeed Insights de `/es/` y `/en/` en producción después del merge, con `scripts/psi.mjs`, contra la línea base del 16-11-2026 y la medición de E210-I01 (08-12-2026).
-- [x] **Bloques para `DESIGN.md`** en la bitácora.
+- [x] **Registrar ADR-134** con el texto de abajo, ajustado a lo que apruebe Felipe. — *aceptado el 22-12-2026, con nota y cierre en `decisiones.md`*
+- [x] **Rama** `e210-i06-cifras-barras-brillo` desde `main`, con autorización de Felipe. — *creada desde `main` con autorización de Felipe*
+- [x] **Marcado:** valor real accesible y copia visual `aria-hidden` en cada cifra, `data-value` con el número sin formato y el atributo de estado en el `dl`. Sin cambios en el texto que se ve sin JavaScript. — *`StatsBand.astro`; `verify:seo` lo controla en `/es/` y `/en/`*
+- [x] **Script:** disparo único, armado condicionado (movimiento reducido, franja ya visible, impresión), conteo con `requestAnimationFrame` y formato por idioma. — *`src/scripts/stats-count.ts`, externo en `/_astro/`*
+- [x] **CSS del componente:** barras con `scale` y `transform-origin: top`, brillo único con `background-clip: text`, todo dentro de `prefers-reduced-motion: no-preference`, y reposo idéntico a hoy. — *reposo idéntico a `main` por píxel; `--metric-shine` en `global.css`*
+- [x] **CLS:** reservar el ancho de cada cifra y medirlo con `PerformanceObserver` (`layout-shift`) durante el conteo, a 360 y 1.366 px. — *0 a 360 y 1.366 px, `es`/`en`, claro y oscuro, con el build final*
+- [x] **Controles en `verify:seo`:** las 5 cifras de Inicio salen en el HTML con su valor final por idioma (`+10`, `+3`, `+150`, `+10`, `+2.000` / `+2,000`); la copia visual lleva `aria-hidden="true"`; cada cifra tiene `data-value` numérico igual a su valor; la CSP sigue cuadrando con los scripts en línea. Probar que cada control falla ante un caso roto. — *1.425 de 1.425; cada control nuevo y el adaptado fallaron ante su caso roto*
+- [x] **Revisión visual** con el protocolo de la épica, más: scroll lento y rápido, recarga con la franja ya a la vista, pestaña oculta durante el conteo, movimiento reducido, sin JavaScript, vista de impresión y lector de pantalla (NVDA o VoiceOver) leyendo las 5 cifras. — *Chromium en local y revisión de Felipe (22-12-2026). Recarga, pestaña congelada, movimiento reducido, sin JavaScript e impresión emulada comprobados; lector de pantalla real pendiente*
+- [ ] **Medición:** PageSpeed Insights de `/es/` y `/en/` en producción después del merge, con `scripts/psi.mjs`, contra la línea base del 16-11-2026 y la medición de E210-I01 (08-12-2026). — *pendiente: tras el merge*
+- [x] **Bloques para `DESIGN.md`** en la bitácora. — *en la bitácora (7.8, 8 y 9); los aplica Felipe*
 
 ## Archivos previstos
 - `src/components/home/StatsBand.astro` (marcado, CSS y carga del script).
@@ -79,17 +79,17 @@ Que las 5 cifras de «Trayectoria profesional · Resumen» (`StatsBand`) en Inic
 - `public/_headers` solo si cambia un hash (lo pega Felipe).
 
 ## Criterios de aceptación (verificables)
-- [x] Con soporte y sin movimiento reducido, al bajar hasta la franja las 5 cifras cuentan desde cero hasta su valor, escalonadas de izquierda a derecha; los separadores se dibujan de arriba abajo con su cifra; al terminar, un brillo cruza cada número una sola vez. En `/es/` y `/en/`, claro y oscuro, a 360, 768, 1.366 y 1.920 px.
-- [x] El efecto corre una sola vez por carga de página; subir y volver a bajar no lo repite.
-- [x] Al terminar, las cifras, los colores y los separadores quedan idénticos a `main` (comparación por píxel en reposo).
-- [x] Con `prefers-reduced-motion: reduce`, sin JavaScript, al imprimir y al cargar con la franja ya a la vista, las cifras se ven con su valor final y sin movimiento.
-- [ ] El HTML del build trae las 5 cifras finales con el separador de miles de cada idioma; un lector de pantalla lee el valor final y no los pasos del conteo.
-- [x] CLS 0 durante el conteo, medido con `PerformanceObserver` a 360 y 1.366 px.
-- [x] Script del conteo de 1 KB o menos minificado y comprimido; sin dependencias nuevas; hoja del componente bajo 4 KB (AT-165).
-- [ ] PageSpeed de `/es/` y `/en/` en producción sin regresión: 99 o más en móvil y 100 en escritorio, CLS 0, TBT 0 ms y LCP sin empeorar frente a la línea base.
-- [x] La aparición al hacer scroll de ADR-129 sigue igual (opacidad, 12 px, escala y escalonado).
-- [x] `pnpm build`, `pnpm check`, `pnpm lint`, `pnpm format:check`, `pnpm verify`, `pnpm check:i18n`, `pnpm verify:seo` y `pnpm check:redirects` sin errores.
-- [ ] Cumple la Definition of Done global.
+- [x] Con soporte y sin movimiento reducido, al bajar hasta la franja las 5 cifras cuentan desde cero hasta su valor, escalonadas de izquierda a derecha; los separadores se dibujan de arriba abajo con su cifra; al terminar, un brillo cruza cada número una sola vez. En `/es/` y `/en/`, claro y oscuro, a 360, 768, 1.366 y 1.920 px. — *matriz en 360, 768, 1.366 y 1.920 px antes de los ajustes; 360 y 1.366 px con el build final*
+- [x] El efecto corre una sola vez por carga de página; subir y volver a bajar no lo repite. — *al volver a la franja no se repite*
+- [x] Al terminar, las cifras, los colores y los separadores quedan idénticos a `main` (comparación por píxel en reposo). — *capturas iguales a `main` byte a byte*
+- [x] Con `prefers-reduced-motion: reduce`, sin JavaScript, al imprimir y al cargar con la franja ya a la vista, las cifras se ven con su valor final y sin movimiento. — *valores finales y quietos; impresión corregida con AT-178 (emulada)*
+- [ ] El HTML del build trae las 5 cifras finales con el separador de miles de cada idioma; un lector de pantalla lee el valor final y no los pasos del conteo. — *HTML y árbol de accesibilidad comprobados; falta el lector de pantalla real*
+- [x] CLS 0 durante el conteo, medido con `PerformanceObserver` a 360 y 1.366 px. — *`PerformanceObserver`*
+- [x] Script del conteo de 1 KB o menos minificado y comprimido; sin dependencias nuevas; hoja del componente bajo 4 KB (AT-165). — *643 B con gzip; CSS del componente 3.730 B; sin dependencias*
+- [ ] PageSpeed de `/es/` y `/en/` en producción sin regresión: 99 o más en móvil y 100 en escritorio, CLS 0, TBT 0 ms y LCP sin empeorar frente a la línea base. — *pendiente: tras el merge*
+- [x] La aparición al hacer scroll de ADR-129 sigue igual (opacidad, 12 px, escala y escalonado). — *mismos `opacity`, `translate` y `scale` que `main`*
+- [x] `pnpm build`, `pnpm check`, `pnpm lint`, `pnpm format:check`, `pnpm verify`, `pnpm check:i18n`, `pnpm verify:seo` y `pnpm check:redirects` sin errores. — *los 8 sin errores con el build final*
+- [ ] Cumple la Definition of Done global. — *queda por medir Core Web Vitals en producción*
 
 ## Verificación
 - Comandos de arriba.
@@ -122,7 +122,13 @@ Que las 5 cifras de «Trayectoria profesional · Resumen» (`StatsBand`) en Inic
 - **Brillo en tema claro:** el dorado sobre `band` claro tiene poco contraste durante el instante del brillo. Se decide en la revisión si se usa `gold-deep` en claro.
 - **CSP:** un script en línea nuevo cambia los hashes; `verify:seo` lo detecta y el `_headers` nuevo depende de Felipe antes del merge.
 - **Valores pequeños:** +3 y +10 cuentan pocos pasos; por eso todas las cifras tienen la misma duración.
-- **Numeración:** esta iteración toma ADR-134, que la tabla tentativa de E220 tenía como punto de partida (`registro-log.md`, pendientes de E210-I05). E220 se corre desde ADR-135. Esta iteración no reserva hallazgo; si necesita uno, toma el siguiente libre al ejecutarse (hoy AT-178) y E220 se corre al siguiente.
+- **Numeración:** esta iteración toma ADR-134, que la tabla tentativa de E220 tenía como punto de partida (`registro-log.md`, pendientes de E210-I05). E220 se corre desde ADR-135 (corregido el 22-12-2026: desde ADR-136, porque ADR-135 lo tomó E210-I07). Esta iteración no reserva hallazgo; si necesita uno, toma el siguiente libre al ejecutarse (hoy AT-178) y E220 se corre al siguiente (lo usó: E220 queda desde AT-179).
+
+## Cierre (22-12-2026)
+- **Ajustes de la revisión de Felipe:** curva ease-out cúbica; brillo `gold-deep` en claro (5,53:1) y `gold` en oscuro (7,92:1); la cifra sigue alineada a la izquierda mientras cuenta.
+- **Momento en que cada cifra llega a su valor** (desde el inicio de su propio conteo; el brillo parte a los 1,50 s): +10 certificaciones 0,96 s · +3 0,69 s · +150 1,30 s · +10 años 0,98 s · +2.000 1,44 s. Desde el disparo, con el escalonado: 0,96 · 0,83 · 1,58 · 1,40 · 2,00 s.
+- **Sumados a la iteración por decisión de Felipe** (en `ad86e6b`, sin editarlos aquí): el PDF nuevo del CV, `public/static/CV_Felipe_Cuevas_2026.pdf` (337.554 → 332.360 B), y `src/assets/badges/claude_developer_professional.png` (600 × 600 px, 73.129 B). La insignia aún no se usa (la usa E210-I07); el build ya la copia a `/_astro/` porque Educación importa toda la carpeta.
+- **Hallazgo:** AT-178, resuelto.
 
 ## Cierre obligatorio
 - [x] Actualizar estado en este archivo, en `epica.md`, en `_planificacion/README.md` y en `00_producto/registro-log.md` (incluida la línea de E220: ahora se corre desde ADR-135)

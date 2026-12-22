@@ -1470,3 +1470,13 @@ Severidades: Crítica · Alta · Media · Baja. Estados: Abierto · Resuelto (co
 - **Lección:** las verificaciones automáticas medían desborde, no composición ni espacio vacío en anchos de escritorio. Una tarjeta a todo el ancho con un tope de medida de línea necesita una revisión a la vista de su composición desde 1.024 px antes del merge.
 
 > **Estado de la numeración (10-12-2026):** AT-177 queda registrado arriba. El siguiente libre es **AT-178**. La tabla tentativa de E220 se corre desde AT-178 (antes apuntaba a AT-177).
+
+### AT-178 · Inicio: las barras de las cifras quedaban a medio dibujar al imprimir o activar el movimiento reducido durante el conteo (E210-I06)
+- **Severidad:** Baja · **Estado:** Resuelto en E210-I06 · **Detectado:** 22-12-2026 · **Cerrado:** 22-12-2026.
+- **Hallazgo:** si se pasaba a impresión, o se activaba `prefers-reduced-motion: reduce`, mientras las barras se dibujaban (hasta unos 1,7 s desde el disparo), los valores se veían finales, pero la transición de `scale` ya iniciada seguía corriendo: las barras salían incompletas, la de la quinta celda incluso sin dibujar.
+- **Cómo se detectó:** al repetir la verificación de impresión en el cierre; a los 350 ms del disparo las barras medían `scale` 0,79, 0,47 y 0 con la transición en curso. La primera verificación de E210-I06 había informado «barras completas», pero en esa prueba la transición ya había terminado.
+- **Causa:** la regla que arma la transición deja de aplicar fuera de `screen` y `no-preference`, pero `transition-property` vuelve a su valor inicial (`all`), que no cancela una transición en curso.
+- **Corrección:** `transition: none` en el `::before` dentro de `@media print, (prefers-reduced-motion: reduce)`, en `src/components/home/StatsBand.astro`.
+- **Verificación:** con el build final, a 360 y 1.366 px y en `es` y `en`: en impresión a mitad del conteo, valores finales, barras completas y ninguna transición en curso; en movimiento reducido (armado, a mitad del conteo y durante el brillo), valores finales, barras completas y sin cambios 1,5 s después. Emulado en Chromium: impresión real, no verificada.
+
+> **Estado de la numeración (cierre de E210-I06, 22-12-2026):** AT-178 queda registrado arriba. El siguiente libre es **AT-179**. La tabla tentativa de E220 se corre desde AT-179.

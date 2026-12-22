@@ -4,7 +4,7 @@
 - **Depende de:** E210-I05 (orden de la tabla). Es independiente de E210-I06 (otra página): puede ejecutarse antes o después, sin cambiar la numeración reservada · **Hallazgos que cierra:** — · **ADR relacionados:** ADR-005, ADR-015, ADR-017, ADR-025, ADR-033, ADR-036, ADR-053, ADR-061, ADR-062, ADR-109, ADR-114, ADR-129; registra ADR-135
 - **Rama sugerida:** `e210-i07-certificaciones-marco-unico`, creada desde `main` con autorización de Felipe; nunca se trabaja en `main`.
 - **Redactada por:** Claude (chat del proyecto), a pedido de Felipe, 22-12-2026, sobre `main` en `9403c98` (verificado en el repositorio).
-- **Insumos:** `insumos/claude_developer_professional.png` (insignia de 600 × 600 px que entregó Felipe). Se **copia** a `src/assets/badges/claude_developer_professional.png`; la carpeta de insumos queda como registro, sin modificarse.
+- **Insumos:** `insumos/claude_developer_professional.png` (insignia de 600 × 600 px que entregó Felipe). Se **copia** a `src/assets/badges/claude_developer_professional.png`; la carpeta de insumos queda como registro, sin modificarse. **Actualización (22-12-2026):** la insignia ya está en `src/assets/badges/` desde E210-I06 (`ad86e6b`): no hace falta copiarla. La carpeta `insumos/` no está en el repositorio.
 
 > Estados posibles: [ ] Pendiente · [~] En curso · [x] Terminada · [!] Bloqueada
 
@@ -83,7 +83,7 @@ Entrada para `src/data/certifications.ts`, **al final del arreglo** (el orden de
 - **Nombre:** el del certificado usa un guion («Claude Certified Developer - Professional»); se escribe con raya (–) como la Foundations, por consistencia. Nombre propio: no se traduce (ADR-025).
 - **Habilidades y descripción:** redactadas por Claude a partir de las 8 áreas que describe Credly (la insignia no trae lista de habilidades aparte). Felipe valida el texto en `es-CL` y el `en-US` (ADR-017).
 - **Orden en Inteligencia artificial** (campo `position`): 1 Claude Certified Developer – Professional, 2 Claude Certified Developer – Foundations, 3 Oracle AI Associate, 4 Oracle AI Professional, 5 AWS AI Practitioner y 6 Agentic AI Certified Foundations Associate.
-- **Insignia:** `insumos/claude_developer_professional.png` → `src/assets/badges/claude_developer_professional.png`. Astro la optimiza a 72 px (1x y 2x), como las demás (ADR-061).
+- **Insignia:** ya está en `src/assets/badges/claude_developer_professional.png` desde E210-I06 (antes: copiarla desde `insumos/`). Astro la optimiza a 72 px (1x y 2x), como las demás (ADR-061).
 - **Efectos que salen solos de los datos (ADR-053):** 12 credenciales en Educación y en el JSON-LD (`hasCredential`); la cifra del hero y de `StatsBand` sigue en «+10» (`getCountDisplay(12)`); el párrafo del perfil Desarrollador no cambia. El emisor `anthropic` ya existe (`issuerOrganizations`) y la bajada de la página ya nombra a Anthropic.
 - **Vencimientos:** no se muestran (ADR-061). `expiresAt` queda solo como dato.
 
@@ -107,7 +107,7 @@ Entrada para `src/data/certifications.ts`, **al final del arreglo** (el orden de
 - [ ] **Confirmar con Felipe** que la Professional convive con la Foundations (no la reemplaza) y el orden de IA.
 - [ ] **Registrar ADR-135** con el texto de `ADR-135.md`, ajustado a lo que apruebe Felipe.
 - [ ] **Rama** `e210-i07-certificaciones-marco-unico` desde `main`, con autorización de Felipe.
-- [ ] **Datos:** entrada nueva al final de `certifications.ts`, `position` de IA corrida, insignia copiada desde los insumos.
+- [ ] **Datos:** entrada nueva al final de `certifications.ts`, `position` de IA corrida, insignia (ya está en `src/assets/badges/` desde E210-I06).
 - [ ] **Textos:** `page.json` sin `stripeKicker` y con el conteo por fila (es/en).
 - [ ] **Marcado y CSS:** panel con línea superior, filas con su tono y textura, título de fila (número decorativo, h3 y conteo), sin zigzag, puntos de quiebre de 1.024 y 768 px. Sin tocar `ThemeStripe`.
 - [ ] **Máscaras:** medir `text-soft` sobre las curvas en el panel y ajustar las elipses si hace falta (peor caso ≥ 4,5:1).
@@ -120,7 +120,7 @@ Entrada para `src/data/certifications.ts`, **al final del arreglo** (el orden de
 - `src/components/education/CertificationsSection.astro` (marcado y CSS; o un componente nuevo en `src/components/education/`).
 - `src/content/education/page.json` (textos).
 - `src/data/certifications.ts` (entrada nueva y `position`).
-- `src/assets/badges/claude_developer_professional.png` (nuevo, copia del insumo).
+- `src/assets/badges/claude_developer_professional.png` (ya está en el repositorio desde E210-I06; no se crea en esta iteración).
 - `scripts/verify-seo.mjs` (controles).
 
 ## Criterios de aceptación (verificables)
@@ -151,7 +151,7 @@ Entrada para `src/data/certifications.ts`, **al final del arreglo** (el orden de
 - **Panel más pesado:** el marco suma sombra y borde a una sección larga. Si en la revisión se ve recargado, se puede bajar la sombra a la de reposo sin ADR nuevo.
 - **Fondo de puntos de la sección:** en la vista previa, el encabezado y el panel van sobre el campo de puntos. Si se ve repetido con la cabecera de Educación, se deja liso.
 - **Textos `en-US`:** los de la credencial nueva y el conteo los valida Felipe (ADR-017).
-- **Numeración:** ADR-134 lo reservó E210-I06 (pendiente, aún no está en `decisiones.md`); esta iteración toma **ADR-135** y la tabla tentativa de E220 se corre desde **ADR-136**. Esta iteración no reserva hallazgo; si necesita uno, toma el siguiente libre al ejecutarse (al 22-12-2026, AT-178, si E210-I06 no lo usó) y E220 se corre al siguiente.
+- **Numeración:** ADR-134 lo reservó E210-I06 (pendiente, aún no está en `decisiones.md`); esta iteración toma **ADR-135** y la tabla tentativa de E220 se corre desde **ADR-136**. Esta iteración no reserva hallazgo; si necesita uno, toma el siguiente libre al ejecutarse (al 22-12-2026, AT-179: E210-I06 usó AT-178) y E220 se corre al siguiente.
 
 ## Cierre obligatorio
 - [ ] Actualizar estado en este archivo, en `epica.md`, en `_planificacion/README.md` y en `00_producto/registro-log.md` (incluida la línea de E220: ahora se corre desde ADR-136)

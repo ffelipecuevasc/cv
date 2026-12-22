@@ -446,12 +446,15 @@
   --footer-bar-border: color-mix(in srgb, var(--color-primary) 20%, transparent);
   /* 7.4 Hero: conmutador de perfiles (con el estilo del selector de idioma, 7.2) y hover del
      riel social. `--metric-sign` es el signo "+" de toda cifra de display, en el hero y en la
-     banda de cifras (4.3: `primary` en claro, `gold` en oscuro). */
+     banda de cifras (4.3: `primary` en claro, `gold` en oscuro). `--metric-shine` es el dorado
+     del brillo que cruza las cifras de Inicio al terminar de contar (ADR-134): `gold-deep` en
+     claro (5,53:1 sobre `band`) y `gold` en oscuro (7,92:1). */
   --profile-current-bg: var(--color-orient-950);
   --profile-current-fg: var(--color-white);
   --rail-hover-bg: var(--color-orient-950);
   --rail-hover-fg: var(--color-gold);
   --metric-sign: var(--color-primary);
+  --metric-shine: var(--color-gold-deep);
   /* Placa del logo de tecnología (Desarrollador, ADR-069): en claro, `bg`, como antes; en
      oscuro, `orient-50`, para que los logos de marca oscuros se distingan (AT-083). */
   --tech-plate-bg: var(--color-bg);
@@ -488,6 +491,7 @@
   --rail-hover-bg: var(--color-orient-400);
   --rail-hover-fg: var(--color-white);
   --metric-sign: var(--color-gold);
+  --metric-shine: var(--color-gold);
   --tech-plate-bg: var(--color-orient-50);
   --terminal-bg: var(--color-orient-900);
   --terminal-border: color-mix(in srgb, var(--color-orient-50) 10%, transparent);

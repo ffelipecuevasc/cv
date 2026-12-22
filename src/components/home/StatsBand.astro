@@ -221,12 +221,12 @@ const items = stats.items.map((item) => {
     .stats[data-count='run'] .stat::before {
       transition: scale 1.1s var(--ease-expo-out) calc(var(--reveal-index) * 140ms);
     }
-    /* Brillo: una pasada dorada recortada al número, al terminar su conteo. */
+    /* Brillo: una pasada dorada (--metric-shine) recortada al número, al terminar su conteo. */
     .stats[data-count] .count-text[data-shine] {
       background: linear-gradient(
           100deg,
           var(--color-heading) 35%,
-          var(--color-gold) 50%,
+          var(--metric-shine) 50%,
           var(--color-heading) 65%
         )
         0 0 / 300% 100%;
@@ -237,6 +237,10 @@ const items = stats.items.map((item) => {
   }
   /* Si ya estaba armado al imprimir o al activar el movimiento reducido: valor final. */
   @media print, (prefers-reduced-motion: reduce) {
+    /* AT-178: cancela la barra que ya se estuviera dibujando y la deja completa. */
+    .stats[data-count] .stat::before {
+      transition: none;
+    }
     .stats[data-count] .count-measure {
       display: inline;
     }
