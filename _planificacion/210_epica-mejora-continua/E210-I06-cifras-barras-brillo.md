@@ -1,5 +1,5 @@
 # E210-I06 · Inicio: conteo de las cifras del Resumen con barras doradas y brillo (JavaScript puro)
-- **Estado:** [x] Terminada (22-12-2026). Pendientes explícitos: PageSpeed de `/es/` y `/en/` tras el merge, lector de pantalla real, Safari y Firefox. Ajustes aprobados (ADR-134, nota): disparo al pasar el 75 % del alto de la ventana, script externo sin cambios en `_headers`, curva ease-out cúbica y brillo `gold-deep` en claro. Abre y resuelve AT-178. Bitácora: `99_bitacora/2026-12-22_E210-I06.md`.
+- **Estado:** [x] Terminada (22-12-2026). Mergeada en `main` (`8cd0b68`) y con PageSpeed hecho el mismo día. Pendientes explícitos: lector de pantalla real, Safari y Firefox. Ajustes aprobados (ADR-134, nota): disparo al pasar el 75 % del alto de la ventana, script externo sin cambios en `_headers`, curva ease-out cúbica y brillo `gold-deep` en claro. Abre y resuelve AT-178. Bitácora: `99_bitacora/2026-12-22_E210-I06.md`.
 - **Épica:** E210 · Mejora continua · **Tipo:** Mejora · **Prioridad:** P1 · **Tamaño:** S (un componente, un script y la hoja del componente)
 - **Depende de:** E210-I05 (orden de la tabla) y E210-I01 (aparición al hacer scroll de las cifras, ADR-129) · **Hallazgos que cierra:** — · **ADR relacionados:** ADR-015, ADR-016, ADR-033, ADR-045, ADR-053, ADR-058, ADR-092, ADR-109, ADR-113, ADR-129; registra ADR-134
 
@@ -69,7 +69,7 @@ Que las 5 cifras de «Trayectoria profesional · Resumen» (`StatsBand`) en Inic
 - [x] **CLS:** reservar el ancho de cada cifra y medirlo con `PerformanceObserver` (`layout-shift`) durante el conteo, a 360 y 1.366 px. — *0 a 360 y 1.366 px, `es`/`en`, claro y oscuro, con el build final*
 - [x] **Controles en `verify:seo`:** las 5 cifras de Inicio salen en el HTML con su valor final por idioma (`+10`, `+3`, `+150`, `+10`, `+2.000` / `+2,000`); la copia visual lleva `aria-hidden="true"`; cada cifra tiene `data-value` numérico igual a su valor; la CSP sigue cuadrando con los scripts en línea. Probar que cada control falla ante un caso roto. — *1.425 de 1.425; cada control nuevo y el adaptado fallaron ante su caso roto*
 - [x] **Revisión visual** con el protocolo de la épica, más: scroll lento y rápido, recarga con la franja ya a la vista, pestaña oculta durante el conteo, movimiento reducido, sin JavaScript, vista de impresión y lector de pantalla (NVDA o VoiceOver) leyendo las 5 cifras. — *Chromium en local y revisión de Felipe (22-12-2026). Recarga, pestaña congelada, movimiento reducido, sin JavaScript e impresión emulada comprobados; lector de pantalla real pendiente*
-- [ ] **Medición:** PageSpeed Insights de `/es/` y `/en/` en producción después del merge, con `scripts/psi.mjs`, contra la línea base del 16-11-2026 y la medición de E210-I01 (08-12-2026). — *pendiente: tras el merge*
+- [x] **Medición:** PageSpeed Insights de `/es/` y `/en/` en producción después del merge, con `scripts/psi.mjs`, contra la línea base del 16-11-2026 y la medición de E210-I01 (08-12-2026). — *22-12-2026: 100 en móvil y escritorio en ambas; LCP 1,07 s (`/es/`) y 1,05 s (`/en/`) en móvil, 0,38 s y 0,40 s en escritorio; CLS 0 en móvil y 0,0004 en escritorio; TBT 0 ms. Una corrida por página y estrategia*
 - [x] **Bloques para `DESIGN.md`** en la bitácora. — *en la bitácora (7.8, 8 y 9); los aplica Felipe*
 
 ## Archivos previstos
@@ -86,10 +86,10 @@ Que las 5 cifras de «Trayectoria profesional · Resumen» (`StatsBand`) en Inic
 - [ ] El HTML del build trae las 5 cifras finales con el separador de miles de cada idioma; un lector de pantalla lee el valor final y no los pasos del conteo. — *HTML y árbol de accesibilidad comprobados; falta el lector de pantalla real*
 - [x] CLS 0 durante el conteo, medido con `PerformanceObserver` a 360 y 1.366 px. — *`PerformanceObserver`*
 - [x] Script del conteo de 1 KB o menos minificado y comprimido; sin dependencias nuevas; hoja del componente bajo 4 KB (AT-165). — *643 B con gzip; CSS del componente 3.730 B; sin dependencias*
-- [ ] PageSpeed de `/es/` y `/en/` en producción sin regresión: 99 o más en móvil y 100 en escritorio, CLS 0, TBT 0 ms y LCP sin empeorar frente a la línea base. — *pendiente: tras el merge*
+- [x] PageSpeed de `/es/` y `/en/` en producción sin regresión: 99 o más en móvil y 100 en escritorio, CLS 0, TBT 0 ms y LCP sin empeorar frente a la línea base. — *cumple; el CLS de escritorio (0,0004) es el mismo de la línea base*
 - [x] La aparición al hacer scroll de ADR-129 sigue igual (opacidad, 12 px, escala y escalonado). — *mismos `opacity`, `translate` y `scale` que `main`*
 - [x] `pnpm build`, `pnpm check`, `pnpm lint`, `pnpm format:check`, `pnpm verify`, `pnpm check:i18n`, `pnpm verify:seo` y `pnpm check:redirects` sin errores. — *los 8 sin errores con el build final*
-- [ ] Cumple la Definition of Done global. — *queda por medir Core Web Vitals en producción*
+- [x] Cumple la Definition of Done global. — *Core Web Vitals medidos en producción (laboratorio) el 22-12-2026*
 
 ## Verificación
 - Comandos de arriba.
