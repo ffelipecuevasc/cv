@@ -1708,7 +1708,7 @@ Reglas del registro:
 - **Sustituye en parte:** —. ADR-008 (barra) cambia en E230-I05 con su propio ADR.
 - **Consecuencias:** el mapa de rutas suma tres claves; el sitemap y los controles de paridad crecen; `DESIGN.md` suma una composición de página de servicio (E230-I02, bloque que aplica Felipe por ADR-033). **Numeración:** ADR-137 queda reservado para E230-I02 (composición de la página de servicio) y ADR-138 para E230-I05 (grupo «Servicios» en la barra); E240 usa ADR-139 a ADR-143; E220 corre su numeración tentativa desde ADR-144.
 - **Origen:** E230-I01, decisiones de Felipe del 23-12-2026 y 24-12-2026. **Estado:** Aceptada (24-12-2026; registrada como Propuesta antes de iniciar E230-I01). Textos es-CL y en-US aprobados por Felipe (`99_bitacora/2026-12-24_E230-I01-revision-textos.md`). E230 no se publica sin las dos frases de respaldo de La Jardinera y Alun (E230-I02).
-- **Publicación (E230-I06, decisión de Felipe, 24-12-2026):** E230 se publica ahora, sola, con el llamado a agendar provisorio hacia Contacto; E240 lo reemplazará.
+- **Publicación (E230-I06, decisión de Felipe, 24-12-2026):** E230 se publica ahora, sola, con el llamado a agendar provisorio hacia Contacto; E240 lo reemplazará. Publicada el 24-12-2026 (`cf0d3c3`) y verificada en producción.
 
 ## ADR-137 · Composición de las páginas de servicio («Tarjeta tipo invitación») e íconos de servicio propios
 - **Contexto:** E230-I02. Felipe revisó siete vistas previas el 24-12-2026 y eligió la B3, «Tarjeta tipo invitación»; el diseño quedó en `DESIGN.md` 5.2, 5.3, 7.3, 7.14, 7.16, 11.2 y 11.16 (aplicado por Felipe). La vista previa no está en el repositorio ni es insumo. Las tres categorías de ADR-136 comparten la plantilla.

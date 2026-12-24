@@ -1512,3 +1512,20 @@ Severidades: Crítica · Alta · Media · Baja. Estados: Abierto · Resuelto (co
 - **Recomendación:** al construir la tarjeta dinámica, reservar el alto de 3 líneas bajo 360 px o aceptar un texto corto en ese ancho.
 
 > **Estado de la numeración (24-12-2026, E230-I02):** AT-183 queda registrado arriba. AT-180 y AT-181 siguen reservados para E220. El siguiente libre es **AT-184**.
+
+### AT-184 · Barra: con mouse, el clic cierra el desplegable que el cursor acaba de abrir
+- **Severidad:** Baja · **Estado:** Abierto · **Resuelve:** sin agendar (backlog de E210). Registrado el 24-12-2026 en E230-I06.
+- **Dato:** en la barra de escritorio, al pasar el cursor el grupo se abre (`aria-expanded="true"`) y el primer clic en el disparador lo cierra; el segundo lo abre. Pasa en «Experiencia», «Comunidad» y «Servicios»; comprobado con Chromium en local y, para los dos primeros, en producción antes de publicar E230. Con teclado (Enter y Espacio) funciona bien. Es anterior a E230.
+- **Recomendación:** que el clic no cierre un grupo recién abierto por el cursor.
+
+### AT-185 · Servicios: el caso del servicio 7 habla de planificación «por épicas» y el artículo enlazado no usa esa palabra
+- **Severidad:** Baja · **Estado:** Abierto · **Resuelve:** sin agendar. Registrado el 24-12-2026 en E230-I06.
+- **Dato:** en Asesoría de IA, el servicio 7 incluye «Planificación por épicas con criterios de aceptación» y su caso dice «La SKILL especs, que genera esa planificación». El artículo (`/es/recursos/articulos/especs/` y su par en inglés) habla de lista de pendientes, etapas y criterios de aceptación, pero no de «épicas» ni «epics».
+- **Recomendación:** si se toca el artículo, nombrar las épicas donde corresponda según el nivel. Los textos actuales están aprobados (E230-I01).
+
+### AT-186 · README de la raíz: el conteo de páginas por idioma está desactualizado
+- **Severidad:** Baja · **Estado:** Abierto · **Resuelve:** sin agendar (backlog de E210). Registrado el 24-12-2026 en E230-I06.
+- **Dato:** `README.md` dice «12 páginas por idioma (11 indexables y Agradecimiento) más la 404». El sitemap de producción tiene 32 URL, 16 por idioma.
+- **Recomendación:** actualizar la frase al tocar el README.
+
+> **Estado de la numeración (24-12-2026, E230-I06):** AT-184 a AT-186 quedan registrados arriba. AT-180 y AT-181 siguen reservados para E220. El siguiente libre es **AT-187**.

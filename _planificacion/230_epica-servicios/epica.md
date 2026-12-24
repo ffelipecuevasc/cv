@@ -1,5 +1,5 @@
 # E230 · Servicios
-- **Prioridad de la épica:** P1 · **Estado:** [~] En curso (desde el 24-12-2026; E230-I01 a E230-I05 terminadas)
+- **Prioridad de la épica:** P1 · **Estado:** [x] Terminada (24-12-2026; E230-I01 a E230-I06; publicada en `main`, `cf0d3c3`)
 - **Redactada:** 24-12-2026 por Claude (chat del proyecto), a pedido de Felipe, sobre `main` en `322947f` (verificado en el repositorio). Numeración de ADR y AT **tentativa**: la confirma el agente contra `decisiones.md` y `auditoria-tecnica.md` antes de registrar (ver «Numeración»).
 
 > Estados posibles: [ ] Pendiente · [~] En curso · [x] Terminada · [!] Bloqueada
@@ -77,7 +77,7 @@ Tres páginas nuevas por idioma, sin equivalente en el sitio antiguo. El agente 
 | [E230-I03](E230-I03-asesoria-ia.md) | Página Asesoría de IA | P1 | S | E230-I02 | [x] Terminada |
 | [E230-I04](E230-I04-capacitacion.md) | Página Capacitación | P1 | S | E230-I02 | [x] Terminada |
 | [E230-I05](E230-I05-barra-navegacion.md) | Grupo «Servicios» en la barra de navegación | P1 | S | E230-I03, E230-I04 | [x] Terminada |
-| [E230-I06](E230-I06-verificacion-salida.md) | Verificación, PageSpeed y salida a producción | P0 | S | E230-I05 | [~] En curso |
+| [E230-I06](E230-I06-verificacion-salida.md) | Verificación, PageSpeed y salida a producción | P0 | S | E230-I05 | [x] Terminada |
 
 **Orden:** I01 fija rutas, textos y reglas de marca. I02 construye la plantilla con la primera página. I03 e I04 la reutilizan y pueden ir en cualquier orden. I05 cambia la barra cuando ya existen las tres páginas a las que lleva. I06 mide y sale a producción.
 
@@ -95,14 +95,17 @@ Al 23-12-2026 el último ADR registrado es **ADR-135** y el último AT es **AT-1
 E240 sigue desde ADR-139 (ver su `epica.md`).
 
 ## Criterios de aceptación de la épica
-- [ ] Las tres páginas existen en `es-CL` y `en-US` con paridad de contenido, y el selector de idioma lleva a la equivalente.
-- [ ] Los 14 servicios del catálogo aprobado aparecen en su categoría, con textos validados por Felipe en ambos idiomas.
+- [x] Las tres páginas existen en `es-CL` y `en-US` con paridad de contenido, y el selector de idioma lleva a la equivalente.
+- [x] Los 14 servicios del catálogo aprobado aparecen en su categoría, con textos validados por Felipe en ambos idiomas.
 - [x] La barra de escritorio y el menú móvil muestran «Servicios ▾» con las tres páginas, sin CLS, con teclado y con Escape que cierra el desplegable; el logotipo y su máquina de escribir no se tocan (`DESIGN.md` 3).
-- [ ] Cada página tiene un solo `<h1>`, encabezados sin saltos, `<main>` con todo el contenido y datos estructurados `Service` válidos.
-- [ ] Ninguna página nueva carga JavaScript de terceros; el llamado a agendar funciona sin JavaScript.
-- [ ] PageSpeed de las páginas nuevas en producción: rendimiento ≥ 99 en móvil y 100 en escritorio, CLS 0 (ADR-015); Inicio y Contacto sin regresión.
-- [ ] Sitemap, `verify`, `verify:seo`, `check:i18n`, `check`, `lint` y `format:check` sin errores.
-- [ ] Todas las iteraciones terminadas, con la Definition of Done global de `_planificacion/README.md`.
+- [x] Cada página tiene un solo `<h1>`, encabezados sin saltos, `<main>` con todo el contenido y datos estructurados `Service` válidos.
+- [x] Ninguna página nueva carga JavaScript de terceros; el llamado a agendar funciona sin JavaScript. (Las páginas no suman ninguno; en producción Cloudflare inyecta en todo el sitio el beacon de Web Analytics, ADR-131.)
+- [x] PageSpeed de las páginas nuevas en producción: rendimiento ≥ 99 en móvil y 100 en escritorio, CLS 0 (ADR-015); Inicio y Contacto sin regresión.
+- [x] Sitemap, `verify`, `verify:seo`, `check:i18n`, `check`, `lint` y `format:check` sin errores.
+- [x] Todas las iteraciones terminadas, con la Definition of Done global de `_planificacion/README.md`.
+
+## Cierre (24-12-2026)
+Evidencia en `E230-I06-verificacion-salida.md` y en `99_bitacora/2026-12-24_E230-I06.md`. Sin probar: lector de pantalla, Safari, Firefox y movimiento reducido en equipo real; sitemap sin enviar en Search Console (AT-131). Abiertos: AT-183, AT-184, AT-185 y AT-186.
 
 ## Riesgos
 - **Ancho de la barra:** un sexto elemento en la barra de escritorio puede no caber a 1.280 px junto al logotipo y su máquina de escribir. I05 lo mide antes de cerrar; si no cabe, el ADR decide entre etiquetas más cortas o un punto de quiebre mayor.
