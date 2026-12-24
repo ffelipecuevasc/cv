@@ -25,6 +25,7 @@ Publicar con la plantilla de E230-I02 la página **Capacitación** en `es-CL` y 
 - La agenda propia (E240).
 
 ## Tareas
+- [ ] **Antes de publicar:** definir en `DESIGN.md` 11.16 dónde van la modalidad (`mode`), la duración (`duration`) y el temario (`syllabus`) de los cursos para empresas. El esquema de E230-I02 ya acepta esos campos, pero la plantilla todavía no los muestra.
 - [ ] Datos `capacitacion` y páginas es/en.
 - [ ] Temario breve de los dos cursos para empresas, aprobado por Felipe.
 - [ ] Controles en `verify:seo` y revisión visual.

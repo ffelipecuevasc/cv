@@ -1,0 +1,15 @@
+{
+  "route": "servicesDevelopment",
+  "title": {
+    "es": "Desarrollo de Software a medida | Felipe Cuevas",
+    "en": "Custom Software Development | Felipe Cuevas"
+  },
+  "description": {
+    "es": "Sitios web, sistemas de gestión, APIs seguras, despliegue en la nube y auditoría técnica para pymes, profesionales y equipos. Se cotiza según el proyecto.",
+    "en": "Websites, management systems, secure APIs, cloud deployment and technical audits for small businesses, professionals and teams. Quoted per project."
+  },
+  "ogImageAlt": {
+    "es": "Felipe Cuevas, ingeniero informático, con las insignias de sus certificaciones de Oracle, AWS, Python Institute y Anthropic",
+    "en": "Felipe Cuevas, computer engineer, with the badges of the Oracle, AWS, Python Institute and Anthropic certifications"
+  }
+}

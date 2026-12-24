@@ -10,7 +10,12 @@ import type { ImageFunction } from 'astro/content/config';
 import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { routes } from './i18n/routes';
-import { symbolIcons, type SymbolIconName } from './components/ui/icons';
+import {
+  strokeIcons,
+  symbolIcons,
+  type StrokeIconName,
+  type SymbolIconName,
+} from './components/ui/icons';
 import { PLAN_CODES } from './data/training-plans';
 
 /** Texto con paridad obligatoria es-CL / en-US. */
@@ -1206,7 +1211,99 @@ const privacyPage = defineCollection({
   }),
 });
 
+/*
+ * Páginas de servicio (E230-I02, ADR-136 y ADR-137). Una entrada por categoría en
+ * src/content/services/<categoría>.json; el id del archivo es el identificador que comparte con
+ * E240. shared.json reúne los textos comunes a las tres páginas. `header.lead` admite
+ * `{teachingYears}`, que sale de stats.json (ADR-053).
+ */
+export const SERVICE_CATEGORIES = ['desarrollo', 'ia', 'capacitacion'] as const;
+
+/** Destino de un caso real: ruta interna del idioma o URL externa https. */
+const caseHref = z
+  .object({
+    es: z.string().regex(/^(\/es\/|https:\/\/)/, 'Ruta /es/… o URL https'),
+    en: z.string().regex(/^(\/en\/|https:\/\/)/, 'Ruta /en/… o URL https'),
+  })
+  .strict();
+
+const services = defineCollection({
+  loader: glob({
+    pattern: `{${SERVICE_CATEGORIES.join(',')}}.json`,
+    base: './src/content/services',
+  }),
+  schema: z.object({
+    category: z.enum(SERVICE_CATEGORIES),
+    route: z.enum(Object.keys(routes) as [keyof typeof routes, ...(keyof typeof routes)[]]),
+    name: localized(),
+    header: z.object({
+      kicker: localized(),
+      titleLead: localized(),
+      titleAccent: localized(),
+      lead: localized(),
+    }),
+    services: z
+      .array(
+        z.object({
+          /** Número del catálogo (1 a 14): da el ancla `#s<número>`. */
+          number: z.number().int().min(1),
+          icon: z.enum(Object.keys(strokeIcons) as [StrokeIconName, ...StrokeIconName[]]),
+          name: localized(),
+          description: localized(),
+          audience: localized(),
+          includes: z.array(localized()).min(3).max(4),
+          technologies: z.array(localized()).min(1),
+          cases: z
+            .array(z.object({ text: localized(), href: caseHref }).strict())
+            .min(1)
+            .max(3),
+          // Cursos para empresas (E230-I04): aún no se muestran; falta su lugar en DESIGN.md 11.16.
+          mode: localized().optional(),
+          duration: localized().optional(),
+          syllabus: localized().optional(),
+        }),
+      )
+      .min(1),
+    steps: z
+      .array(z.object({ title: localized(), text: localized() }))
+      .min(3)
+      .max(4),
+    faq: z
+      .array(z.object({ question: localized(), answer: localized() }))
+      .min(3)
+      .max(5),
+  }),
+});
+
+const section = () => z.object({ kicker: localized(), title: localized() });
+
+const servicesShared = defineCollection({
+  loader: glob({ pattern: 'shared.json', base: './src/content/services' }),
+  schema: z.object({
+    breadcrumb: z.object({ label: localized(), home: localized(), services: localized() }),
+    indexLabel: localized(),
+    audienceLabel: localized(),
+    includesLabel: localized(),
+    technologiesLabel: localized(),
+    casesLabel: localized(),
+    areaServed: z.object({ country: localized(), region: localized() }),
+    steps: section(),
+    faq: section(),
+    agenda: section().extend({ text: localized(), button: localized() }),
+    card: z.object({
+      title: localized(),
+      date: localized(),
+      hours: localized(),
+      button: localized(),
+      meet: localized(),
+      duration: localized(),
+    }),
+  }),
+});
+
 export const collections = {
+  services,
+  servicesShared,
   contactPage,
   privacyPage,
   resources,

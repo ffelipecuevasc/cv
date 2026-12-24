@@ -1,0 +1,250 @@
+---
+/*
+ * Franja de un servicio (DESIGN.md 11.16, ADR-137). Las franjas alternan `band` con curvas de
+ * nivel (4.5) y `bg` con campo de puntos. Izquierda: ícono, h2, descripción y «para quién es»;
+ * derecha: lo que incluye, tecnologías y de 1 a 3 casos reales. Cada franja `band` tiene su
+ * composición de curvas según su orden (la 1.ª, 2.ª y 3.ª de la página), la misma en las tres
+ * páginas. Las máscaras viven aquí y no en ContourLines (AT-165): dejan ver las curvas solo en
+ * las zonas sin texto (medido en E230-I02).
+ */
+import Container from '../ui/Container.astro';
+import ContourLines, { type ContourPiece } from '../ui/ContourLines.astro';
+import Icon from '../ui/Icon.astro';
+import Tag from '../ui/Tag.astro';
+import ServiceIcon from './ServiceIcon.astro';
+import { langFromLocale } from '../../i18n/lang';
+import { useTranslations } from '../../i18n/ui';
+import { getServicesShared, type ServiceItem } from './services-data';
+
+interface Props {
+  service: ServiceItem;
+  /** Posición de la franja en la página, desde 0: las pares son `band`. */
+  index: number;
+}
+const { service, index } = Astro.props;
+const lang = langFromLocale(Astro.currentLocale);
+const t = useTranslations(lang);
+const shared = await getServicesShared();
+
+const compositions: ContourPiece[] = [
+  { corner: 'bottom-left', shape: 'strata' },
+  { corner: 'top-right', shape: 'ripples' },
+  { corner: 'bottom-right', shape: 'mesa' },
+];
+const band = index % 2 === 0;
+const composition = compositions[(index / 2) % compositions.length];
+const anchor = `s${service.number}`;
+const isExternal = (href: string) => href.startsWith('https://');
+---
+
+<section
+  id={anchor}
+  aria-labelledby={`${anchor}-title`}
+  class:list={['stripe', band ? 'texture-band-contour' : 'tone-bg']}
+  data-service={service.number}
+>
+  {band && composition && <ContourLines pieces={[composition]} mask="none" />}
+  {!band && (
+    <>
+      <div class="texture-dots pointer-events-none absolute inset-0 -z-1" aria-hidden="true" />
+      <div class="texture-halo pointer-events-none absolute inset-0 -z-1" aria-hidden="true" />
+    </>
+  )}
+  <Container>
+    <div class="columns">
+      <div class="intro">
+        <div class="icon-row">
+          <ServiceIcon name={service.icon} size={56} id={`service-icon-stripe-${service.number}`} />
+          <span class="icon-rule" aria-hidden="true" />
+        </div>
+        <h2 id={`${anchor}-title`}>{service.name[lang]}</h2>
+        <p class="description">{service.description[lang]}</p>
+        <p class="label">{shared.audienceLabel[lang]}</p>
+        <p class="audience">{service.audience[lang]}</p>
+      </div>
+      <div class="detail">
+        <p class="sr-only">{shared.includesLabel[lang]}</p>
+        <ul class="includes">
+          {service.includes.map((item) => (
+            <li>{item[lang]}</li>
+          ))}
+        </ul>
+        <p class="sr-only">{shared.technologiesLabel[lang]}</p>
+        <ul class="technologies">
+          {service.technologies.map((item) => (
+            <li>
+              <Tag>{item[lang]}</Tag>
+            </li>
+          ))}
+        </ul>
+        <p class="sr-only">{shared.casesLabel[lang]}</p>
+        <ul class="cases">
+          {service.cases.map((item) => (
+            <li>
+              <a
+                href={item.href[lang]}
+                target={isExternal(item.href[lang]) ? '_blank' : undefined}
+                rel={isExternal(item.href[lang]) ? 'noopener noreferrer' : undefined}
+              >
+                {item.text[lang]}
+                {isExternal(item.href[lang]) && (
+                  <>
+                    <Icon name="arrow-outward" size={16} class="outward" />
+                    <span class="sr-only">{t.footer.newTab}</span>
+                  </>
+                )}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .stripe {
+    padding-block: 80px;
+    scroll-margin-top: 8px;
+  }
+  .tone-bg {
+    position: relative;
+    isolation: isolate;
+    background-color: var(--color-bg);
+  }
+  /* Máscaras de las curvas (4.5, AT-165). Dos capas que se suman, siempre fuera del contenido: el
+     relleno vertical de la franja (80 px; 96 px desde 768) y el margen libre del contenedor. Las
+     tres composiciones están dibujadas para bottom-left; top-right y bottom-right las reflejan, así
+     que la máscara se escribe siempre desde `0 100%`. */
+  .stripe :global(.shape-strata),
+  .stripe :global(.shape-ripples),
+  .stripe :global(.shape-mesa) {
+    mask-image:
+      radial-gradient(ellipse 70vw 74px at 0 100%, black 55%, transparent 100%),
+      linear-gradient(to right, black max(6px, 50vw - 640px), transparent max(14px, 50vw - 606px));
+  }
+  @media (min-width: 48rem) {
+    .stripe :global(.shape-strata),
+    .stripe :global(.shape-ripples),
+    .stripe :global(.shape-mesa) {
+      mask-image:
+        radial-gradient(ellipse 60vw 92px at 0 100%, black 55%, transparent 100%),
+        linear-gradient(to right, black max(6px, 50vw - 640px), transparent max(14px, 50vw - 606px));
+    }
+  }
+  .columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+  }
+  .icon-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .icon-rule {
+    width: 100%;
+    max-width: 120px;
+    height: 1px;
+    background-image: linear-gradient(90deg, var(--service-gold), transparent);
+  }
+  h2 {
+    margin-top: 24px;
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+  .description {
+    margin-top: 20px;
+    color: var(--color-text);
+    font-size: 16px;
+  }
+  .label {
+    margin-top: 24px;
+    color: var(--color-kicker);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+  .audience {
+    margin-top: 8px;
+    color: var(--color-text-muted);
+    font-size: 16px;
+  }
+  .includes {
+    display: grid;
+    gap: 10px;
+    color: var(--color-text);
+    font-size: 16px;
+  }
+  .includes li {
+    position: relative;
+    padding-inline-start: 22px;
+  }
+  .includes li::before {
+    content: '';
+    position: absolute;
+    top: calc(0.8em - 3px);
+    left: 3px;
+    width: 6px;
+    height: 6px;
+    border: 1px solid var(--service-gold);
+    rotate: 45deg;
+  }
+  .technologies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
+  }
+  .technologies li {
+    display: flex;
+  }
+  .cases {
+    display: grid;
+    justify-items: start;
+    margin-top: 24px;
+    border-top: 1px solid var(--color-border);
+    padding-top: 12px;
+  }
+  /* Dentro de la banda el texto pequeño no usa `accent` (4.3). */
+  .cases a {
+    display: inline-block;
+    padding-block: 10px;
+    color: var(--color-text);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.6;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color var(--duration-base) ease;
+  }
+  .cases a:hover {
+    color: var(--color-heading);
+  }
+  .cases a :global(.outward) {
+    display: inline-block;
+    margin-inline-start: 6px;
+    vertical-align: -3px;
+  }
+  @media (min-width: 48rem) {
+    .stripe {
+      padding-block: 96px;
+    }
+    h2 {
+      font-size: 2.125rem;
+    }
+  }
+  @media (min-width: 64rem) {
+    .columns {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 48px;
+    }
+  }
+</style>

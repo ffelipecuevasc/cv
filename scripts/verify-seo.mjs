@@ -23,7 +23,10 @@ import { PRIVACY_POLICY_VERSION } from '../src/data/privacy-policy.ts';
 import { symbolIcons } from '../src/components/ui/icons.ts';
 
 const SITE = 'https://felipecuevas.dev';
-const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
+// `DIST_DIR=<carpeta>` apunta a otra copia del build (para probar un caso roto), como check:i18n.
+const DIST = process.env.DIST_DIR
+  ? join(process.env.DIST_DIR, '/')
+  : fileURLToPath(new URL('../dist/', import.meta.url));
 const LANGS = {
   es: { code: 'es-CL', og: 'es_CL', other: 'en', path: '/es/' },
   en: { code: 'en-US', og: 'en_US', other: 'es', path: '/en/' },
@@ -3729,8 +3732,8 @@ console.log('\nSitemap, robots.txt y canónicas');
   }));
   const locs = entries.map((e) => e.loc);
   check(
-    entries.length === 26,
-    `el sitemap lista 26 URL (11 páginas, 1 ruta de aprendizaje y 1 artículo × 2 idiomas, ADR-122 y ADR-130); hay ${entries.length}`,
+    entries.length === 28,
+    `el sitemap lista 28 URL (11 páginas, 1 de servicio, 1 ruta de aprendizaje y 1 artículo × 2 idiomas, ADR-122, ADR-130 y ADR-136); hay ${entries.length}`,
   );
   check(new Set(locs).size === locs.length, 'sin URL repetidas en el sitemap');
   check(
@@ -3922,6 +3925,295 @@ if (!existsSync(headersPath)) {
         .map((hash) => `'sha256-${hash}'`)
         .join(' ')}`,
     );
+  }
+}
+
+// --- Páginas de servicio (E230-I02, ADR-136 y ADR-137): datos, casos, JSON-LD y agenda ---
+{
+  // Cantidad de servicios aprobada por categoría (catálogo de E230); I03 e I04 suman la suya.
+  const EXPECTED_SERVICES = { desarrollo: 5 };
+  const json = (path) =>
+    JSON.parse(readFileSync(fileURLToPath(new URL(`../src/${path}`, import.meta.url)), 'utf8'));
+  const routesSource = readFileSync(
+    fileURLToPath(new URL('../src/i18n/routes.ts', import.meta.url)),
+    'utf8',
+  );
+  const routeOf = (key) => {
+    const found = new RegExp(`\\b${key}:\\s*\\{\\s*es:\\s*'([^']+)',\\s*en:\\s*'([^']+)'`).exec(
+      routesSource,
+    );
+    return found ? { es: found[1], en: found[2] } : {};
+  };
+  const shared = json('content/services/shared.json');
+  const seoEntries = readdirSync(fileURLToPath(new URL('../src/content/pages/', import.meta.url)))
+    .filter((name) => name.endsWith('.json'))
+    .map((name) => json(`content/pages/${name}`));
+  const text = (html) =>
+    decode(html.replace(/<span class="sr-only"[^>]*>[\s\S]*?<\/span>/g, ''))
+      .replace(/<[^>]*>/g, ' ')
+      .replace(/&#x27;/g, "'")
+      .replace(/\s+/g, ' ')
+      .trim();
+  const all = (source, pattern) => [...source.matchAll(pattern)].map((m) => m[1]);
+  /** Contenido de la primera etiqueta `tag` cuya clase incluye `name`. */
+  const byClass = (source, tag, name) =>
+    all(
+      source,
+      new RegExp(`<${tag}\\b[^>]*class="[^"]*\\b${name}\\b[^"]*"[^>]*>([\\s\\S]*?)</${tag}>`, 'g'),
+    );
+  const fileOf = (path) => `${path.slice(1)}index.html`;
+  const scriptsOf = (html) =>
+    [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)]
+      .filter((m) => !/application\/ld\+json/.test(m[1]))
+      .map((m) => attrs(`<script ${m[1]}>`).src ?? m[2]);
+
+  for (const [category, expected] of Object.entries(EXPECTED_SERVICES)) {
+    const data = json(`content/services/${category}.json`);
+    const paths = routeOf(data.route);
+    const seo = seoEntries.find((entry) => entry.route === data.route);
+    const shape = {};
+    check(data.services.length === expected, `${category}: ${expected} servicios en los datos`);
+    check(Boolean(seo), `${category}: entrada de SEO en content/pages/`);
+    for (const [lang, info] of Object.entries(LANGS)) {
+      const path = paths[lang];
+      console.log(`\n${path} (${info.code})`);
+      if (!path || !existsSync(join(DIST, fileOf(path)))) {
+        check(false, `existe la página de ${category} en ${lang}`);
+        continue;
+      }
+      const html = read(fileOf(path));
+      const head = html.slice(html.indexOf('<head'), html.indexOf('</head>'));
+      const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+      const links = tags(head, 'link');
+      const metas = tags(head, 'meta');
+      const meta = (key) => metas.find((m) => m.name === key || m.property === key)?.content;
+
+      check(html.includes(`<html lang="${info.code}"`), `<html lang="${info.code}">`);
+      check(links.find((l) => l.rel === 'canonical')?.href === SITE + path, 'canonical propio');
+      check(
+        same(
+          links
+            .filter((l) => l.hreflang && l.rel === 'alternate')
+            .map((l) => [l.hreflang, l.href])
+            .sort(),
+          [
+            ['en-US', SITE + paths.en],
+            ['es-CL', SITE + paths.es],
+            ['x-default', SITE + paths.es],
+          ],
+        ),
+        'hreflang es-CL, en-US y x-default',
+      );
+      check(
+        decode(/<title>([^<]*)<\/title>/.exec(head)?.[1] ?? '') === seo?.title[lang],
+        'title de los datos',
+      );
+      check(meta('description') === seo?.description[lang], 'description de los datos');
+      check(
+        Boolean(meta('og:image')) && Boolean(meta('og:image:alt')),
+        'imagen Open Graph con texto alternativo',
+      );
+
+      const headings = all(main, /<h([1-6])\b/g).map(Number);
+      check(headings.filter((level) => level === 1).length === 1, 'un solo <h1>');
+      check(
+        headings[0] === 1 && headings.every((level, i) => i === 0 || level <= headings[i - 1] + 1),
+        `encabezados sin saltos (${headings.join(' ')})`,
+      );
+      check(
+        text(/<h1\b[^>]*>([\s\S]*?)<\/h1>/.exec(main)?.[1] ?? '') ===
+          `${data.header.titleLead[lang]} ${data.header.titleAccent[lang]}`,
+        'h1 en dos partes, igual a los datos',
+      );
+
+      const stripes = [
+        ...main.matchAll(/<section\b([^>]*data-service="\d+"[^>]*)>([\s\S]*?)<\/section>/g),
+      ].map((m) => ({ id: attrs(`<section ${m[1]}>`).id, html: m[2] }));
+      check(
+        stripes.length === expected &&
+          same(
+            stripes.map((s) => s.id),
+            data.services.map((s) => `s${s.number}`),
+          ),
+        `${expected} franjas de servicio en orden (${stripes.map((s) => s.id).join(', ')})`,
+      );
+      const visible = {};
+      data.services.forEach((service, index) => {
+        const stripe = stripes[index]?.html ?? '';
+        const where = `s${service.number}`;
+        visible[where] = text(byClass(stripe, 'p', 'description')[0] ?? '');
+        check(
+          text(/<h2\b[^>]*>([\s\S]*?)<\/h2>/.exec(stripe)?.[1] ?? '') === service.name[lang],
+          `${where}: h2`,
+        );
+        check(
+          visible[where] === service.description[lang],
+          `${where}: muestra la descripción de los datos`,
+        );
+        check(
+          text(byClass(stripe, 'p', 'audience')[0] ?? '') === service.audience[lang],
+          `${where}: «para quién es»`,
+        );
+        const items = (name) =>
+          all(byClass(stripe, 'ul', name)[0] ?? '', /<li\b[^>]*>([\s\S]*?)<\/li>/g).map(text);
+        check(
+          same(
+            items('includes'),
+            service.includes.map((i) => i[lang]),
+          ),
+          `${where}: lo que incluye`,
+        );
+        check(
+          same(
+            items('technologies'),
+            service.technologies.map((i) => i[lang]),
+          ),
+          `${where}: tecnologías`,
+        );
+        const anchors = [
+          ...(byClass(stripe, 'ul', 'cases')[0] ?? '').matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g),
+        ];
+        const cases = anchors.map((m) => ({
+          ...attrs(`<a ${m[1]}>`),
+          html: m[2],
+          text: text(m[2]),
+        }));
+        check(cases.length >= 1 && cases.length <= 3, `${where}: de 1 a 3 casos (${cases.length})`);
+        check(
+          same(
+            cases.map((c) => [c.text, c.href]),
+            service.cases.map((c) => [c.text[lang], c.href[lang]]),
+          ),
+          `${where}: casos con el texto y el destino de los datos`,
+        );
+        for (const item of cases) {
+          if (item.href?.startsWith('https://')) {
+            check(
+              item.target === '_blank' &&
+                /noopener/.test(item.rel ?? '') &&
+                /class="sr-only"/.test(item.html),
+              `${where}: caso externo en pestaña nueva y con aviso`,
+            );
+            continue;
+          }
+          const [target, hash] = (item.href ?? '').split('#');
+          const exists = Boolean(target) && existsSync(join(DIST, fileOf(target)));
+          check(
+            exists && (!hash || read(fileOf(target)).includes(`id="${hash}"`)),
+            `${where}: el destino ${item.href} existe, con su ancla`,
+          );
+        }
+      });
+
+      const index = /<nav\b[^>]*data-service-index[^>]*>([\s\S]*?)<\/nav>/.exec(main)?.[1] ?? '';
+      check(
+        same(
+          tags(index, 'a').map((a) => a.href),
+          data.services.map((s) => `#s${s.number}`),
+        ),
+        'el índice enlaza a cada franja',
+      );
+      check(
+        all(main, /<details\b([^>]*)>/g).length === data.faq.length,
+        `${data.faq.length} preguntas en <details>`,
+      );
+      const steps = all(main, /<ol\b[^>]*>([\s\S]*?)<\/ol>/g).at(-1) ?? '';
+      check(
+        all(steps, /<h3\b[^>]*>([\s\S]*?)<\/h3>/g).length === data.steps.length,
+        `${data.steps.length} pasos`,
+      );
+
+      // Agenda: la tarjeta lleva a #agenda y #agenda a la agenda de Contacto (ADR-136).
+      const contact = routeOf('contact')[lang];
+      const agenda = /<section\b[^>]*id="agenda"[^>]*>([\s\S]*?)<\/section>/.exec(main)?.[1] ?? '';
+      const card = main.slice(
+        main.indexOf('data-booking-card'),
+        main.indexOf('data-service-index'),
+      );
+      check(
+        tags(card, 'a').some((a) => a.href === '#agenda'),
+        'el botón de la tarjeta lleva a #agenda',
+      );
+      check(
+        tags(agenda, 'a').some((a) => a.href === `${contact}#contact-calendly-title`) &&
+          read(fileOf(contact)).includes('id="contact-calendly-title"'),
+        'el botón de #agenda lleva a la agenda de Contacto',
+      );
+      check(
+        tags(agenda, 'a').some((a) => a.href === `mailto:contacto@felipecuevas.dev`),
+        'correo en #agenda',
+      );
+      check(
+        !/<button|<input|<select|<dialog/.test(main),
+        'sin controles que dependan de JavaScript',
+      );
+      const base = scriptsOf(read(fileOf(routeOf('privacy')[lang])));
+      const own = scriptsOf(html).filter((script) => !base.includes(script));
+      check(own.length === 0, `sin scripts propios (${own.length})`);
+
+      // JSON-LD: un Service por servicio, igual a lo visible.
+      const blocks = all(head, /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g);
+      let graph = [];
+      try {
+        graph = blocks
+          .flatMap((b) => JSON.parse(b)['@graph'] ?? [])
+          .filter((n) => n['@type'] === 'Service');
+      } catch (error) {
+        check(false, `JSON-LD con sintaxis válida: ${error.message}`);
+      }
+      check(graph.length === expected, `${expected} Service en el JSON-LD (${graph.length})`);
+      data.services.forEach((service, i) => {
+        const node = graph[i] ?? {};
+        const where = `s${service.number}`;
+        check(
+          node.name === service.name[lang] && node.url === `${SITE}${path}#${where}`,
+          `${where}: Service name y url`,
+        );
+        check(
+          node.description === visible[where],
+          `${where}: description del Service = la visible`,
+        );
+      });
+      check(
+        graph.every(
+          (n) =>
+            n.provider?.['@id'] === `${SITE}/#felipe-cuevas` &&
+            n.serviceType === data.name[lang] &&
+            same(
+              n.areaServed?.map((a) => a.name),
+              [shared.areaServed.country[lang], shared.areaServed.region[lang]],
+            ) &&
+            same(n.availableChannel?.availableLanguage, ['es-CL', 'en-US']) &&
+            !('offers' in n),
+        ),
+        'Service con provider, serviceType, areaServed e idiomas, y sin Offer',
+      );
+      shape[lang] = stripes.map((s) => [s.id, all(s.html, /<li\b([^>]*)>/g).length]);
+    }
+    check(same(shape.es, shape.en), `${category}: misma estructura en es y en`);
+  }
+
+  // Frases de respaldo de los casos (E230-I01): sin ellas, E230 no se publica.
+  console.log('\nFrases de respaldo de los casos de servicio');
+  const SUPPORT = {
+    'es/desarrollador': ['Antes de desarrollarlo, audité el sitio anterior de la florería.'],
+    'en/developer': ['Before building it, I audited the flower shop’s previous website.'],
+    'es/instructor': [
+      'y en Costa Rica llevé un proyecto piloto con Spec-Driven Development y Scrum.',
+      'Enseñé automatización de procesos con Claude a los grupos de todos los países y la apliqué con ellos.',
+    ],
+    'en/instructor': [
+      'and in Costa Rica I led a pilot project with Spec-Driven Development and Scrum.',
+      'I taught process automation with Claude to the teams in every country and applied it with them.',
+    ],
+  };
+  for (const [page, sentences] of Object.entries(SUPPORT)) {
+    const html = read(`${page}/index.html`);
+    // Solo lo visible: el JSON-LD del portafolio también lleva la descripción.
+    const body = text(html.slice(html.indexOf('<main'), html.indexOf('</main>')));
+    for (const sentence of sentences) {
+      check(body.includes(sentence), `/${page}/ muestra «${sentence.slice(0, 60)}…»`);
+    }
   }
 }
 

@@ -1,0 +1,522 @@
+{
+  "category": "desarrollo",
+  "route": "servicesDevelopment",
+  "name": {
+    "es": "Desarrollo de Software",
+    "en": "Software Development"
+  },
+  "header": {
+    "kicker": {
+      "es": "Servicios de desarrollo",
+      "en": "Development services"
+    },
+    "titleLead": {
+      "es": "Construyo el sistema",
+      "en": "I build the system"
+    },
+    "titleAccent": {
+      "es": "y le enseño a tu equipo a mantenerlo.",
+      "en": "and teach your team to maintain it."
+    },
+    "lead": {
+      "es": "Sitios web, sistemas a medida y backend para pymes, profesionales y equipos de desarrollo.",
+      "en": "Websites, custom systems and back ends for small businesses, professionals and development teams."
+    }
+  },
+  "services": [
+    {
+      "number": 1,
+      "icon": "web-window",
+      "name": {
+        "es": "Sitios web profesionales y portafolios",
+        "en": "Professional websites and portfolios"
+      },
+      "description": {
+        "es": "Sitios rápidos, claros y fáciles de mantener para mostrar tu trabajo o tu negocio.",
+        "en": "Fast, clear and easy-to-maintain sites to showcase your work or your business."
+      },
+      "audience": {
+        "es": "Profesionales independientes y pymes que necesitan un sitio rápido, bilingüe si hace falta y preparado para buscadores.",
+        "en": "Freelance professionals and small businesses that need a fast site, bilingual if required, and ready for search engines."
+      },
+      "includes": [
+        {
+          "es": "Diseño adaptable a celular, tableta y escritorio",
+          "en": "Responsive design for phone, tablet and desktop"
+        },
+        {
+          "es": "Estructura en español e inglés, si la necesitas",
+          "en": "Spanish and English structure, if you need it"
+        },
+        {
+          "es": "Títulos, descripciones, datos estructurados y sitemap",
+          "en": "Titles, descriptions, structured data and sitemap"
+        },
+        {
+          "es": "Publicación del sitio y guía para actualizarlo",
+          "en": "Site launch and a guide to keep it up to date"
+        }
+      ],
+      "technologies": [
+        {
+          "es": "HTML5",
+          "en": "HTML5"
+        },
+        {
+          "es": "CSS3",
+          "en": "CSS3"
+        },
+        {
+          "es": "Tailwind CSS",
+          "en": "Tailwind CSS"
+        },
+        {
+          "es": "JavaScript",
+          "en": "JavaScript"
+        },
+        {
+          "es": "TypeScript",
+          "en": "TypeScript"
+        },
+        {
+          "es": "Astro",
+          "en": "Astro"
+        },
+        {
+          "es": "Cloudflare",
+          "en": "Cloudflare"
+        }
+      ],
+      "cases": [
+        {
+          "text": {
+            "es": "Portafolio: La Jardinera Florería, Natalia Martínez y este mismo sitio",
+            "en": "Portfolio: La Jardinera Florería, Natalia Martínez and this website"
+          },
+          "href": {
+            "es": "/es/desarrollador/#portfolio",
+            "en": "/en/developer/#portfolio"
+          }
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "dashboard",
+      "name": {
+        "es": "Sistemas de gestión a medida",
+        "en": "Custom management systems"
+      },
+      "description": {
+        "es": "Una aplicación web que ordena en un solo lugar la información que hoy está repartida en planillas.",
+        "en": "A web application that brings together, in one place, the information now scattered across spreadsheets."
+      },
+      "audience": {
+        "es": "Pymes que hoy llevan clientes, cotizaciones o inventario en planillas.",
+        "en": "Small businesses that track customers, quotes or inventory in spreadsheets today."
+      },
+      "includes": [
+        {
+          "es": "Levantamiento de tu proceso antes de programar",
+          "en": "A review of your process before any code is written"
+        },
+        {
+          "es": "Registro y búsqueda de clientes, cotizaciones y datos del negocio",
+          "en": "Records and search for customers, quotes and business data"
+        },
+        {
+          "es": "Acceso con usuario y contraseña",
+          "en": "Sign-in with user and password"
+        },
+        {
+          "es": "Reportes y documentos en PDF",
+          "en": "Reports and documents in PDF"
+        }
+      ],
+      "technologies": [
+        {
+          "es": "Python",
+          "en": "Python"
+        },
+        {
+          "es": "Django",
+          "en": "Django"
+        },
+        {
+          "es": "Node.js",
+          "en": "Node.js"
+        },
+        {
+          "es": "Express.js",
+          "en": "Express.js"
+        },
+        {
+          "es": "PostgreSQL",
+          "en": "PostgreSQL"
+        },
+        {
+          "es": "MySQL",
+          "en": "MySQL"
+        },
+        {
+          "es": "Docker",
+          "en": "Docker"
+        }
+      ],
+      "cases": [
+        {
+          "text": {
+            "es": "Manza Gráfica ERP: clientes, cotizaciones y producción de una imprenta",
+            "en": "Manza Gráfica ERP: a print shop’s customers, quotes and production"
+          },
+          "href": {
+            "es": "/es/desarrollador/#portfolio",
+            "en": "/en/developer/#portfolio"
+          }
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "keys-shield",
+      "name": {
+        "es": "APIs y backend seguro",
+        "en": "APIs and secure back ends"
+      },
+      "description": {
+        "es": "El backend de tu producto, con la seguridad considerada desde el diseño.",
+        "en": "The back end of your product, with security considered from the design stage."
+      },
+      "audience": {
+        "es": "Startups y equipos que necesitan un backend en Spring Boot o Django con autenticación segura.",
+        "en": "Startups and teams that need a Spring Boot or Django back end with secure authentication."
+      },
+      "includes": [
+        {
+          "es": "Diseño de la API REST y del modelo de datos",
+          "en": "REST API and data model design"
+        },
+        {
+          "es": "Autenticación con JWT",
+          "en": "JWT authentication"
+        },
+        {
+          "es": "En Spring Boot: inicio de sesión con Google o GitHub (OAuth2) y verificación en dos pasos",
+          "en": "With Spring Boot: Google or GitHub sign-in (OAuth2) and two-factor authentication"
+        },
+        {
+          "es": "Documentación para que tu equipo use y mantenga la API",
+          "en": "Documentation so your team can use and maintain the API"
+        }
+      ],
+      "technologies": [
+        {
+          "es": "Java",
+          "en": "Java"
+        },
+        {
+          "es": "Spring Boot",
+          "en": "Spring Boot"
+        },
+        {
+          "es": "Spring Security",
+          "en": "Spring Security"
+        },
+        {
+          "es": "Python",
+          "en": "Python"
+        },
+        {
+          "es": "Django",
+          "en": "Django"
+        },
+        {
+          "es": "JWT",
+          "en": "JWT"
+        },
+        {
+          "es": "OAuth2",
+          "en": "OAuth2"
+        },
+        {
+          "es": "Docker",
+          "en": "Docker"
+        }
+      ],
+      "cases": [
+        {
+          "text": {
+            "es": "Proyecto educativo: API REST con OAuth2, JWT y 2FA en Spring Boot",
+            "en": "Educational project: REST API with OAuth2, JWT and 2FA in Spring Boot"
+          },
+          "href": {
+            "es": "/es/desarrollador/#portfolio",
+            "en": "/en/developer/#portfolio"
+          }
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "icon": "cloud-upload",
+      "name": {
+        "es": "Despliegue y migración a la nube",
+        "en": "Cloud deployment and migration"
+      },
+      "description": {
+        "es": "Tu aplicación publicada en la nube, con un despliegue que se pueda repetir.",
+        "en": "Your application running in the cloud, with a deployment you can repeat."
+      },
+      "audience": {
+        "es": "Equipos que quieren publicar o pasar su aplicación a AWS, OCI o Cloudflare con Docker.",
+        "en": "Teams that want to launch or move their application to AWS, OCI or Cloudflare with Docker."
+      },
+      "includes": [
+        {
+          "es": "Revisión de cómo funciona hoy la aplicación y elección de la plataforma",
+          "en": "A review of how the application works today and choice of platform"
+        },
+        {
+          "es": "Contenedores con Docker",
+          "en": "Containers with Docker"
+        },
+        {
+          "es": "Publicación en AWS, OCI o Cloudflare",
+          "en": "Deployment to AWS, OCI or Cloudflare"
+        },
+        {
+          "es": "Secretos fuera del código y guía de despliegue",
+          "en": "Secrets kept out of the code and a deployment guide"
+        }
+      ],
+      "technologies": [
+        {
+          "es": "Docker",
+          "en": "Docker"
+        },
+        {
+          "es": "AWS",
+          "en": "AWS"
+        },
+        {
+          "es": "OCI",
+          "en": "OCI"
+        },
+        {
+          "es": "Cloudflare Workers",
+          "en": "Cloudflare Workers"
+        },
+        {
+          "es": "Git",
+          "en": "Git"
+        },
+        {
+          "es": "GitHub",
+          "en": "GitHub"
+        }
+      ],
+      "cases": [
+        {
+          "text": {
+            "es": "Este sitio, publicado en Cloudflare Workers",
+            "en": "This website, deployed on Cloudflare Workers"
+          },
+          "href": {
+            "es": "/es/desarrollador/#portfolio",
+            "en": "/en/developer/#portfolio"
+          }
+        },
+        {
+          "text": {
+            "es": "Certificaciones AWS Cloud Practitioner y Oracle OCI Associate",
+            "en": "AWS Cloud Practitioner and Oracle OCI Associate certifications"
+          },
+          "href": {
+            "es": "/es/educacion/#certs-cloud",
+            "en": "/en/education/#certs-cloud"
+          }
+        },
+        {
+          "text": {
+            "es": "Certificación AWS Developer Associate",
+            "en": "AWS Developer Associate certification"
+          },
+          "href": {
+            "es": "/es/educacion/#certs-dev-data",
+            "en": "/en/education/#certs-dev-data"
+          }
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "icon": "gauge",
+      "name": {
+        "es": "Auditoría técnica y de rendimiento",
+        "en": "Technical and performance audit"
+      },
+      "description": {
+        "es": "Un diagnóstico de tu sitio, tu código o tu forma de desarrollar, con las mejoras ordenadas por prioridad.",
+        "en": "An assessment of your site, your code or the way you build software, with improvements ranked by priority."
+      },
+      "audience": {
+        "es": "Dueños de sitios lentos y equipos de desarrollo que quieren revisar código, rendimiento, seguridad y procesos.",
+        "en": "Owners of slow sites and development teams that want to review code, performance, security and processes."
+      },
+      "includes": [
+        {
+          "es": "Sitio: Core Web Vitals, cabeceras y prácticas básicas de seguridad",
+          "en": "Site: Core Web Vitals, headers and basic security practices"
+        },
+        {
+          "es": "Revisión de código con observaciones explicadas",
+          "en": "Code review with explained findings"
+        },
+        {
+          "es": "Procesos: adopción de IA, QA, documentación y migración",
+          "en": "Processes: AI adoption, QA, documentation and migration"
+        },
+        {
+          "es": "Informe con las mejoras ordenadas por prioridad",
+          "en": "A report with improvements ranked by priority"
+        }
+      ],
+      "technologies": [
+        {
+          "es": "PageSpeed Insights",
+          "en": "PageSpeed Insights"
+        },
+        {
+          "es": "Core Web Vitals",
+          "en": "Core Web Vitals"
+        },
+        {
+          "es": "HTML5",
+          "en": "HTML5"
+        },
+        {
+          "es": "JavaScript",
+          "en": "JavaScript"
+        },
+        {
+          "es": "Java",
+          "en": "Java"
+        },
+        {
+          "es": "Python",
+          "en": "Python"
+        },
+        {
+          "es": "Git",
+          "en": "Git"
+        }
+      ],
+      "cases": [
+        {
+          "text": {
+            "es": "La Jardinera Florería: auditoría del sitio anterior, antes de desarrollar el nuevo",
+            "en": "La Jardinera Florería: audit of the previous site before building the new one"
+          },
+          "href": {
+            "es": "/es/desarrollador/#portfolio",
+            "en": "/en/developer/#portfolio"
+          }
+        },
+        {
+          "text": {
+            "es": "Alun: auditorías en Chile, Colombia y Argentina, y de una migración de software legado en Argentina",
+            "en": "Alun: audits in Chile, Colombia and Argentina, plus a legacy software migration in Argentina"
+          },
+          "href": {
+            "es": "/es/instructor/#alun",
+            "en": "/en/instructor/#alun"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": {
+        "es": "Conversamos",
+        "en": "We talk"
+      },
+      "text": {
+        "es": "En 15 minutos me cuentas qué necesitas y vemos si puedo ayudarte.",
+        "en": "In 15 minutes you tell me what you need and we see whether I can help."
+      }
+    },
+    {
+      "title": {
+        "es": "Propuesta",
+        "en": "Proposal"
+      },
+      "text": {
+        "es": "Recibes por escrito el alcance, las etapas, el plazo y el valor.",
+        "en": "You get the scope, stages, timeline and price in writing."
+      }
+    },
+    {
+      "title": {
+        "es": "Construcción por etapas",
+        "en": "Built in stages"
+      },
+      "text": {
+        "es": "Avanzo en entregas cortas y revisas cada una antes de seguir.",
+        "en": "I work in short deliveries and you review each one before we go on."
+      }
+    },
+    {
+      "title": {
+        "es": "Entrega",
+        "en": "Handover"
+      },
+      "text": {
+        "es": "Recibes el código y la documentación, y repasamos con tu equipo cómo mantenerlo.",
+        "en": "You receive the code and documentation, and we walk your team through maintaining it."
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": {
+        "es": "¿Cuánto cuesta?",
+        "en": "How much does it cost?"
+      },
+      "answer": {
+        "es": "Se cotiza según el alcance. Después de la primera conversación recibes la propuesta con el valor.",
+        "en": "It is quoted according to scope. After our first conversation you receive a proposal with the price."
+      }
+    },
+    {
+      "question": {
+        "es": "¿El código queda para mí?",
+        "en": "Do I keep the code?"
+      },
+      "answer": {
+        "es": "Sí. Al cierre recibes el repositorio; las condiciones quedan escritas en la propuesta.",
+        "en": "Yes. At the end you receive the repository; the terms are written into the proposal."
+      }
+    },
+    {
+      "question": {
+        "es": "¿Trabajas sobre un sistema que ya existe?",
+        "en": "Do you work on an existing system?"
+      },
+      "answer": {
+        "es": "Sí. Parto revisando el código para decirte qué conviene mantener y qué cambiar.",
+        "en": "Yes. I start by reviewing the code to tell you what is worth keeping and what to change."
+      }
+    },
+    {
+      "question": {
+        "es": "¿Trabajas en remoto?",
+        "en": "Do you work remotely?"
+      },
+      "answer": {
+        "es": "Sí, trabajo solo en remoto. Nos reunimos por videollamada.",
+        "en": "Yes, I work remotely only. We meet by video call."
+      }
+    }
+  ]
+}

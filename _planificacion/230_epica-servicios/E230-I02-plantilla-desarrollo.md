@@ -1,7 +1,7 @@
 # E230-I02 · Plantilla de página de servicio y Desarrollo de Software
-- **Estado:** [ ] Pendiente
+- **Estado:** [x] Terminada (24-12-2026)
 - **Épica:** E230 · Servicios · **Prioridad:** P1 · **Tamaño:** M
-- **Depende de:** E230-I01 · **Hallazgos que cierra:** — · **ADR relacionados:** ADR-005, ADR-015, ADR-017, ADR-020, ADR-036, ADR-047, ADR-053, ADR-063, ADR-129, ADR-136; registra ADR-137 (tentativo)
+- **Depende de:** E230-I01 · **Hallazgos que cierra:** — · **ADR relacionados:** ADR-005, ADR-015, ADR-017, ADR-020, ADR-036, ADR-047, ADR-053, ADR-063, ADR-129, ADR-136; registra ADR-137
 - **Rama:** `servicios`.
 
 > Estados posibles: [ ] Pendiente · [~] En curso · [x] Terminada · [!] Bloqueada
@@ -16,7 +16,7 @@ Construir la plantilla común de página de servicio y publicar con ella la pág
 - Datos estructurados: `src/components/seo/structured-data.ts` y `JsonLd.astro`.
 
 ## Composición elegida (Felipe la eligió el 24-12-2026; va en ADR-137)
-Referencia visual: tablero «Opción B3 · Tarjeta tipo invitación» de la vista previa «Vista previa: página Desarrollo de Software» (lienzo de Claude Design, archivo `IndiceV3.dc.html`). La vista previa manda en disposición y detalles; los valores exactos son los de `DESIGN.md` (5.2, 5.3, 7.3, 7.14, 7.16, 11.2 y 11.16), que Felipe ya actualizó. Si la vista previa y `DESIGN.md` difieren, prevalece `DESIGN.md`.
+Referencia visual: tablero «Opción B3 · Tarjeta tipo invitación» de la vista previa «Vista previa: página Desarrollo de Software» (lienzo de Claude Design, archivo `IndiceV3.dc.html`). La vista previa no está en el repositorio y no es insumo: la composición, los detalles y los valores salen de `DESIGN.md` (5.2, 5.3, 7.3, 7.14, 7.16, 11.2 y 11.16), que Felipe ya actualizó.
 
 1. **Cabecera (fondo `bg` con campo de puntos y halo en oscuro):**
    - Ruta de migas «Inicio / Servicios / Desarrollo de Software» y, bajo ella, el rótulo kicker (`DESIGN.md` 11.16). «Servicios» no es enlace: no hay página índice.
@@ -59,39 +59,39 @@ Por decisión de Felipe del 24-12-2026, las tres páginas llevan rótulo, pasos 
 - La agenda propia (E240).
 
 ## Tareas
-- [ ] Registrar ADR-137 con la composición elegida y la excepción de los íconos de servicio.
-- [ ] Esquema y datos de la colección `services`.
-- [ ] Íconos de servicio y de calendario en `icons.ts`.
-- [ ] Plantilla (cabecera con rótulo y tarjeta de reserva estática, índice, franjas, pasos, preguntas y cierre) y página Desarrollo de Software en es/en, claro y oscuro.
-- [ ] JSON-LD `Service` y SEO.
-- [ ] Agregar las dos frases de respaldo aprobadas en E230-I01 (`99_bitacora/2026-12-24_E230-I01-revision-textos.md`), en es y en: La Jardinera en el portafolio (`src/content/portfolio/page.json`) y Alun en Instructor (`src/content/instructor/page.json`; solo países, sin empresas cliente ni detalles internos). E230 no se publica sin ellas.
-- [ ] Controles en `verify:seo`, probando que cada uno falla ante un caso roto.
-- [ ] Revisión visual en local de 360 a 1.920 px, teclado y sin JavaScript.
-- [ ] Anotar en la bitácora las medidas reales que difieran de `DESIGN.md`, con el bloque para Felipe.
+- [x] Registrar ADR-137 con la composición elegida y la excepción de los íconos de servicio.
+- [x] Esquema y datos de la colección `services`.
+- [x] Íconos de servicio y de calendario en `icons.ts`.
+- [x] Plantilla (cabecera con rótulo y tarjeta de reserva estática, índice, franjas, pasos, preguntas y cierre) y página Desarrollo de Software en es/en, claro y oscuro.
+- [x] JSON-LD `Service` y SEO.
+- [x] Agregar las dos frases de respaldo aprobadas en E230-I01 (`99_bitacora/2026-12-24_E230-I01-revision-textos.md`), en es y en: La Jardinera en el portafolio (`src/content/portfolio/page.json`) y Alun en Instructor (`src/content/instructor/page.json`; solo países, sin empresas cliente ni detalles internos). E230 no se publica sin ellas.
+- [x] Controles en `verify:seo`, probando que cada uno falla ante un caso roto.
+- [x] Revisión visual en local de 360 a 1.920 px, teclado y sin JavaScript.
+- [x] Anotar en la bitácora las medidas reales que difieran de `DESIGN.md`, con el bloque para Felipe.
 
 ## Archivos previstos
 - Crear: `src/content/services/desarrollo.json`, `src/components/services/*.astro` (incluido `BookingCard.astro`), las dos páginas.
 - Modificar: `src/components/ui/icons.ts`, `src/content.config.ts`, `src/i18n/routes.ts`, `src/i18n/ui.ts` (si hace falta), `src/components/seo/structured-data.ts`, `scripts/verify-seo.mjs`, `src/content/portfolio/page.json` y `src/content/instructor/page.json` (frases de respaldo).
 
 ## Criterios de aceptación
-- [ ] La página existe en `/es/` y `/en/` con paridad y el selector de idioma lleva a la equivalente.
-- [ ] Los 5 servicios salen de los datos, sin textos repetidos a mano.
-- [ ] Cada franja muestra la descripción y de 1 a 3 casos; `verify:seo` comprueba que cada ancla interna exista y que la descripción del JSON-LD `Service` sea la visible.
-- [ ] Un solo `<h1>`, encabezados sin saltos, contraste ≥ 4,5:1 en claro y oscuro (también `text-soft` donde una curva de nivel cruza la franja).
-- [ ] La tarjeta de reserva deja el alto reservado que E240-I05 necesita, sin CLS.
-- [ ] Sin JavaScript nuevo en la página, salvo el que ya cargan todas.
-- [ ] El portafolio (La Jardinera) y la tarjeta de Alun en Instructor muestran en es y en las frases de respaldo aprobadas; sin ellas, E230 no se publica.
-- [ ] `build`, `check`, `lint`, `format:check`, `verify`, `verify:seo` y `check:i18n` sin errores.
-- [ ] Cumple la Definition of Done global.
+- [x] La página existe en `/es/` y `/en/` con paridad y el selector de idioma lleva a la equivalente.
+- [x] Los 5 servicios salen de los datos, sin textos repetidos a mano.
+- [x] Cada franja muestra la descripción y de 1 a 3 casos; `verify:seo` comprueba que cada ancla interna exista y que la descripción del JSON-LD `Service` sea la visible.
+- [x] Un solo `<h1>`, encabezados sin saltos, contraste ≥ 4,5:1 en claro y oscuro (también `text-soft` donde una curva de nivel cruza la franja).
+- [x] La tarjeta de reserva deja el alto reservado que E240-I05 necesita, sin CLS.
+- [x] Sin JavaScript nuevo en la página, salvo el que ya cargan todas.
+- [x] El portafolio (La Jardinera) y la tarjeta de Alun en Instructor muestran en es y en las frases de respaldo aprobadas; sin ellas, E230 no se publica.
+- [x] `build`, `check`, `lint`, `format:check`, `verify`, `verify:seo` y `check:i18n` sin errores.
+- [x] Cumple la Definition of Done global.
 
 ## Riesgos y notas
 - La plantilla debe aceptar las tres categorías sin cambios de código: si Asesoría de IA o Capacitación necesitan un bloque distinto, se agrega como bloque opcional de los datos.
 
 ## Cierre obligatorio
-- [ ] Actualizar estado en este archivo, en `_planificacion/README.md` y en `00_producto/registro-log.md`
-- [ ] Registrar hallazgos nuevos en `auditoria-tecnica.md` y decisiones nuevas en `decisiones.md`
-- [ ] Escribir la bitácora en `99_bitacora/`
-- [ ] Sugerir mensaje de commit (máx. 200 caracteres)
+- [x] Actualizar estado en este archivo, en `_planificacion/README.md` y en `00_producto/registro-log.md`
+- [x] Registrar hallazgos nuevos en `auditoria-tecnica.md` y decisiones nuevas en `decisiones.md`
+- [x] Escribir la bitácora en `99_bitacora/`
+- [x] Sugerir mensaje de commit (máx. 200 caracteres)
 
 ## Nota del 24-12-2026
 Felipe revisó siete vistas previas (A, B, C, B1, B2, B3 y B4) y eligió la B3, «Tarjeta tipo invitación».

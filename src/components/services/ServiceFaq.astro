@@ -1,0 +1,93 @@
+---
+/*
+ * Preguntas frecuentes (DESIGN.md 11.16, ADR-137): <details> nativos, sin JavaScript ni
+ * animación de apertura, en una columna de hasta 720 px. El signo es decorativo.
+ */
+import Container from '../ui/Container.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+import { langFromLocale } from '../../i18n/lang';
+import { getServicesShared, type ServicePageData } from './services-data';
+
+interface Props {
+  faq: ServicePageData['faq'];
+}
+const { faq } = Astro.props;
+const lang = langFromLocale(Astro.currentLocale);
+const { faq: header } = await getServicesShared();
+---
+
+<section class="service-faq" aria-labelledby="service-faq-title">
+  <Container>
+    <div class="scroll-reveal">
+      <SectionHeader
+        kicker={header.kicker[lang]}
+        title={header.title[lang]}
+        id="service-faq-title"
+      />
+    </div>
+    <div class="list">
+      {faq.map((item) => (
+        <details>
+          <summary>
+            <span>{item.question[lang]}</span>
+            <span class="sign" aria-hidden="true" />
+          </summary>
+          <p>{item.answer[lang]}</p>
+        </details>
+      ))}
+    </div>
+  </Container>
+</section>
+
+<style>
+  .service-faq {
+    padding-block: 80px;
+    background-color: var(--color-bg);
+  }
+  .list {
+    max-width: 720px;
+    margin-top: 48px;
+  }
+  details + details {
+    border-top: 1px solid var(--color-border);
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 44px;
+    padding-block: 16px;
+    color: var(--color-heading);
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    line-height: 1.35;
+    list-style: none;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .sign {
+    flex: none;
+    color: var(--color-icon);
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+  .sign::before {
+    content: '+';
+  }
+  details[open] .sign::before {
+    content: '−';
+  }
+  p {
+    padding-bottom: 20px;
+    color: var(--color-text-muted);
+    font-size: 16px;
+  }
+  @media (min-width: 48rem) {
+    .service-faq {
+      padding-block: 96px;
+    }
+  }
+</style>

@@ -1,7 +1,7 @@
 /*
  * Mapa de rutas equivalentes es-CL ↔ en-US (ADR-020, ADR-035, ADR-047, ADR-048).
- * - Las 10 páginas navegables del área L de la auditoría (sin Eventos, ADR-077) más la
- *   política de privacidad: las 11 páginas indexables. Agradecimiento va aparte, en
+ * - Las 10 páginas navegables del área L de la auditoría (sin Eventos, ADR-077), la política
+ *   de privacidad y las páginas de servicio (E230, ADR-136): las páginas indexables. Agradecimiento va aparte, en
  *   `internalRoutes` (ADR-086).
  * - Toda ruta empieza con /es/ o /en/, termina en barra y nunca lleva .html (AT-005).
  * - La 404 vive en `internalRoutes` (`notFound`, ADR-088): su selector de idioma lleva a la 404
@@ -29,6 +29,11 @@ export const routes = {
   forum: { es: '/es/foro/', en: '/en/forum/' },
   resources: { es: '/es/recursos/', en: '/en/resources/' },
   contact: { es: '/es/contacto/', en: '/en/contact/' },
+  /** Páginas de servicio (E230-I02, ADR-136); no hay página índice en /es/servicios/. */
+  servicesDevelopment: {
+    es: '/es/servicios/desarrollo-software/',
+    en: '/en/services/software-development/',
+  },
   privacy: { es: '/es/privacidad/', en: '/en/privacy/' },
 } as const satisfies Record<string, Record<Lang, string>>;
 

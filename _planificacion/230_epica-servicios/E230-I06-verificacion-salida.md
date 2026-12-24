@@ -17,6 +17,13 @@ Verificar la épica completa en local, mergearla a `main` (lo hace Felipe) y med
 - Sitemap enviado de nuevo en Search Console (lo hace Felipe; relacionado con AT-131).
 - Lector de pantalla real, Safari y Firefox: si no se pueden hacer, quedan como pendiente explícito, como en E210-I06 y E210-I07.
 
+## Pendientes heredados de E230-I02 (24-12-2026)
+No se probaron en I02. Se prueban en las páginas de servicio, en es y en:
+- [ ] Lector de pantalla real: migas, índice, listas de cada franja, casos y preguntas.
+- [ ] Safari.
+- [ ] Firefox.
+- [ ] Movimiento reducido: sin aparición al hacer scroll y la flecha del botón no se mueve.
+
 ## Criterios de aceptación
 - [ ] Páginas nuevas: rendimiento ≥ 99 en móvil y 100 en escritorio, CLS 0, en dos rondas.
 - [ ] Inicio y Contacto sin regresión frente a su última medición.

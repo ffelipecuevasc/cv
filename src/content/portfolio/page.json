@@ -170,8 +170,8 @@
         "en": "Cover of the La Jardinera Florería project"
       },
       "description": {
-        "es": "Catálogo comercial multi-página para una florería de Valdivia, con **HTML5, Tailwind CSS y JavaScript Vanilla**. Identidad visual botánica, tema claro/oscuro, carrusel de reseñas, calculadora de suscripciones florales y galería con filtrado dinámico.",
-        "en": "A multi-page product catalog for a flower shop in Valdivia, built with **HTML5, Tailwind CSS and vanilla JavaScript**. Botanical visual identity, light/dark theme, review carousel, flower subscription calculator and a gallery with dynamic filtering."
+        "es": "Catálogo comercial multi-página para una florería de Valdivia, con **HTML5, Tailwind CSS y JavaScript Vanilla**. Identidad visual botánica, tema claro/oscuro, carrusel de reseñas, calculadora de suscripciones florales y galería con filtrado dinámico. Antes de desarrollarlo, audité el sitio anterior de la florería.",
+        "en": "A multi-page product catalog for a flower shop in Valdivia, built with **HTML5, Tailwind CSS and vanilla JavaScript**. Botanical visual identity, light/dark theme, review carousel, flower subscription calculator and a gallery with dynamic filtering. Before building it, I audited the flower shop’s previous website."
       },
       "tags": ["HTML5", "CSS3", "Tailwind CSS", "JavaScript", "PNPM"]
     },

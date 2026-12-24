@@ -133,6 +133,61 @@ export const buildWebSite = (context: StructuredDataContext) => {
   };
 };
 
+export interface ServiceContent {
+  /** Ancla de la franja: `s<número>`. */
+  anchor: string;
+  name: string;
+  /** La misma descripción que se ve en la página. */
+  description: string;
+}
+
+export interface ServicesContext {
+  site: URL;
+  homePath: string;
+  contactPath: string;
+  /** Ruta de la página de servicio, con barra final. */
+  pagePath: string;
+  /** Nombre de la categoría. */
+  serviceType: string;
+  country: string;
+  region: string;
+}
+
+/**
+ * Un `Service` por servicio (E230-I02, ADR-136), sin `Offer` mientras no haya precios.
+ * `availableLanguage` no es propiedad de `Service`: va en su canal (`availableChannel`).
+ */
+export const buildServices = (context: ServicesContext, services: ServiceContent[]) => {
+  const { site, homePath, contactPath, pagePath, serviceType, country, region } = context;
+  const page = absolute(site, pagePath);
+  return {
+    '@context': 'https://schema.org',
+    '@graph': services.map((service) => ({
+      '@type': 'Service',
+      '@id': `${page}#${service.anchor}`,
+      url: `${page}#${service.anchor}`,
+      name: service.name,
+      description: service.description,
+      serviceType,
+      provider: {
+        '@type': 'Person',
+        '@id': entityIds(site).person,
+        name: 'Felipe Cuevas',
+        url: absolute(site, homePath),
+      },
+      areaServed: [
+        { '@type': 'Country', name: country },
+        { '@type': 'Place', name: region },
+      ],
+      availableChannel: {
+        '@type': 'ServiceChannel',
+        serviceUrl: absolute(site, contactPath),
+        availableLanguage: Object.values(langCodes),
+      },
+    })),
+  };
+};
+
 /** Serializa para un <script type="application/ld+json">: `<` escapado para no cerrar la etiqueta. */
 export const serializeJsonLd = (data: object): string =>
   JSON.stringify(data).replace(/</g, '\\u003c');

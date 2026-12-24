@@ -1,0 +1,110 @@
+{
+  "breadcrumb": {
+    "label": {
+      "es": "Ruta de navegación",
+      "en": "Breadcrumb"
+    },
+    "home": {
+      "es": "Inicio",
+      "en": "Home"
+    },
+    "services": {
+      "es": "Servicios",
+      "en": "Services"
+    }
+  },
+  "indexLabel": {
+    "es": "Servicios de esta página",
+    "en": "Services on this page"
+  },
+  "audienceLabel": {
+    "es": "Para quién es",
+    "en": "Who it’s for"
+  },
+  "includesLabel": {
+    "es": "Qué incluye",
+    "en": "What’s included"
+  },
+  "technologiesLabel": {
+    "es": "Tecnologías",
+    "en": "Technologies"
+  },
+  "casesLabel": {
+    "es": "Casos reales",
+    "en": "Real cases"
+  },
+  "areaServed": {
+    "country": {
+      "es": "Chile",
+      "en": "Chile"
+    },
+    "region": {
+      "es": "Latinoamérica",
+      "en": "Latin America"
+    }
+  },
+  "steps": {
+    "kicker": {
+      "es": "Proceso",
+      "en": "Process"
+    },
+    "title": {
+      "es": "Cómo trabajo",
+      "en": "How I work"
+    }
+  },
+  "faq": {
+    "kicker": {
+      "es": "Antes de empezar",
+      "en": "Before we start"
+    },
+    "title": {
+      "es": "Preguntas frecuentes",
+      "en": "Frequently asked questions"
+    }
+  },
+  "agenda": {
+    "kicker": {
+      "es": "Agenda",
+      "en": "Scheduling"
+    },
+    "title": {
+      "es": "Conversemos 15 minutos",
+      "en": "Let’s talk for 15 minutes"
+    },
+    "text": {
+      "es": "Cuéntame qué necesitas. Agenda una videollamada desde la página de contacto o escríbeme un correo.",
+      "en": "Tell me what you need. Book a video call from the contact page or send me an email."
+    },
+    "button": {
+      "es": "Agenda una reunión",
+      "en": "Book a meeting"
+    }
+  },
+  "card": {
+    "title": {
+      "es": "Horario de reuniones",
+      "en": "Meeting hours"
+    },
+    "date": {
+      "es": "Lunes, miércoles y viernes",
+      "en": "Mon, Wed and Fri"
+    },
+    "hours": {
+      "es": "8:00 a 11:00",
+      "en": "8:00 to 11:00"
+    },
+    "button": {
+      "es": "Agendar una reunión",
+      "en": "Book a meeting"
+    },
+    "meet": {
+      "es": "Google Meet",
+      "en": "Google Meet"
+    },
+    "duration": {
+      "es": "15 minutos · hora de Chile",
+      "en": "15 minutes · Chile time"
+    }
+  }
+}

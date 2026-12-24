@@ -1,0 +1,143 @@
+---
+/*
+ * Cabecera de página de servicio (DESIGN.md 11.16, ADR-137): migas, rótulo, el único <h1> en dos
+ * partes y la bajada, con la tarjeta de reserva a la derecha desde 1.024 px (7 + 5). Fondo `bg`
+ * con campo de puntos y halo. «Servicios» no es enlace: no hay página índice (ADR-136).
+ */
+import Container from '../ui/Container.astro';
+import GoldRule from '../ui/GoldRule.astro';
+import BookingCard from './BookingCard.astro';
+import { langFromLocale } from '../../i18n/lang';
+import { getRoute } from '../../i18n/routes';
+import { getServicesShared, type ServicePageData } from './services-data';
+
+interface Props {
+  name: ServicePageData['name'];
+  header: ServicePageData['header'];
+  /** Bajada del idioma activo, ya con las cifras puestas. */
+  lead: string;
+}
+const { name, header, lead } = Astro.props;
+const lang = langFromLocale(Astro.currentLocale);
+const { breadcrumb } = await getServicesShared();
+---
+
+<div class="service-header">
+  <div class="texture-dots pointer-events-none absolute inset-0 -z-1" aria-hidden="true"></div>
+  <div class="texture-halo pointer-events-none absolute inset-0 -z-1" aria-hidden="true"></div>
+  <Container>
+    <div class="columns">
+      <div class="intro">
+        <nav aria-label={breadcrumb.label[lang]}>
+          <ol class="crumbs">
+            <li>
+              <a href={getRoute('home', lang)}>{breadcrumb.home[lang]}</a>
+            </li>
+            <li>{breadcrumb.services[lang]}</li>
+            <li aria-current="page">{name[lang]}</li>
+          </ol>
+        </nav>
+        <p class="kicker-row">
+          <GoldRule />
+          <span class="kicker">{header.kicker[lang]}</span>
+        </p>
+        <h1>
+          <span class="title-lead">{header.titleLead[lang]}</span>
+          <span class="title-accent">{header.titleAccent[lang]}</span>
+        </h1>
+        <p class="lead">{lead}</p>
+      </div>
+      <BookingCard />
+    </div>
+  </Container>
+</div>
+
+<style>
+  .service-header {
+    position: relative;
+    isolation: isolate;
+    padding-block: 40px 56px;
+    background-color: var(--color-bg);
+  }
+  .columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+    align-items: center;
+  }
+  .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 8px;
+    color: var(--color-text-soft);
+    font-size: 14px;
+  }
+  .crumbs li + li::before {
+    content: '/';
+    margin-inline-end: 8px;
+  }
+  /* Zona táctil de 44 px sin separar más la ruta del rótulo. */
+  .crumbs a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin: -12px -4px;
+    padding-inline: 4px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color var(--duration-base) ease;
+  }
+  .crumbs a:hover {
+    color: var(--color-heading);
+  }
+  .kicker-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .kicker {
+    color: var(--color-kicker);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+  h1 {
+    max-width: 15ch;
+    margin-top: 20px;
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 4.4vw, 3.9rem);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.06;
+  }
+  .title-lead,
+  .title-accent {
+    display: block;
+  }
+  .title-accent {
+    color: var(--color-accent);
+    font-weight: 300;
+    letter-spacing: -0.015em;
+  }
+  .lead {
+    max-width: 52ch;
+    margin-top: 28px;
+    color: var(--color-text-muted);
+    line-height: 1.7;
+  }
+  @media (min-width: 48rem) {
+    .service-header {
+      padding-block: 56px 72px;
+    }
+  }
+  @media (min-width: 64rem) {
+    .columns {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+  }
+</style>

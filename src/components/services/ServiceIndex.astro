@@ -1,0 +1,85 @@
+---
+/*
+ * Índice de la página (DESIGN.md 11.16, ADR-137): un enlace por servicio, con su ícono de 28 px,
+ * hacia su franja. Una columna; dos desde 640 px y una por servicio desde 1.024 px.
+ */
+import Container from '../ui/Container.astro';
+import ServiceIcon from './ServiceIcon.astro';
+import { langFromLocale } from '../../i18n/lang';
+import { getServicesShared, type ServiceItem } from './services-data';
+
+interface Props {
+  services: ServiceItem[];
+}
+const { services } = Astro.props;
+const lang = langFromLocale(Astro.currentLocale);
+const { indexLabel } = await getServicesShared();
+---
+
+<nav class="service-index" aria-label={indexLabel[lang]} data-service-index>
+  <Container>
+    <ul style={`--count: ${services.length}`}>
+      {services.map((service) => (
+        <li>
+          <a href={`#s${service.number}`}>
+            <ServiceIcon
+              name={service.icon}
+              size={28}
+              id={`service-icon-index-${service.number}`}
+            />
+            <span>{service.name[lang]}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </Container>
+</nav>
+
+<style>
+  .service-index {
+    padding-block: 32px 40px;
+    background-color: var(--color-bg);
+  }
+  ul {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 24px;
+  }
+  li {
+    display: grid;
+    border-top: 1px solid var(--color-border-strong);
+  }
+  a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 56px;
+    padding-block: 12px;
+    color: var(--color-text);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+    transition: color var(--duration-base) ease;
+  }
+  a:hover {
+    color: var(--color-heading);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @media (min-width: 40rem) {
+    ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 64rem) {
+    ul {
+      grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+    }
+    a {
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+      padding-block: 20px 8px;
+    }
+  }
+</style>

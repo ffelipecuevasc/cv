@@ -118,7 +118,52 @@ export const symbolIcons = {
   // (08-12-2026). Misma retícula de 24 px y relleno con currentColor que los demás.
   'ai-chip':
     'M9.5 19.539V18H7.616q-.691 0-1.153-.462T6 16.384V14.5H4.462v-1H6v-3H4.462v-1H6V7.616q0-.691.463-1.153T7.616 6H9.5V4.462h1V6h3V4.462h1V6h1.885q.69 0 1.152.463T18 7.616V9.5h1.539v1H18v3h1.539v1H18v1.885q0 .69-.462 1.152T16.384 18H14.5v1.539h-1V18h-3v1.539zM16.384 17q.231 0 .424-.192t.192-.424V7.616q0-.231-.192-.424T16.384 7H7.616q-.231 0-.424.192T7 7.616v8.769q0 .23.192.423t.423.192zM8.5 15L10.4 9L11.4 9L13.3 15L12.251 15L11.744 13.4L10.056 13.4L9.549 15zM10.9 10.733L10.372 12.4L11.428 12.4zM14.5 9L15.5 9L15.5 15L14.5 15z',
+  videocam:
+    'M5.096 19q-.69 0-1.153-.462t-.462-1.153V6.615q0-.69.462-1.152T5.096 5h10.77q.69 0 1.152.463t.463 1.153v4.653l3.038-3.038v7.538l-3.038-3.038v4.654q0 .69-.463 1.153T15.866 19zm0-1h10.77q.269 0 .442-.173t.173-.442V6.615q0-.269-.173-.442T15.866 6H5.096q-.269 0-.442.173t-.173.443v10.769q0 .269.173.442t.442.173m-.615 0V6z', // videocam-outline (E230-I02)
 } as const satisfies Record<string, string>;
+
+/*
+ * Íconos de servicio (E230-I02, ADR-137): propios, no de Material Symbols. Retícula de 24 px, sin
+ * relleno, con puntas y uniones redondeadas. `main` se pinta con trazo en degradado y `detail`
+ * en dorado (DESIGN.md 7.14). Van aparte de `symbolIcons` porque se pintan con trazo.
+ */
+export interface StrokeIcon {
+  main: string;
+  detail: string;
+}
+
+export const strokeIcons = {
+  // 1 · Ventana web con etiqueta de código.
+  'web-window': {
+    main: 'M3 4.5h18v15H3zM3 9h18',
+    detail: 'M5.75 6.75h.01M8.25 6.75h.01M10 12l-2.25 2.25L10 16.5M14 12l2.25 2.25L14 16.5',
+  },
+  // 2 · Tablero de gestión.
+  dashboard: {
+    main: 'M3.5 4h17v16h-17zM3.5 8.5h17',
+    detail: 'M7.5 17v-3.5M12 17v-6M16.5 17v-4.75',
+  },
+  // 3 · Llaves de código con escudo.
+  'keys-shield': {
+    main: 'M7 3.5c-1.7 0-2.5.8-2.5 2.5v3.5c0 1.5-.8 2.5-2 2.5 1.2 0 2 1 2 2.5V18c0 1.7.8 2.5 2.5 2.5M17 3.5c1.7 0 2.5.8 2.5 2.5v3.5c0 1.5.8 2.5 2 2.5-1.2 0-2 1-2 2.5V18c0 1.7-.8 2.5-2.5 2.5',
+    detail: 'M12 7.5l3.75 1.4v3c0 2.3-1.5 3.85-3.75 4.75-2.25-.9-3.75-2.45-3.75-4.75v-3z',
+  },
+  // 4 · Nube con flecha hacia arriba.
+  'cloud-upload': {
+    main: 'M7.5 18.5H7a4.5 4.5 0 0 1-.55-8.97 5.75 5.75 0 0 1 11.15-.9A4.95 4.95 0 0 1 17 18.5h-.5',
+    detail: 'M12 20.5v-8M8.75 15.5L12 12.25l3.25 3.25',
+  },
+  // 5 · Indicador de rendimiento.
+  gauge: {
+    main: 'M5 18.5a9 9 0 1 1 14 0M6.25 12.75h.01M8.25 8.75h.01M12 7.25h.01M17.75 12.75h.01',
+    detail: 'M12 13.25l3.75-3.75M12 14.75a1.5 1.5 0 1 0 0-3a1.5 1.5 0 0 0 0 3zM8 18.5h8',
+  },
+  // Calendario de la tarjeta de reserva.
+  calendar: {
+    main: 'M4 5.5h16v15H4zM8 3v5M16 3v5',
+    detail: 'M4 10.5h16M14 14h2.5v2.5H14z',
+  },
+} as const satisfies Record<string, StrokeIcon>;
 
 export const brandIcons = {
   linkedin: {
@@ -159,6 +204,7 @@ export const brandIcons = {
   },
 } as const satisfies Record<string, BrandIcon>;
 
+export type StrokeIconName = keyof typeof strokeIcons;
 export type SymbolIconName = keyof typeof symbolIcons;
 export type BrandIconName = keyof typeof brandIcons;
 export type IconName = SymbolIconName | BrandIconName;

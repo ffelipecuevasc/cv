@@ -1,0 +1,60 @@
+---
+/*
+ * Ícono de servicio (DESIGN.md 7.14, ADR-137): trazo de 1,25 px (1,3 px a 28 px o menos), forma
+ * principal con degradado y detalle dorado. Decorativo. `id` nombra su degradado y debe ser único
+ * en la página. El degradado usa coordenadas del lienzo: así también pinta las líneas rectas.
+ */
+import { strokeIcons, type StrokeIconName } from '../ui/icons';
+
+interface Props {
+  name: StrokeIconName;
+  size: number;
+  id: string;
+  class?: string;
+}
+const { name, size, id, class: className } = Astro.props;
+const icon = strokeIcons[name];
+const width = size <= 28 ? 1.3 : 1.25;
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  width={size}
+  height={size}
+  fill="none"
+  stroke-width={width}
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+  class:list={['service-icon', className]}
+  data-service-icon={name}
+>
+  <defs>
+    <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="24">
+      <stop offset="0" class="from"></stop>
+      <stop offset="1" class="to"></stop>
+    </linearGradient>
+  </defs>
+  <path d={icon.main} stroke={`url(#${id})`}></path>
+  <path d={icon.detail} class="detail"></path>
+</svg>
+
+<style>
+  .service-icon {
+    flex: none;
+  }
+  path {
+    vector-effect: non-scaling-stroke;
+  }
+  .from {
+    stop-color: var(--service-icon-from);
+  }
+  .to {
+    stop-color: var(--service-icon-to);
+  }
+  .detail {
+    stroke: var(--service-gold);
+  }
+</style>

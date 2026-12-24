@@ -1,0 +1,95 @@
+---
+/*
+ * «Cómo trabajo» (DESIGN.md 11.16, ADR-137): fondo `bg-alt` y una lista ordenada de 3 o 4 pasos,
+ * una columna por paso desde 1.024 px y 2 desde 640 px. El número es decorativo: el orden lo da
+ * la <ol>. La aparición de ADR-129 va solo en el encabezado.
+ */
+import Container from '../ui/Container.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+import { langFromLocale } from '../../i18n/lang';
+import { getServicesShared, type ServicePageData } from './services-data';
+
+interface Props {
+  steps: ServicePageData['steps'];
+}
+const { steps } = Astro.props;
+const lang = langFromLocale(Astro.currentLocale);
+const { steps: header } = await getServicesShared();
+---
+
+<section class="service-steps" aria-labelledby="service-steps-title">
+  <Container>
+    <div class="scroll-reveal">
+      <SectionHeader
+        kicker={header.kicker[lang]}
+        title={header.title[lang]}
+        id="service-steps-title"
+      />
+    </div>
+    <ol style={`--count: ${steps.length}`}>
+      {steps.map((step, index) => (
+        <li>
+          <p class="number" aria-hidden="true">
+            {String(index + 1).padStart(2, '0')}
+          </p>
+          <h3>{step.title[lang]}</h3>
+          <p class="text">{step.text[lang]}</p>
+        </li>
+      ))}
+    </ol>
+  </Container>
+</section>
+
+<style>
+  .service-steps {
+    padding-block: 80px;
+    background-color: var(--color-bg-alt);
+  }
+  ol {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+    margin-top: 48px;
+  }
+  li {
+    border-top: 1px solid var(--color-border-strong);
+    padding-top: 24px;
+  }
+  .number {
+    color: var(--color-accent);
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  h3 {
+    margin-top: 16px;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+  .text {
+    margin-top: 8px;
+    color: var(--color-text-muted);
+    font-size: 16px;
+  }
+  @media (min-width: 40rem) {
+    ol {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 48rem) {
+    .service-steps {
+      padding-block: 96px;
+    }
+  }
+  @media (min-width: 64rem) {
+    ol {
+      grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+    }
+  }
+</style>

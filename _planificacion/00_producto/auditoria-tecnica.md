@@ -1504,3 +1504,10 @@ Severidades: Crítica · Alta · Media · Baja. Estados: Abierto · Resuelto (co
 - **Recomendación:** que Felipe confirme el nombre oficial; si la errata es del sitio, corregirla.
 
 > **Estado de la numeración (24-12-2026, E230-I01):** AT-182 queda registrado arriba. AT-180 y AT-181 siguen reservados para E220. El siguiente libre es **AT-183**.
+
+### AT-183 · Servicios: a 320 px la fecha estática en es-CL ocupa 3 líneas
+- **Severidad:** Baja · **Estado:** Abierto · **Resuelve:** sin agendar (candidata: E240-I05, que llena esa fila). Registrado el 24-12-2026 en E230-I02.
+- **Dato:** en la tarjeta de reserva, «Lunes, miércoles y viernes» ocupa 2 líneas desde 360 px y 3 a 320 px; la fila pasa de 83,2 a 96,6 px. No hay desborde. `DESIGN.md` 5.2 pide hasta 2 líneas. En en-US («Mon, Wed and Fri») ocupa 2 líneas a 320 px y 1 desde 360 px.
+- **Recomendación:** al construir la tarjeta dinámica, reservar el alto de 3 líneas bajo 360 px o aceptar un texto corto en ese ancho.
+
+> **Estado de la numeración (24-12-2026, E230-I02):** AT-183 queda registrado arriba. AT-180 y AT-181 siguen reservados para E220. El siguiente libre es **AT-184**.

@@ -21,6 +21,8 @@ interface Props {
   class?: string;
   /** Enlace externo (E210-I04): pestaña nueva, rel noopener y aviso en el idioma de la página. */
   external?: 'es' | 'en';
+  /** `large` (ADR-137): 56 px, todo el ancho y flecha a la derecha (DESIGN.md 7.3). */
+  size?: 'base' | 'large';
 }
 const {
   variant = 'primary',
@@ -33,8 +35,10 @@ const {
   full = false,
   class: className,
   external,
+  size = 'base',
 } = Astro.props;
-const classes = ['button', variant, { full }, className];
+const large = size === 'large';
+const classes = ['button', variant, { full: full || large, large }, className];
 const notice = external === 'es' ? '(se abre en una pestaña nueva)' : '(opens in a new tab)';
 ---
 
@@ -52,6 +56,7 @@ const notice = external === 'es' ? '(se abre en una pestaña nueva)' : '(opens i
     <slot />
     {external && <Icon name="external-link" size={14} />}
     {external && <span class="sr-only">{notice}</span>}
+    {large && <Icon name="arrow-right" size={18} class="button-arrow" />}
   </a>
 ) : (
   <button type={type} aria-label={label} title={title} class:list={classes}>
@@ -83,6 +88,22 @@ const notice = external === 'es' ? '(se abre en una pestaña nueva)' : '(opens i
   }
   .full {
     width: 100%;
+  }
+  .large {
+    min-height: 56px;
+  }
+  .large :global(.button-arrow) {
+    flex: none;
+    color: currentColor;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .large :global(.button-arrow) {
+      transition: translate var(--duration-medium) var(--ease-out-soft);
+    }
+    .large:hover :global(.button-arrow),
+    .large:focus-visible :global(.button-arrow) {
+      translate: 5px 0;
+    }
   }
   .primary {
     background-color: var(--button-primary-bg);

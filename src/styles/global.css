@@ -467,6 +467,11 @@
   --terminal-ok: var(--color-vibrant);
   /* 11.2 Medidor de niveles (ADR-132): tramo vacío. «Con especs»: los valores del chip (7.7). */
   --meter-empty: color-mix(in srgb, var(--color-orient-950) 8%, transparent);
+  /* 7.14 Íconos de servicio (ADR-137): degradado del trazo principal. `--service-gold` es el
+     dorado de su detalle y de los rombos, reglas y esquinas de las páginas de servicio. */
+  --service-icon-from: var(--color-primary);
+  --service-icon-to: var(--color-orient-600);
+  --service-gold: var(--color-gold-deep);
 }
 
 .dark {
@@ -496,6 +501,9 @@
   --terminal-bg: var(--color-orient-900);
   --terminal-border: color-mix(in srgb, var(--color-orient-50) 10%, transparent);
   --meter-empty: color-mix(in srgb, var(--color-orient-50) 10%, transparent);
+  --service-icon-from: var(--color-vibrant);
+  --service-icon-to: var(--color-orient-200);
+  --service-gold: var(--color-gold);
 }
 
 /*

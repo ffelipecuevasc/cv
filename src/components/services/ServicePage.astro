@@ -1,0 +1,66 @@
+---
+/*
+ * Plantilla común de página de servicio (E230-I02, ADR-136 y ADR-137; DESIGN.md 11.16). Sirve a
+ * las tres categorías: todo sale de src/content/services/<categoría>.json, shared.json y la
+ * entrada de SEO de su ruta. Sin JavaScript propio hasta E240-I05.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import JsonLd from '../seo/JsonLd.astro';
+import { getHomeOgImage } from '../seo/home-og-image';
+import { buildServices } from '../seo/structured-data';
+import ServiceAgenda from './ServiceAgenda.astro';
+import ServiceFaq from './ServiceFaq.astro';
+import ServiceHeader from './ServiceHeader.astro';
+import ServiceIndex from './ServiceIndex.astro';
+import ServiceSteps from './ServiceSteps.astro';
+import ServiceStripe from './ServiceStripe.astro';
+import { langFromLocale } from '../../i18n/lang';
+import { getRoute } from '../../i18n/routes';
+import { getServicePage, getServicesShared, type ServiceCategory } from './services-data';
+
+interface Props {
+  category: ServiceCategory;
+}
+const { category } = Astro.props;
+const lang = langFromLocale(Astro.currentLocale);
+const { data, lead, seo } = await getServicePage(category, lang);
+const { areaServed } = await getServicesShared();
+
+const og = {
+  ...(await getHomeOgImage()),
+  alt: seo.ogImageAlt?.[lang] ?? seo.title[lang],
+};
+const jsonLd = buildServices(
+  {
+    site: Astro.site!,
+    homePath: getRoute('home', lang),
+    contactPath: getRoute('contact', lang),
+    pagePath: getRoute(data.route, lang),
+    serviceType: data.name[lang],
+    country: areaServed.country[lang],
+    region: areaServed.region[lang],
+  },
+  data.services.map((service) => ({
+    anchor: `s${service.number}`,
+    name: service.name[lang],
+    description: service.description[lang],
+  })),
+);
+---
+
+<BaseLayout
+  title={seo.title[lang]}
+  description={seo.description[lang]}
+  route={data.route}
+  ogImage={og}
+>
+  <JsonLd slot="json-ld" data={jsonLd} />
+  <ServiceHeader name={data.name} header={data.header} lead={lead} />
+  <ServiceIndex services={data.services} />
+  {data.services.map((service, index) => (
+    <ServiceStripe service={service} index={index} />
+  ))}
+  <ServiceSteps steps={data.steps} />
+  <ServiceFaq faq={data.faq} />
+  <ServiceAgenda />
+</BaseLayout>

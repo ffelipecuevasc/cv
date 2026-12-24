@@ -1,0 +1,173 @@
+---
+/*
+ * Tarjeta de reserva tipo invitación (DESIGN.md 7.16, ADR-137), en su estado estático: sin
+ * JavaScript, con el horario de reuniones y el botón hacia #agenda (ADR-136). E240-I05 la llena
+ * con la disponibilidad real dentro de las mismas filas reservadas (fila superior, fecha y
+ * horarios tienen alto mínimo), así que el cambio de estado no produce CLS.
+ */
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+import ServiceIcon from './ServiceIcon.astro';
+import { langFromLocale } from '../../i18n/lang';
+import { getServicesShared } from './services-data';
+
+const lang = langFromLocale(Astro.currentLocale);
+const { card } = await getServicesShared();
+---
+
+<div class="booking" data-booking-card>
+  <div class="frame">
+    <span class="corner top-start" aria-hidden="true"></span>
+    <span class="corner top-end" aria-hidden="true"></span>
+    <span class="corner bottom-start" aria-hidden="true"></span>
+    <span class="corner bottom-end" aria-hidden="true"></span>
+    <div class="top-row">
+      <ServiceIcon name="calendar" size={22} id="service-icon-card" />
+      <p class="card-title">{card.title[lang]}</p>
+    </div>
+    <div class="date-row">
+      <p class="date">{card.date[lang]}</p>
+    </div>
+    <div class="rule" aria-hidden="true">
+      <span class="line"></span>
+      <span class="diamond"></span>
+      <span class="line"></span>
+    </div>
+    <div class="slots">
+      <p class="hours">{card.hours[lang]}</p>
+    </div>
+    <div class="action">
+      <Button size="large" href="#agenda">
+        {card.button[lang]}
+      </Button>
+    </div>
+    <ul class="meta">
+      <li>
+        <Icon name="videocam" size={15} />
+        {card.meet[lang]}
+      </li>
+      <li>
+        <Icon name="schedule" size={15} />
+        {card.duration[lang]}
+      </li>
+    </ul>
+  </div>
+</div>
+
+<style>
+  .booking {
+    background-color: var(--color-surface);
+    box-shadow:
+      0 0 0 1px var(--card-outline),
+      var(--shadow-card);
+    padding: 10px;
+  }
+  .frame {
+    position: relative;
+    border: 1px solid var(--color-border);
+    padding: 30px 32px 26px;
+  }
+  .corner {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border: 0 solid var(--service-gold);
+  }
+  .top-start {
+    top: -1px;
+    left: -1px;
+    border-top-width: 1px;
+    border-left-width: 1px;
+  }
+  .top-end {
+    top: -1px;
+    right: -1px;
+    border-top-width: 1px;
+    border-right-width: 1px;
+  }
+  .bottom-start {
+    bottom: -1px;
+    left: -1px;
+    border-bottom-width: 1px;
+    border-left-width: 1px;
+  }
+  .bottom-end {
+    right: -1px;
+    bottom: -1px;
+    border-right-width: 1px;
+    border-bottom-width: 1px;
+  }
+  .top-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 36px;
+  }
+  .card-title {
+    color: var(--color-text-soft);
+    font-size: 14px;
+  }
+  /* 5.2: la fecha estática ocupa el alto de la numérica (mínimo 5,2 rem). */
+  .date-row {
+    display: flex;
+    align-items: center;
+    min-height: 5.2rem;
+    margin-top: 12px;
+  }
+  .date {
+    color: var(--color-heading);
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  .rule {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-block: 24px;
+  }
+  .line {
+    flex: 1;
+    height: 1px;
+    background-color: var(--color-border);
+  }
+  .diamond {
+    width: 7px;
+    height: 7px;
+    border: 1px solid var(--service-gold);
+    rotate: 45deg;
+  }
+  .slots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+  }
+  .hours {
+    color: var(--color-heading);
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    line-height: 1;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  .action {
+    margin-top: 26px;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 20px;
+    margin-top: 16px;
+    color: var(--color-text-soft);
+    font-size: 13px;
+  }
+  .meta li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+</style>
