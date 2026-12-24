@@ -64,6 +64,7 @@ Tres páginas nuevas por idioma, sin equivalente en el sitio antiguo. El agente 
 
 ## Dependencias
 - E210 sigue abierta como épica permanente (ADR-128); E230 no se mezcla con ella: rama, bitácoras y ADR propios.
+- **Publicación (decisión de Felipe, 24-12-2026, en E230-I06):** E230 sale a producción ahora, sola, con el llamado a agendar provisorio hacia Contacto; E240 lo reemplazará.
 - **Orden con E220 (decisión de Felipe, 24-12-2026):** E230 parte ya, en paralelo con E220-I01 (rama `e220-i01`, sin merge). Después va E240. E230 y E240 salen a `main` como dicen sus fichas y luego Felipe lleva `main` a `e220-i01`. Anotado en `registro-log.md`.
 - Reutiliza: `nav-items.ts` y el menú móvil (ADR-008, AT-008), `Card`, `Tag`, `SectionHeader`, `Band`, `ContourLines` y los fondos de la épica E200, el patrón de pasos del Foro (`StepsBand`), el portafolio (`src/content/portfolio/page.json`) y las relatorías de Instructor como casos reales, y el JSON-LD de `structured-data.ts`.
 - **Rama:** una sola rama para la épica, creada desde `main` por Felipe (propuesta: `servicios`), para que la barra y las páginas salgan juntas. Nunca se trabaja en `main`. Revisión en local (ADR-124).
@@ -76,7 +77,7 @@ Tres páginas nuevas por idioma, sin equivalente en el sitio antiguo. El agente 
 | [E230-I03](E230-I03-asesoria-ia.md) | Página Asesoría de IA | P1 | S | E230-I02 | [x] Terminada |
 | [E230-I04](E230-I04-capacitacion.md) | Página Capacitación | P1 | S | E230-I02 | [x] Terminada |
 | [E230-I05](E230-I05-barra-navegacion.md) | Grupo «Servicios» en la barra de navegación | P1 | S | E230-I03, E230-I04 | [x] Terminada |
-| [E230-I06](E230-I06-verificacion-salida.md) | Verificación, PageSpeed y salida a producción | P0 | S | E230-I05 | [ ] Pendiente |
+| [E230-I06](E230-I06-verificacion-salida.md) | Verificación, PageSpeed y salida a producción | P0 | S | E230-I05 | [~] En curso |
 
 **Orden:** I01 fija rutas, textos y reglas de marca. I02 construye la plantilla con la primera página. I03 e I04 la reutilizan y pueden ir en cualquier orden. I05 cambia la barra cuando ya existen las tres páginas a las que lleva. I06 mide y sale a producción.
 
