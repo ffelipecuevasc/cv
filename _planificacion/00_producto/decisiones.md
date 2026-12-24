@@ -1252,14 +1252,14 @@ Reglas del registro:
 - **Origen:** E200-I01 fase 2, 24-11-2026 (premisa de ADR-108 verificada en vivo y contra la documentación). **Estado:** Pendiente.
 
 ### P-07 · ADR-144 (número reservado) · Analizador de CV: arquitectura, modelo y gasto
-- **Estado:** Pendiente. No vinculante. La decide E220-I01.
+- **Estado:** Aceptada el 24-12-2026. Ver ADR-144.
 - **Contexto:** E220 publica en Recursos una herramienta que analiza un CV en PDF con la API de Claude. Claude Pro no incluye API (hecho citado en `220_epica-analizador-cv/epica.md`; no verificado por el agente).
 - **Propuesta:** ruta `/api/analizar-cv` en el Worker existente, `fetch` directo sin SDK ni dependencias, modelo fijo `claude-haiku-5-5`, sin almacenamiento, clave de la Console como secreto del Worker, workspace con tope de gasto e interruptor `CV_ANALYZER_ENABLED`.
 - **Decisión de Felipe (24-12-2026, pendiente de registrar como ADR):** el endpoint va en el mismo Worker y el ADR de I01 complementa a ADR-084, sin editarlo. Wrangler sigue denegado al agente: el agente escribe pruebas con `fetch` simulado y Felipe ejecuta Wrangler. Las preview siguen apagadas (ADR-124): se prueba en local y en producción con `CV_ANALYZER_ENABLED` apagado y sin enlace visible hasta activar.
 - **A resolver al decidir:** el texto con que complementa a ADR-084 y ADR-085, que solo describen `/api/contacto` y el 404 JSON del resto de `/api/*`. Secretos y `wrangler.jsonc` los aplica Felipe (ADR-033).
 
 ### P-08 · ADR-145 (número reservado) · Uso de marcas de terceros (Claude, Harvard y LinkedIn)
-- **Estado:** Pendiente. No vinculante. La decide E220-I01.
+- **Estado:** Aceptada el 24-12-2026. Ver ADR-145.
 - **Contexto:** la página quiere mostrar el SVG de Claude. ADR-130 dejó ese logo fuera de la temática de IA de Recursos porque las pautas de Anthropic piden aprobación previa; en Instructor se usa por riesgo aceptado (ADR-133).
 - **Propuesta:** SVG de Claude sin alterar, en placa clara en tema oscuro, con texto que no sugiera respaldo; Harvard citada y enlazada, sin copiar su plantilla; SVG de LinkedIn existente. Plan B: solo el nombre en texto.
 - **Decisión de Felipe (24-12-2026, pendiente de registrar como ADR):** (1) E220 usa el SVG de Claude sin alterarlo. **La aprobación de Anthropic todavía no existe** y sus pautas la exigen antes del uso: Felipe asume el riesgo y envía la solicitud. El ADR sustituye en parte a ADR-130. (2) E220 usa `--tech-plate-bg` y el ADR amplía el alcance de ADR-069.
@@ -1287,14 +1287,14 @@ Reglas del registro:
 - **A resolver al decidir:** plazo de retención de la API (por leer), posición de la sección nueva y orden frente a E240-I04, que sube la misma versión.
 
 ### P-12 · ADR-149 (número reservado) · Composición de la página del analizador y vista de resultados
-- **Estado:** Pendiente. No vinculante. La decide E220-I01 (antes I05; decisión de Felipe del 24-12-2026).
+- **Estado:** Aceptada el 24-12-2026. Ver ADR-149.
 - **Contexto:** ADR-036 pide una composición validada por Felipe y documentada en `DESIGN.md`.
 - **Propuesta:** cabecera, cómo funciona, formulario y apartado de LinkedIn; tras analizar, el contenido de `<main>` cambia a la vista de resultados. Rutas `/es/recursos/analizador-cv/` ↔ `/en/resources/resume-analyzer/`.
 - **Decisión de Felipe (24-12-2026, pendiente de registrar como ADR):** se cumple ADR-036: composición y colores se definen y validan al inicio de I01, y I05 los implementa. En Recursos, el analizador va como bloque destacado propio en «Empleabilidad»; no es un recurso de `items.json` ni se fuerza en `url` o `article`.
 - **A resolver al decidir:** las 2 o 3 composiciones que se le presentan a Felipe (página, vista de resultados y bloque destacado); el bloque de `DESIGN.md` 11 que él aplica antes de I05.
 
 ### P-13 · ADR-150 (número reservado) · Tokens de severidad
-- **Estado:** Pendiente. No vinculante. La decide E220-I01 (antes I05; decisión de Felipe del 24-12-2026).
+- **Estado:** Aceptada el 24-12-2026. Ver ADR-150.
 - **Contexto:** `DESIGN.md` 4.1 no admite otros colores y 7.10 declara que no hay color de error (AT-098).
 - **Propuesta:** cuatro tokens semánticos por tema (crítico, importante, leve y fortaleza), con contraste medido, usados en bordes, íconos y fondos suaves.
 - **Decisión de Felipe (24-12-2026, pendiente de registrar como ADR):** tokens nuevos por tema, con contraste AA y con ícono y rótulo además del color. El agente propone los valores en I01 y Felipe edita `DESIGN.md`.
@@ -1717,3 +1717,61 @@ Reglas del registro:
 - **Sustituye en parte:** —. ADR-083 (Calendly en Contacto) sigue vigente hasta E240-I07.
 - **Consecuencias:** el Worker suma dos rutas y cuatro secretos; la política de privacidad sube de versión en E240-I04; Felipe mantiene el acceso de Google (si lo revoca o pasan 6 meses sin uso, hay que autorizar de nuevo). **Numeración:** ADR-140 a ADR-143 quedan reservados para E240-I03 (defensas), E240-I04 (datos), E240-I05 (composición de la agenda) y E240-I07 (Contacto sin Calendly).
 - **Origen:** E240-I01, decisión de Felipe del 23-12-2026. **Estado:** Propuesta (registrada el 24-12-2026, antes de iniciar E240-I01; pasa a Aceptada cuando la prueba confirme Meet y Felipe confirme los puntos pendientes).
+
+## ADR-144 · Analizador de CV: arquitectura, modelo y gasto (complementa a ADR-084 y ADR-085)
+- **Contexto:** E220-I01. E220 publica en Recursos una herramienta que analiza un CV en PDF con la API de Claude. Claude Pro no incluye API (hecho citado en `220_epica-analizador-cv/epica.md`; no verificado por el agente). ADR-084 y ADR-085 solo describen `/api/contacto` y el 404 JSON del resto de `/api/*`.
+- **Decisión (de Felipe, 24-12-2026):**
+    - ruta `/api/analizar-cv` en el Worker existente, con `fetch` directo a `https://api.anthropic.com/v1/messages`, sin SDK ni dependencias nuevas;
+    - modelo fijo `claude-haiku-5-5`, definido en el servidor; entrada solo PDF; no se guardan el CV ni el resultado;
+    - clave en `ANTHROPIC_API_KEY`, como **Secret** del Worker, con alcance al workspace `analizador-cv` de la Claude Console, que lleva un tope de gasto mensual de US$10;
+    - interruptor `CV_ANALYZER_ENABLED`, también como **Secret** del Worker en el panel y no en `wrangler.jsonc`: solo el valor `true` enciende la función; si falta o tiene otro valor, está apagada;
+    - Wrangler sigue denegado al agente: el agente prueba con `fetch` simulado y Felipe ejecuta Wrangler; la prueba real con la clave la hace Felipe con un CV ficticio; las preview siguen apagadas (ADR-124), así que se prueba en local y en producción con el interruptor apagado y sin enlace visible.
+- **Decisión (de implementación):** cabeceras `anthropic-version: 2026-10-21` y `Authorization: Bearer`; la solicitud no envía `temperature`, `top_p` ni `top_k` (devuelven 400). La clave es de una cuenta de servicio y vence a los 12 meses, para tener una fecha de rotación. Al alcanzar el tope del workspace la API responde 400 `invalid_request_error` y el endpoint lo informa como «en pausa».
+- **Por qué Secret para el interruptor:** un `wrangler deploy` pisa las variables de texto definidas en el panel y no borra los secretos (developers.cloudflare.com/workers/wrangler/configuration/, leído el 24-12-2026). Como `vars` de `wrangler.jsonc`, apagar la función exigiría un commit y un despliegue.
+- **Complementa a ADR-084 y ADR-085**, sin editarlos: `/api/analizar-cv` se suma a `/api/contacto`; el resto de `/api/*` sigue en 404 JSON y lo demás sale de los assets.
+- **Consecuencias:** precio verificado el 24-12-2026, US$0,10 de entrada y US$0,50 de salida por millón de tokens hasta 100.000 de prompt. El plan de Workers de Felipe es **Free** (10 ms de CPU): condiciona AT-181 (E220-I03). Las defensas y el tamaño máximo los fija ADR-147. La variable del Worker no oculta un enlace de una página estática (se resuelve en E220-I05).
+- **Origen:** E220-I01, decisiones de Felipe del 24-12-2026. **Estado:** Aceptada.
+
+## ADR-145 · Marcas de terceros: Claude, Harvard y LinkedIn (sustituye en parte a ADR-130 y amplía ADR-069)
+- **Contexto:** E220-I01. Las pautas de marca de Anthropic piden aprobación previa y prohíben alterar color o proporción o sugerir respaldo (anthropic.com, citado en `epica.md` con fecha 09-12-2026; no releídas por el agente). Por eso ADR-130 dejó el logo fuera de Recursos; en Instructor se usa por riesgo aceptado (ADR-133).
+- **Decisión (de Felipe, 24-12-2026):**
+    - **Claude:** se usa el SVG de `src/assets/technologies/claude.svg` sin alterar, en la cabecera del analizador, en la vista de resultados y en la franja destacada de «Empleabilidad». **La aprobación de Anthropic no existe**: Felipe decidió usarlo y asume el riesgo. La solicitud a marketing@anthropic.com está redactada y **pendiente de envío**, sin respuesta; ningún documento la da por otorgada;
+    - va sobre `--tech-plate-bg` (`bg` en claro y `orient-50` en oscuro);
+    - texto: «Potenciado por Claude Haiku 5.5, de Anthropic» en la cabecera y en Recursos, y «Análisis generado con Claude Haiku 5.5, de Anthropic» en los resultados; nunca se sugiere patrocinio ni respaldo;
+    - **Harvard:** se cita como referencia, con enlace a la guía oficial y aviso de que no hay afiliación; su plantilla no se aloja ni se copia;
+    - **LinkedIn:** el SVG de marca existente, sin cambios, sobre la misma placa;
+    - **Plan B:** si Anthropic no aprueba el logo, queda solo el nombre en texto.
+- **Sustituye en parte:** ADR-130, solo en que Recursos no usa el logo de Claude: ahora lo lleva la franja del analizador. El encabezado de la temática «Inteligencia Artificial» conserva `ai-chip`.
+- **Amplía:** ADR-069, como ya hizo ADR-133: la placa suma el analizador, sin valores nuevos. **Relación con ADR-046:** su regla (una variable de componente no se reutiliza en otro) sigue vigente; `--tech-plate-bg` es la excepción que abrió ADR-133 y queda declarada en `DESIGN.md` 9.
+- **Consecuencias:** el riesgo es tener que retirar el logo. `DESIGN.md` 9 y 11.17 aplicados por Felipe el 24-12-2026. E220-I05 controla en `verify:seo` que el SVG no se altere.
+- **Origen:** E220-I01, decisiones de Felipe del 24-12-2026. **Estado:** Aceptada.
+
+## ADR-149 · Composición del analizador de CV: formulario y guía lado a lado
+- **Contexto:** E220-I01. ADR-036 pide una composición validada por Felipe y documentada en `DESIGN.md` antes de implementarla. Se presentaron tres: A, formulario y guía lado a lado; B, relato en franjas; C, formulario en la cabecera.
+- **Decisión (de Felipe, 24-12-2026):**
+    - composición **A**: cabecera; formulario en 7 columnas y guía («Cómo funciona» y «¿No tienes un CV listo?») en 5; una columna bajo 1.024 px, formulario primero;
+    - al analizar, los resultados reemplazan el contenido de `<main>`, con un índice de 4 contadores;
+    - LinkedIn con ícono de 56 px sobre placa de 80 px;
+    - en Recursos, franja destacada propia en «Empleabilidad», con el logo de Claude; no es un recurso de `items.json` y se publica solo con la función activa;
+    - rutas `/es/recursos/analizador-cv/` ↔ `/en/resources/resume-analyzer/`.
+- **Descartadas:** B deja el formulario bajo el primer pantallazo; C alarga demasiado la cabecera en móvil.
+- **Complementa:** ADR-122 (suma la franja a las temáticas de Recursos).
+- **Consecuencias:** `DESIGN.md` 7.10 (zona de carga), 8, 11.2, 11.11 y 11.17, aplicados por Felipe el 24-12-2026 con los textos `en-US` validados (ADR-017). La implementa E220-I05.
+- **Origen:** E220-I01, decisión de Felipe del 24-12-2026. **Estado:** Aceptada.
+
+## ADR-150 · Tokens de severidad del analizador de CV (complementa a ADR-040)
+- **Contexto:** E220-I01. `DESIGN.md` 4.1 no admitía otros colores, no había color de error (AT-098) y ADR-046 exige que un color nuevo entre primero en `DESIGN.md`.
+- **Decisión (de Felipe, 24-12-2026; valores propuestos por el agente):**
+
+    | Token | Claro | Oscuro |
+    |---|---|---|
+    | `--color-severity-critical` | `#B3261E` | `#FF9B91` |
+    | `--color-severity-major` | `#8A5200` | `#FFB861` |
+    | `--color-severity-minor` | `#3A4DB8` | `#AAB8FF` |
+    | `--color-severity-strength` | `#1D6B39` | `#7FD99B` |
+
+    - color siempre con ícono y rótulo; en borde izquierdo, ícono y fondo suave (6 % en claro y 10 % en oscuro sobre `surface`); el texto conserva sus tokens;
+    - solo en el analizador: no son colores de error ni de éxito de formularios.
+- **Contraste (24-12-2026):** sobre `surface`, de 6,39 a 7,16 en claro y de 8,22 a 9,77 en oscuro; sobre el fondo suave, `text-soft` 4,84 como mínimo. Tabla completa en `DESIGN.md` 4.6.
+- **Consecuencias:** complementa ADR-040 sin editarlo; `DESIGN.md` 4.1, 4.6 y 9 aplicados por Felipe. AT-098 sigue cerrado. La implementa E220-I05.
+- **Origen:** E220-I01, decisión de Felipe del 24-12-2026. **Estado:** Aceptada.

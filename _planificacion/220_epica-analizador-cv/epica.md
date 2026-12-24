@@ -61,7 +61,7 @@ Página nueva, sin equivalente en el sitio antiguo → `/es/recursos/analizador-
 ## Iteraciones
 | ID | Iteración | Prioridad | Tamaño | Depende de | Estado |
 |---|---|---|---|---|---|
-| [E220-I01](E220-I01-decisiones-cuenta-api.md) | Decisiones, cuenta de API y uso de marcas | P0 | S | — | [ ] Pendiente |
+| [E220-I01](E220-I01-decisiones-cuenta-api.md) | Decisiones, cuenta de API y uso de marcas | P0 | S | — | [~] En curso |
 | [E220-I02](E220-I02-rubrica-harvard-esquema.md) | Rúbrica Harvard, instrucciones y esquema de respuesta | P0 | M | E220-I01 | [ ] Pendiente |
 | [E220-I03](E220-I03-worker-defensas.md) | Endpoint `/api/analizar-cv` con defensas | P0 | M | E220-I02 | [ ] Pendiente |
 | [E220-I04](E220-I04-privacidad-transparencia.md) | Privacidad, consentimiento y aviso de IA | P0 | S | E220-I01 | [ ] Pendiente |
@@ -108,13 +108,13 @@ Si alguno ya está ocupado, se usa el siguiente libre y se corrigen las referenc
 
 | Antiguo | Nuevo | Estado al 24-12-2026 |
 |---|---|---|
-| ADR-127 | **ADR-144** | Reservado; propuesta P-07 |
-| ADR-128 | **ADR-145** | Reservado; propuesta P-08 |
+| ADR-127 | **ADR-144** | Registrado en E220-I01; propuesta P-07 aceptada |
+| ADR-128 | **ADR-145** | Registrado en E220-I01; propuesta P-08 aceptada |
 | ADR-129 | **ADR-146** | Reservado; propuesta P-09 |
 | ADR-130 | **ADR-147** | Reservado; propuesta P-10 |
 | ADR-131 | **ADR-148** | Reservado; propuesta P-11 |
-| ADR-132 | **ADR-149** | Reservado; propuesta P-12 |
-| ADR-133 | **ADR-150** | Reservado; propuesta P-13 |
+| ADR-132 | **ADR-149** | Registrado en E220-I01; propuesta P-12 aceptada |
+| ADR-133 | **ADR-150** | Registrado en E220-I01; propuesta P-13 aceptada |
 | AT-170 | **AT-179** | Registrado en `auditoria-tecnica.md` |
 | AT-171 | **AT-180** | Reservado; lo registra I02 |
 | AT-172 | **AT-181** | Reservado; lo registra I03 |

@@ -12,50 +12,42 @@ Construir la página del analizador en `/es/` y `/en/`.
 - Cada categoría lleva color, ícono de Material Symbols Light y rótulo.
 
 ## Contexto y referencias
-- `DESIGN.md` 11.11 (Recursos), 7.14 (iconografía), 4 (color), 7.10 (formularios), 9 (Tailwind); ADR-036 (composición por página, validada por Felipe); ADR-033 (Felipe edita `DESIGN.md`).
+- `DESIGN.md` 11.17 (analizador), 11.11 (Recursos), 7.14 (iconografía), 4 (color), 7.10 (formularios), 9 (Tailwind); ADR-036 (composición por página, validada por Felipe); ADR-033 (Felipe edita `DESIGN.md`).
 - Íconos:
   - `src/components/ui/icons.ts` y `Icon.astro`: los nuevos se copian como trazados de `material-symbols-light` (Iconify), variante `-outline`, sin dibujar a mano (ADR-063);
   - ya existen `alert`, `info`, `check`, `search`, `download` y `restart`.
-- Claude: `src/assets/technologies/claude.svg` (color `#D97757`, no se altera, ADR-145; la aprobación de Anthropic no existe y el uso es riesgo aceptado por Felipe). En oscuro va sobre `--tech-plate-bg` (alcance ampliado en I01).
+- Claude: `src/assets/technologies/claude.svg` (color `#D97757`, no se altera, ADR-145; la aprobación de Anthropic no existe y el uso es riesgo aceptado por Felipe). Va sobre `--tech-plate-bg` (`bg` en claro y `orient-50` en oscuro, ADR-145).
 - LinkedIn: `brandIcons.linkedin`. Recursos ya lo muestra en `orient-600` sobre una placa (`DESIGN.md` 11.11).
 - No existe color de error ni de severidad: AT-098 se cerró sin token. La sección 9 exige que todo color nuevo entre primero en `DESIGN.md`.
 - CSP (ADR-092): `connect-src 'self'` y Turnstile ya permitidos. Un script nuevo empaquetado por Astro sale de `'self'`; un script en línea exige su hash.
 - Exportación de LinkedIn: perfil → «Más» o «Recursos» → «Guardar en PDF», en un computador. Riesgo con tildes y ñ (AT-180).
 
 ## Alcance
-- **Composición (ADR-149), validada por Felipe en I01** y aplicada en `DESIGN.md`. Base que I01 presenta; si Felipe elige otra cosa, I01 ajusta esta lista:
-  1. Cabecera con rótulo «Comunidad», `<h1>` («Analizador de CV con IA» / «AI resume analyzer») y bajada que destaca:
-     - el criterio de la guía de Harvard, enlazada;
-     - el SVG de Claude con «Potenciado por Claude Haiku 5.5, de Anthropic».
-  2. **Cómo funciona**, en 3 pasos breves:
-     - subes tu PDF;
-     - Claude lo revisa con la guía de Harvard;
-     - ves hallazgos y recomendaciones aquí mismo.
-  3. **Formulario:**
-     - zona para elegir o arrastrar el archivo, con `accept="application/pdf"` y validación de tipo y tamaño en el navegador;
-     - nombre y peso del archivo elegido;
-     - casilla de consentimiento (textos de I04);
-     - Turnstile al primer foco;
-     - botón «Analizar mi CV»;
-     - avisos de IA y de afiliación (I04).
-  4. **¿No tienes un CV listo?**
-     - apartado sencillo con el SVG de LinkedIn grande y notorio (propuesta: 48 a 56 px sobre placa);
-     - 3 pasos: Yo → Ver perfil; «Más» o «Recursos» → «Guardar en PDF»; súbelo aquí;
-     - una nota: el PDF de LinkedIn es un punto de partida y tendrá recomendaciones de estructura;
-     - enlace a la plantilla de viñetas de Harvard (página oficial, no se aloja el archivo).
-  5. Sin JavaScript: el formulario se oculta, un aviso explica que la herramienta lo necesita y enlaza a los recursos de Empleabilidad y a la guía de Harvard.
+- **Composición (ADR-149, A «Formulario y guía lado a lado»).** Rige `DESIGN.md` 11.17; aquí, el resumen:
+  1. **Cabecera** con campo de puntos: rótulo «Comunidad», `<h1>` («Analizador de CV con IA» / «AI resume analyzer»), bajada con la guía de Harvard enlazada y el SVG de Claude en placa con «Potenciado por Claude Haiku 5.5, de Anthropic».
+  2. **Dos columnas** sobre `bg-alt` (7 + 5 desde 1.024 px; una bajo esa medida, formulario primero).
+     - **Formulario (7):**
+       - zona de carga (`DESIGN.md` 7.10), con `accept="application/pdf"` y validación de tipo y tamaño en el navegador;
+       - casilla de consentimiento (textos de I04);
+       - Turnstile al primer foco;
+       - botón «Analizar mi CV»;
+       - avisos de IA y de afiliación (I04).
+     - **Guía (5):**
+       - «Cómo funciona», 3 pasos en línea de tiempo vertical: subes tu PDF; Claude lo revisa con la guía de Harvard; ves hallazgos y recomendaciones aquí mismo;
+       - «¿No tienes un CV listo?»: ícono de LinkedIn de 56 px sobre placa de 80 px; 3 pasos (Yo → Ver perfil; «Más» o «Recursos» → «Guardar en PDF»; súbelo aquí); nota de que el PDF de LinkedIn es un punto de partida; enlace a la plantilla de viñetas de Harvard (página oficial).
+  3. **Sin JavaScript:** el panel del formulario se reemplaza por un aviso con enlaces a Empleabilidad y a la guía de Harvard; la guía se mantiene.
 - **Estado de espera:**
   - mensaje en una región `role="status"` («Claude está revisando tu CV…»);
-  - botón inactivo mientras espera, sin `disabled` permanente (ADR-035);
+  - el botón lleva `aria-busy="true"`, ignora otro clic y nunca se deshabilita (ADR-035);
   - sin animaciones intrusivas y con movimiento reducido respetado;
   - tiempo máximo del lado del cliente con un mensaje de reintento.
 - **Vista de resultados (reemplaza el contenido de `<main>`):**
   - El encabezado, el pie y la URL no cambian.
   - El foco pasa al `<h1>` de resultados y la página sube al inicio.
   - **Cabecera del resultado:**
-    - SVG de Claude con «Análisis generado por Claude Haiku 5.5»;
+    - SVG de Claude en placa con «Análisis generado con Claude Haiku 5.5, de Anthropic»;
     - `resumen`;
-    - fila de 4 contadores por categoría con ícono, número y rótulo, enlazados a cada sección.
+  - **Índice:** 4 contadores por categoría con ícono, número y rótulo, enlazados a cada sección; en la columna izquierda (4 de 12) y pegajoso desde 1.024 px, arriba en 2 × 2 bajo esa medida.
   - **Secciones en este orden**, cada una con un `<h2>`, su color, su ícono y un mensaje si viene vacía («Sin hallazgos en esta categoría»):
     - Crítico (ícono sugerido `error`);
     - Importante (`warning`);
@@ -83,7 +75,7 @@ Construir la página del analizador en `/es/` y `/en/`.
   - si al construir falla el contraste AA, se vuelve a Felipe antes de cambiar un valor.
 - **Rutas y navegación:**
   - `/es/recursos/analizador-cv/` ↔ `/en/resources/resume-analyzer/` en el mapa de rutas;
-  - bloque destacado propio en «Empleabilidad» de la bóveda de Recursos; no es un recurso de `items.json` (ni `url` ni `article`). Queda construido pero sin publicarse hasta que I06 active la función;
+  - franja destacada propia en «Empleabilidad» de la bóveda de Recursos, entre el encabezado del grupo y su grilla, con el logo de Claude (`DESIGN.md` 11.11); no es un recurso de `items.json` (ni `url` ni `article`). Queda construido pero sin publicarse hasta que I06 active la función;
   - metadatos propios, sitemap y `hreflang`.
 - **Íconos nuevos** de `material-symbols-light`, solo los que use la página. Propuesta:
   - `upload-file`;

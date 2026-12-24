@@ -1,7 +1,7 @@
 # E220-I01 · Decisiones, cuenta de API y uso de marcas
-- **Estado:** [ ] Pendiente
+- **Estado:** [~] En curso
 - **Épica:** E220 · Analizador de CV con IA · **Prioridad:** P0 · **Tamaño:** S
-- **Depende de:** — · **Hallazgos que cierra:** — · **ADR relacionados:** ADR-144, ADR-145, ADR-149 y ADR-150 (nuevos, tentativos), ADR-026, ADR-033, ADR-036, ADR-037, ADR-046, ADR-069, ADR-084, ADR-085, ADR-130, ADR-133
+- **Depende de:** — · **Hallazgos que cierra:** — · **ADR relacionados:** ADR-144, ADR-145, ADR-149 y ADR-150 (nuevos, registrados), ADR-026, ADR-033, ADR-036, ADR-037, ADR-046, ADR-069, ADR-084, ADR-085, ADR-130, ADR-133
 
 > Estados posibles: [ ] Pendiente · [~] En curso · [x] Terminada · [!] Bloqueada
 
@@ -31,7 +31,7 @@ Dejar firmes las reglas del analizador antes de escribir código: arquitectura, 
   - Sin almacenamiento de CV ni de resultados.
   - Clave `ANTHROPIC_API_KEY` como secreto del Worker.
   - Workspace propio en la Console con tope de gasto mensual.
-  - Interruptor `CV_ANALYZER_ENABLED` (variable del Worker).
+  - Interruptor `CV_ANALYZER_ENABLED` (Secret del Worker, ADR-144).
   - Complementa a ADR-084 y ADR-085, sin editarlos (decisión 7).
 - **ADR-145 · Marcas de terceros.**
   - Claude:
@@ -57,33 +57,33 @@ Dejar firmes las reglas del analizador antes de escribir código: arquitectura, 
 - Editar `wrangler.jsonc`: el bloque va en la bitácora y lo aplica Felipe (ADR-033).
 
 ## Tareas
-- [ ] Verificar el último ADR y el último AT; confirmar o corregir la numeración de `epica.md`.
-- [ ] Presentar a Felipe 2 o 3 composiciones en una sola ronda, con la recomendada primero, y detenerse hasta que elija.
-- [ ] Proponer los valores de los 4 tokens de severidad con su contraste medido en claro y oscuro.
-- [ ] Entregar el bloque de `DESIGN.md` y confirmar que Felipe lo aplicó.
-- [ ] Redactar y registrar ADR-144, ADR-145, ADR-149 y ADR-150 en `decisiones.md`.
-- [ ] Verificar de nuevo en platform.claude.com, a la fecha de ejecución:
+- [x] Verificar el último ADR y el último AT; confirmar o corregir la numeración de `epica.md`.
+- [x] Presentar a Felipe 2 o 3 composiciones en una sola ronda, con la recomendada primero, y detenerse hasta que elija.
+- [x] Proponer los valores de los 4 tokens de severidad con su contraste medido en claro y oscuro.
+- [x] Entregar el bloque de `DESIGN.md` y confirmar que Felipe lo aplicó.
+- [x] Redactar y registrar ADR-144, ADR-145, ADR-149 y ADR-150 en `decisiones.md`.
+- [x] Verificar de nuevo en platform.claude.com, a la fecha de ejecución:
   - precio de Haiku 5.5;
   - versión vigente de `anthropic-version` (la documentación muestra `2023-06-01` y `2026-10-21`);
   - topes de gasto por workspace.
-- [ ] Escribir para Felipe la guía de la Console:
+- [x] Escribir para Felipe la guía de la Console:
   - crear la organización y cargar saldo;
   - crear el workspace `analizador-cv` con tope de gasto mensual (valor sugerido: US$10);
-  - crear la clave con el alcance de ese workspace y la expiración más larga disponible, y anotar la fecha de rotación.
-- [ ] Escribir para Felipe la guía de Cloudflare: secreto `ANTHROPIC_API_KEY`, variable `CV_ANALYZER_ENABLED=false` hasta I06.
-- [ ] Redactar el correo para marketing@anthropic.com pidiendo aprobación del uso del logo. Lo envía Felipe (pendiente al 24-12-2026: sin fecha de envío ni respuesta).
-- [ ] Confirmar con Felipe su plan de Workers (Free o Paid), porque condiciona AT-181 (I03).
+  - crear la clave de una cuenta de servicio con el alcance de ese workspace y caducidad a 12 meses (ADR-144), y anotar la fecha de rotación.
+- [x] Escribir para Felipe la guía de Cloudflare: `ANTHROPIC_API_KEY` y `CV_ANALYZER_ENABLED=false` (hasta I06), ambos como Secret del Worker.
+- [x] Redactar el correo para marketing@anthropic.com pidiendo aprobación del uso del logo. Lo envía Felipe: ya lo tiene redactado; pendiente de envío al 24-12-2026, sin respuesta.
+- [x] Confirmar con Felipe su plan de Workers (Free o Paid), porque condiciona AT-181 (I03).
 
 ## Archivos previstos
 - Modificar: `_planificacion/00_producto/decisiones.md`, `registro-log.md`, `_planificacion/README.md`, esta carpeta.
 - Crear: bitácora `99_bitacora/AAAA-MM-DD_E220-I01.md`, con la guía manual y el borrador del correo.
 
 ## Criterios de aceptación
-- [ ] ADR-144, ADR-145, ADR-149 y ADR-150 registrados, con número verificado.
-- [ ] Felipe validó la composición y los colores, y aplicó el bloque en `DESIGN.md`.
+- [x] ADR-144, ADR-145, ADR-149 y ADR-150 registrados, con número verificado.
+- [x] Felipe validó la composición y los colores, y aplicó el bloque en `DESIGN.md`.
 - [ ] Felipe confirma: workspace con tope de gasto, clave como secreto, interruptor en `false`.
-- [ ] Correo a Anthropic entregado a Felipe, con su estado anotado (enviado con fecha, o pendiente). El uso del logo no espera la respuesta (decisión 1) y ningún documento la da por otorgada.
-- [ ] No hay claves ni secretos en el repositorio ni en la bitácora.
+- [x] Correo a Anthropic entregado a Felipe, con su estado anotado (enviado con fecha, o pendiente). El uso del logo no espera la respuesta (decisión 1) y ningún documento la da por otorgada.
+- [x] No hay claves ni secretos en el repositorio ni en la bitácora.
 - [ ] Cumple la Definition of Done global.
 
 ## Verificación
