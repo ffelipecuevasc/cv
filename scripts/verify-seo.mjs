@@ -3732,8 +3732,8 @@ console.log('\nSitemap, robots.txt y canónicas');
   }));
   const locs = entries.map((e) => e.loc);
   check(
-    entries.length === 28,
-    `el sitemap lista 28 URL (11 páginas, 1 de servicio, 1 ruta de aprendizaje y 1 artículo × 2 idiomas, ADR-122, ADR-130 y ADR-136); hay ${entries.length}`,
+    entries.length === 30,
+    `el sitemap lista 30 URL (11 páginas, 2 de servicio, 1 ruta de aprendizaje y 1 artículo × 2 idiomas, ADR-122, ADR-130 y ADR-136); hay ${entries.length}`,
   );
   check(new Set(locs).size === locs.length, 'sin URL repetidas en el sitemap');
   check(
@@ -3930,8 +3930,10 @@ if (!existsSync(headersPath)) {
 
 // --- Páginas de servicio (E230-I02, ADR-136 y ADR-137): datos, casos, JSON-LD y agenda ---
 {
-  // Cantidad de servicios aprobada por categoría (catálogo de E230); I03 e I04 suman la suya.
-  const EXPECTED_SERVICES = { desarrollo: 5 };
+  // Cantidad de servicios aprobada por categoría (catálogo de E230); I04 suma la suya.
+  const EXPECTED_SERVICES = { desarrollo: 5, ia: 4 };
+  // Bloque «Credenciales» (ADR-151): categoría de certificaciones que muestra cada página.
+  const EXPECTED_CREDENTIALS = { ia: 'ai' };
   const json = (path) =>
     JSON.parse(readFileSync(fileURLToPath(new URL(`../src/${path}`, import.meta.url)), 'utf8'));
   const routesSource = readFileSync(
@@ -4122,6 +4124,72 @@ if (!existsSync(headersPath)) {
         all(steps, /<h3\b[^>]*>([\s\S]*?)<\/h3>/g).length === data.steps.length,
         `${data.steps.length} pasos`,
       );
+
+      // Credenciales (ADR-151): solo donde corresponde, con las certificaciones de su categoría.
+      const wanted = EXPECTED_CREDENTIALS[category];
+      const blocksFound = [
+        ...main.matchAll(/<section\b([^>]*data-service-credentials[^>]*)>([\s\S]*?)<\/section>/g),
+      ];
+      if (!wanted) {
+        check(blocksFound.length === 0 && !data.credentials, 'sin bloque «Credenciales»');
+      } else {
+        const block = blocksFound[0]?.[2] ?? '';
+        const own = certifications
+          .filter((c) => c.category === wanted)
+          .sort((a, b) => a.position - b.position);
+        check(
+          blocksFound.length === 1 && data.credentials?.category === wanted,
+          `un bloque «Credenciales» de la categoría ${wanted}`,
+        );
+        const at = main.indexOf('data-service-credentials');
+        check(
+          at > main.lastIndexOf('data-service=') && at < main.indexOf('id="service-steps-title"'),
+          '«Credenciales» va después de las franjas y antes de «Cómo trabajo»',
+        );
+        check(/\btexture-band\b/.test(blocksFound[0]?.[1] ?? ''), '«Credenciales» con fondo band');
+        check(
+          Boolean(data.credentials) &&
+            block.includes(data.credentials.kicker[lang]) &&
+            text(/<h2\b[^>]*>([\s\S]*?)<\/h2>/.exec(block)?.[1] ?? '') ===
+              data.credentials.title[lang],
+          '«Credenciales»: rótulo y h2 de los datos',
+        );
+        const items = all(block, /<li\b[^>]*data-cert[\s>]([\s\S]*?)<\/li>/g);
+        check(
+          same(
+            items.map((item) => text(/<h3\b[^>]*>([\s\S]*?)<\/h3>/.exec(item)?.[1] ?? '')),
+            own.map((c) => c.name),
+          ),
+          `${own.length} credenciales «${wanted}» de certifications.ts, en orden y con h3`,
+        );
+        const verify = json('content/education/page.json').certifications.verify[lang];
+        const newTab = json('content/education/page.json').certifications.newTab[lang];
+        own.forEach((certification, i) => {
+          const item = items[i] ?? '';
+          const found = [...item.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)];
+          const link = attrs(`<a ${found[0]?.[1] ?? ''}>`);
+          // Nombre accesible: el contenido del enlace (el ícono es aria-hidden y no tiene texto).
+          const label = decode(
+            (found[0]?.[2] ?? '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' '),
+          ).trim();
+          check(
+            found.length === 1 &&
+              link.href?.replace(/&amp;/g, '&') === certification.url &&
+              link.target === '_blank' &&
+              /noopener/.test(link.rel ?? ''),
+            `${certification.id}: un enlace a su URL de verificación, en pestaña nueva`,
+          );
+          check(
+            !('aria-label' in link) && label === `${verify} ${certification.name} ${newTab}`,
+            `${certification.id}: el nombre accesible del enlace incluye la certificación («${label}»)`,
+          );
+          check(
+            /<img[^>]*loading="lazy"/.test(item) &&
+              /<img[^>]*width="\d+"[^>]*height="\d+"/.test(item),
+            `${certification.id}: insignia con carga diferida, width y height`,
+          );
+        });
+      }
 
       // Agenda: la tarjeta lleva a #agenda y #agenda a la agenda de Contacto (ADR-136).
       const contact = routeOf('contact')[lang];

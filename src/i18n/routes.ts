@@ -34,6 +34,10 @@ export const routes = {
     es: '/es/servicios/desarrollo-software/',
     en: '/en/services/software-development/',
   },
+  servicesAiConsulting: {
+    es: '/es/servicios/asesoria-ia/',
+    en: '/en/services/ai-consulting/',
+  },
   privacy: { es: '/es/privacidad/', en: '/en/privacy/' },
 } as const satisfies Record<string, Record<Lang, string>>;
 

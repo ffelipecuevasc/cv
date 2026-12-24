@@ -1738,3 +1738,15 @@ Reglas del registro:
 - **Sustituye en parte:** —. ADR-083 (Calendly en Contacto) sigue vigente hasta E240-I07.
 - **Consecuencias:** el Worker suma dos rutas y cuatro secretos; la política de privacidad sube de versión en E240-I04; Felipe mantiene el acceso de Google (si lo revoca o pasan 6 meses sin uso, hay que autorizar de nuevo). **Numeración:** ADR-140 a ADR-143 quedan reservados para E240-I03 (defensas), E240-I04 (datos), E240-I05 (composición de la agenda) y E240-I07 (Contacto sin Calendly).
 - **Origen:** E240-I01, decisión de Felipe del 23-12-2026. **Estado:** Propuesta (registrada el 24-12-2026, antes de iniciar E240-I01; pasa a Aceptada cuando la prueba confirme Meet y Felipe confirme los puntos pendientes).
+
+## ADR-151 · Páginas de servicio: bloque «Credenciales» con insignias compartidas con Educación (complementa ADR-137)
+- **Contexto:** E230-I03. Asesoría de IA respalda sus servicios con las certificaciones de IA. En Educación, el enlace de verificación está dentro de un `<dialog>` que usa JavaScript, y las páginas de servicio no tienen JavaScript propio (ADR-137).
+- **Decisión (de Felipe, 24-12-2026; `DESIGN.md` 11.16, punto 4, aplicado por Felipe):**
+    - bloque opcional `credentials` en los datos de la categoría (`category`, `kicker` y `title`), después de las franjas, con fondo `band`; hoy solo lo declara `ia`, con `ai`;
+    - rótulo «Credenciales» / «Credentials» y h2 «Certificaciones de IA que puedes verificar» / «AI certifications you can verify»;
+    - todas las certificaciones de la categoría, leídas de `src/data/certifications.ts` (ADR-053), en el orden de `position`, en versión corta: insignia, nombre (h3), emisor, fecha y «Verificar credencial» a la vista, sin diálogo ni JavaScript; 1, 2 o 3 columnas;
+    - el nombre accesible de cada enlace incluye el de la certificación;
+    - la ficha de la insignia (`CertificationCard`), el enlace de verificación (`CertificationVerifyLink`) y la preparación de los datos (`certification-items.ts`) viven en `src/components/ui/` y los usan Educación y las páginas de servicio. «Emitida», «Verificar» y el aviso de pestaña nueva salen de los textos de Educación.
+- **Consecuencias:** `verify:seo` comprueba en Asesoría de IA la lista, el orden, los enlaces, sus nombres accesibles y la posición del bloque, y que Desarrollo de Software no lo tenga. Educación no cambia: mismo HTML y mismas capturas. Sin dependencias ni JavaScript nuevos.
+- **Numeración:** ADR-138 y ADR-140 a ADR-150 siguen reservados (E230-I05, E240 y E220). El siguiente libre es **ADR-152**.
+- **Origen:** E230-I03. **Estado:** Aceptada (24-12-2026).

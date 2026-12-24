@@ -1272,6 +1272,15 @@ const services = defineCollection({
       .array(z.object({ question: localized(), answer: localized() }))
       .min(3)
       .max(5),
+    // Bloque «Credenciales» (ADR-151): las certificaciones de una categoría, después de las franjas.
+    credentials: z
+      .object({
+        category: z.enum(['ai', 'cloud', 'dev-data']),
+        kicker: localized(),
+        title: localized(),
+      })
+      .strict()
+      .optional(),
   }),
 });
 

@@ -1,0 +1,15 @@
+{
+  "route": "servicesAiConsulting",
+  "title": {
+    "es": "Asesoría de IA para empresas | Felipe Cuevas",
+    "en": "AI Consulting for Companies | Felipe Cuevas"
+  },
+  "description": {
+    "es": "Diagnóstico de adopción, desarrollo con agentes, Skills a medida e integración de la API de Claude para empresas y equipos de software. A cotizar.",
+    "en": "AI adoption assessment, agentic development, custom Skills and Claude API integration for companies and software teams. Quoted per project."
+  },
+  "ogImageAlt": {
+    "es": "Felipe Cuevas, ingeniero informático, con las insignias de sus certificaciones de Oracle, AWS, Python Institute y Anthropic",
+    "en": "Felipe Cuevas, computer engineer, with the badges of the Oracle, AWS, Python Institute and Anthropic certifications"
+  }
+}

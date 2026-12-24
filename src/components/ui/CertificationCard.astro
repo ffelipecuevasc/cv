@@ -1,0 +1,69 @@
+---
+/*
+ * Ficha de una certificación (DESIGN.md 11.4 y 11.16, ADR-151): insignia, nombre, emisor y fecha.
+ * Lo que va debajo llega por el slot: en Educación, «Ver detalle» y el detalle; en las páginas de
+ * servicio, solo el enlace de verificación. La grilla la pone cada página.
+ * La insignia va con carga diferida y ancho y alto declarados (AT-013).
+ */
+import { Image } from 'astro:assets';
+import type { CertificationItem } from './certification-items';
+
+interface Props {
+  item: CertificationItem;
+  /** Nivel del nombre, para no saltar niveles (ADR-005). */
+  level: 3 | 4;
+  /** «Emitida» / «Issued». */
+  issuedLabel: string;
+}
+const { item, level, issuedLabel } = Astro.props;
+const Heading = `h${level}` as 'h3' | 'h4';
+---
+
+<li class="cert" data-cert>
+  <Image
+    src={item.image}
+    width={72}
+    densities={[1, 2]}
+    alt=""
+    loading="lazy"
+    decoding="async"
+    class="cert-badge"
+  />
+  <div class="cert-body">
+    <Heading class="cert-name" data-cert-name="">
+      {item.name}
+    </Heading>
+    <p class="cert-meta">
+      {item.issuer} · {issuedLabel} <time datetime={item.date}>{item.dateLabel}</time>
+    </p>
+    <slot />
+  </div>
+</li>
+
+<style>
+  .cert {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    align-items: start;
+    gap: 16px;
+  }
+  .cert-badge {
+    width: 72px;
+    height: auto;
+  }
+  .cert-name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+  .cert-meta {
+    margin: 6px 0 0;
+    color: var(--color-text-soft);
+    font-size: 13px;
+    line-height: 1.4;
+  }
+</style>

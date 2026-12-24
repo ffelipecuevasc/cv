@@ -1,7 +1,7 @@
 # E230-I03 · Página Asesoría de IA
-- **Estado:** [ ] Pendiente
+- **Estado:** [x] Terminada (24-12-2026)
 - **Épica:** E230 · Servicios · **Prioridad:** P1 · **Tamaño:** S
-- **Depende de:** E230-I02 · **Hallazgos que cierra:** — · **ADR relacionados:** ADR-017, ADR-053, ADR-130, ADR-135, ADR-136, ADR-137
+- **Depende de:** E230-I02 · **Hallazgos que cierra:** AT-182 · **ADR relacionados:** ADR-017, ADR-053, ADR-130, ADR-135, ADR-136, ADR-137, ADR-151
 - **Rama:** `servicios`.
 
 > Estados posibles: [ ] Pendiente · [~] En curso · [x] Terminada · [!] Bloqueada
@@ -25,19 +25,19 @@ Publicar con la plantilla de E230-I02 la página **Asesoría de IA** en `es-CL` 
 - La agenda propia (E240).
 
 ## Tareas
-- [ ] Datos `ia` y páginas es/en.
-- [ ] Bloque de credenciales desde `certifications.ts`.
-- [ ] Revisión de los textos de marca contra ADR-136: nada que sugiera alianza o respaldo de Anthropic.
-- [ ] Controles en `verify:seo` y revisión visual.
+- [x] Datos `ia` y páginas es/en.
+- [x] Bloque de credenciales desde `certifications.ts`.
+- [x] Revisión de los textos de marca contra ADR-136: nada que sugiera alianza o respaldo de Anthropic.
+- [x] Controles en `verify:seo` y revisión visual.
 
 ## Criterios de aceptación
-- [ ] La página existe en `/es/` y `/en/` con paridad y los 4 servicios salen de los datos.
-- [ ] Las insignias mostradas coinciden con las credenciales de IA de `certifications.ts`.
-- [ ] `build`, `check`, `lint`, `format:check`, `verify`, `verify:seo` y `check:i18n` sin errores.
-- [ ] Cumple la Definition of Done global.
+- [x] La página existe en `/es/` y `/en/` con paridad y los 4 servicios salen de los datos.
+- [x] Las insignias mostradas coinciden con las credenciales de IA de `certifications.ts`.
+- [x] `build`, `check`, `lint`, `format:check`, `verify`, `verify:seo` y `check:i18n` sin errores.
+- [x] Cumple la Definition of Done global.
 
 ## Cierre obligatorio
-- [ ] Actualizar estado en este archivo, en `_planificacion/README.md` y en `00_producto/registro-log.md`
-- [ ] Registrar hallazgos nuevos en `auditoria-tecnica.md` y decisiones nuevas en `decisiones.md`
-- [ ] Escribir la bitácora en `99_bitacora/`
-- [ ] Sugerir mensaje de commit (máx. 200 caracteres)
+- [x] Actualizar estado en este archivo, en `_planificacion/README.md` y en `00_producto/registro-log.md`
+- [x] Registrar hallazgos nuevos en `auditoria-tecnica.md` y decisiones nuevas en `decisiones.md`
+- [x] Escribir la bitácora en `99_bitacora/`
+- [x] Sugerir mensaje de commit (máx. 200 caracteres)

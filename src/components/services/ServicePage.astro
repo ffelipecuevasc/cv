@@ -9,6 +9,7 @@ import JsonLd from '../seo/JsonLd.astro';
 import { getHomeOgImage } from '../seo/home-og-image';
 import { buildServices } from '../seo/structured-data';
 import ServiceAgenda from './ServiceAgenda.astro';
+import ServiceCredentials from './ServiceCredentials.astro';
 import ServiceFaq from './ServiceFaq.astro';
 import ServiceHeader from './ServiceHeader.astro';
 import ServiceIndex from './ServiceIndex.astro';
@@ -60,6 +61,7 @@ const jsonLd = buildServices(
   {data.services.map((service, index) => (
     <ServiceStripe service={service} index={index} />
   ))}
+  {data.credentials && <ServiceCredentials credentials={data.credentials} />}
   <ServiceSteps steps={data.steps} />
   <ServiceFaq faq={data.faq} />
   <ServiceAgenda />

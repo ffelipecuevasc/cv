@@ -158,6 +158,26 @@ export const strokeIcons = {
     main: 'M5 18.5a9 9 0 1 1 14 0M6.25 12.75h.01M8.25 8.75h.01M12 7.25h.01M17.75 12.75h.01',
     detail: 'M12 13.25l3.75-3.75M12 14.75a1.5 1.5 0 1 0 0-3a1.5 1.5 0 0 0 0 3zM8 18.5h8',
   },
+  // 6 · Brújula.
+  compass: {
+    main: 'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM12 3v2M12 19v2M3 12h2M19 12h2',
+    detail: 'M15.75 8.25l-2.25 5.25-5.25 2.25 2.25-5.25zM12 12h.01',
+  },
+  // 7 · Ramas de Git con un cursor de terminal.
+  'agent-branches': {
+    main: 'M6 3a2 2 0 1 0 0 4a2 2 0 0 0 0-4zM6 17a2 2 0 1 0 0 4a2 2 0 0 0 0-4zM6 7v10M17 3a2 2 0 1 0 0 4a2 2 0 0 0 0-4zM17 7c0 4.5-4.5 5-11 5.5',
+    detail: 'M12.5 14.5l2.75 2.5-2.75 2.5M17 19.5h4',
+  },
+  // 8 · Flechas en ciclo con un bloque al centro.
+  'skill-cycle': {
+    main: 'M4.25 10.5a8 8 0 0 1 14.25-3.25M18.75 3v4.5h-4.5M19.75 13.5a8 8 0 0 1-14.25 3.25M5.25 21v-4.5h4.5',
+    detail: 'M9.25 9.25h5.5v5.5h-5.5z',
+  },
+  // 9 · Enchufe que se conecta a una ventana.
+  'api-plug': {
+    main: 'M11 8.25V4h10v16H11v-4.25M11 8h10',
+    detail: 'M2.5 12h3M5.5 9h2.75v6H5.5zM8.25 10.5h5M8.25 13.5h5',
+  },
   // Calendario de la tarjeta de reserva.
   calendar: {
     main: 'M4 5.5h16v15H4zM8 3v5M16 3v5',

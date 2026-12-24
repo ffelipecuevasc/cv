@@ -28,8 +28,8 @@ const RESOURCES_FILE = fileURLToPath(
 const ARTICLES_FILE = fileURLToPath(
   new URL('../src/content/resources/articles.json', import.meta.url),
 );
-/** Pares esperados: 11 páginas indexables + 1 de servicio (E230) + Agradecimiento (sin Eventos, ADR-077; la muestra de tokens se retiró en E190-I03, ADR-091); la 404 va aparte. */
-const EXPECTED_PAIRS = 13;
+/** Pares esperados: 11 páginas indexables + 2 de servicio (E230) + Agradecimiento (sin Eventos, ADR-077; la muestra de tokens se retiró en E190-I03, ADR-091); la 404 va aparte. */
+const EXPECTED_PAIRS = 14;
 const LANGS = {
   es: { code: 'es-CL', og: 'es_CL', other: 'en' },
   en: { code: 'en-US', og: 'en_US', other: 'es' },

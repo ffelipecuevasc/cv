@@ -1498,10 +1498,11 @@ Severidades: Crítica · Alta · Media · Baja. Estados: Abierto · Resuelto (co
 > **Estado de la numeración (24-12-2026):** AT-179 queda registrado arriba. AT-180 (E220-I02) y AT-181 (E220-I03) quedan reservados. El siguiente libre es **AT-182**.
 
 ### AT-182 · Instructor: el plan «Transformación Digital basadas en IA» tiene una discordancia de número en es-CL
-- **Severidad:** Baja · **Estado:** Abierto · **Resuelve:** sin agendar (candidata: E230-I02, que ya edita ese archivo). Registrado el 24-12-2026 en E230-I01.
+- **Severidad:** Baja · **Estado:** Resuelto (E230-I03, 24-12-2026) · **Resuelve:** E230-I03. Registrado el 24-12-2026 en E230-I01.
 - **Dato:** `src/content/instructor/page.json`, `plans.groups`, muestra «Transformación Digital basadas en IA»; lo esperable es «basada». En en-US dice «AI-Based Digital Transformation», sin el problema.
 - **Por confirmar:** si es el nombre oficial del plan en SENCE, se mantiene como está (no verificado).
 - **Recomendación:** que Felipe confirme el nombre oficial; si la errata es del sitio, corregirla.
+- **Resolución (E230-I03):** Felipe confirmó que el nombre correcto es «Transformación Digital basada en IA»; corregido en `src/content/instructor/page.json`.
 
 > **Estado de la numeración (24-12-2026, E230-I01):** AT-182 queda registrado arriba. AT-180 y AT-181 siguen reservados para E220. El siguiente libre es **AT-183**.
 

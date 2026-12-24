@@ -1,0 +1,385 @@
+{
+  "category": "ia",
+  "route": "servicesAiConsulting",
+  "name": {
+    "es": "Asesoría de IA",
+    "en": "AI Consulting"
+  },
+  "header": {
+    "kicker": {
+      "es": "Inteligencia artificial",
+      "en": "Artificial intelligence"
+    },
+    "titleLead": {
+      "es": "Llevo la IA",
+      "en": "I bring AI"
+    },
+    "titleAccent": {
+      "es": "al trabajo diario de tu equipo.",
+      "en": "into your team’s daily work."
+    },
+    "lead": {
+      "es": "Te ayudo a usar IA con un plan, reglas claras y herramientas como Claude.",
+      "en": "I help you put AI to work with a plan, clear rules and tools such as Claude."
+    }
+  },
+  "services": [
+    {
+      "number": 6,
+      "icon": "compass",
+      "name": {
+        "es": "Diagnóstico de adopción de IA",
+        "en": "AI adoption assessment"
+      },
+      "description": {
+        "es": "Un punto de partida ordenado para decidir dónde usar IA y dónde todavía no.",
+        "en": "A structured starting point to decide where to use AI and where not yet."
+      },
+      "audience": {
+        "es": "Empresas que no saben por dónde partir y necesitan una hoja de ruta.",
+        "en": "Companies that don’t know where to start and need a roadmap."
+      },
+      "includes": [
+        {
+          "es": "Entrevistas con las áreas que quieren usar IA",
+          "en": "Interviews with the teams that want to use AI"
+        },
+        {
+          "es": "Casos de uso ordenados por valor y dificultad",
+          "en": "Use cases ranked by value and difficulty"
+        },
+        {
+          "es": "Riesgos, datos sensibles y reglas de uso",
+          "en": "Risks, sensitive data and usage rules"
+        },
+        {
+          "es": "Hoja de ruta por etapas",
+          "en": "A staged roadmap"
+        }
+      ],
+      "technologies": [
+        {
+          "es": "Claude",
+          "en": "Claude"
+        },
+        {
+          "es": "Ingeniería de prompts",
+          "en": "Prompt engineering"
+        },
+        {
+          "es": "Gobernanza de IA",
+          "en": "AI governance"
+        }
+      ],
+      "cases": [
+        {
+          "text": {
+            "es": "Acreditación REUF en transformación digital basada en IA",
+            "en": "REUF accreditation in AI-based digital transformation"
+          },
+          "href": {
+            "es": "/es/instructor/#plans-title",
+            "en": "/en/instructor/#plans-title"
+          }
+        },
+        {
+          "text": {
+            "es": "Alun: recomendaciones de adopción en Chile, Colombia y Argentina, y piloto con SDD y Scrum en Costa Rica",
+            "en": "Alun: adoption recommendations in Chile, Colombia and Argentina, and an SDD and Scrum pilot in Costa Rica"
+          },
+          "href": {
+            "es": "/es/instructor/#alun",
+            "en": "/en/instructor/#alun"
+          }
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "icon": "agent-branches",
+      "name": {
+        "es": "Desarrollo con agentes en tu repositorio",
+        "en": "Agentic development in your repository"
+      },
+      "description": {
+        "es": "Tu repositorio preparado para que un agente de IA trabaje con reglas claras.",
+        "en": "Your repository set up so an AI agent works under clear rules."
+      },
+      "audience": {
+        "es": "Equipos de software que quieren configurar Claude Code con AGENTS.md, permisos y planificación por épicas.",
+        "en": "Software teams that want to set up Claude Code with AGENTS.md, permissions and epic-based planning."
+      },
+      "includes": [
+        {
+          "es": "AGENTS.md con las reglas de tu proyecto",
+          "en": "An AGENTS.md with your project’s rules"
+        },
+        {
+          "es": "Permisos y protecciones para el agente",
+          "en": "Permissions and safeguards for the agent"
+        },
+        {
+          "es": "Planificación por épicas con criterios de aceptación",
+          "en": "Epic-based planning with acceptance criteria"
+        },
+        {
+          "es": "Sesión práctica con tu equipo",
+          "en": "A hands-on session with your team"
+        }
+      ],
+      "technologies": [
+        {
+          "es": "Claude Code",
+          "en": "Claude Code"
+        },
+        {
+          "es": "AGENTS.md",
+          "en": "AGENTS.md"
+        },
+        {
+          "es": "Git",
+          "en": "Git"
+        },
+        {
+          "es": "Spec-Driven Development",
+          "en": "Spec-Driven Development"
+        }
+      ],
+      "cases": [
+        {
+          "text": {
+            "es": "La SKILL especs, que genera esa planificación",
+            "en": "The especs skill, which generates that planning (it works in Spanish)"
+          },
+          "href": {
+            "es": "/es/recursos/articulos/especs/",
+            "en": "/en/resources/articles/especs/"
+          }
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "icon": "skill-cycle",
+      "name": {
+        "es": "Skills y automatizaciones a medida",
+        "en": "Custom Skills and automations"
+      },
+      "description": {
+        "es": "Las tareas que tu área repite, convertidas en un flujo propio en Claude.",
+        "en": "The tasks your team repeats, turned into its own workflow in Claude."
+      },
+      "audience": {
+        "es": "Áreas que repiten tareas y quieren una Skill o un flujo propio en Claude.",
+        "en": "Teams that repeat tasks and want their own Skill or workflow in Claude."
+      },
+      "includes": [
+        {
+          "es": "Definición de la tarea y del resultado esperado",
+          "en": "Definition of the task and the expected result"
+        },
+        {
+          "es": "Skill con instrucciones y plantillas propias",
+          "en": "A Skill with your own instructions and templates"
+        },
+        {
+          "es": "Pruebas con ejemplos que tú apruebes",
+          "en": "Tests with examples you approve"
+        },
+        {
+          "es": "Guía de instalación y uso",
+          "en": "Installation and usage guide"
+        }
+      ],
+      "technologies": [
+        {
+          "es": "Claude",
+          "en": "Claude"
+        },
+        {
+          "es": "Agent Skills",
+          "en": "Agent Skills"
+        },
+        {
+          "es": "Python",
+          "en": "Python"
+        }
+      ],
+      "cases": [
+        {
+          "text": {
+            "es": "especs, una Skill que construí y publiqué",
+            "en": "especs, a skill I built and published (it works in Spanish)"
+          },
+          "href": {
+            "es": "/es/recursos/articulos/especs/",
+            "en": "/en/resources/articles/especs/"
+          }
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "icon": "api-plug",
+      "name": {
+        "es": "Integración de la API de Claude en productos",
+        "en": "Claude API integration in products"
+      },
+      "description": {
+        "es": "Un asistente o una búsqueda en tus documentos, dentro de tu propio producto.",
+        "en": "An assistant or a search over your documents, inside your own product."
+      },
+      "audience": {
+        "es": "Startups y pymes que quieren sumar un asistente o búsqueda en documentos, con control de costos.",
+        "en": "Startups and small businesses that want to add an assistant or document search, with cost control."
+      },
+      "includes": [
+        {
+          "es": "Elección del caso de uso y del modelo",
+          "en": "Choice of use case and model"
+        },
+        {
+          "es": "Integración desde tu backend, sin exponer la clave",
+          "en": "Integration from your back end, without exposing the key"
+        },
+        {
+          "es": "Límites de uso y estimación del costo por consulta",
+          "en": "Usage limits and cost-per-request estimate"
+        },
+        {
+          "es": "Pruebas con ejemplos antes de publicar",
+          "en": "Testing with examples before release"
+        }
+      ],
+      "technologies": [
+        {
+          "es": "API de Claude",
+          "en": "Claude API"
+        },
+        {
+          "es": "Java",
+          "en": "Java"
+        },
+        {
+          "es": "Python",
+          "en": "Python"
+        },
+        {
+          "es": "Node.js",
+          "en": "Node.js"
+        },
+        {
+          "es": "RAG",
+          "en": "RAG"
+        }
+      ],
+      "cases": [
+        {
+          "text": {
+            "es": "Certificaciones Claude Certified Developer – Foundations y Professional",
+            "en": "Claude Certified Developer – Foundations and Professional certifications"
+          },
+          "href": {
+            "es": "/es/educacion/#certs-ai",
+            "en": "/en/education/#certs-ai"
+          }
+        }
+      ]
+    }
+  ],
+  "credentials": {
+    "category": "ai",
+    "kicker": {
+      "es": "Credenciales",
+      "en": "Credentials"
+    },
+    "title": {
+      "es": "Certificaciones de IA que puedes verificar",
+      "en": "AI certifications you can verify"
+    }
+  },
+  "steps": [
+    {
+      "title": {
+        "es": "Conversamos",
+        "en": "We talk"
+      },
+      "text": {
+        "es": "En 15 minutos me cuentas qué quieres resolver.",
+        "en": "In 15 minutes you tell me what you want to solve."
+      }
+    },
+    {
+      "title": {
+        "es": "Diagnóstico",
+        "en": "Assessment"
+      },
+      "text": {
+        "es": "Revisamos procesos, datos y herramientas, y acordamos por escrito el alcance y el valor.",
+        "en": "We review processes, data and tools, and agree the scope and price in writing."
+      }
+    },
+    {
+      "title": {
+        "es": "Prueba acotada",
+        "en": "Small pilot"
+      },
+      "text": {
+        "es": "Partimos con un caso pequeño y medimos si sirve.",
+        "en": "We start with a limited case and measure whether it works."
+      }
+    },
+    {
+      "title": {
+        "es": "Traspaso",
+        "en": "Handover"
+      },
+      "text": {
+        "es": "Queda documentado y tu equipo aprende a usarlo.",
+        "en": "It is documented and your team learns to use it."
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": {
+        "es": "¿Necesito saber programar?",
+        "en": "Do I need to know how to code?"
+      },
+      "answer": {
+        "es": "No para el diagnóstico ni para las Skills. Para trabajar con agentes o integrar la API conviene tener un equipo de desarrollo.",
+        "en": "Not for the assessment or for Skills. Working with agents or integrating the API calls for a development team."
+      }
+    },
+    {
+      "question": {
+        "es": "¿Qué pasa con mis datos?",
+        "en": "What happens to my data?"
+      },
+      "answer": {
+        "es": "Antes de empezar definimos qué información se puede usar y cuál no, y revisamos las condiciones de datos de cada herramienta.",
+        "en": "Before starting we define which information can be used and which cannot, and we review each tool’s data terms."
+      }
+    },
+    {
+      "question": {
+        "es": "¿Trabajas solo con Claude?",
+        "en": "Do you only work with Claude?"
+      },
+      "answer": {
+        "es": "La asesoría se centra en Claude, aunque también he dictado cursos con Gemini. Soy independiente: Claude es una herramienta con la que trabajo.",
+        "en": "My consulting focuses on Claude, although I have also taught courses with Gemini. I am independent: Claude is a tool I work with."
+      }
+    },
+    {
+      "question": {
+        "es": "¿Cuánto cuesta?",
+        "en": "How much does it cost?"
+      },
+      "answer": {
+        "es": "Se cotiza según el alcance. El consumo de la API o las suscripciones los pagas directamente a su proveedor.",
+        "en": "It is quoted according to scope. You pay API usage or subscriptions directly to the provider."
+      }
+    }
+  ]
+}

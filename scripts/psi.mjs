@@ -66,8 +66,8 @@ async function indexablePaths() {
   const source = await readFile(new URL('../src/i18n/routes.ts', import.meta.url), 'utf8');
   const block = source.match(/export const routes = \{([\s\S]*?)\} as const/)?.[1] ?? '';
   const paths = [...block.matchAll(/es: '([^']+)',\s*en: '([^']+)'/g)].flatMap((m) => [m[1], m[2]]);
-  if (paths.length !== 24)
-    throw new Error(`Se esperaban 24 rutas indexables y hay ${paths.length}`);
+  if (paths.length !== 26)
+    throw new Error(`Se esperaban 26 rutas indexables y hay ${paths.length}`);
   return paths;
 }
 
