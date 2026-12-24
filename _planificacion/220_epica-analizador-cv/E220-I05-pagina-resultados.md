@@ -1,7 +1,7 @@
 # E220-I05 · Página del analizador y vista de resultados
 - **Estado:** [ ] Pendiente
 - **Épica:** E220 · Analizador de CV con IA · **Prioridad:** P1 · **Tamaño:** L
-- **Depende de:** E220-I03, E220-I04 · **Hallazgos que cierra:** — · **ADR relacionados:** ADR-149 y ADR-150 (nuevos, tentativos), ADR-036, ADR-033, ADR-046, ADR-047, ADR-063, ADR-069, ADR-122, ADR-145
+- **Depende de:** E220-I03, E220-I04 · **Hallazgos que cierra:** — · **ADR relacionados:** ADR-149 y ADR-150 (registrados en E220-I01), ADR-036, ADR-033, ADR-046, ADR-047, ADR-063, ADR-069, ADR-122, ADR-124, ADR-145
 
 > Estados posibles: [ ] Pendiente · [~] En curso · [x] Terminada · [!] Bloqueada
 
@@ -16,14 +16,14 @@ Construir la página del analizador en `/es/` y `/en/`.
 - Íconos:
   - `src/components/ui/icons.ts` y `Icon.astro`: los nuevos se copian como trazados de `material-symbols-light` (Iconify), variante `-outline`, sin dibujar a mano (ADR-063);
   - ya existen `alert`, `info`, `check`, `search`, `download` y `restart`.
-- Claude: `src/assets/technologies/claude.svg` (color `#D97757`, no se altera, ADR-145). En oscuro va sobre `--tech-plate-bg` (ADR-069).
+- Claude: `src/assets/technologies/claude.svg` (color `#D97757`, no se altera, ADR-145; la aprobación de Anthropic no existe y el uso es riesgo aceptado por Felipe). En oscuro va sobre `--tech-plate-bg` (alcance ampliado en I01).
 - LinkedIn: `brandIcons.linkedin`. Recursos ya lo muestra en `orient-600` sobre una placa (`DESIGN.md` 11.11).
 - No existe color de error ni de severidad: AT-098 se cerró sin token. La sección 9 exige que todo color nuevo entre primero en `DESIGN.md`.
 - CSP (ADR-092): `connect-src 'self'` y Turnstile ya permitidos. Un script nuevo empaquetado por Astro sale de `'self'`; un script en línea exige su hash.
 - Exportación de LinkedIn: perfil → «Más» o «Recursos» → «Guardar en PDF», en un computador. Riesgo con tildes y ñ (AT-180).
 
 ## Alcance
-- **Composición (ADR-149), validada por Felipe al inicio:**
+- **Composición (ADR-149), validada por Felipe en I01** y aplicada en `DESIGN.md`. Base que I01 presenta; si Felipe elige otra cosa, I01 ajusta esta lista:
   1. Cabecera con rótulo «Comunidad», `<h1>` («Analizador de CV con IA» / «AI resume analyzer») y bajada que destaca:
      - el criterio de la guía de Harvard, enlazada;
      - el SVG de Claude con «Potenciado por Claude Haiku 5.5, de Anthropic».
@@ -75,15 +75,15 @@ Construir la página del analizador en `/es/` y `/en/`.
     - botón «Analizar otro CV», que restaura el formulario vacío y devuelve el foco.
   - Si `es_cv` es falso, una vista breve explica que el documento no parece un CV y ofrece volver a intentar.
 - **Render seguro:** todo texto que viene de la IA se inserta con `textContent` o nodos creados, nunca con `innerHTML`.
-- **Tokens de severidad (ADR-150):**
+- **Tokens de severidad (ADR-150, definidos y validados en I01):** esta iteración los declara tal como quedaron en `DESIGN.md`.
   - cuatro semánticos por tema, por ejemplo `--color-severity-critical`, `-major`, `-minor` y `-strength`;
   - tonos propuestos: rojo, ámbar, azul y verde;
   - contraste medido en claro y oscuro: 4,5 para texto y 3 para íconos y bordes;
   - el color va en el borde izquierdo, el ícono y el fondo suave de la tarjeta, y el texto conserva `text`;
-  - el agente propone los valores con la medición y Felipe los fija en `DESIGN.md` 4 y 9 (bloque en la bitácora, ADR-033).
+  - si al construir falla el contraste AA, se vuelve a Felipe antes de cambiar un valor.
 - **Rutas y navegación:**
   - `/es/recursos/analizador-cv/` ↔ `/en/resources/resume-analyzer/` en el mapa de rutas;
-  - enlace desde la bóveda de Recursos (grupo Empleabilidad o una tarjeta destacada, decisión de composición);
+  - bloque destacado propio en «Empleabilidad» de la bóveda de Recursos; no es un recurso de `items.json` (ni `url` ni `article`). Queda construido pero sin publicarse hasta que I06 active la función;
   - metadatos propios, sitemap y `hreflang`.
 - **Íconos nuevos** de `material-symbols-light`, solo los que use la página. Propuesta:
   - `upload-file`;
@@ -102,11 +102,11 @@ Construir la página del analizador en `/es/` y `/en/`.
 - Editar `DESIGN.md`: el bloque va en la bitácora (ADR-033).
 
 ## Tareas
-- [ ] Presentar a Felipe 2 o 3 composiciones (formulario, apartado LinkedIn y vista de resultados) en una sola ronda, con la recomendada primero. Detenerse hasta que elija.
-- [ ] Medir y proponer los valores de los 4 tokens de severidad; Felipe los fija en `DESIGN.md`.
+- [ ] Confirmar que Felipe aplicó en `DESIGN.md` la composición y los tokens validados en I01.
+- [ ] Acordar con Felipe, al inicio, cómo se publica el bloque en la activación (la variable del Worker no oculta un enlace de una página estática) y si la página va en el sitemap e indexable antes de eso.
 - [ ] Copiar los trazados nuevos a `icons.ts` con su ícono de origen en un comentario.
 - [ ] Crear la página es/en, sus componentes y el script de cliente (subida, validación, Turnstile, espera, render y reinicio), sin dependencias.
-- [ ] Agregar las rutas al mapa, el diccionario, la tarjeta en Recursos, sitemap y metadatos.
+- [ ] Agregar las rutas al mapa, el diccionario, el bloque destacado en Recursos (sin publicar), sitemap y metadatos.
 - [ ] Ampliar `verify:seo` y `check:i18n`:
   - paridad;
   - un solo `<h1>`;
@@ -115,10 +115,11 @@ Construir la página del analizador en `/es/` y `/en/`.
   - apartado de LinkedIn;
   - enlace a Harvard;
   - sin `innerHTML` en el script del analizador;
-  - sin enlaces de descarga generados.
+  - sin enlaces de descarga generados;
+  - controles de la bóveda que el bloque destacado afecte (conteo de h4 y logo de Claude en las temáticas; «Inteligencia Artificial» sigue sin él).
 - [ ] Revisar la CSP: si hay script en línea, actualizar los hashes (bloque de `public/_headers` para Felipe).
 - [ ] Revisar accesibilidad con teclado y lector de pantalla, en claro y oscuro, de 360 a 1.920 px.
-- [ ] Registrar ADR-149 y ADR-150.
+- [ ] Si lo implementado se aparta de ADR-149 o ADR-150, detenerse y registrar un ADR nuevo.
 
 ## Archivos previstos
 - Crear:
@@ -138,6 +139,7 @@ Construir la página del analizador en `/es/` y `/en/`.
 - [ ] «Analizar otro CV» deja la página como al cargar, sin restos del CV anterior.
 - [ ] Paridad es/en; un solo `<h1>` por vista; foco gestionado y anuncios con `role="status"`.
 - [ ] Sin JavaScript se ve el aviso alternativo.
+- [ ] El bloque destacado de «Empleabilidad» está construido y no se ve en el sitio hasta la activación.
 - [ ] `pnpm build`, `pnpm check`, `pnpm lint`, `pnpm format:check`, `pnpm verify`, `pnpm verify:seo` y `pnpm check:i18n` sin errores.
 - [ ] Core Web Vitals sin regresión frente a ADR-015 en la página nueva.
 - [ ] Cumple la Definition of Done global.
@@ -154,5 +156,5 @@ Construir la página del analizador en `/es/` y `/en/`.
 ## Cierre obligatorio
 - [ ] Actualizar estado en este archivo, en `_planificacion/README.md` y en `00_producto/registro-log.md`
 - [ ] Registrar hallazgos nuevos en `auditoria-tecnica.md` y decisiones nuevas en `decisiones.md`
-- [ ] Escribir la bitácora en `99_bitacora/` con el bloque para `DESIGN.md` (11.x Analizador de CV, 4 y 9 por los tokens, 11.2 si se reutilizan patrones)
+- [ ] Escribir la bitácora en `99_bitacora/`, con los ajustes a `DESIGN.md` que aparezcan al construir
 - [ ] Sugerir mensaje de commit (máx. 200 caracteres)

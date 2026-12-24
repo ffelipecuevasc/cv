@@ -1255,43 +1255,50 @@ Reglas del registro:
 - **Estado:** Pendiente. No vinculante. La decide E220-I01.
 - **Contexto:** E220 publica en Recursos una herramienta que analiza un CV en PDF con la API de Claude. Claude Pro no incluye API (hecho citado en `220_epica-analizador-cv/epica.md`; no verificado por el agente).
 - **Propuesta:** ruta `/api/analizar-cv` en el Worker existente, `fetch` directo sin SDK ni dependencias, modelo fijo `claude-haiku-5-5`, sin almacenamiento, clave de la Console como secreto del Worker, workspace con tope de gasto e interruptor `CV_ANALYZER_ENABLED`.
-- **A resolver al decidir:** complementa a ADR-084 y ADR-085, que solo describen `/api/contacto` y el 404 JSON del resto de `/api/*`. Secretos y `wrangler.jsonc` los aplica Felipe (ADR-033).
+- **Decisión de Felipe (24-12-2026, pendiente de registrar como ADR):** el endpoint va en el mismo Worker y el ADR de I01 complementa a ADR-084, sin editarlo. Wrangler sigue denegado al agente: el agente escribe pruebas con `fetch` simulado y Felipe ejecuta Wrangler. Las preview siguen apagadas (ADR-124): se prueba en local y en producción con `CV_ANALYZER_ENABLED` apagado y sin enlace visible hasta activar.
+- **A resolver al decidir:** el texto con que complementa a ADR-084 y ADR-085, que solo describen `/api/contacto` y el 404 JSON del resto de `/api/*`. Secretos y `wrangler.jsonc` los aplica Felipe (ADR-033).
 
 ### P-08 · ADR-145 (número reservado) · Uso de marcas de terceros (Claude, Harvard y LinkedIn)
 - **Estado:** Pendiente. No vinculante. La decide E220-I01.
 - **Contexto:** la página quiere mostrar el SVG de Claude. ADR-130 dejó ese logo fuera de la temática de IA de Recursos porque las pautas de Anthropic piden aprobación previa; en Instructor se usa por riesgo aceptado (ADR-133).
 - **Propuesta:** SVG de Claude sin alterar, en placa clara en tema oscuro, con texto que no sugiera respaldo; Harvard citada y enlazada, sin copiar su plantilla; SVG de LinkedIn existente. Plan B: solo el nombre en texto.
-- **A resolver al decidir:** el correo a marketing@anthropic.com (lo envía Felipe); si sustituye en parte a ADR-130; y el alcance de `--tech-plate-bg` (`DESIGN.md` 9 y ADR-046).
+- **Decisión de Felipe (24-12-2026, pendiente de registrar como ADR):** (1) E220 usa el SVG de Claude sin alterarlo. **La aprobación de Anthropic todavía no existe** y sus pautas la exigen antes del uso: Felipe asume el riesgo y envía la solicitud. El ADR sustituye en parte a ADR-130. (2) E220 usa `--tech-plate-bg` y el ADR amplía el alcance de ADR-069.
+- **A resolver al decidir:** el texto de la sustitución parcial de ADR-130 (la temática «Inteligencia Artificial» conserva `ai-chip`) y el de la ampliación de ADR-069, incluida su relación con la regla de alcance de ADR-046 y con ADR-133; `DESIGN.md` 9 lo edita Felipe. Correo a marketing@anthropic.com: pendiente de Felipe, sin fecha de envío ni respuesta.
 
 ### P-09 · ADR-146 (número reservado) · Rúbrica Harvard y esquema de la respuesta
 - **Estado:** Pendiente. No vinculante. La decide E220-I02.
 - **Contexto:** el análisis necesita criterios fijos y una salida que la página pueda dibujar sin interpretar texto libre.
 - **Propuesta:** criterios con identificador, redactados en palabras propias; categorías Crítico, Importante, Leve y Fortalezas; esquema JSON fijo; sin puntajes, veredictos ni CV reescrito.
+- **Decisión de Felipe (24-12-2026, pendiente de registrar como ADR):** la prueba real contra la API la hace Felipe, con un CV ficticio. El agente prepara el script sin pedir, leer ni imprimir la clave.
 - **A resolver al decidir:** cómo tratar foto, RUT y edad en el contexto chileno (decisión de Felipe) y validar la calidad de Haiku 5.5 con CV ficticios.
 
 ### P-10 · ADR-147 (número reservado) · Defensas del endpoint del analizador
 - **Estado:** Pendiente. No vinculante. La decide E220-I03.
 - **Contexto:** cada análisis cuesta dinero y recibe un archivo de un tercero.
 - **Propuesta:** controles del más barato al más caro (interruptor, método, origen, tamaño, firma `%PDF-`, consentimiento, Turnstile con `action`, límite por visitante, llamada y validación de la respuesta); registros sin contenido.
-- **A resolver al decidir:** mecanismo del límite por visitante (binding de Rate Limiting o KV), tamaño máximo según la medición de AT-181 y plan de Workers.
+- **Decisión de Felipe (24-12-2026, pendiente de registrar como ADR):** mismo Worker (ADR de I01). El agente prueba con `fetch` simulado y Felipe ejecuta Wrangler. Con las preview apagadas (ADR-124), se prueba en local y en producción con `CV_ANALYZER_ENABLED` apagado.
+- **A resolver al decidir:** mecanismo del límite por visitante (binding de Rate Limiting o KV), tamaño máximo según la medición de AT-181 y plan de Workers. Con el interruptor apagado el Worker responde antes de leer el archivo, así que medir la CPU en producción exige que Felipe lo encienda un momento, sin enlace visible.
 
 ### P-11 · ADR-148 (número reservado) · Datos del analizador y nueva versión de la política
 - **Estado:** Pendiente. No vinculante. La decide E220-I04.
 - **Contexto:** un CV trae datos personales y se envía a Anthropic (ADR-035, ADR-083, ADR-087).
 - **Propuesta:** finalidad única, sin almacenamiento propio, sección nueva en la política en es y en, consentimiento obligatorio, aviso de IA y subida de `PRIVACY_POLICY_VERSION`.
-- **A resolver al decidir:** plazo de retención de la API (por leer), `DESIGN.md` 11.14 (hoy fija 9 secciones), la lista de secciones de `verify:seo` (ADR-131) y el orden frente a E240-I04, que sube la misma versión.
+- **Decisión de Felipe (24-12-2026, pendiente de registrar como ADR):** la política suma una sección nueva para el analizador, con su cambio en `DESIGN.md` 11.14 (lo edita Felipe), en la lista de secciones de `verify:seo` y en la versión de la política. Se prueba en local y en producción (sin preview, ADR-124).
+- **A resolver al decidir:** plazo de retención de la API (por leer), posición de la sección nueva y orden frente a E240-I04, que sube la misma versión.
 
 ### P-12 · ADR-149 (número reservado) · Composición de la página del analizador y vista de resultados
-- **Estado:** Pendiente. No vinculante. La decide E220-I05.
+- **Estado:** Pendiente. No vinculante. La decide E220-I01 (antes I05; decisión de Felipe del 24-12-2026).
 - **Contexto:** ADR-036 pide una composición validada por Felipe y documentada en `DESIGN.md`.
 - **Propuesta:** cabecera, cómo funciona, formulario y apartado de LinkedIn; tras analizar, el contenido de `<main>` cambia a la vista de resultados. Rutas `/es/recursos/analizador-cv/` ↔ `/en/resources/resume-analyzer/`.
-- **A resolver al decidir:** el modelo de `items.json` solo admite `url` o `article` (ADR-130): la tarjeta del analizador exige ampliarlo; y el momento de documentar en `DESIGN.md` (11.1).
+- **Decisión de Felipe (24-12-2026, pendiente de registrar como ADR):** se cumple ADR-036: composición y colores se definen y validan al inicio de I01, y I05 los implementa. En Recursos, el analizador va como bloque destacado propio en «Empleabilidad»; no es un recurso de `items.json` ni se fuerza en `url` o `article`.
+- **A resolver al decidir:** las 2 o 3 composiciones que se le presentan a Felipe (página, vista de resultados y bloque destacado); el bloque de `DESIGN.md` 11 que él aplica antes de I05.
 
 ### P-13 · ADR-150 (número reservado) · Tokens de severidad
-- **Estado:** Pendiente. No vinculante. La decide E220-I05.
+- **Estado:** Pendiente. No vinculante. La decide E220-I01 (antes I05; decisión de Felipe del 24-12-2026).
 - **Contexto:** `DESIGN.md` 4.1 no admite otros colores y 7.10 declara que no hay color de error (AT-098).
 - **Propuesta:** cuatro tokens semánticos por tema (crítico, importante, leve y fortaleza), con contraste medido, usados en bordes, íconos y fondos suaves.
-- **A resolver al decidir:** el color entra primero en `DESIGN.md` (ADR-046), que edita Felipe; sustituiría en parte a `DESIGN.md` 4.1 y 7.10.
+- **Decisión de Felipe (24-12-2026, pendiente de registrar como ADR):** tokens nuevos por tema, con contraste AA y con ícono y rótulo además del color. El agente propone los valores en I01 y Felipe edita `DESIGN.md`.
+- **A resolver al decidir:** los valores y su contraste medido; el color entra primero en `DESIGN.md` (ADR-046) y el cambio sustituiría en parte a `DESIGN.md` 4.1 y 7.10.
 
 ## ADR-111 · Tipografía Sora, Work Sans e IBM Plex Mono (sustituye a ADR-041 y en parte a ADR-049)
 - **Contexto:** E200-I03. Felipe comparó en el chat tres sistemas aplicados al hero (16-11-2026): Sora + Work Sans + IBM Plex Mono, Newsreader + Hanken Grotesk + JetBrains Mono, y Geist + Geist Mono. Cinzel en mayúsculas romanas cuesta en titulares largos y en inglés, y Josefin 300 obligó a reglas de contraste propias (AT-115).

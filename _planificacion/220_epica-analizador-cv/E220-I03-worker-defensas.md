@@ -64,8 +64,8 @@ Construir la ruta `/api/analizar-cv` del Worker existente con las defensas orden
 - [ ] Implementar `src/worker/cv-analyzer.ts` y conectarlo en `src/worker/index.ts`, sin dependencias nuevas.
 - [ ] Reutilizar la verificación de Turnstile de `contact.ts`, extrayéndola a un módulo común si hace falta, sin cambiar su comportamiento.
 - [ ] Implementar el límite por visitante según la decisión de Felipe.
-- [ ] Probar en local con `fetch` simulado todos los caminos de error y el envío correcto, con la API simulada y una prueba real controlada.
-- [ ] Medir CPU (AT-181) y fijar el tamaño máximo.
+- [ ] Probar en local, con `fetch` simulado y sin Wrangler, todos los caminos de error y el envío correcto. La prueba real con la API y todo comando de Wrangler los ejecuta Felipe.
+- [ ] Preparar los PDF y las instrucciones para medir CPU (AT-181); Felipe la mide con Wrangler y, con ese dato, se fija el tamaño máximo. Con el interruptor apagado no se llega a leer el archivo: en producción exige que Felipe lo encienda un momento, sin enlace visible.
 - [ ] Ampliar `scripts/verify-seo.mjs` con controles del Worker:
   - ruta presente;
   - modelo fijo `claude-haiku-5-5`;
@@ -91,7 +91,8 @@ Construir la ruta `/api/analizar-cv` del Worker existente con las defensas orden
 
 ## Verificación
 - Pruebas locales con Node 24 y `fetch` simulado: tabla de casos en la bitácora.
-- `pnpm exec wrangler deploy --dry-run`, si cambia `wrangler.jsonc`.
+- `pnpm exec wrangler deploy --dry-run`, si cambia `wrangler.jsonc`: lo ejecuta Felipe.
+- En producción, con `CV_ANALYZER_ENABLED` apagado, la ruta responde 503 «en pausa» (sin preview, ADR-124).
 
 ## Riesgos y notas
 - La CSP actual ya permite `connect-src 'self'` y Turnstile. La llamada a Claude es de servidor y no toca la CSP del navegador (confirmar en I05).

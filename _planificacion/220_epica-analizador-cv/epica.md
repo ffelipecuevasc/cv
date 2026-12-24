@@ -55,7 +55,7 @@ Página nueva, sin equivalente en el sitio antiguo → `/es/recursos/analizador-
 - **E210 · Mejora continua** (estética, mejoras puntuales y bugs) existe y es una épica distinta. Según Felipe (09-12-2026), E220 no depende de ella y su trabajo **no se mezcla** con el de E210: ramas, bitácoras y ADR separados. El estado de E210 y su numeración **no se verificaron** desde el proyecto de planificación, porque la sincronización del repositorio va atrasada.
 - E200 terminó el 26-11-2026 (`registro-log.md`).
 - Reutiliza: Worker de contacto (ADR-084, ADR-085), Turnstile y su widget (ADR-083, AT-100), CSP (ADR-092), íconos (ADR-063), bóveda de Recursos (ADR-122), política de privacidad (ADR-035, ADR-083, ADR-087, ADR-099).
-- Precondiciones de Felipe (I01): cuenta en la Console con saldo, workspace y tope de gasto, clave como secreto en Cloudflare; correo a Anthropic por el uso del logo.
+- Precondiciones de Felipe (I01): cuenta en la Console con saldo, workspace y tope de gasto, clave como secreto en Cloudflare; correo a Anthropic por el uso del logo (lo envía Felipe; pendiente, sin fecha de envío ni respuesta; el uso del logo no lo espera, ver «Decisiones de Felipe»).
 - Rama corta desde `main` (propuesta: `analizador-cv`), la crea Felipe. Nunca se trabaja en `main`.
 
 ## Iteraciones
@@ -68,20 +68,36 @@ Página nueva, sin equivalente en el sitio antiguo → `/es/recursos/analizador-
 | [E220-I05](E220-I05-pagina-resultados.md) | Página del analizador y vista de resultados | P1 | L | E220-I03, E220-I04 | [ ] Pendiente |
 | [E220-I06](E220-I06-pruebas-abuso-despliegue.md) | Pruebas de abuso, verificación y salida a producción | P0 | M | E220-I05 | [ ] Pendiente |
 
-**Orden:** I01 fija reglas y presupuesto. I02 prueba la calidad de Haiku antes de construir (si no convence, cambiar sale barato). I03 levanta la puerta con guardias. I04 deja listas las reglas de datos que la página necesita. I05 construye la interfaz. I06 intenta romper todo antes de publicar.
+**Orden:** I01 fija reglas y presupuesto, y define con Felipe la composición y los colores (ADR-036). I02 prueba la calidad de Haiku antes de construir (si no convence, cambiar sale barato). I03 levanta la puerta con guardias. I04 deja listas las reglas de datos que la página necesita. I05 construye la interfaz con la composición y los colores ya validados. I06 intenta romper todo antes de publicar.
+
+## Decisiones de Felipe (24-12-2026)
+Resuelven las contradicciones halladas al registrar la épica. No son ADR aceptados: cada una se registra en su iteración.
+
+| # | Decisión | Dónde se concreta |
+|---|---|---|
+| 1 | Logo de Claude: se usa el SVG, sin alterarlo. **La aprobación de Anthropic todavía no existe** y sus pautas la exigen antes del uso; Felipe asume el riesgo y envía la solicitud | ADR-145, I01 (sustituye en parte a ADR-130) |
+| 2 | Placa: E220 usa `--tech-plate-bg` | ADR-145, I01 (amplía ADR-069) |
+| 3 | Severidad: tokens nuevos por tema, con contraste AA, ícono y rótulo además del color; el agente propone valores y Felipe edita `DESIGN.md` | ADR-150, I01 |
+| 4 | Patrones: se cumple ADR-036; composición y colores se definen y validan al inicio de I01 | ADR-149 y ADR-150, I01 |
+| 5 | Recursos: bloque destacado propio en «Empleabilidad»; no se fuerza en `url` ni `article` | I01 (composición) e I05 |
+| 6 | Privacidad: sección nueva para el analizador, con `DESIGN.md`, `verify:seo` y versión de la política | I04 |
+| 7 | Endpoint en el mismo Worker, con ADR nuevo que complementa ADR-084 | ADR-144, I01 |
+| 8 | Wrangler sigue denegado al agente: el agente escribe pruebas con `fetch` simulado y Felipe ejecuta Wrangler | I03 e I06 |
+| 9 | La prueba real con la clave la hace Felipe, con un CV ficticio; el agente prepara el script sin pedir, leer ni imprimir la clave | I02 e I06 |
+| 10 | Preview apagada (ADR-124): se prueba en local y en producción con `CV_ANALYZER_ENABLED` apagado y sin enlace visible hasta activar | I03 a I06 |
 
 ## Numeración (confirmada el 24-12-2026)
 Al 26-11-2026 el último ADR registrado era **ADR-126** y el último AT **AT-169** (bitácora `2026-11-26_E200-cierre.md`). **E210 pudo haber tomado números posteriores**: la tabla es una propuesta que Claude Code corre al siguiente número libre antes de registrar. Propuesta:
 
 | Número | Tema | Iteración |
 |---|---|---|
-| ADR-144 | Analizador de CV: arquitectura (Worker `/api/analizar-cv`, `fetch` sin SDK), solo Haiku 5.5, sin almacenamiento, API key de la Console y tope de gasto | I01 |
-| ADR-145 | Uso de marcas de terceros: logo de Claude sin alterar, Harvard como referencia citada y enlazada, LinkedIn con su SVG de marca; sin sugerir afiliación | I01 |
+| ADR-144 | Analizador de CV: arquitectura (Worker `/api/analizar-cv`, `fetch` sin SDK), solo Haiku 5.5, sin almacenamiento, API key de la Console y tope de gasto; complementa ADR-084 | I01 |
+| ADR-145 | Uso de marcas de terceros: logo de Claude sin alterar (sustituye en parte a ADR-130) sobre `--tech-plate-bg` (amplía ADR-069), Harvard como referencia citada y enlazada, LinkedIn con su SVG de marca; sin sugerir afiliación | I01 |
 | ADR-146 | Rúbrica basada en la guía de Harvard y esquema JSON de la respuesta (categorías Crítico, Importante, Leve y Fortalezas) | I02 |
 | ADR-147 | Defensas del endpoint: orden de controles, Turnstile con `action`, límite por visitante, interruptor y tamaño máximo | I03 |
-| ADR-148 | Tratamiento de datos del analizador y nueva versión de la política | I04 |
-| ADR-149 | Composición de la página, apartado LinkedIn y vista de resultados que reemplaza el contenido de `<main>` | I05 |
-| ADR-150 | Tokens de severidad (cuatro colores por tema, con contraste medido) | I05 |
+| ADR-148 | Tratamiento de datos del analizador, sección nueva y nueva versión de la política | I04 |
+| ADR-149 | Composición de la página, apartado LinkedIn, vista de resultados que reemplaza el contenido de `<main>` y bloque destacado en Recursos | I01 |
+| ADR-150 | Tokens de severidad (cuatro colores por tema, con contraste medido) | I01 |
 | AT-179 | Fechas de la Ley 21.719 desactualizadas en los documentos (Ley 21.855) | I04 (registro), a resolver con BL-08 |
 | AT-180 | Exportación «Guardar en PDF» de LinkedIn y caracteres no ingleses (por verificar) | I02 |
 | AT-181 | CPU del Worker con PDF en base64 frente al límite de 10 ms del plan gratuito (por medir) | I03 |
@@ -112,6 +128,8 @@ Si alguno ya está ocupado, se usa el siguiente libre y se corrigen las referenc
 - [ ] Ningún análisis se ejecuta sin un token de Turnstile válido para la acción del analizador.
 - [ ] El resultado aparece en la misma página, con Crítico, Importante y Leve, y Fortalezas al final; cada categoría tiene color, ícono y rótulo de texto (el color nunca es la única señal).
 - [ ] El SVG de Claude se ve sin alterar y con el aviso de que el análisis lo genera una IA; el apartado de LinkedIn explica cómo descargar el CV.
+- [ ] La composición y los colores se validaron en I01 y están en `DESIGN.md` antes de implementarlos (ADR-036).
+- [ ] Recursos muestra el bloque destacado en «Empleabilidad» solo después de activar la función.
 - [ ] No se descarga ni se genera ningún archivo, y el CV y el resultado no se guardan en ningún lado.
 - [ ] La política de privacidad describe el tratamiento y sube de versión; el formulario exige el consentimiento.
 - [ ] Hay un tope de gasto activo en la Console y un interruptor que apaga la función sin desplegar código.
@@ -120,7 +138,7 @@ Si alguno ya está ocupado, se usa el siguiente libre y se corrigen las referenc
 
 ## Riesgos
 - **Gasto por abuso:** se contiene con capas (I03) y con el tope de la Console. En el peor caso la herramienta se pausa hasta el mes siguiente.
-- **Marca Claude:** sin aprobación de Anthropic, el logo podría tener que retirarse; ADR-145 define el plan B (nombre en texto).
+- **Marca Claude:** la aprobación de Anthropic todavía no existe y Felipe asumió el riesgo de usar el logo antes (24-12-2026). Podría tener que retirarse; ADR-145 define el plan B (nombre en texto).
 - **Calidad en español:** Haiku 5.5 se valida en I02 con CVs ficticios antes de construir.
 - **Inyección de prompt:** el CV es dato, nunca instrucción; salida estructurada y render con `textContent`.
 - **CPU del Worker:** un PDF grande podría superar los 10 ms del plan gratuito (AT-181); se mide en I03.

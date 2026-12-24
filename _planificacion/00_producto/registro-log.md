@@ -227,6 +227,8 @@ Orden de ejecución (ADR-090): I01, I05, I02, I03, I04. Los IDs no se renumeran.
 ### E220 · Analizador de CV con IA (`220_epica-analizador-cv/`)
 Registrada el 24-12-2026. Comunidad > Recursos; ADR-144 a ADR-150 reservados (propuestas P-07 a P-13). No depende de E210 ni se mezcla con ella. Orden de ejecución: el de las dependencias, I01 → I02 → I03 → I04 → I05 → I06 (I04 solo depende de I01).
 
+**Decisiones de Felipe (24-12-2026):** tabla en `220_epica-analizador-cv/epica.md`. ADR-149 (composición) y ADR-150 (colores) pasan de I05 a I01. **Pendiente de Felipe:** enviar la solicitud de uso del logo de Claude a marketing@anthropic.com (sin fecha de envío ni respuesta; la aprobación no existe y el uso es riesgo aceptado).
+
 | Prioridad | ID | Iteración | Tamaño | Depende de | Estado |
 |---|---|---|---|---|---|
 | P0 | E220-I01 | Decisiones, cuenta de API y uso de marcas | S | — | [ ] Pendiente |

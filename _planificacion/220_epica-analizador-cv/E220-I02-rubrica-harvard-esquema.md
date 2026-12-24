@@ -81,8 +81,9 @@ Definir lo que Claude Haiku 5.5 debe revisar y cómo debe responder, y probarlo 
 - [ ] Releer la guía y la plantilla de Harvard y escribir la rúbrica en palabras propias, con la fuente citada.
 - [ ] Redactar las instrucciones de sistema (es y en) y el esquema JSON; guardarlos en un módulo del Worker (propuesta: `src/worker/cv-analyzer-prompt.ts`), sin dependencias.
 - [ ] Preparar el set de PDFs ficticios fuera del repositorio, o en una carpeta de pruebas excluida de `dist/`, sin datos reales.
-- [ ] Correr las pruebas contra la API con la clave del workspace, desde un script local fuera del repositorio. Registrar calidad, tokens y costo.
-- [ ] Probar la exportación de LinkedIn con tildes y ñ, y registrar AT-180 con el resultado.
+- [ ] Preparar el script local de pruebas, fuera del repositorio. Lee la clave desde una variable de entorno al ejecutarse; el agente no la pide, no la lee y el script no la imprime.
+- [ ] Felipe ejecuta el script con su clave y CV ficticios (decisión del 24-12-2026) y entrega la salida; el agente registra calidad, tokens y costo. La exportación de LinkedIn de su propio perfil solo entra si él lo autoriza.
+- [ ] Revisar en esa salida la exportación de LinkedIn con tildes y ñ, y registrar AT-180 con el resultado.
 - [ ] Presentar a Felipe 3 resultados de muestra (bueno, regular y malo) y la decisión del contexto chileno; detenerse hasta que valide.
 - [ ] Registrar ADR-146.
 

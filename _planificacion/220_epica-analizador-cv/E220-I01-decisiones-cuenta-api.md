@@ -1,12 +1,12 @@
 # E220-I01 · Decisiones, cuenta de API y uso de marcas
 - **Estado:** [ ] Pendiente
 - **Épica:** E220 · Analizador de CV con IA · **Prioridad:** P0 · **Tamaño:** S
-- **Depende de:** — · **Hallazgos que cierra:** — · **ADR relacionados:** ADR-144 y ADR-145 (nuevos, tentativos), ADR-026, ADR-033, ADR-037, ADR-084, ADR-085
+- **Depende de:** — · **Hallazgos que cierra:** — · **ADR relacionados:** ADR-144, ADR-145, ADR-149 y ADR-150 (nuevos, tentativos), ADR-026, ADR-033, ADR-036, ADR-037, ADR-046, ADR-069, ADR-084, ADR-085, ADR-130, ADR-133
 
 > Estados posibles: [ ] Pendiente · [~] En curso · [x] Terminada · [!] Bloqueada
 
 ## Objetivo
-Dejar firmes las reglas del analizador antes de escribir código: arquitectura, modelo, costo, almacenamiento y uso de marcas de terceros. Dejar lista la cuenta de API de Felipe con presupuesto acotado y la clave guardada como secreto en Cloudflare.
+Dejar firmes las reglas del analizador antes de escribir código: arquitectura, modelo, costo, almacenamiento, uso de marcas de terceros, composición de la página y colores de severidad. Dejar lista la cuenta de API de Felipe con presupuesto acotado y la clave guardada como secreto en Cloudflare.
 
 ## Contexto y referencias
 - `epica.md`, sección «Hechos verificados» (09-12-2026).
@@ -18,6 +18,8 @@ Dejar firmes las reglas del analizador antes de escribir código: arquitectura, 
   - logo de Claude en `src/assets/technologies/claude.svg` (`fill="#D97757"`), ya usado en Desarrollador sobre `--tech-plate-bg` (ADR-069);
   - LinkedIn en `brandIcons.linkedin` (`src/components/ui/icons.ts`);
   - Guía de Harvard: careerservices.fas.harvard.edu (`create-a-strong-resume` y `bullet-point-resume-template`).
+- `epica.md`, sección «Decisiones de Felipe (24-12-2026)».
+- Composición y colores: `E220-I05` describe la base que aquí se presenta y se valida (ADR-036; `DESIGN.md` 4, 7.10, 11.1 y 11.11).
 - Documentos obligatorios: `DESIGN.md`, `decisiones.md`, `auditoria-tecnica.md`, `registro-log.md`.
 
 ## Alcance
@@ -30,10 +32,13 @@ Dejar firmes las reglas del analizador antes de escribir código: arquitectura, 
   - Clave `ANTHROPIC_API_KEY` como secreto del Worker.
   - Workspace propio en la Console con tope de gasto mensual.
   - Interruptor `CV_ANALYZER_ENABLED` (variable del Worker).
+  - Complementa a ADR-084 y ADR-085, sin editarlos (decisión 7).
 - **ADR-145 · Marcas de terceros.**
   - Claude:
     - el SVG oficial se muestra sin cambiar color, proporción ni forma;
-    - en tema oscuro va sobre una placa clara, como en Desarrollador;
+    - la aprobación de Anthropic todavía no existe: Felipe decidió usarlo y asume el riesgo (decisión 1);
+    - sustituye en parte a ADR-130, que dejó el logo fuera de Recursos;
+    - en tema oscuro va sobre `--tech-plate-bg`, como en Desarrollador: amplía el alcance de ADR-069 y deja escrita su relación con ADR-046 (decisión 2);
     - va acompañado del texto «Análisis generado con Claude Haiku 5.5, de Anthropic»;
     - nunca se sugiere patrocinio ni respaldo.
   - Harvard:
@@ -42,15 +47,21 @@ Dejar firmes las reglas del analizador antes de escribir código: arquitectura, 
     - no se aloja ni se copia su plantilla.
   - LinkedIn: se usa el SVG de marca ya existente, sin cambios.
   - Plan B: si Anthropic no aprueba el logo, queda solo el nombre en texto.
+- **ADR-149 · Composición** (antes en I05): 2 o 3 propuestas para la página, la vista de resultados y el bloque destacado en «Empleabilidad», que no es un recurso de `items.json` (decisiones 4 y 5). Felipe elige.
+- **ADR-150 · Tokens de severidad** (antes en I05): cuatro por tema, con contraste AA medido (4,5 para texto y 3 para íconos y bordes), e ícono y rótulo además del color. El agente propone los valores y Felipe edita `DESIGN.md` (decisión 3).
+- Bloque de `DESIGN.md` (4, 7.10, 9, 11.11 y 11.17) en la bitácora, para que Felipe lo aplique (ADR-033).
 - Guía de pasos manuales para Felipe (panel de la Console y de Cloudflare), sin valores de secretos en el repositorio.
 
 ## Fuera de alcance
-- Código del Worker (I03), la rúbrica (I02) y la página (I05).
+- Código del Worker (I03), la rúbrica (I02) y la implementación de la página (I05).
 - Editar `wrangler.jsonc`: el bloque va en la bitácora y lo aplica Felipe (ADR-033).
 
 ## Tareas
 - [ ] Verificar el último ADR y el último AT; confirmar o corregir la numeración de `epica.md`.
-- [ ] Redactar y registrar ADR-144 y ADR-145 en `decisiones.md`.
+- [ ] Presentar a Felipe 2 o 3 composiciones en una sola ronda, con la recomendada primero, y detenerse hasta que elija.
+- [ ] Proponer los valores de los 4 tokens de severidad con su contraste medido en claro y oscuro.
+- [ ] Entregar el bloque de `DESIGN.md` y confirmar que Felipe lo aplicó.
+- [ ] Redactar y registrar ADR-144, ADR-145, ADR-149 y ADR-150 en `decisiones.md`.
 - [ ] Verificar de nuevo en platform.claude.com, a la fecha de ejecución:
   - precio de Haiku 5.5;
   - versión vigente de `anthropic-version` (la documentación muestra `2023-06-01` y `2026-10-21`);
@@ -60,7 +71,7 @@ Dejar firmes las reglas del analizador antes de escribir código: arquitectura, 
   - crear el workspace `analizador-cv` con tope de gasto mensual (valor sugerido: US$10);
   - crear la clave con el alcance de ese workspace y la expiración más larga disponible, y anotar la fecha de rotación.
 - [ ] Escribir para Felipe la guía de Cloudflare: secreto `ANTHROPIC_API_KEY`, variable `CV_ANALYZER_ENABLED=false` hasta I06.
-- [ ] Redactar el correo para marketing@anthropic.com pidiendo aprobación del uso del logo. Lo envía Felipe.
+- [ ] Redactar el correo para marketing@anthropic.com pidiendo aprobación del uso del logo. Lo envía Felipe (pendiente al 24-12-2026: sin fecha de envío ni respuesta).
 - [ ] Confirmar con Felipe su plan de Workers (Free o Paid), porque condiciona AT-181 (I03).
 
 ## Archivos previstos
@@ -68,9 +79,10 @@ Dejar firmes las reglas del analizador antes de escribir código: arquitectura, 
 - Crear: bitácora `99_bitacora/AAAA-MM-DD_E220-I01.md`, con la guía manual y el borrador del correo.
 
 ## Criterios de aceptación
-- [ ] ADR-144 y ADR-145 registrados, con número verificado.
+- [ ] ADR-144, ADR-145, ADR-149 y ADR-150 registrados, con número verificado.
+- [ ] Felipe validó la composición y los colores, y aplicó el bloque en `DESIGN.md`.
 - [ ] Felipe confirma: workspace con tope de gasto, clave como secreto, interruptor en `false`.
-- [ ] Correo a Anthropic enviado o decisión de Felipe registrada.
+- [ ] Correo a Anthropic entregado a Felipe, con su estado anotado (enviado con fecha, o pendiente). El uso del logo no espera la respuesta (decisión 1) y ningún documento la da por otorgada.
 - [ ] No hay claves ni secretos en el repositorio ni en la bitácora.
 - [ ] Cumple la Definition of Done global.
 

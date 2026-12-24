@@ -14,7 +14,7 @@ Intentar romper el analizador antes de que lo haga otra persona, correr la verif
 - Turnstile: tokens de un solo uso y de 300 s.
 
 ## Alcance
-- **Pruebas de abuso**, con evidencia en la bitácora:
+- **Pruebas de abuso**, con evidencia en la bitácora. El agente las corre en local con `fetch` simulado; las que necesiten Wrangler o producción las ejecuta Felipe, con el interruptor encendido solo mientras duran y sin enlace visible:
   - envío sin token de Turnstile, con un token vencido y con uno reutilizado;
   - token de otra `action` o de otro hostname;
   - archivo que no es PDF con extensión `.pdf`, PDF de más de 2 MB y PDF protegido con contraseña;
@@ -29,11 +29,13 @@ Intentar romper el analizador antes de que lo haga otra persona, correr la verif
   - CSP sin violaciones en la página nueva;
   - Core Web Vitals frente a ADR-015.
 - **Salida a producción (la ejecuta Felipe):**
-  1. Merge de la rama.
-  2. Comprobar el secreto y el tope del workspace.
-  3. Cambiar `CV_ANALYZER_ENABLED` a `true`.
-  4. Prueba real con un CV propio en es y en.
-  5. Revisar el gasto de esa prueba en la Console.
+  1. Merge de la rama, con `CV_ANALYZER_ENABLED` apagado y sin enlace visible.
+  2. Probar en producción el estado apagado (la página carga y la ruta responde «en pausa»; no hay preview, ADR-124).
+  3. Comprobar el secreto y el tope del workspace.
+  4. Cambiar `CV_ANALYZER_ENABLED` a `true`, todavía sin enlace.
+  5. Prueba real con un CV ficticio en es y en.
+  6. Revisar el gasto de esa prueba en la Console.
+  7. Publicar el bloque destacado de Recursos, con el mecanismo acordado en I05. Si la prueba falla, volver a apagar el interruptor y no publicarlo.
 - **Rutina de vigilancia** (documentada en la bitácora y, si Felipe quiere, en `README.md`):
   - revisión semanal del gasto en la Console;
   - qué hacer ante un pico: apagar el interruptor, revisar registros sin contenido y revocar la clave si hubo filtración;
@@ -58,7 +60,8 @@ Intentar romper el analizador antes de que lo haga otra persona, correr la verif
 ## Criterios de aceptación
 - [ ] Ningún caso de abuso produce una llamada a Claude ni un costo.
 - [ ] La verificación completa pasa sin errores.
-- [ ] Felipe hizo la prueba real en producción en es y en, y el resultado se ve como en I05.
+- [ ] Felipe hizo la prueba real en producción en es y en con un CV ficticio, y el resultado se ve como en I05.
+- [ ] El bloque destacado se publicó solo después de esa prueba.
 - [ ] El interruptor y el tope de gasto quedaron probados.
 - [ ] Cumple la Definition of Done global.
 

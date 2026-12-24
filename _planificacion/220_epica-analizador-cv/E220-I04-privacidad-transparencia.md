@@ -30,6 +30,7 @@ Antes de publicar la página, dejar listas las reglas de datos del analizador: q
   - que al recargar la página el resultado se pierde;
   - que el análisis lo hace Claude, de Anthropic, en EE. UU., con enlace a sus políticas;
   - recomendación de quitar del PDF los datos que no quiera compartir (RUT, dirección, foto) antes de subirlo.
+- La sección nueva se refleja en `DESIGN.md` 11.14 (bloque en la bitácora; lo edita Felipe) y en la lista de secciones de `verify:seo` (decisión del 24-12-2026).
 - `PRIVACY_POLICY_VERSION` sube a la fecha de la iteración, y el Worker de I03 exige la versión nueva.
 - **Textos de la interfaz para I05:**
   - casilla de consentimiento obligatoria, con enlace a la sección de la política;
@@ -45,18 +46,21 @@ Antes de publicar la página, dejar listas las reglas de datos del analizador: q
 ## Tareas
 - [ ] Leer y citar la política comercial de retención de Anthropic vigente, sin responder de memoria.
 - [ ] Redactar la sección nueva (es y en) en `src/content/privacy/page.json`, con la estructura de secciones existente y sin tocar componentes.
+- [ ] Sumar la sección a `PRIVACY_SECTIONS` en `scripts/verify-seo.mjs`.
+- [ ] Entregar el bloque de `DESIGN.md` 11.14 y confirmar que Felipe lo aplicó.
 - [ ] Subir `PRIVACY_POLICY_VERSION` y comprobar que el formulario de contacto sigue aceptando la versión nueva (ADR-083).
 - [ ] Redactar los textos de consentimiento y de los avisos en el diccionario del analizador (los consume I05).
 - [ ] Registrar ADR-148 y AT-179.
 - [ ] Presentar los textos a Felipe y detenerse hasta que los valide (inglés por validar, ADR-017).
 
 ## Archivos previstos
-- Modificar: `src/content/privacy/page.json`, `src/data/privacy-policy.ts`, `decisiones.md`, `auditoria-tecnica.md`, `registro-log.md`, `README.md`.
+- Modificar: `src/content/privacy/page.json`, `src/data/privacy-policy.ts`, `scripts/verify-seo.mjs`, `decisiones.md`, `auditoria-tecnica.md`, `registro-log.md`, `README.md`.
 - Crear: textos del analizador (propuesta: `src/content/cv-analyzer/page.json`, solo la parte de avisos y consentimiento; I05 completa el resto).
 
 ## Criterios de aceptación
 - [ ] La política describe el analizador en es y en, con versión y fecha nuevas visibles.
-- [ ] `verify:seo` sigue exigiendo una sola definición de la versión.
+- [ ] `verify:seo` exige la sección nueva y sigue exigiendo una sola definición de la versión.
+- [ ] `DESIGN.md` 11.14 describe la sección nueva (lo edita Felipe).
 - [ ] El formulario de contacto sigue enviando y validando la versión vigente.
 - [ ] AT-179 registrado.
 - [ ] Felipe valida los textos.
@@ -64,7 +68,7 @@ Antes de publicar la página, dejar listas las reglas de datos del analizador: q
 
 ## Verificación
 - `pnpm build`, `pnpm check`, `pnpm lint`, `pnpm format:check`, `pnpm verify:seo` y `pnpm check:i18n`.
-- Envío real del formulario de contacto en la preview o en producción, lo hace Felipe.
+- Envío real del formulario de contacto en producción, lo hace Felipe (no hay preview, ADR-124). La sección se revisa en local.
 
 ## Riesgos y notas
 - Al cambiar la versión de la política, un formulario de contacto abierto con la versión anterior en caché puede fallar una vez. Es aceptable, pero se avisa en la bitácora.
