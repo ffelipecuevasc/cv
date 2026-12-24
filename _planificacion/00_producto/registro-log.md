@@ -189,6 +189,7 @@ Orden de ejecución (ADR-090): I01, I05, I02, I03, I04. Los IDs no se renumeran.
 | P1 | E210-I01 | Animaciones de aparición y salida al hacer scroll, solo con CSS y Tailwind | M | E210-I00 | [x] Terminada (08-12-2026; PageSpeed hecho, sin regresión) |
 | P1 | E210-I02 | Recursos: categoría «Inteligencia Artificial» y artículo pedagógico de la SKILL especs | M | E210-I01 | [x] Terminada (08-12-2026) |
 | P1 | E210-I03 | Cloudflare Web Analytics: CSP, política de privacidad nueva y cierre de AT-168 | S | E210-I02 | [x] Terminada (08-12-2026; cierra AT-168; política `2026-12-08`, `DESIGN.md` 11.14 aplicado, UE excluida, ajuste comprobado por Felipe con captura del panel (08-12-2026), revisión visual hecha) |
+| P1 | E210-I04 | Rediseño del artículo de la SKILL especs: cabecera 7 + 5, terminal ilustrativa y patrones nuevos (ADR-132) | M | E210-I03 | [x] Terminada (09-12-2026; rama `e210-i04-articulo-especs`; aprobada por Felipe en la Preview; abre AT-175; PageSpeed del artículo en producción hecho el 09-12-2026, sin regresión frente a su línea base del 08-12-2026) |
 | P1 | E210-I05 | Instructor: logos de los bootcamps, experiencia destacada de Alun y relatorías nuevas (ADR-133) | M | E210-I04 | [x] Terminada (10-12-2026; rama `e210-i05-instructor-logos-relatoria`, mergeada con su ajuste posterior en `b57fb8e`; abre AT-176; pendientes abajo) |
 | P1 | E210-I06 | Inicio: conteo de las cifras del Resumen con barras doradas y brillo, en JavaScript puro (ADR-134) | S | E210-I05 | [x] Terminada (22-12-2026; rama `e210-i06-cifras-barras-brillo`, mergeada en `8cd0b68`; abre y resuelve AT-178; PageSpeed de Inicio hecho, sin regresión; pendientes abajo) |
 | P1 | E210-I07 | Educación: franjas de certificaciones dentro de un marco único y Claude Certified Developer – Professional (ADR-135) | M | E210-I05 | [x] Terminada (22-12-2026; rama `e210-i07-certificaciones-marco-unico`, mergeada en `c1b540a`; revisada y aprobada por Felipe; PageSpeed de Educación hecho, sin regresión; pendientes abajo) |
@@ -207,7 +208,7 @@ Orden de ejecución (ADR-090): I01, I05, I02, I03, I04. Los IDs no se renumeran.
 - Lector de pantalla real (NVDA o VoiceOver) leyendo las 5 cifras (no verificado).
 - Safari y Firefox (no verificado).
 - ~~Aplicar en `DESIGN.md` 7.8, 8 y 9 los bloques de la bitácora `99_bitacora/2026-12-22_E210-I06.md` (Felipe).~~ Aplicados por Felipe el 22-12-2026 (7.8, 8 y 9, con la ease-out cúbica y `--metric-shine`).
-- Con E210-I06 entraron (`ad86e6b`, decisión de Felipe) el PDF nuevo del CV y la insignia `claude_developer_professional.png`, que aún no se usa (la usa E210-I07).
+- Con E210-I06 entraron (`ad86e6b`, decisión de Felipe) el PDF nuevo del CV y la insignia `claude_developer_professional.png`, en uso desde E210-I07.
 
 **Pendientes abiertos de E210-I05 (10-12-2026):**
 - Línea base y PageSpeed de `/es/instructor/` y `/en/instructor/` en producción (no había medición previa de Instructor; responsable: agente con `scripts/psi.mjs` y la clave solo desde el entorno).
@@ -221,7 +222,6 @@ Orden de ejecución (ADR-090): I01, I05, I02, I03, I04. Los IDs no se renumeran.
 - AT-176 (abierto): legibilidad de los logos de institución a 44 px y su fondo en tema oscuro.
 
 **Hallazgos cerrados de E210-I05:** AT-177 (resuelto el 10-12-2026 en el ajuste posterior, `b57fb8e`): la tarjeta destacada de Alun dejaba vacía la mitad derecha en escritorio.
-| P1 | E210-I04 | Rediseño del artículo de la SKILL especs: cabecera 7 + 5, terminal ilustrativa y patrones nuevos (ADR-132) | M | E210-I03 | [x] Terminada (09-12-2026; rama `e210-i04-articulo-especs`; aprobada por Felipe en la Preview; abre AT-175; pendiente: PageSpeed del artículo en producción tras el merge, contra su línea base del 08-12-2026 (rendimiento 100, LCP 1,5 s en móvil y 0,4 s en escritorio, CLS 0)) |
 
 ## Backlog no agendado
 Estas tareas **no están agendadas** en ninguna iteración. Se agendan con una iteración nueva o se descartan con una entrada en `decisiones.md`.
