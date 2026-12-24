@@ -1,5 +1,5 @@
 # E230-I05 · Grupo «Servicios» en la barra de navegación
-- **Estado:** [ ] Pendiente
+- **Estado:** [x] Terminada (24-12-2026)
 - **Épica:** E230 · Servicios · **Prioridad:** P1 · **Tamaño:** S
 - **Depende de:** E230-I03 y E230-I04 (las tres páginas existen) · **Hallazgos que cierra:** — · **ADR relacionados:** ADR-001, ADR-008, ADR-021, ADR-057, ADR-077, ADR-136; registra ADR-138 (tentativo)
 - **Rama:** `servicios`.
@@ -26,22 +26,22 @@ Sumar el grupo **«Servicios ▾»** a la barra de escritorio y al menú móvil,
 - Rediseño de la barra, del logotipo o del menú móvil.
 
 ## Tareas
-- [ ] Registrar ADR-138.
-- [ ] Grupo en `nav-items.ts` y textos en `ui.ts`.
-- [ ] Medición de ancho en es y en, de 1.280 a 1.920 px, sin desborde ni salto de línea.
-- [ ] Teclado: Tab, flechas si las usa el desplegable actual, Escape cierra y devuelve el foco; `aria-expanded` correcto.
-- [ ] Página activa marcada en el grupo cuando se está en una página de servicio.
-- [ ] Bloque de `DESIGN.md` en la bitácora.
+- [x] Registrar ADR-138.
+- [x] Grupo en `nav-items.ts` y textos en `ui.ts`.
+- [x] Medición de ancho en es y en, de 1.280 a 1.920 px, sin desborde ni salto de línea.
+- [x] Teclado: Tab, flechas si las usa el desplegable actual, Escape cierra y devuelve el foco; `aria-expanded` correcto.
+- [x] Página activa marcada en el grupo cuando se está en una página de servicio.
+- [x] Bloque de `DESIGN.md` en la bitácora. No fue necesario: Felipe ya había aplicado ADR-138 en 2.1, 7.2 y 7.9 (`18a7324`).
 
 ## Criterios de aceptación
-- [ ] «Servicios ▾» aparece en escritorio y en el menú móvil con las tres páginas, en es y en.
-- [ ] Sin CLS ni parpadeo al cargar y al abrir el desplegable; el logotipo no cambia.
-- [ ] La barra cabe sin desborde desde 1.280 px en los dos idiomas.
-- [ ] `build`, `check`, `lint`, `format:check`, `verify` y `verify:seo` sin errores.
-- [ ] Cumple la Definition of Done global.
+- [x] «Servicios ▾» aparece en escritorio y en el menú móvil con las tres páginas, en es y en.
+- [x] Sin CLS ni parpadeo al cargar y al abrir el desplegable; el logotipo no cambia.
+- [x] La barra cabe sin desborde desde 1.280 px en los dos idiomas.
+- [x] `build`, `check`, `lint`, `format:check`, `verify` y `verify:seo` sin errores.
+- [x] Cumple la Definition of Done global.
 
 ## Cierre obligatorio
-- [ ] Actualizar estado en este archivo, en `_planificacion/README.md` y en `00_producto/registro-log.md`
-- [ ] Registrar hallazgos nuevos en `auditoria-tecnica.md` y decisiones nuevas en `decisiones.md`
-- [ ] Escribir la bitácora en `99_bitacora/`
-- [ ] Sugerir mensaje de commit (máx. 200 caracteres)
+- [x] Actualizar estado en este archivo, en `_planificacion/README.md` y en `00_producto/registro-log.md`
+- [x] Registrar hallazgos nuevos en `auditoria-tecnica.md` y decisiones nuevas en `decisiones.md`
+- [x] Escribir la bitácora en `99_bitacora/`
+- [x] Sugerir mensaje de commit (máx. 200 caracteres)

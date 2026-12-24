@@ -1724,6 +1724,17 @@ Reglas del registro:
 - **Consecuencias:** suma la ruta `servicesDevelopment` y 2 URL al sitemap (28); `verify:seo` controla las páginas de servicio y las frases de respaldo, y acepta `DIST_DIR` para probar casos rotos. Cada categoría nueva (I03 e I04) agrega sus datos, íconos, dos páginas, su ruta, su entrada de SEO y su cantidad en `verify:seo`, y sube los conteos de `verify:seo`, `check:i18n` y `psi.mjs`. Sin dependencias ni JavaScript nuevos.
 - **Origen:** E230-I02; revisión visual aprobada por Felipe el 24-12-2026. **Estado:** Aceptada.
 
+## ADR-138 · Grupo «Servicios» en la barra y enlace en el pie (sustituye en parte a ADR-008 y ADR-057)
+- **Contexto:** E230-I05. Las tres páginas de servicio (ADR-136) existen y se abrían solo por su URL. ADR-008 obliga a mantener las mismas opciones de menú y ADR-057 fija 6 enlaces en el pie, así que sumar «Servicios» exige una decisión nueva. `DESIGN.md` 2.1, 7.2 y 7.9 ya la describen (aplicado por Felipe).
+- **Decisión (de Felipe, 24-12-2026):**
+    - grupo **«Servicios ▾»** / «Services ▾» entre «Comunidad» y «Contacto», con Desarrollo de Software, Asesoría de IA y Capacitación («Software Development», «AI Consulting» y «Training»), en la barra y en el menú móvil desde la estructura única de `nav-items.ts`;
+    - mismo comportamiento que los otros grupos: clic, Enter, Espacio y cursor lo abren; Escape lo cierra y devuelve el foco; en móvil el rótulo no es navegable;
+    - el pie suma un séptimo enlace, «Servicios» / «Services», antes de «Contacto», que lleva a Desarrollo de Software porque no hay página índice (ADR-136);
+    - ancho: si no cabe a 1.280 px, la separación baja hasta 20 px y, si no basta, sube el quiebre del menú móvil. Medido el 24-12-2026: cabe con los 30 px actuales y el quiebre sigue en 1.280 px;
+    - el logotipo y su máquina de escribir no cambian (`DESIGN.md` 3).
+- **Consecuencias:** `verify:seo` controla en todas las páginas las opciones, el orden y los destinos de la barra, el menú móvil y el pie, `aria-expanded` y `aria-controls`, y la página activa. Una opción nueva en el menú exige actualizar ese control. Sin dependencias ni JavaScript nuevos.
+- **Origen:** E230-I05, decisión de Felipe, 24-12-2026. **Estado:** Aceptada.
+
 ## ADR-139 · Agenda propia con Google Calendar y Meet: arquitectura y reglas de horario
 - **Contexto:** E240-I01. Felipe quiere que cada página de servicio de E230 tenga su propia agenda para reuniones de 15 minutos con enlace de Google Meet, sin pagar Calendly Standard (el plan gratis permite un solo tipo de evento activo) ni un plan de Google (decisión del 23-12-2026). Con Gmail personal no sirve una cuenta de servicio (exige delegación de dominio de Workspace); el modo personal de Google Auth Platform permite una app restringida a la cuenta de Felipe, sin verificación ni vencimiento de 7 días del token (support.google.com/cloud/answer/15544987, leído el 23-12-2026). Google no dice si una cuenta personal puede crear conferencias `hangoutsMeet` desde la API: se prueba en E240-I01 antes de construir.
 - **Decisión (de Felipe, 23-12-2026; los puntos marcados «por confirmar» se cierran en E240-I01):**

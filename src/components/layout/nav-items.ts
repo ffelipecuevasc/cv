@@ -33,5 +33,14 @@ export const getNavItems = (t: ReturnType<typeof useTranslations>): NavItem[] =>
       { key: 'resources', label: t.nav.resources },
     ],
   },
+  {
+    id: 'services',
+    label: t.nav.services,
+    children: [
+      { key: 'servicesDevelopment', label: t.nav.servicesDevelopment },
+      { key: 'servicesAiConsulting', label: t.nav.servicesAiConsulting },
+      { key: 'servicesTraining', label: t.nav.servicesTraining },
+    ],
+  },
   { key: 'contact', label: t.nav.contact },
 ];

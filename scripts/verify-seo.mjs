@@ -3444,6 +3444,173 @@ console.log('\nEnlace a la política (pie y avisos)');
   );
 }
 
+// --- Barra, menú móvil y pie (E230-I05, ADR-138; DESIGN.md 2.1, 7.2 y 7.9), en todas las páginas ---
+// El menú esperado se escribe aquí y no se lee de nav-items.ts, para que un cambio accidental
+// falle; los nombres de los servicios salen de sus datos, para que el menú no diverja de las páginas.
+console.log('\nBarra, menú móvil y pie (E230-I05)');
+{
+  const service = (category, lang) => [
+    JSON.parse(readFileSync(new URL(`../src/content/services/${category}.json`, import.meta.url)))
+      .name[lang],
+    {
+      desarrollo: {
+        es: '/es/servicios/desarrollo-software/',
+        en: '/en/services/software-development/',
+      },
+      ia: { es: '/es/servicios/asesoria-ia/', en: '/en/services/ai-consulting/' },
+      capacitacion: { es: '/es/servicios/capacitacion/', en: '/en/services/training/' },
+    }[category][lang],
+  ];
+  const services = (lang) => ['desarrollo', 'ia', 'capacitacion'].map((c) => service(c, lang));
+  const MENU = {
+    es: [
+      ['Inicio', '/es/'],
+      ['Educación', '/es/educacion/'],
+      [
+        'Experiencia',
+        [
+          ['Resumen', '/es/experiencia/'],
+          ['Desarrollador', '/es/desarrollador/'],
+          ['Docente Universitario', '/es/docente/'],
+          ['Instructor REUF', '/es/instructor/'],
+          ['Talento Digital', '/es/talento-digital/'],
+        ],
+      ],
+      [
+        'Comunidad',
+        [
+          ['Foro', '/es/foro/'],
+          ['Recursos', '/es/recursos/'],
+        ],
+      ],
+      ['Servicios', services('es')],
+      ['Contacto', '/es/contacto/'],
+    ],
+    en: [
+      ['Home', '/en/'],
+      ['Education', '/en/education/'],
+      [
+        'Experience',
+        [
+          ['Overview', '/en/experience/'],
+          ['Developer', '/en/developer/'],
+          ['University Lecturer', '/en/lecturer/'],
+          ['REUF Instructor', '/en/instructor/'],
+          ['Talento Digital', '/en/talento-digital/'],
+        ],
+      ],
+      [
+        'Community',
+        [
+          ['Forum', '/en/forum/'],
+          ['Resources', '/en/resources/'],
+        ],
+      ],
+      ['Services', services('en')],
+      ['Contact', '/en/contact/'],
+    ],
+  };
+  const FOOTER = {
+    es: [
+      ['Inicio', '/es/'],
+      ['Educación', '/es/educacion/'],
+      ['Experiencia', '/es/experiencia/'],
+      ['Recursos', '/es/recursos/'],
+      ['Servicios', '/es/servicios/desarrollo-software/'],
+      ['Contacto', '/es/contacto/'],
+      ['Política de privacidad', '/es/privacidad/'],
+    ],
+    en: [
+      ['Home', '/en/'],
+      ['Education', '/en/education/'],
+      ['Experience', '/en/experience/'],
+      ['Resources', '/en/resources/'],
+      ['Services', '/en/services/software-development/'],
+      ['Contact', '/en/contact/'],
+      ['Privacy policy', '/en/privacy/'],
+    ],
+  };
+  const plain = (html) =>
+    decode(html.replace(/<[^>]+>/g, ' '))
+      .replace(/\s+/g, ' ')
+      .trim();
+  // Enlaces, disparadores y rótulos de grupo de un menú, en el orden del documento.
+  const entries = (html) =>
+    [...html.matchAll(/<(a|button|p)\b[^>]*>([\s\S]*?)<\/\1>/g)].map((m) => [
+      plain(m[2]),
+      m[1] === 'a' ? attrs(m[0].slice(0, m[0].indexOf('>') + 1)).href : null,
+    ]);
+  const flat = (menu) =>
+    menu.flatMap(([label, target]) =>
+      Array.isArray(target) ? [[label, null], ...target] : [[label, target]],
+    );
+
+  const pages = readdirSync(DIST, { recursive: true })
+    .map((f) => String(f).replaceAll('\\', '/'))
+    .filter((f) => /^(es|en)\/.*index\.html$/.test(f) || /^((es|en)\/)?404\.html$/.test(f));
+  const bad = { desktop: [], aria: [], mobile: [], current: [], footer: [] };
+  for (const file of pages) {
+    const lang = file.startsWith('en/') ? 'en' : 'es';
+    const html = read(file);
+    const desktop = /<nav class="navbar-menu"[\s\S]*?<\/nav>/.exec(html)?.[0] ?? '';
+    const mobile = /<nav id="mobile-menu"[\s\S]*?<\/ul>\s*<div class="prefs"/.exec(html)?.[0] ?? '';
+    const footerNav =
+      /<footer class="footer"[\s\S]*?<nav\b[^>]*>([\s\S]*?)<\/nav>/.exec(html)?.[1] ?? '';
+
+    if (!same(entries(desktop), flat(MENU[lang]))) bad.desktop.push(file);
+    if (!same(entries(mobile), flat(MENU[lang]))) bad.mobile.push(file);
+    // El rótulo «Explorar» también es un <p>: del pie solo se comparan los enlaces.
+    if (
+      !same(
+        entries(footerNav).filter(([, href]) => href),
+        FOOTER[lang],
+      )
+    )
+      bad.footer.push(file);
+
+    const triggers = tags(desktop, 'button');
+    const panels = tags(desktop, 'ul').map((ul) => ul.id);
+    if (
+      !same(
+        triggers.map((b) => b['aria-controls']),
+        ['nav-experience', 'nav-community', 'nav-services'],
+      ) ||
+      triggers.some((b) => b['aria-expanded'] !== 'false' || !panels.includes(b['aria-controls']))
+    ) {
+      bad.aria.push(file);
+    }
+
+    // Página activa: enlace marcado en los dos menús y subrayado solo en el grupo que la contiene.
+    const path = `/${file.replace(/index\.html$/, '')}`;
+    const isService = services(lang).some(([, href]) => href === path);
+    const servicesTrigger = triggers.find((b) => b['aria-controls'] === 'nav-services');
+    const marked = [desktop, mobile].map((nav) =>
+      tags(nav, 'a')
+        .filter((a) => a['aria-current'] === 'page')
+        .map((a) => a.href),
+    );
+    if (
+      /\bactive\b/.test(servicesTrigger?.class ?? '') !== isService ||
+      (isService && !same(marked, [[path], [path]]))
+    ) {
+      bad.current.push(file);
+    }
+  }
+  const list = (files) =>
+    files.length === 0
+      ? 'todas'
+      : `${files.slice(0, 3).join(', ')}${files.length > 3 ? ` y ${files.length - 3} más` : ''}`;
+  check(pages.length >= 35, `páginas revisadas (${pages.length})`);
+  check(bad.desktop.length === 0, `barra: opciones, orden y destinos (${list(bad.desktop)})`);
+  check(bad.aria.length === 0, `barra: aria-expanded y aria-controls (${list(bad.aria)})`);
+  check(bad.mobile.length === 0, `menú móvil: opciones, orden y destinos (${list(bad.mobile)})`);
+  check(bad.current.length === 0, `página activa en «Servicios» (${list(bad.current)})`);
+  check(
+    bad.footer.length === 0,
+    `pie: 7 enlaces, con «Servicios» antes de «Contacto» (${list(bad.footer)})`,
+  );
+}
+
 // --- Página 404 (E160-I01, ADR-088 y ADR-089): tres 404.html con el nombre que busca Cloudflare ---
 console.log('\n404 (raíz, /es/ y /en/)');
 {
