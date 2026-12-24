@@ -1,7 +1,7 @@
 # E220-I05 · Página del analizador y vista de resultados
 - **Estado:** [ ] Pendiente
 - **Épica:** E220 · Analizador de CV con IA · **Prioridad:** P1 · **Tamaño:** L
-- **Depende de:** E220-I03, E220-I04 · **Hallazgos que cierra:** — · **ADR relacionados:** ADR-132 y ADR-133 (nuevos, tentativos), ADR-036, ADR-033, ADR-046, ADR-047, ADR-063, ADR-069, ADR-122, ADR-128
+- **Depende de:** E220-I03, E220-I04 · **Hallazgos que cierra:** — · **ADR relacionados:** ADR-149 y ADR-150 (nuevos, tentativos), ADR-036, ADR-033, ADR-046, ADR-047, ADR-063, ADR-069, ADR-122, ADR-145
 
 > Estados posibles: [ ] Pendiente · [~] En curso · [x] Terminada · [!] Bloqueada
 
@@ -16,14 +16,14 @@ Construir la página del analizador en `/es/` y `/en/`.
 - Íconos:
   - `src/components/ui/icons.ts` y `Icon.astro`: los nuevos se copian como trazados de `material-symbols-light` (Iconify), variante `-outline`, sin dibujar a mano (ADR-063);
   - ya existen `alert`, `info`, `check`, `search`, `download` y `restart`.
-- Claude: `src/assets/technologies/claude.svg` (color `#D97757`, no se altera, ADR-128). En oscuro va sobre `--tech-plate-bg` (ADR-069).
+- Claude: `src/assets/technologies/claude.svg` (color `#D97757`, no se altera, ADR-145). En oscuro va sobre `--tech-plate-bg` (ADR-069).
 - LinkedIn: `brandIcons.linkedin`. Recursos ya lo muestra en `orient-600` sobre una placa (`DESIGN.md` 11.11).
 - No existe color de error ni de severidad: AT-098 se cerró sin token. La sección 9 exige que todo color nuevo entre primero en `DESIGN.md`.
 - CSP (ADR-092): `connect-src 'self'` y Turnstile ya permitidos. Un script nuevo empaquetado por Astro sale de `'self'`; un script en línea exige su hash.
-- Exportación de LinkedIn: perfil → «Más» o «Recursos» → «Guardar en PDF», en un computador. Riesgo con tildes y ñ (AT-171).
+- Exportación de LinkedIn: perfil → «Más» o «Recursos» → «Guardar en PDF», en un computador. Riesgo con tildes y ñ (AT-180).
 
 ## Alcance
-- **Composición (ADR-132), validada por Felipe al inicio:**
+- **Composición (ADR-149), validada por Felipe al inicio:**
   1. Cabecera con rótulo «Comunidad», `<h1>` («Analizador de CV con IA» / «AI resume analyzer») y bajada que destaca:
      - el criterio de la guía de Harvard, enlazada;
      - el SVG de Claude con «Potenciado por Claude Haiku 5.5, de Anthropic».
@@ -75,7 +75,7 @@ Construir la página del analizador en `/es/` y `/en/`.
     - botón «Analizar otro CV», que restaura el formulario vacío y devuelve el foco.
   - Si `es_cv` es falso, una vista breve explica que el documento no parece un CV y ofrece volver a intentar.
 - **Render seguro:** todo texto que viene de la IA se inserta con `textContent` o nodos creados, nunca con `innerHTML`.
-- **Tokens de severidad (ADR-133):**
+- **Tokens de severidad (ADR-150):**
   - cuatro semánticos por tema, por ejemplo `--color-severity-critical`, `-major`, `-minor` y `-strength`;
   - tonos propuestos: rojo, ámbar, azul y verde;
   - contraste medido en claro y oscuro: 4,5 para texto y 3 para íconos y bordes;
@@ -118,7 +118,7 @@ Construir la página del analizador en `/es/` y `/en/`.
   - sin enlaces de descarga generados.
 - [ ] Revisar la CSP: si hay script en línea, actualizar los hashes (bloque de `public/_headers` para Felipe).
 - [ ] Revisar accesibilidad con teclado y lector de pantalla, en claro y oscuro, de 360 a 1.920 px.
-- [ ] Registrar ADR-132 y ADR-133.
+- [ ] Registrar ADR-149 y ADR-150.
 
 ## Archivos previstos
 - Crear:
@@ -148,7 +148,7 @@ Construir la página del analizador en `/es/` y `/en/`.
 
 ## Riesgos y notas
 - Una vista muy cargada en móvil: priorizar el resumen y los contadores, y dejar las tarjetas en una columna.
-- Si Anthropic no aprueba el logo (ADR-128), se reemplaza por el nombre en texto sin tocar el resto.
+- Si Anthropic no aprueba el logo (ADR-145), se reemplaza por el nombre en texto sin tocar el resto.
 - El ámbar de «Importante» suele fallar contraste como texto sobre blanco: por eso el texto de las tarjetas va en `text` y el color solo en bordes, íconos y fondos.
 
 ## Cierre obligatorio

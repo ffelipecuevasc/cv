@@ -1,7 +1,7 @@
 # E220-I02 · Rúbrica Harvard, instrucciones y esquema de respuesta
 - **Estado:** [ ] Pendiente
 - **Épica:** E220 · Analizador de CV con IA · **Prioridad:** P0 · **Tamaño:** M
-- **Depende de:** E220-I01 · **Hallazgos que cierra:** — (abre AT-171) · **ADR relacionados:** ADR-129 (nuevo, tentativo), ADR-127, ADR-128
+- **Depende de:** E220-I01 · **Hallazgos que cierra:** — (abre AT-180) · **ADR relacionados:** ADR-146 (nuevo, tentativo), ADR-144, ADR-145
 
 > Estados posibles: [ ] Pendiente · [~] En curso · [x] Terminada · [!] Bloqueada
 
@@ -20,7 +20,7 @@ Definir lo que Claude Haiku 5.5 debe revisar y cómo debe responder, y probarlo 
 - Política de uso de Anthropic: no calificar a la persona para un empleo.
 
 ## Alcance
-- **Rúbrica (ADR-129).** Criterios con identificador estable, parafraseados en palabras propias (no se copia el texto de Harvard).
+- **Rúbrica (ADR-146).** Criterios con identificador estable, parafraseados en palabras propias (no se copia el texto de Harvard).
   - `contacto`: correo y teléfono presentes.
   - `ortografia`: ortografía y gramática.
   - `verbos-accion`: cada viñeta parte con un verbo de acción.
@@ -82,9 +82,9 @@ Definir lo que Claude Haiku 5.5 debe revisar y cómo debe responder, y probarlo 
 - [ ] Redactar las instrucciones de sistema (es y en) y el esquema JSON; guardarlos en un módulo del Worker (propuesta: `src/worker/cv-analyzer-prompt.ts`), sin dependencias.
 - [ ] Preparar el set de PDFs ficticios fuera del repositorio, o en una carpeta de pruebas excluida de `dist/`, sin datos reales.
 - [ ] Correr las pruebas contra la API con la clave del workspace, desde un script local fuera del repositorio. Registrar calidad, tokens y costo.
-- [ ] Probar la exportación de LinkedIn con tildes y ñ, y registrar AT-171 con el resultado.
+- [ ] Probar la exportación de LinkedIn con tildes y ñ, y registrar AT-180 con el resultado.
 - [ ] Presentar a Felipe 3 resultados de muestra (bueno, regular y malo) y la decisión del contexto chileno; detenerse hasta que valide.
-- [ ] Registrar ADR-129.
+- [ ] Registrar ADR-146.
 
 ## Archivos previstos
 - Crear: `src/worker/cv-analyzer-prompt.ts` (rúbrica, instrucciones y esquema).
@@ -103,7 +103,7 @@ Definir lo que Claude Haiku 5.5 debe revisar y cómo debe responder, y probarlo 
 - Tabla de pruebas en la bitácora: caso, tokens, costo, resultado y observaciones.
 
 ## Riesgos y notas
-- Si la calidad en español no convence, se ajustan las instrucciones. Cambiar de modelo exige un ADR que sustituya a ADR-127 y una decisión de Felipe, porque la épica fija solo Haiku.
+- Si la calidad en español no convence, se ajustan las instrucciones. Cambiar de modelo exige un ADR que sustituya a ADR-144 y una decisión de Felipe, porque la épica fija solo Haiku.
 - La guía de Harvard está pensada para estudiantes de EE. UU.: la rúbrica la cita como referencia, sin presentarla como norma chilena.
 
 ## Cierre obligatorio

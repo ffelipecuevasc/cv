@@ -1,7 +1,7 @@
 # E220-I03 · Endpoint `/api/analizar-cv` con defensas
 - **Estado:** [ ] Pendiente
 - **Épica:** E220 · Analizador de CV con IA · **Prioridad:** P0 · **Tamaño:** M
-- **Depende de:** E220-I02 · **Hallazgos que cierra:** — (abre AT-172) · **ADR relacionados:** ADR-130 (nuevo, tentativo), ADR-127, ADR-129, ADR-084, ADR-085, ADR-092
+- **Depende de:** E220-I02 · **Hallazgos que cierra:** — (abre AT-181) · **ADR relacionados:** ADR-147 (nuevo, tentativo), ADR-144, ADR-146, ADR-084, ADR-085, ADR-092
 
 > Estados posibles: [ ] Pendiente · [~] En curso · [x] Terminada · [!] Bloqueada
 
@@ -25,13 +25,13 @@ Construir la ruta `/api/analizar-cv` del Worker existente con las defensas orden
 - API de Claude: errores 429 por tasa o por tope de gasto (`enforced_spend_limit_reached`, sin `retry-after`) y 400 si se alcanzó el tope del workspace.
 
 ## Alcance
-- **Orden de controles (ADR-130):**
+- **Orden de controles (ADR-147):**
   1. Interruptor `CV_ANALYZER_ENABLED`. Si está apagado, 503 con mensaje «en pausa».
   2. Método POST y tipo de contenido esperado (405 y 415).
   3. Origen del propio sitio (403).
-  4. Tamaño máximo del cuerpo (413). Propuesta: PDF de hasta 2 MB, a confirmar con la medición de AT-172.
+  4. Tamaño máximo del cuerpo (413). Propuesta: PDF de hasta 2 MB, a confirmar con la medición de AT-181.
   5. El archivo empieza con la firma `%PDF-`. Si no, 415 «solo PDF».
-  6. Consentimiento y versión vigente de la política (ADR-131, I04).
+  6. Consentimiento y versión vigente de la política (ADR-148, I04).
   7. Turnstile con Siteverify, comprobando `success`, `action` del analizador y `hostname` del sitio.
   8. Límite por visitante. Propuesta: 3 análisis por hora y 10 por día por IP. Si se excede, 429 con mensaje claro.
   9. Llamada a Claude:
@@ -52,7 +52,7 @@ Construir la ruta `/api/analizar-cv` del Worker existente con las defensas orden
   - servicio en pausa;
   - presupuesto del mes agotado;
   - error temporal.
-- **Medición de CPU** con PDFs de 100 KB, 500 KB, 1 MB y 2 MB (AT-172). Si se supera el límite del plan, se reduce el tamaño máximo o Felipe decide el plan Workers Paid.
+- **Medición de CPU** con PDFs de 100 KB, 500 KB, 1 MB y 2 MB (AT-181). Si se supera el límite del plan, se reduce el tamaño máximo o Felipe decide el plan Workers Paid.
 - **Registros:** solo código de error, duración y tokens usados, nunca contenido, nombre de archivo ni IP en claro.
 
 ## Fuera de alcance
@@ -65,7 +65,7 @@ Construir la ruta `/api/analizar-cv` del Worker existente con las defensas orden
 - [ ] Reutilizar la verificación de Turnstile de `contact.ts`, extrayéndola a un módulo común si hace falta, sin cambiar su comportamiento.
 - [ ] Implementar el límite por visitante según la decisión de Felipe.
 - [ ] Probar en local con `fetch` simulado todos los caminos de error y el envío correcto, con la API simulada y una prueba real controlada.
-- [ ] Medir CPU (AT-172) y fijar el tamaño máximo.
+- [ ] Medir CPU (AT-181) y fijar el tamaño máximo.
 - [ ] Ampliar `scripts/verify-seo.mjs` con controles del Worker:
   - ruta presente;
   - modelo fijo `claude-haiku-5-5`;
@@ -74,7 +74,7 @@ Construir la ruta `/api/analizar-cv` del Worker existente con las defensas orden
   - firma `%PDF-` comprobada;
   - registros sin contenido.
 - [ ] Entregar en la bitácora el bloque de `wrangler.jsonc`, si cambia, para que lo aplique Felipe.
-- [ ] Registrar ADR-130 y AT-172.
+- [ ] Registrar ADR-147 y AT-181.
 
 ## Archivos previstos
 - Crear: `src/worker/cv-analyzer.ts` (y, si hace falta, `src/worker/turnstile.ts`).

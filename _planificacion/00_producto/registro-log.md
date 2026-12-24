@@ -4,9 +4,10 @@
 
 - **Épica actual:** **E210 · Mejora continua** (`210_epica-mejora-continua/`, épica permanente que nunca se cierra, ADR-128); E210-I06 `[x]` terminada el 22-12-2026 (conteo de las cifras de Inicio, ADR-134; abre y resuelve AT-178; mergeada en `main`, `8cd0b68`) y E210-I07 `[x]` terminada el 22-12-2026 (marco único de certificaciones y credencial nueva, ADR-135; mergeada en `main`, `c1b540a`; PageSpeed de Educación hecho, sin regresión); iteración actual: ninguna. E210-I00 `[x]` terminada el 08-12-2026; E210-I01 `[x]` terminada el 08-12-2026 (PageSpeed Insights hecho el 08-12-2026: Inicio, Desarrollador y Foro con 99 en móvil y 100 en escritorio, LCP 1,7 s y 0,5 s; sin regresión frente a E190-I04); E210-I02 `[x]` terminada el 08-12-2026 y mergeada en `main` (`0ac54cb`); PageSpeed Insights del artículo hecho el 08-12-2026: 100 en rendimiento en móvil y escritorio, LCP 1,5 s y 0,4 s, CLS 0; sin línea base previa, queda como la suya. E210-I03 `[x]` terminada el 08-12-2026 (Cloudflare Web Analytics, ADR-131; cierra AT-168). E210-I04 `[x]` terminada el 09-12-2026 (rediseño del artículo de especs, ADR-132; abre AT-175). E210-I05 `[x]` terminada el 10-12-2026 (Instructor: logos de los bootcamps, experiencia destacada de Alun y relatorías nuevas, ADR-133; ajuste posterior: tarjeta de Alun en dos columnas desde 1.024 px; abre AT-176; PageSpeed de Instructor pendiente). PageSpeed Insights del artículo en producción tras el rediseño (09-12-2026, verificado por el agente con `scripts/psi.mjs`, `/es/` y `/en/`): rendimiento, accesibilidad y recomendaciones 100 en móvil y escritorio; LCP 1,1 s en móvil y 0,3 s en escritorio, CLS 0 y TBT 0 ms; sin regresión frente a la línea base (100, LCP 1,5 s y 0,4 s, CLS 0). SEO no se midió (`psi.mjs` no tiene esa categoría). Antes: **E200 · Ajustes visuales `[x]` terminada el 26-11-2026** (cierre final: `99_bitacora/2026-11-26_E200-cierre.md`; 17 iteraciones, E200-I00 a E200-I15). `preview_urls` apagado en `main` (ADR-124) y Turnstile sin workers.dev (AT-100).
 - **Producción:** `main` en `c1b540a` (22-12-2026; confirmado con `git rev-parse --short HEAD` en `main` tras el `git pull --ff-only` de Felipe): E210-I00 a E210-I07 mergeadas. E210-I07 verificada en producción el 22-12-2026: `/es/educacion/` y `/en/education/` sirven el marco único, los 3 conteos y la credencial Professional. E210-I06 verificada en producción el 22-12-2026: `/es/` y `/en/` sirven las 5 cifras con `data-value` y el script de `StatsBand` del build. La rama larga `ajustes-visuales` ya no se usa: E210 trabaja en ramas cortas por iteración (ADR-128).
-- **Resumen:** 22 épicas · 89 iteraciones · 89 terminadas · 21 épicas terminadas (E200 cerrada el 26-11-2026; E210 es permanente y no se cierra, ADR-128).
+- **Resumen:** 25 épicas · 108 iteraciones · 89 terminadas · 21 épicas terminadas (E200 cerrada el 26-11-2026; E210 es permanente y no se cierra, ADR-128). Pendientes: 19 iteraciones de E220 (6), E230 (6) y E240 (7), registradas el 24-12-2026.
 - **Backlog de E210** (ADR-128; antes «Pendientes fuera de épica»): AT-131 (sitemap en Search Console), AT-157 (reenvío redundante del tema a Giscus, backlog), AT-168 resuelto en E210-I03 (08-12-2026), BL-02 (Node 26), BL-09 (artículos en la bóveda), BL-10 (HSTS a 6 meses, desde el 08-12-2026), ramas viejas del remoto (las borra Felipe si quiere, ADR-026) y el retiro del proyecto Pages `felipe-cuevas-cv` de reversa (ADR-037; al retirarlo, también sale `felipe-cuevas-cv.pages.dev` del widget de Turnstile). AT-170 resuelto (bloques aplicados por Felipe en `e53f470`; cierre registrado el 08-12-2026 al iniciar E210-I01). Detalle y AT abiertos revisados en `210_epica-mejora-continua/epica.md` (E210-I00).
-- **Orden de ejecución de épicas:** E10 → E20 → E30 → E40 → E50 → E60 → E70 → E80 → E90 → E100 → E110 → E120 → E130 → E140 → E150 → E155 → E160 → E170 → E180 → E190 → E200 → E210 (épica permanente, al final). Dentro de cada épica se respetan las dependencias declaradas. E155 depende de E140-I02; la constante de versión de la política la define E140-I01 (ADR-083, sustituye en ese punto a ADR-035).
+- **Épicas pendientes (registradas el 24-12-2026):** E220 · Analizador de CV con IA, E230 · Servicios y E240 · Agenda propia con Google Calendar y Meet. Ninguna está iniciada y la épica actual sigue siendo E210.
+- **Orden de ejecución de épicas:** E10 → E20 → E30 → E40 → E50 → E60 → E70 → E80 → E90 → E100 → E110 → E120 → E130 → E140 → E150 → E155 → E160 → E170 → E180 → E190 → E200 → E210 (épica permanente, al final). Dentro de cada épica se respetan las dependencias declaradas. E155 depende de E140-I02; la constante de versión de la política la define E140-I01 (ADR-083, sustituye en ese punto a ADR-035). **Nota (24-12-2026):** E220, E230 y E240 siguen el orden numérico; si Felipe adelanta una, se anota aquí al iniciarla (`230_epica-servicios/epica.md`, «Orden con E220»). E210 sigue por encargo.
 - Estados: [ ] Pendiente · [~] En curso · [x] Terminada · [!] Bloqueada
 
 ## Iteraciones por épica (ordenadas por prioridad)
@@ -218,10 +219,47 @@ Orden de ejecución (ADR-090): I01, I05, I02, I03, I04. Los IDs no se renumeran.
 - Movimiento reducido en la tarjeta destacada; usa la misma utilidad `scroll-reveal` (ADR-129), pero no se comprobó (no verificado).
 - Texto «Gemini Notebook» del certificado de Capacita Tu Futuro: se mantiene tal como dice el certificado; no está confirmado si es NotebookLM (Felipe).
 - Validación de marca de los logos de OpenAI y Claude en Instructor: riesgo aceptado por Felipe (ADR-133); no es asesoría legal (Felipe).
-- E220: su tabla tentativa de ADR y AT se corre desde ADR-136 y AT-179 al iniciar la épica (era AT-177; corregido el 10-12-2026 porque AT-177 registra el ajuste de Alun. ADR-134 y AT-178 los tomó E210-I06 y ADR-135, E210-I07; actualizado el 22-12-2026).
+- E220: su tabla tentativa de ADR y AT se corre desde ADR-136 y AT-179 al iniciar la épica (era AT-177; corregido el 10-12-2026 porque AT-177 registra el ajuste de Alun. ADR-134 y AT-178 los tomó E210-I06 y ADR-135, E210-I07; actualizado el 22-12-2026). **Resuelto el 24-12-2026:** E220 quedó en ADR-144 a ADR-150 y AT-179 a AT-181 (tabla en `220_epica-analizador-cv/epica.md`).
 - AT-176 (abierto): legibilidad de los logos de institución a 44 px y su fondo en tema oscuro.
 
 **Hallazgos cerrados de E210-I05:** AT-177 (resuelto el 10-12-2026 en el ajuste posterior, `b57fb8e`): la tarjeta destacada de Alun dejaba vacía la mitad derecha en escritorio.
+
+### E220 · Analizador de CV con IA (`220_epica-analizador-cv/`)
+Registrada el 24-12-2026. Comunidad > Recursos; ADR-144 a ADR-150 reservados (propuestas P-07 a P-13). No depende de E210 ni se mezcla con ella. Orden de ejecución: el de las dependencias, I01 → I02 → I03 → I04 → I05 → I06 (I04 solo depende de I01).
+
+| Prioridad | ID | Iteración | Tamaño | Depende de | Estado |
+|---|---|---|---|---|---|
+| P0 | E220-I01 | Decisiones, cuenta de API y uso de marcas | S | — | [ ] Pendiente |
+| P0 | E220-I02 | Rúbrica Harvard, instrucciones y esquema de respuesta | M | E220-I01 | [ ] Pendiente |
+| P0 | E220-I03 | Endpoint `/api/analizar-cv` con defensas | M | E220-I02 | [ ] Pendiente |
+| P0 | E220-I04 | Privacidad, consentimiento y aviso de IA | S | E220-I01 | [ ] Pendiente |
+| P0 | E220-I06 | Pruebas de abuso, verificación y salida a producción | M | E220-I05 | [ ] Pendiente |
+| P1 | E220-I05 | Página del analizador y vista de resultados | L | E220-I03, E220-I04 | [ ] Pendiente |
+
+### E230 · Servicios (`230_epica-servicios/`)
+Registrada el 24-12-2026. ADR-136 en estado Propuesta; ADR-137 y ADR-138 reservados. Orden de ejecución: I01 → I02 → I03 e I04 (en cualquier orden) → I05 → I06.
+
+| Prioridad | ID | Iteración | Tamaño | Depende de | Estado |
+|---|---|---|---|---|---|
+| P0 | E230-I01 | Decisiones, catálogo y textos de los servicios | S | — | [ ] Pendiente |
+| P0 | E230-I06 | Verificación, PageSpeed y salida a producción | S | E230-I05 | [ ] Pendiente |
+| P1 | E230-I02 | Plantilla de página de servicio y Desarrollo de Software | M | E230-I01 | [ ] Pendiente |
+| P1 | E230-I03 | Página Asesoría de IA | S | E230-I02 | [ ] Pendiente |
+| P1 | E230-I04 | Página Capacitación | S | E230-I02 | [ ] Pendiente |
+| P1 | E230-I05 | Grupo «Servicios» en la barra de navegación | S | E230-I03, E230-I04 | [ ] Pendiente |
+
+### E240 · Agenda propia con Google Calendar y Meet (`240_epica-agenda/`)
+Registrada el 24-12-2026. ADR-139 en estado Propuesta; ADR-140 a ADR-143 reservados. I01 a I04 pueden ir en paralelo con E230; I05 necesita E230-I02. I07 es opcional y requiere el visto bueno de Felipe.
+
+| Prioridad | ID | Iteración | Tamaño | Depende de | Estado |
+|---|---|---|---|---|---|
+| P0 | E240-I01 | Prueba técnica con Google, reglas y cuenta | S | — | [ ] Pendiente |
+| P0 | E240-I02 | Módulo de reglas y endpoint de disponibilidad | M | E240-I01 | [ ] Pendiente |
+| P0 | E240-I03 | Endpoint de reserva con defensas y evento con Meet | M | E240-I02 | [ ] Pendiente |
+| P0 | E240-I04 | Privacidad y consentimiento de la agenda | S | E240-I01 | [ ] Pendiente |
+| P0 | E240-I06 | Pruebas de abuso, verificación y salida a producción | M | E240-I05 | [ ] Pendiente |
+| P1 | E240-I05 | Interfaz de la agenda en las tres páginas de servicio | L | E240-I03, E240-I04, E230-I02 | [ ] Pendiente |
+| P1 | E240-I07 | Contacto con la agenda propia y retiro de Calendly (opcional) | M | E240-I06 | [ ] Pendiente |
 
 ## Backlog no agendado
 Estas tareas **no están agendadas** en ninguna iteración. Se agendan con una iteración nueva o se descartan con una entrada en `decisiones.md`.
@@ -234,6 +272,6 @@ Estas tareas **no están agendadas** en ninguna iteración. Se agendan con una i
 | BL-04 | Versiones en inglés del CV y de los PDFs de recursos, cuando Felipe las entregue | ADR-017, AT-034 | Felipe | Sin fecha |
 | BL-05 | Definir si "fecudev" es la marca de la comunidad y dónde se usa, sin alterar el menú (D-08) | Propuesta P-05 | Felipe | Sin fecha |
 | BL-06 | ~~Confirmar el consentimiento de uso de nombres y fotos de los 12 testimonios~~ **Cerrado el 15-11-2026 (E190-I01 Fase 2): son recomendaciones públicas de LinkedIn ya publicadas en `main`; riesgo aceptado por Felipe (dicho por el desarrollador)** | AT-025 | Felipe | — |
-| BL-08 | Validar el texto de la política de privacidad con un especialista (ADR-035). El borrador de E155-I01 solo describe hechos del sitio: faltan conservación, base legal, domicilio y derechos (AT-105) | ADR-035, ADR-087, AT-047, AT-105, E155-I01 | Felipe | Antes de la entrada en vigencia real de la Ley 21.719 (ADR-099; Felipe reconfirma el estado de la ley antes del cutover) |
+| BL-08 | Validar el texto de la política de privacidad con un especialista (ADR-035). El borrador de E155-I01 solo describe hechos del sitio: faltan conservación, base legal, domicilio y derechos (AT-105). **Nota 24-12-2026 (AT-179):** según Garrigues, la Ley 21.855 posterga la vigencia al 15-10-2027 (por confirmar en el Diario Oficial) | ADR-035, ADR-087, AT-047, AT-105, E155-I01 | Felipe | Antes de la entrada en vigencia real de la Ley 21.719 (ADR-099; Felipe reconfirma el estado de la ley antes del cutover) |
 | BL-09 | Artículos en la bóveda de recursos: páginas y contenido del tipo «artículo», que el modelo ya prevé | ADR-079, ADR-130 | Felipe + agente | Abierto: E210-I02 publicó el primero (`especs`) y dejó el modelo (`articles.json`); los siguientes se agregan con datos |
 | BL-10 | Subir HSTS de 1 mes a 6 meses en la zona (SSL/TLS > Edge Certificates), sin `includeSubDomains` ni preload salvo decisión aparte. Condición: 2 semanas sin incidentes desde el 24-11-2026. Decisión de Felipe | AT-122, ADR-101 | Felipe | Desde el 08-12-2026 |

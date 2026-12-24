@@ -1,7 +1,7 @@
 # E220-I04 · Privacidad, consentimiento y aviso de IA
 - **Estado:** [ ] Pendiente
 - **Épica:** E220 · Analizador de CV con IA · **Prioridad:** P0 · **Tamaño:** S
-- **Depende de:** E220-I01 · **Hallazgos que cierra:** — (registra AT-170) · **ADR relacionados:** ADR-131 (nuevo, tentativo), ADR-035, ADR-083, ADR-087, ADR-099
+- **Depende de:** E220-I01 · **Hallazgos que cierra:** — (registra AT-179) · **ADR relacionados:** ADR-148 (nuevo, tentativo), ADR-035, ADR-083, ADR-087, ADR-099
 
 > Estados posibles: [ ] Pendiente · [~] En curso · [x] Terminada · [!] Bloqueada
 
@@ -16,7 +16,7 @@ Antes de publicar la página, dejar listas las reglas de datos del analizador: q
 - Ley 21.719: según Garrigues, la Ley 21.855 (D. O. 23-11-2026) posterga la vigencia al 15-10-2027. AT-047, la épica E155 y AT-105 dicen 01-12-2026.
 
 ## Alcance
-- **ADR-131 · Tratamiento de datos del analizador.**
+- **ADR-148 · Tratamiento de datos del analizador.**
   - Finalidad única: generar la retroalimentación.
   - Sin almacenamiento propio.
   - Envío a Anthropic como encargado.
@@ -35,7 +35,8 @@ Antes de publicar la página, dejar listas las reglas de datos del analizador: q
   - casilla de consentimiento obligatoria, con enlace a la sección de la política;
   - aviso de IA: es orientativo, lo genera Claude, puede equivocarse, no reemplaza a un orientador y no es una evaluación de contratación;
   - aviso de afiliación: el criterio se basa en la guía pública de Harvard, sin afiliación con Harvard ni respaldo de Anthropic.
-- Registrar **AT-170** con la evidencia y el impacto en BL-08. No se corrigen fechas en otros documentos sin la confirmación de Felipe en el Diario Oficial.
+- Registrar **AT-179** con la evidencia y el impacto en BL-08. No se corrigen fechas en otros documentos sin la confirmación de Felipe en el Diario Oficial.
+  - **Nota (24-12-2026):** AT-179 ya quedó registrado en `auditoria-tecnica.md` al registrar la épica; esta iteración no crea otro, solo suma la evidencia que confirme Felipe.
 
 ## Fuera de alcance
 - Validación legal del especialista (sigue en BL-08).
@@ -46,7 +47,7 @@ Antes de publicar la página, dejar listas las reglas de datos del analizador: q
 - [ ] Redactar la sección nueva (es y en) en `src/content/privacy/page.json`, con la estructura de secciones existente y sin tocar componentes.
 - [ ] Subir `PRIVACY_POLICY_VERSION` y comprobar que el formulario de contacto sigue aceptando la versión nueva (ADR-083).
 - [ ] Redactar los textos de consentimiento y de los avisos en el diccionario del analizador (los consume I05).
-- [ ] Registrar ADR-131 y AT-170.
+- [ ] Registrar ADR-148 y AT-179.
 - [ ] Presentar los textos a Felipe y detenerse hasta que los valide (inglés por validar, ADR-017).
 
 ## Archivos previstos
@@ -57,7 +58,7 @@ Antes de publicar la página, dejar listas las reglas de datos del analizador: q
 - [ ] La política describe el analizador en es y en, con versión y fecha nuevas visibles.
 - [ ] `verify:seo` sigue exigiendo una sola definición de la versión.
 - [ ] El formulario de contacto sigue enviando y validando la versión vigente.
-- [ ] AT-170 registrado.
+- [ ] AT-179 registrado.
 - [ ] Felipe valida los textos.
 - [ ] Cumple la Definition of Done global.
 

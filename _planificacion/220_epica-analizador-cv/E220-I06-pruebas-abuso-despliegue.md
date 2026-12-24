@@ -1,7 +1,7 @@
 # E220-I06 · Pruebas de abuso, verificación y salida a producción
 - **Estado:** [ ] Pendiente
 - **Épica:** E220 · Analizador de CV con IA · **Prioridad:** P0 · **Tamaño:** M
-- **Depende de:** E220-I05 · **Hallazgos que cierra:** AT-171 y AT-172 (si quedaron resueltos) · **ADR relacionados:** ADR-127 a ADR-133, ADR-015, ADR-092
+- **Depende de:** E220-I05 · **Hallazgos que cierra:** AT-180 y AT-181 (si quedaron resueltos) · **ADR relacionados:** ADR-144 a ADR-150, ADR-015, ADR-092
 
 > Estados posibles: [ ] Pendiente · [~] En curso · [x] Terminada · [!] Bloqueada
 
@@ -9,7 +9,7 @@
 Intentar romper el analizador antes de que lo haga otra persona, correr la verificación completa del proyecto, encender la función en producción con el interruptor y dejar una rutina simple de vigilancia del gasto.
 
 ## Contexto y referencias
-- Defensas de I03 (ADR-130), textos de I04 (ADR-131) y página de I05 (ADR-132, ADR-133).
+- Defensas de I03 (ADR-147), textos de I04 (ADR-148) y página de I05 (ADR-149, ADR-150).
 - Topes de gasto en la Console: por organización y por workspace. Al alcanzarlos, la API responde error y el Worker muestra «presupuesto del mes agotado».
 - Turnstile: tokens de un solo uso y de 300 s.
 
@@ -48,7 +48,7 @@ Intentar romper el analizador antes de que lo haga otra persona, correr la verif
 - [ ] Correr la verificación completa y anotar los resultados.
 - [ ] Entregar a Felipe el procedimiento de salida a producción y de reversa: interruptor en `false` y, si hace falta, revertir el merge.
 - [ ] Confirmar con Felipe la prueba real y el gasto observado.
-- [ ] Cerrar AT-171 y AT-172 si corresponde y actualizar sus estados.
+- [ ] Cerrar AT-180 y AT-181 si corresponde y actualizar sus estados.
 - [ ] Cerrar la épica: `epica.md`, `README.md`, `registro-log.md`, auditoría, decisiones y bitácora de cierre.
 
 ## Archivos previstos

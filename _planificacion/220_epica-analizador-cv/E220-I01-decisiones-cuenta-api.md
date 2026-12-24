@@ -1,7 +1,7 @@
 # E220-I01 · Decisiones, cuenta de API y uso de marcas
 - **Estado:** [ ] Pendiente
 - **Épica:** E220 · Analizador de CV con IA · **Prioridad:** P0 · **Tamaño:** S
-- **Depende de:** — · **Hallazgos que cierra:** — · **ADR relacionados:** ADR-127 y ADR-128 (nuevos, tentativos), ADR-026, ADR-033, ADR-037, ADR-084, ADR-085
+- **Depende de:** — · **Hallazgos que cierra:** — · **ADR relacionados:** ADR-144 y ADR-145 (nuevos, tentativos), ADR-026, ADR-033, ADR-037, ADR-084, ADR-085
 
 > Estados posibles: [ ] Pendiente · [~] En curso · [x] Terminada · [!] Bloqueada
 
@@ -21,7 +21,7 @@ Dejar firmes las reglas del analizador antes de escribir código: arquitectura, 
 - Documentos obligatorios: `DESIGN.md`, `decisiones.md`, `auditoria-tecnica.md`, `registro-log.md`.
 
 ## Alcance
-- **ADR-127 · Arquitectura del analizador.**
+- **ADR-144 · Arquitectura del analizador.**
   - Endpoint `/api/analizar-cv` en el Worker existente.
   - `fetch` directo a `https://api.anthropic.com/v1/messages`, sin SDK ni dependencias.
   - Modelo fijo `claude-haiku-5-5`.
@@ -30,7 +30,7 @@ Dejar firmes las reglas del analizador antes de escribir código: arquitectura, 
   - Clave `ANTHROPIC_API_KEY` como secreto del Worker.
   - Workspace propio en la Console con tope de gasto mensual.
   - Interruptor `CV_ANALYZER_ENABLED` (variable del Worker).
-- **ADR-128 · Marcas de terceros.**
+- **ADR-145 · Marcas de terceros.**
   - Claude:
     - el SVG oficial se muestra sin cambiar color, proporción ni forma;
     - en tema oscuro va sobre una placa clara, como en Desarrollador;
@@ -50,7 +50,7 @@ Dejar firmes las reglas del analizador antes de escribir código: arquitectura, 
 
 ## Tareas
 - [ ] Verificar el último ADR y el último AT; confirmar o corregir la numeración de `epica.md`.
-- [ ] Redactar y registrar ADR-127 y ADR-128 en `decisiones.md`.
+- [ ] Redactar y registrar ADR-144 y ADR-145 en `decisiones.md`.
 - [ ] Verificar de nuevo en platform.claude.com, a la fecha de ejecución:
   - precio de Haiku 5.5;
   - versión vigente de `anthropic-version` (la documentación muestra `2023-06-01` y `2026-10-21`);
@@ -61,14 +61,14 @@ Dejar firmes las reglas del analizador antes de escribir código: arquitectura, 
   - crear la clave con el alcance de ese workspace y la expiración más larga disponible, y anotar la fecha de rotación.
 - [ ] Escribir para Felipe la guía de Cloudflare: secreto `ANTHROPIC_API_KEY`, variable `CV_ANALYZER_ENABLED=false` hasta I06.
 - [ ] Redactar el correo para marketing@anthropic.com pidiendo aprobación del uso del logo. Lo envía Felipe.
-- [ ] Confirmar con Felipe su plan de Workers (Free o Paid), porque condiciona AT-172 (I03).
+- [ ] Confirmar con Felipe su plan de Workers (Free o Paid), porque condiciona AT-181 (I03).
 
 ## Archivos previstos
 - Modificar: `_planificacion/00_producto/decisiones.md`, `registro-log.md`, `_planificacion/README.md`, esta carpeta.
 - Crear: bitácora `99_bitacora/AAAA-MM-DD_E220-I01.md`, con la guía manual y el borrador del correo.
 
 ## Criterios de aceptación
-- [ ] ADR-127 y ADR-128 registrados, con número verificado.
+- [ ] ADR-144 y ADR-145 registrados, con número verificado.
 - [ ] Felipe confirma: workspace con tope de gasto, clave como secreto, interruptor en `false`.
 - [ ] Correo a Anthropic enviado o decisión de Felipe registrada.
 - [ ] No hay claves ni secretos en el repositorio ni en la bitácora.

@@ -1,6 +1,6 @@
 # E220 · Analizador de CV con IA (Comunidad > Recursos)
 - **Prioridad de la épica:** P1 · **Estado:** [ ] Pendiente
-- **Redactada:** 09-12-2026 en el proyecto de planificación (Tech Lead). Numeración de ADR y AT **tentativa**: la confirma Claude Code contra `decisiones.md` y `auditoria-tecnica.md` antes de registrar (ver «Numeración»).
+- **Redactada:** 09-12-2026 en el proyecto de planificación (Tech Lead). Numeración de ADR y AT **tentativa**: la confirma Claude Code contra `decisiones.md` y `auditoria-tecnica.md` antes de registrar (ver «Numeración»). **Confirmada el 24-12-2026.**
 
 > Estados posibles: [ ] Pendiente · [~] En curso · [x] Terminada · [!] Bloqueada
 
@@ -70,23 +70,40 @@ Página nueva, sin equivalente en el sitio antiguo → `/es/recursos/analizador-
 
 **Orden:** I01 fija reglas y presupuesto. I02 prueba la calidad de Haiku antes de construir (si no convence, cambiar sale barato). I03 levanta la puerta con guardias. I04 deja listas las reglas de datos que la página necesita. I05 construye la interfaz. I06 intenta romper todo antes de publicar.
 
-## Numeración (tentativa, a confirmar)
+## Numeración (confirmada el 24-12-2026)
 Al 26-11-2026 el último ADR registrado era **ADR-126** y el último AT **AT-169** (bitácora `2026-11-26_E200-cierre.md`). **E210 pudo haber tomado números posteriores**: la tabla es una propuesta que Claude Code corre al siguiente número libre antes de registrar. Propuesta:
 
 | Número | Tema | Iteración |
 |---|---|---|
-| ADR-127 | Analizador de CV: arquitectura (Worker `/api/analizar-cv`, `fetch` sin SDK), solo Haiku 5.5, sin almacenamiento, API key de la Console y tope de gasto | I01 |
-| ADR-128 | Uso de marcas de terceros: logo de Claude sin alterar, Harvard como referencia citada y enlazada, LinkedIn con su SVG de marca; sin sugerir afiliación | I01 |
-| ADR-129 | Rúbrica basada en la guía de Harvard y esquema JSON de la respuesta (categorías Crítico, Importante, Leve y Fortalezas) | I02 |
-| ADR-130 | Defensas del endpoint: orden de controles, Turnstile con `action`, límite por visitante, interruptor y tamaño máximo | I03 |
-| ADR-131 | Tratamiento de datos del analizador y nueva versión de la política | I04 |
-| ADR-132 | Composición de la página, apartado LinkedIn y vista de resultados que reemplaza el contenido de `<main>` | I05 |
-| ADR-133 | Tokens de severidad (cuatro colores por tema, con contraste medido) | I05 |
-| AT-170 | Fechas de la Ley 21.719 desactualizadas en los documentos (Ley 21.855) | I04 (registro), a resolver con BL-08 |
-| AT-171 | Exportación «Guardar en PDF» de LinkedIn y caracteres no ingleses (por verificar) | I02 |
-| AT-172 | CPU del Worker con PDF en base64 frente al límite de 10 ms del plan gratuito (por medir) | I03 |
+| ADR-144 | Analizador de CV: arquitectura (Worker `/api/analizar-cv`, `fetch` sin SDK), solo Haiku 5.5, sin almacenamiento, API key de la Console y tope de gasto | I01 |
+| ADR-145 | Uso de marcas de terceros: logo de Claude sin alterar, Harvard como referencia citada y enlazada, LinkedIn con su SVG de marca; sin sugerir afiliación | I01 |
+| ADR-146 | Rúbrica basada en la guía de Harvard y esquema JSON de la respuesta (categorías Crítico, Importante, Leve y Fortalezas) | I02 |
+| ADR-147 | Defensas del endpoint: orden de controles, Turnstile con `action`, límite por visitante, interruptor y tamaño máximo | I03 |
+| ADR-148 | Tratamiento de datos del analizador y nueva versión de la política | I04 |
+| ADR-149 | Composición de la página, apartado LinkedIn y vista de resultados que reemplaza el contenido de `<main>` | I05 |
+| ADR-150 | Tokens de severidad (cuatro colores por tema, con contraste medido) | I05 |
+| AT-179 | Fechas de la Ley 21.719 desactualizadas en los documentos (Ley 21.855) | I04 (registro), a resolver con BL-08 |
+| AT-180 | Exportación «Guardar en PDF» de LinkedIn y caracteres no ingleses (por verificar) | I02 |
+| AT-181 | CPU del Worker con PDF en base64 frente al límite de 10 ms del plan gratuito (por medir) | I03 |
 
 Si alguno ya está ocupado, se usa el siguiente libre y se corrigen las referencias en esta carpeta.
+
+**Confirmación (24-12-2026).** Los números propuestos al redactar la épica estaban ocupados: `decisiones.md` llega a ADR-135, con ADR-136 y ADR-139 registrados y ADR-137, ADR-138 y ADR-140 a ADR-143 reservados por E230 y E240; `auditoria-tecnica.md` llegaba a AT-178. La tabla de arriba y las referencias de esta carpeta ya usan los números nuevos.
+
+| Antiguo | Nuevo | Estado al 24-12-2026 |
+|---|---|---|
+| ADR-127 | **ADR-144** | Reservado; propuesta P-07 |
+| ADR-128 | **ADR-145** | Reservado; propuesta P-08 |
+| ADR-129 | **ADR-146** | Reservado; propuesta P-09 |
+| ADR-130 | **ADR-147** | Reservado; propuesta P-10 |
+| ADR-131 | **ADR-148** | Reservado; propuesta P-11 |
+| ADR-132 | **ADR-149** | Reservado; propuesta P-12 |
+| ADR-133 | **ADR-150** | Reservado; propuesta P-13 |
+| AT-170 | **AT-179** | Registrado en `auditoria-tecnica.md` |
+| AT-171 | **AT-180** | Reservado; lo registra I02 |
+| AT-172 | **AT-181** | Reservado; lo registra I03 |
+
+**Conteo de páginas (24-12-2026).** `src/i18n/routes.ts` tiene 11 páginas indexables fijas, más 1 de ruta de aprendizaje y 1 de artículo (13 por idioma), además de Agradecimiento y la 404. El analizador suma 1.
 
 ## Criterios de aceptación de la épica
 - [ ] La página existe en `es-CL` y `en-US` con paridad de contenido y el selector de idioma lleva a la equivalente.
@@ -103,9 +120,9 @@ Si alguno ya está ocupado, se usa el siguiente libre y se corrigen las referenc
 
 ## Riesgos
 - **Gasto por abuso:** se contiene con capas (I03) y con el tope de la Console. En el peor caso la herramienta se pausa hasta el mes siguiente.
-- **Marca Claude:** sin aprobación de Anthropic, el logo podría tener que retirarse; ADR-128 define el plan B (nombre en texto).
+- **Marca Claude:** sin aprobación de Anthropic, el logo podría tener que retirarse; ADR-145 define el plan B (nombre en texto).
 - **Calidad en español:** Haiku 5.5 se valida en I02 con CVs ficticios antes de construir.
 - **Inyección de prompt:** el CV es dato, nunca instrucción; salida estructurada y render con `textContent`.
-- **CPU del Worker:** un PDF grande podría superar los 10 ms del plan gratuito (AT-172); se mide en I03.
+- **CPU del Worker:** un PDF grande podría superar los 10 ms del plan gratuito (AT-181); se mide en I03.
 - **Contexto chileno frente a Harvard:** en Chile es común poner foto y RUT, y la guía de Harvard pide no incluir foto, edad ni género. I02 define cómo se comunica.
 - **Política de uso de Anthropic:** se mantiene fuera de lo de alto riesgo si nunca se califica a la persona para un empleo (sin puntajes ni veredictos).

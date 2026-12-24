@@ -1480,3 +1480,19 @@ Severidades: Crítica · Alta · Media · Baja. Estados: Abierto · Resuelto (co
 - **Verificación:** con el build final, a 360 y 1.366 px y en `es` y `en`: en impresión a mitad del conteo, valores finales, barras completas y ninguna transición en curso; en movimiento reducido (armado, a mitad del conteo y durante el brillo), valores finales, barras completas y sin cambios 1,5 s después. Emulado en Chromium: impresión real, no verificada.
 
 > **Estado de la numeración (cierre de E210-I06, 22-12-2026):** AT-178 queda registrado arriba. El siguiente libre es **AT-179**. La tabla tentativa de E220 se corre desde AT-179.
+
+### AT-179 · Los documentos dan la Ley 21.719 vigente desde el 01-12-2026 y habría sido postergada al 15-10-2027
+- **Severidad:** Media · **Estado:** Abierto · **Resuelve:** confirmación de Felipe en el Diario Oficial; la política, en E220-I04 y BL-08. Registrado el 24-12-2026 al registrar E220 (en la épica figuraba como AT-170).
+- **Dato:** según Garrigues, la Ley 21.855 (D. O. 23-11-2026) posterga la vigencia de la Ley 21.719 al **15-10-2027**. **No verificado** por el agente ni en el Diario Oficial (fuente citada en `220_epica-analizador-cv/epica.md`, «Hechos verificados»).
+- **Menciones de la fecha anterior (24-12-2026, por `grep`):**
+    - `_planificacion/00_producto/auditoria-tecnica.md:500` (AT-047) y `:919` (AT-105);
+    - `_planificacion/00_producto/decisiones.md:249` (ADR-035), `:1085`, `:1091` y `:1092` (ADR-099);
+    - `_planificacion/140_epica-contacto/E140-I01-formulario.md:16`;
+    - `_planificacion/155_epica-privacidad/epica.md:5` (E155) y `E155-I01-pagina-completa.md:55`;
+    - `_planificacion/190_epica-cutover/E190-I01-precondiciones.md:18` y `:112`;
+    - `_planificacion/99_bitacora/2026-11-07_E155-I01.md:52` y `2026-11-15_E190-I01.md:23` (esta última ya anota el cambio de vigencia como no confirmado).
+- **Sin menciones** en `DESIGN.md`, `AGENTS.md`, `README.md`, `src/` ni `public/`.
+- **Impacto en BL-08:** la validación del especialista tiene como plazo la «vigencia real» de la ley (ADR-099). Si se confirma la postergación, el plazo pasa al 15-10-2027; la tarea no cambia. ADR-099 ya la describía como en trámite, así que no se revierte.
+- **Recomendación:** que Felipe confirme la publicación en el Diario Oficial y entonces registrar la confirmación con una entrada nueva aquí; las entradas, ADR y bitácoras anteriores no se editan.
+
+> **Estado de la numeración (24-12-2026):** AT-179 queda registrado arriba. AT-180 (E220-I02) y AT-181 (E220-I03) quedan reservados. El siguiente libre es **AT-182**.
