@@ -4,7 +4,7 @@
  * - Sin dependencias: usa `fetch` nativo de Node.
  * - La clave se lee SOLO de `process.env.PSI_API_KEY`. Nunca se acepta por argumento, nunca se
  *   imprime y nunca se escribe en un archivo. Si falta, el script se detiene.
- * - Mide 28 URL en móvil y escritorio: las 24 páginas indexables (se leen de `routes` en
+ * - Mide 32 URL en móvil y escritorio: las 28 páginas indexables (se leen de `routes` en
  *   `src/i18n/routes.ts`), Agradecimiento ×2 y las 404 de idioma sin barra final (AT-109).
  *
  * Uso:
@@ -66,8 +66,8 @@ async function indexablePaths() {
   const source = await readFile(new URL('../src/i18n/routes.ts', import.meta.url), 'utf8');
   const block = source.match(/export const routes = \{([\s\S]*?)\} as const/)?.[1] ?? '';
   const paths = [...block.matchAll(/es: '([^']+)',\s*en: '([^']+)'/g)].flatMap((m) => [m[1], m[2]]);
-  if (paths.length !== 26)
-    throw new Error(`Se esperaban 26 rutas indexables y hay ${paths.length}`);
+  if (paths.length !== 28)
+    throw new Error(`Se esperaban 28 rutas indexables y hay ${paths.length}`);
   return paths;
 }
 

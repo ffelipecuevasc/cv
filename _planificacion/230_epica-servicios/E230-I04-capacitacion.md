@@ -1,7 +1,7 @@
 # E230-I04 · Página Capacitación
-- **Estado:** [ ] Pendiente
+- **Estado:** [x] Terminada (24-12-2026; revisión visual aprobada por Felipe)
 - **Épica:** E230 · Servicios · **Prioridad:** P1 · **Tamaño:** S
-- **Depende de:** E230-I02 (puede ir antes o después de E230-I03) · **Hallazgos que cierra:** — · **ADR relacionados:** ADR-017, ADR-133, ADR-136, ADR-137
+- **Depende de:** E230-I02 (puede ir antes o después de E230-I03) · **Hallazgos que cierra:** — · **ADR relacionados:** ADR-017, ADR-133, ADR-136, ADR-137, ADR-152
 - **Rama:** `servicios`.
 
 > Estados posibles: [ ] Pendiente · [~] En curso · [x] Terminada · [!] Bloqueada
@@ -25,19 +25,19 @@ Publicar con la plantilla de E230-I02 la página **Capacitación** en `es-CL` y 
 - La agenda propia (E240).
 
 ## Tareas
-- [ ] **Antes de publicar:** definir en `DESIGN.md` 11.16 dónde van la modalidad (`mode`), la duración (`duration`) y el temario (`syllabus`) de los cursos para empresas. El esquema de E230-I02 ya acepta esos campos, pero la plantilla todavía no los muestra.
-- [ ] Datos `capacitacion` y páginas es/en.
-- [ ] Temario breve de los dos cursos para empresas, aprobado por Felipe.
-- [ ] Controles en `verify:seo` y revisión visual.
+- [x] **Antes de publicar:** definir en `DESIGN.md` 11.16 dónde van la modalidad (`mode`), la duración (`duration`) y el temario (`syllabus`) de los cursos para empresas. El esquema de E230-I02 ya acepta esos campos, pero la plantilla todavía no los muestra.
+- [x] Datos `capacitacion` y páginas es/en.
+- [x] Temario breve de los dos cursos para empresas, aprobado por Felipe.
+- [x] Controles en `verify:seo` y revisión visual.
 
 ## Criterios de aceptación
-- [ ] La página existe en `/es/` y `/en/` con paridad y los 5 servicios salen de los datos.
-- [ ] Los dos cursos para empresas nombran Claude como herramienta, sin sugerir alianza con Anthropic (ADR-136).
-- [ ] `build`, `check`, `lint`, `format:check`, `verify`, `verify:seo` y `check:i18n` sin errores.
-- [ ] Cumple la Definition of Done global.
+- [x] La página existe en `/es/` y `/en/` con paridad y los 5 servicios salen de los datos.
+- [x] Los dos cursos para empresas nombran Claude como herramienta, sin sugerir alianza con Anthropic (ADR-136).
+- [x] `build`, `check`, `lint`, `format:check`, `verify`, `verify:seo` y `check:i18n` sin errores.
+- [x] Cumple la Definition of Done global.
 
 ## Cierre obligatorio
-- [ ] Actualizar estado en este archivo, en `_planificacion/README.md` y en `00_producto/registro-log.md`
-- [ ] Registrar hallazgos nuevos en `auditoria-tecnica.md` y decisiones nuevas en `decisiones.md`
-- [ ] Escribir la bitácora en `99_bitacora/`
-- [ ] Sugerir mensaje de commit (máx. 200 caracteres)
+- [x] Actualizar estado en este archivo, en `_planificacion/README.md` y en `00_producto/registro-log.md`
+- [x] Registrar hallazgos nuevos en `auditoria-tecnica.md` y decisiones nuevas en `decisiones.md`
+- [x] Escribir la bitácora en `99_bitacora/`
+- [x] Sugerir mensaje de commit (máx. 200 caracteres)

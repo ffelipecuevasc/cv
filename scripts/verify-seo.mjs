@@ -3732,8 +3732,8 @@ console.log('\nSitemap, robots.txt y canónicas');
   }));
   const locs = entries.map((e) => e.loc);
   check(
-    entries.length === 30,
-    `el sitemap lista 30 URL (11 páginas, 2 de servicio, 1 ruta de aprendizaje y 1 artículo × 2 idiomas, ADR-122, ADR-130 y ADR-136); hay ${entries.length}`,
+    entries.length === 32,
+    `el sitemap lista 32 URL (11 páginas, 3 de servicio, 1 ruta de aprendizaje y 1 artículo × 2 idiomas, ADR-122, ADR-130 y ADR-136); hay ${entries.length}`,
   );
   check(new Set(locs).size === locs.length, 'sin URL repetidas en el sitemap');
   check(
@@ -3930,8 +3930,15 @@ if (!existsSync(headersPath)) {
 
 // --- Páginas de servicio (E230-I02, ADR-136 y ADR-137): datos, casos, JSON-LD y agenda ---
 {
-  // Cantidad de servicios aprobada por categoría (catálogo de E230); I04 suma la suya.
-  const EXPECTED_SERVICES = { desarrollo: 5, ia: 4 };
+  // Cantidad de servicios aprobada por categoría (catálogo de E230).
+  const EXPECTED_SERVICES = { desarrollo: 5, ia: 4, capacitacion: 5 };
+  // Cursos para empresas con ficha (ADR-152), casos externos y bajadas con la cifra de docencia.
+  const EXPECTED_COURSES = { capacitacion: [10, 11] };
+  const EXPECTED_EXTERNAL = { capacitacion: { 14: 'https://www.linkedin.com/in/ffelipecuevasc/' } };
+  const WITH_TEACHING_YEARS = ['capacitacion'];
+  const REMOTE_MODE = { es: 'Remota y en vivo', en: 'Remote and live' };
+  const ON_SITE = /presencial|in[- ]person|on[- ]site|face[- ]to[- ]face/i;
+  const ALLIANCE = /alianza|aliad[oa]|partner|en colaboración con Anthropic/i;
   // Bloque «Credenciales» (ADR-151): categoría de certificaciones que muestra cada página.
   const EXPECTED_CREDENTIALS = { ia: 'ai' };
   const json = (path) =>
@@ -4028,6 +4035,23 @@ if (!existsSync(headersPath)) {
         'h1 en dos partes, igual a los datos',
       );
 
+      // Bajada: la cifra de docencia sale de stats.json (ADR-053), no se escribe a mano.
+      const teaching = json('content/home/stats.json').items.find(
+        (item) => item.id === 'teaching-years',
+      );
+      check(
+        text(byClass(main, 'p', 'lead')[0] ?? '') ===
+          data.header.lead[lang].replaceAll('{teachingYears}', String(teaching?.value)),
+        'bajada igual a los datos, con la cifra de stats.json',
+      );
+      if (WITH_TEACHING_YEARS.includes(category)) {
+        const raw = data.header.lead[lang];
+        check(
+          raw.includes('{teachingYears}') && !/\d/.test(raw.replace('{teachingYears}', '')),
+          'la bajada usa {teachingYears} y no trae cifras escritas a mano',
+        );
+      }
+
       const stripes = [
         ...main.matchAll(/<section\b([^>]*data-service="\d+"[^>]*)>([\s\S]*?)<\/section>/g),
       ].map((m) => ({ id: attrs(`<section ${m[1]}>`).id, html: m[2] }));
@@ -4088,6 +4112,44 @@ if (!existsSync(headersPath)) {
           ),
           `${where}: casos con el texto y el destino de los datos`,
         );
+        // Ficha del curso (ADR-152): solo en los cursos para empresas, completa y remota.
+        const sheets = byClass(stripe, 'dl', 'course');
+        const hasCourse = (EXPECTED_COURSES[category] ?? []).includes(service.number);
+        check(
+          sheets.length === (hasCourse ? 1 : 0) && Boolean(service.course) === hasCourse,
+          `${where}: ${hasCourse ? 'con' : 'sin'} ficha de curso`,
+        );
+        if (hasCourse && service.course) {
+          const fields = ['mode', 'duration', 'syllabus'];
+          check(
+            same(
+              all(sheets[0] ?? '', /<dt\b[^>]*>([\s\S]*?)<\/dt>/g).map(text),
+              fields.map((field) => shared.course[field][lang]),
+            ) &&
+              same(
+                all(sheets[0] ?? '', /<dd\b[^>]*>([\s\S]*?)<\/dd>/g).map(text),
+                fields.map((field) => service.course[field][lang]),
+              ),
+            `${where}: modalidad, duración y temario de los datos`,
+          );
+          check(
+            service.course.mode[lang] === REMOTE_MODE[lang],
+            `${where}: modalidad solo remota y en vivo`,
+          );
+          const at = stripe.search(/<dl\b/);
+          check(
+            at > stripe.search(/<ul\b[^>]*\bincludes\b/) &&
+              at < stripe.search(/<ul\b[^>]*\btechnologies\b/),
+            `${where}: la ficha va entre lo que incluye y las tecnologías`,
+          );
+        }
+        const external = EXPECTED_EXTERNAL[category]?.[service.number];
+        if (external) {
+          check(
+            cases.length === 1 && cases[0].href === external,
+            `${where}: enlace externo a ${external}`,
+          );
+        }
         for (const item of cases) {
           if (item.href?.startsWith('https://')) {
             check(
@@ -4218,6 +4280,16 @@ if (!existsSync(headersPath)) {
       const base = scriptsOf(read(fileOf(routeOf('privacy')[lang])));
       const own = scriptsOf(html).filter((script) => !base.includes(script));
       check(own.length === 0, `sin scripts propios (${own.length})`);
+
+      // Marca (ADR-136): Claude como herramienta, sin alianza; Anthropic solo como emisor de
+      // las credenciales. Cursos y mentoría solo remotos (E230-I04). Sin Course (ADR-136).
+      check(!ALLIANCE.test(text(main)), 'sin frases que sugieran alianza');
+      if (!wanted) check(!/Anthropic/i.test(main), 'el contenido no nombra a Anthropic');
+      if (category === 'capacitacion') {
+        const offer = [text(main), meta('description'), ...all(head, /<title>([^<]*)</g)].join(' ');
+        check(!ON_SITE.test(offer), 'no ofrece modalidad presencial');
+      }
+      check(!/"@type":\s*"Course(Instance)?"/.test(html), 'sin Course en el JSON-LD');
 
       // JSON-LD: un Service por servicio, igual a lo visible.
       const blocks = all(head, /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g);

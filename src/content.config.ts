@@ -1257,10 +1257,11 @@ const services = defineCollection({
             .array(z.object({ text: localized(), href: caseHref }).strict())
             .min(1)
             .max(3),
-          // Cursos para empresas (E230-I04): aún no se muestran; falta su lugar en DESIGN.md 11.16.
-          mode: localized().optional(),
-          duration: localized().optional(),
-          syllabus: localized().optional(),
+          // Ficha de los cursos para empresas (ADR-152): los tres datos van juntos o no va ninguno.
+          course: z
+            .object({ mode: localized(), duration: localized(), syllabus: localized() })
+            .strict()
+            .optional(),
         }),
       )
       .min(1),
@@ -1295,6 +1296,7 @@ const servicesShared = defineCollection({
     includesLabel: localized(),
     technologiesLabel: localized(),
     casesLabel: localized(),
+    course: z.object({ mode: localized(), duration: localized(), syllabus: localized() }),
     areaServed: z.object({ country: localized(), region: localized() }),
     steps: section(),
     faq: section(),

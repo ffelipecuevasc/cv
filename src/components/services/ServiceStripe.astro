@@ -2,7 +2,8 @@
 /*
  * Franja de un servicio (DESIGN.md 11.16, ADR-137). Las franjas alternan `band` con curvas de
  * nivel (4.5) y `bg` con campo de puntos. Izquierda: ícono, h2, descripción y «para quién es»;
- * derecha: lo que incluye, tecnologías y de 1 a 3 casos reales. Cada franja `band` tiene su
+ * derecha: lo que incluye, la ficha del curso si los datos la traen (ADR-152), tecnologías y de
+ * 1 a 3 casos reales. Cada franja `band` tiene su
  * composición de curvas según su orden (la 1.ª, 2.ª y 3.ª de la página), la misma en las tres
  * páginas. Las máscaras viven aquí y no en ContourLines (AT-165): dejan ver las curvas solo en
  * las zonas sin texto (medido en E230-I02).
@@ -35,6 +36,12 @@ const band = index % 2 === 0;
 const composition = compositions[(index / 2) % compositions.length];
 const anchor = `s${service.number}`;
 const isExternal = (href: string) => href.startsWith('https://');
+const courseRows = service.course
+  ? (['mode', 'duration', 'syllabus'] as const).map((key) => [
+      shared.course[key][lang],
+      service.course![key][lang],
+    ])
+  : [];
 ---
 
 <section
@@ -69,6 +76,16 @@ const isExternal = (href: string) => href.startsWith('https://');
             <li>{item[lang]}</li>
           ))}
         </ul>
+        {service.course && (
+          <dl class="course">
+            {courseRows.map(([label, value]) => (
+              <div>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
         <p class="sr-only">{shared.technologiesLabel[lang]}</p>
         <ul class="technologies">
           {service.technologies.map((item) => (
@@ -196,6 +213,43 @@ const isExternal = (href: string) => href.startsWith('https://');
     height: 6px;
     border: 1px solid var(--service-gold);
     rotate: 45deg;
+  }
+  /* Ficha del curso: rótulo y dato apilados; en dos columnas desde 640 px. */
+  .course {
+    display: grid;
+    gap: 14px;
+    margin-top: 24px;
+    border-block: 1px solid var(--color-border);
+    padding-block: 16px;
+  }
+  /* Solo row-gap: un `gap` aquí pisaría la separación de columnas que hereda el subgrid. */
+  .course div {
+    display: grid;
+    row-gap: 4px;
+  }
+  .course dt {
+    color: var(--color-text-soft);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+  .course dd {
+    color: var(--color-text);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  @media (min-width: 40rem) {
+    .course {
+      grid-template-columns: max-content minmax(0, 1fr);
+      column-gap: 24px;
+    }
+    .course div {
+      grid-column: 1 / -1;
+      grid-template-columns: subgrid;
+      align-items: baseline;
+    }
   }
   .technologies {
     display: flex;

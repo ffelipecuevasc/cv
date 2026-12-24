@@ -6,7 +6,7 @@
 - **Producción:** `main` en `c1b540a` (22-12-2026; confirmado con `git rev-parse --short HEAD` en `main` tras el `git pull --ff-only` de Felipe): E210-I00 a E210-I07 mergeadas. E210-I07 verificada en producción el 22-12-2026: `/es/educacion/` y `/en/education/` sirven el marco único, los 3 conteos y la credencial Professional. E210-I06 verificada en producción el 22-12-2026: `/es/` y `/en/` sirven las 5 cifras con `data-value` y el script de `StatsBand` del build. La rama larga `ajustes-visuales` ya no se usa: E210 trabaja en ramas cortas por iteración (ADR-128).
 - **Resumen:** 25 épicas · 108 iteraciones · 92 terminadas · 21 épicas terminadas (E200 cerrada el 26-11-2026; E210 es permanente y no se cierra, ADR-128). Pendientes: 16 iteraciones de E220 (6), E230 (3) y E240 (7), registradas el 24-12-2026.
 - **Backlog de E210** (ADR-128; antes «Pendientes fuera de épica»): AT-131 (sitemap en Search Console), AT-157 (reenvío redundante del tema a Giscus, backlog), AT-168 resuelto en E210-I03 (08-12-2026), BL-02 (Node 26), BL-09 (artículos en la bóveda), BL-10 (HSTS a 6 meses, desde el 08-12-2026), ramas viejas del remoto (las borra Felipe si quiere, ADR-026) y el retiro del proyecto Pages `felipe-cuevas-cv` de reversa (ADR-037; al retirarlo, también sale `felipe-cuevas-cv.pages.dev` del widget de Turnstile). AT-170 resuelto (bloques aplicados por Felipe en `e53f470`; cierre registrado el 08-12-2026 al iniciar E210-I01). Detalle y AT abiertos revisados en `210_epica-mejora-continua/epica.md` (E210-I00).
-- **Épicas pendientes (registradas el 24-12-2026):** E220 · Analizador de CV con IA, E230 · Servicios y E240 · Agenda propia con Google Calendar y Meet. **E230-I01 `[x]` terminada** el 24-12-2026 en la rama `servicios` (textos es-CL y en-US aprobados, ADR-136 Aceptada; abre AT-182), en paralelo con E220-I01 (rama `e220-i01`, sin merge); **E230-I02 `[x]` terminada** el 24-12-2026 (plantilla de página de servicio y Desarrollo de Software, ADR-137; abre AT-183; sin publicar todavía); **E230-I03 `[x]` terminada** el 24-12-2026 (página Asesoría de IA con «Credenciales», ADR-151; cierra AT-182; sin publicar todavía). E240 no está iniciada.
+- **Épicas pendientes (registradas el 24-12-2026):** E220 · Analizador de CV con IA, E230 · Servicios y E240 · Agenda propia con Google Calendar y Meet. **E230-I01 `[x]` terminada** el 24-12-2026 en la rama `servicios` (textos es-CL y en-US aprobados, ADR-136 Aceptada; abre AT-182), en paralelo con E220-I01 (rama `e220-i01`, sin merge); **E230-I02 `[x]` terminada** el 24-12-2026 (plantilla de página de servicio y Desarrollo de Software, ADR-137; abre AT-183; sin publicar todavía); **E230-I03 `[x]` terminada** el 24-12-2026 (página Asesoría de IA con «Credenciales», ADR-151; cierra AT-182; sin publicar todavía); **E230-I04 `[x]` terminada** el 24-12-2026 (página Capacitación con la ficha de los cursos para empresas, ADR-152; sin publicar todavía). E240 no está iniciada.
 - **Orden decidido por Felipe (24-12-2026):** E230 parte ya, en paralelo con E220-I01; después va E240. E230 y E240 salen a `main` como dicen sus fichas y luego Felipe lleva `main` a `e220-i01`.
 - **Orden de ejecución de épicas:** E10 → E20 → E30 → E40 → E50 → E60 → E70 → E80 → E90 → E100 → E110 → E120 → E130 → E140 → E150 → E155 → E160 → E170 → E180 → E190 → E200 → E210 (épica permanente, al final). Dentro de cada épica se respetan las dependencias declaradas. E155 depende de E140-I02; la constante de versión de la política la define E140-I01 (ADR-083, sustituye en ese punto a ADR-035). **Nota (24-12-2026):** E220, E230 y E240 siguen el orden numérico; si Felipe adelanta una, se anota aquí al iniciarla (`230_epica-servicios/epica.md`, «Orden con E220»). E210 sigue por encargo.
 - Estados: [ ] Pendiente · [~] En curso · [x] Terminada · [!] Bloqueada
@@ -240,7 +240,7 @@ Registrada el 24-12-2026. Comunidad > Recursos; ADR-144 a ADR-150 reservados (pr
 | P1 | E220-I05 | Página del analizador y vista de resultados | L | E220-I03, E220-I04 | [ ] Pendiente |
 
 ### E230 · Servicios (`230_epica-servicios/`)
-Registrada el 24-12-2026 e iniciada el mismo día en la rama `servicios`, en paralelo con E220-I01. ADR-136, ADR-137 y ADR-151 aceptadas; ADR-138 reservado. Orden de ejecución: I01 → I02 → I03 e I04 (en cualquier orden) → I05 → I06.
+Registrada el 24-12-2026 e iniciada el mismo día en la rama `servicios`, en paralelo con E220-I01. ADR-136, ADR-137, ADR-151 y ADR-152 aceptadas; ADR-138 reservado. Orden de ejecución: I01 → I02 → I03 e I04 (en cualquier orden) → I05 → I06.
 
 | Prioridad | ID | Iteración | Tamaño | Depende de | Estado |
 |---|---|---|---|---|---|
@@ -248,7 +248,7 @@ Registrada el 24-12-2026 e iniciada el mismo día en la rama `servicios`, en par
 | P0 | E230-I06 | Verificación, PageSpeed y salida a producción | S | E230-I05 | [ ] Pendiente |
 | P1 | E230-I02 | Plantilla de página de servicio y Desarrollo de Software | M | E230-I01 | [x] Terminada |
 | P1 | E230-I03 | Página Asesoría de IA | S | E230-I02 | [x] Terminada |
-| P1 | E230-I04 | Página Capacitación | S | E230-I02 | [ ] Pendiente |
+| P1 | E230-I04 | Página Capacitación | S | E230-I02 | [x] Terminada |
 | P1 | E230-I05 | Grupo «Servicios» en la barra de navegación | S | E230-I03, E230-I04 | [ ] Pendiente |
 
 **Pendientes de E230-I01 (24-12-2026):**
@@ -258,13 +258,18 @@ Registrada el 24-12-2026 e iniciada el mismo día en la rama `servicios`, en par
 
 **Pendientes de E230-I02 (24-12-2026):**
 - Lector de pantalla, Safari, Firefox y movimiento reducido: E230-I06.
-- Definir en `DESIGN.md` 11.16 dónde van modalidad, duración y temario antes de publicar Capacitación: E230-I04 (Felipe).
+- Resuelto en E230-I04: `DESIGN.md` 11.16 define la ficha de los cursos (aplicado por Felipe; ADR-152).
 - Resuelto: `DESIGN.md` 8 ya tiene la fila «Páginas de servicio» (aplicado por Felipe; comprobado en E230-I03).
 - AT-183 (abierto): a 320 px la fecha estática en es-CL ocupa 3 líneas.
 
 **Pendientes de E230-I03 (24-12-2026):**
 - Lector de pantalla, Safari, Firefox, movimiento reducido y PageSpeed de Asesoría de IA: E230-I06.
 - Hasta I05, la página se abre solo por su URL (la barra no la enlaza).
+
+**Pendientes de E230-I04 (24-12-2026):**
+- Lector de pantalla, Safari, Firefox, movimiento reducido y PageSpeed de Capacitación: E230-I06.
+- Hasta I05, la página se abre solo por su URL.
+- El contenido del perfil de LinkedIn del servicio 14 sigue sin verificar (ver los pendientes de E230-I01).
 
 ### E240 · Agenda propia con Google Calendar y Meet (`240_epica-agenda/`)
 Registrada el 24-12-2026. ADR-139 en estado Propuesta; ADR-140 a ADR-143 reservados. I01 a I04 pueden ir en paralelo con E230; I05 necesita E230-I02. I07 es opcional y requiere el visto bueno de Felipe.

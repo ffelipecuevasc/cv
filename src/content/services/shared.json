@@ -33,6 +33,20 @@
     "es": "Casos reales",
     "en": "Real cases"
   },
+  "course": {
+    "mode": {
+      "es": "Modalidad",
+      "en": "Format"
+    },
+    "duration": {
+      "es": "Duración orientativa",
+      "en": "Estimated length"
+    },
+    "syllabus": {
+      "es": "Temario",
+      "en": "Syllabus"
+    }
+  },
   "areaServed": {
     "country": {
       "es": "Chile",

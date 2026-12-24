@@ -178,6 +178,32 @@ export const strokeIcons = {
     main: 'M11 8.25V4h10v16H11v-4.25M11 8h10',
     detail: 'M2.5 12h3M5.5 9h2.75v6H5.5zM8.25 10.5h5M8.25 13.5h5',
   },
+  // 10 · Pizarra de presentación con símbolo de código.
+  'code-board': {
+    main: 'M2.5 4h19M4 4v11.5h16V4M12 15.5v2.5M12 18l-3.5 3M12 18l3.5 3',
+    detail: 'M9.5 7.5L7.25 9.75 9.5 12M14.5 7.5l2.25 2.25L14.5 12M13 7l-2 5.5',
+  },
+  // 11 · Documento con un flujo que termina en un visto bueno.
+  'doc-flow': {
+    main: 'M11 21H4V3h8l4 4v3.5M12 3v4h4',
+    detail:
+      'M7 11h5M7 14.5h3M17 12.5a4.25 4.25 0 1 0 0 8.5a4.25 4.25 0 0 0 0-8.5zM15.25 16.75l1.25 1.25 2.25-2.5',
+  },
+  // 12 · Computador portátil con un prompt de terminal.
+  'laptop-terminal': {
+    main: 'M4.5 5h15v11h-15zM2 19h20',
+    detail: 'M8 8l2.75 2.5L8 13M12.5 13H16',
+  },
+  // 13 · Plan con módulos encadenados.
+  'module-plan': {
+    main: 'M3 3.5h7v5H3zM14 3.5h7v5h-7zM14 15.5h7v5h-7z',
+    detail: 'M10 6h4M17.5 8.5v7M14 18H6.5v-4M4.75 15.75L6.5 14l1.75 1.75',
+  },
+  // 14 · Dos globos de conversación.
+  'chat-bubbles': {
+    main: 'M3 4h12.5v9H8l-3.5 3v-3H3z',
+    detail: 'M18.5 9H21v8.5h-1.5V20l-3-2.5h-6V16M6.5 8.5h.01M9.25 8.5h.01M12 8.5h.01',
+  },
   // Calendario de la tarjeta de reserva.
   calendar: {
     main: 'M4 5.5h16v15H4zM8 3v5M16 3v5',

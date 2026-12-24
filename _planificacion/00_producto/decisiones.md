@@ -1750,3 +1750,15 @@ Reglas del registro:
 - **Consecuencias:** `verify:seo` comprueba en Asesoría de IA la lista, el orden, los enlaces, sus nombres accesibles y la posición del bloque, y que Desarrollo de Software no lo tenga. Educación no cambia: mismo HTML y mismas capturas. Sin dependencias ni JavaScript nuevos.
 - **Numeración:** ADR-138 y ADR-140 a ADR-150 siguen reservados (E230-I05, E240 y E220). El siguiente libre es **ADR-152**.
 - **Origen:** E230-I03. **Estado:** Aceptada (24-12-2026).
+
+## ADR-152 · Páginas de servicio: ficha de los cursos para empresas (complementa ADR-137)
+- **Contexto:** E230-I04. Los dos cursos para empresas tienen modalidad, duración y temario aprobados en E230-I01. El esquema los aceptaba como tres campos sueltos (`mode`, `duration` y `syllabus`) y la plantilla no los mostraba (ADR-137).
+- **Decisión (de Felipe, 24-12-2026; `DESIGN.md` 11.16, punto 3, aplicado por Felipe):**
+    - ficha `dl` siempre visible en la franja, bajo «lo que incluye», con «Modalidad», «Duración orientativa» y «Temario» (`en-US`: «Format», «Estimated length» y «Syllabus»); apilada bajo 640 px y en dos columnas desde ahí;
+    - en el esquema, un objeto opcional `course` con `mode`, `duration` y `syllabus` obligatorios, que reemplaza a los tres campos sueltos: no puede publicarse una ficha a medias;
+    - los rótulos viven en `shared.json`;
+    - cursos solo remotos y en vivo.
+- **Sustituye en parte:** —. Cierra el punto de ADR-137 que dejaba esos campos sin mostrar.
+- **Consecuencias:** `verify:seo` comprueba que la ficha esté solo en los servicios 10 y 11, con los datos, en su lugar y con modalidad remota. En las otras dos páginas de servicio el HTML no cambia; la hoja de estilos suma reglas que no se usan en ellas. Sin dependencias ni JavaScript nuevos.
+- **Numeración:** ADR-138 y ADR-140 a ADR-150 siguen reservados (E230-I05, E240 y E220). El siguiente libre es **ADR-153**.
+- **Origen:** E230-I04. **Estado:** Aceptada (24-12-2026).

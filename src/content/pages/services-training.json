@@ -1,0 +1,15 @@
+{
+  "route": "servicesTraining",
+  "title": {
+    "es": "Capacitación en desarrollo e IA | Felipe Cuevas",
+    "en": "Software and AI Training | Felipe Cuevas"
+  },
+  "description": {
+    "es": "Cursos para empresas sobre Claude, bootcamps para OTEC, diseño instruccional y mentoría para egresados, con un instructor REUF. A cotizar.",
+    "en": "Company courses on Claude, bootcamps for training providers, instructional design and graduate mentoring by a REUF instructor. Quoted per project."
+  },
+  "ogImageAlt": {
+    "es": "Felipe Cuevas, ingeniero informático, con las insignias de sus certificaciones de Oracle, AWS, Python Institute y Anthropic",
+    "en": "Felipe Cuevas, computer engineer, with the badges of the Oracle, AWS, Python Institute and Anthropic certifications"
+  }
+}

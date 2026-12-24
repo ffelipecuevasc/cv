@@ -1,0 +1,494 @@
+{
+  "category": "capacitacion",
+  "route": "servicesTraining",
+  "name": {
+    "es": "Capacitación",
+    "en": "Training"
+  },
+  "header": {
+    "kicker": {
+      "es": "Cursos y mentoría",
+      "en": "Courses and mentoring"
+    },
+    "titleLead": {
+      "es": "Enseño a programar",
+      "en": "I teach people to code"
+    },
+    "titleAccent": {
+      "es": "y a trabajar con IA.",
+      "en": "and to work with AI."
+    },
+    "lead": {
+      "es": "Cursos para empresas, relatorías para OTEC y mentoría, con más de {teachingYears} años de docencia.",
+      "en": "Company courses, training for providers and mentoring, backed by over {teachingYears} years of teaching."
+    }
+  },
+  "services": [
+    {
+      "number": 10,
+      "icon": "code-board",
+      "name": {
+        "es": "Curso para empresas: aplicaciones con Claude",
+        "en": "Company course: building applications with Claude"
+      },
+      "description": {
+        "es": "Tu equipo de desarrollo aprende a construir con IA, desde la API hasta los agentes.",
+        "en": "Your development team learns to build with AI, from the API to agents."
+      },
+      "audience": {
+        "es": "Equipos de desarrollo que quieren construir con la API de Claude, Claude Code y agentes.",
+        "en": "Development teams that want to build with the Claude API, Claude Code and agents."
+      },
+      "includes": [
+        {
+          "es": "Primeras integraciones con la API de Claude",
+          "en": "First integrations with the Claude API"
+        },
+        {
+          "es": "Claude Code en el flujo de trabajo del equipo",
+          "en": "Claude Code in the team’s workflow"
+        },
+        {
+          "es": "Desarrollo con agentes y Spec-Driven Development",
+          "en": "Agentic development and Spec-Driven Development"
+        },
+        {
+          "es": "IA en pruebas y CI/CD, y gobernanza",
+          "en": "AI in testing and CI/CD, and governance"
+        }
+      ],
+      "course": {
+        "mode": {
+          "es": "Remota y en vivo",
+          "en": "Remote and live"
+        },
+        "duration": {
+          "es": "A convenir; el programa de referencia fue de 30 horas",
+          "en": "To be agreed; the reference program ran for 30 hours"
+        },
+        "syllabus": {
+          "es": "API de Claude · Claude Code · Agentes y Spec-Driven Development · Sistemas legados · Pruebas, CI/CD y gobernanza",
+          "en": "Claude API · Claude Code · Agents and Spec-Driven Development · Legacy systems · Testing, CI/CD and governance"
+        }
+      },
+      "technologies": [
+        {
+          "es": "Claude",
+          "en": "Claude"
+        },
+        {
+          "es": "Claude Code",
+          "en": "Claude Code"
+        },
+        {
+          "es": "Spec-Driven Development",
+          "en": "Spec-Driven Development"
+        },
+        {
+          "es": "Git",
+          "en": "Git"
+        },
+        {
+          "es": "CI/CD",
+          "en": "CI/CD"
+        }
+      ],
+      "cases": [
+        {
+          "text": {
+            "es": "Programa de 30 horas sobre Claude y Claude Code para desarrolladores",
+            "en": "30-hour program on Claude and Claude Code for developers"
+          },
+          "href": {
+            "es": "/es/instructor/#alun",
+            "en": "/en/instructor/#alun"
+          }
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "icon": "doc-flow",
+      "name": {
+        "es": "Curso para empresas: automatización de procesos con Claude",
+        "en": "Company course: business process automation with Claude"
+      },
+      "description": {
+        "es": "Las áreas de negocio aprenden a delegar tareas repetitivas en Claude, sin programar.",
+        "en": "Business teams learn to hand repetitive tasks to Claude, without coding."
+      },
+      "audience": {
+        "es": "Áreas de negocio que quieren automatizar informes, revisión de documentos y tareas repetitivas con Claude.",
+        "en": "Business teams that want to automate reports, document review and repetitive tasks with Claude."
+      },
+      "includes": [
+        {
+          "es": "Cómo pedirle bien una tarea a Claude",
+          "en": "How to give Claude a task properly"
+        },
+        {
+          "es": "Informes y revisión de documentos",
+          "en": "Reports and document review"
+        },
+        {
+          "es": "Skills para tareas que se repiten",
+          "en": "Skills for recurring tasks"
+        },
+        {
+          "es": "Ejercicios con casos de tu área y cuidado de los datos sensibles",
+          "en": "Exercises based on your own work, with care for sensitive data"
+        }
+      ],
+      "course": {
+        "mode": {
+          "es": "Remota y en vivo",
+          "en": "Remote and live"
+        },
+        "duration": {
+          "es": "A convenir, entre 8 y 40 horas",
+          "en": "To be agreed, between 8 and 40 hours"
+        },
+        "syllabus": {
+          "es": "Prompts · Documentos e informes · Skills · Datos y revisión de resultados",
+          "en": "Prompts · Documents and reports · Skills · Data and output review"
+        }
+      },
+      "technologies": [
+        {
+          "es": "Claude",
+          "en": "Claude"
+        },
+        {
+          "es": "Ingeniería de prompts",
+          "en": "Prompt engineering"
+        },
+        {
+          "es": "Agent Skills",
+          "en": "Agent Skills"
+        }
+      ],
+      "cases": [
+        {
+          "text": {
+            "es": "Mine-Class: automatización de procesos con IA (con Gemini)",
+            "en": "Mine-Class: process automation with AI (using Gemini)"
+          },
+          "href": {
+            "es": "/es/instructor/#skillnest",
+            "en": "/en/instructor/#skillnest"
+          }
+        },
+        {
+          "text": {
+            "es": "Gtd Chile: Skills para automatizar el trabajo diario (con Gemini)",
+            "en": "Gtd Chile: Skills to automate daily work (using Gemini)"
+          },
+          "href": {
+            "es": "/es/instructor/#otec-capacita-tu-futuro",
+            "en": "/en/instructor/#otec-capacita-tu-futuro"
+          }
+        },
+        {
+          "text": {
+            "es": "Alun: automatización de procesos con Claude",
+            "en": "Alun: process automation with Claude"
+          },
+          "href": {
+            "es": "/es/instructor/#alun",
+            "en": "/en/instructor/#alun"
+          }
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "icon": "laptop-terminal",
+      "name": {
+        "es": "Bootcamps y cursos técnicos para OTEC",
+        "en": "Bootcamps and technical courses for training providers"
+      },
+      "description": {
+        "es": "Un instructor para tus bootcamps de desarrollo, datos o IA.",
+        "en": "An instructor for your development, data or AI bootcamps."
+      },
+      "audience": {
+        "es": "Organismos de capacitación que necesitan un instructor REUF en Java, Python, datos o IA.",
+        "en": "Training providers that need a REUF instructor in Java, Python, data or AI."
+      },
+      "includes": [
+        {
+          "es": "Relatoría como instructor titular con registro REUF",
+          "en": "Lead instruction with REUF registration"
+        },
+        {
+          "es": "Full Stack Java, Python y JavaScript",
+          "en": "Java, Python and JavaScript full stack"
+        },
+        {
+          "es": "Ingeniería de datos e inteligencia artificial",
+          "en": "Data engineering and artificial intelligence"
+        },
+        {
+          "es": "Clases y evaluaciones según el plan formativo",
+          "en": "Classes and assessments that follow the training plan"
+        }
+      ],
+      "technologies": [
+        {
+          "es": "Java",
+          "en": "Java"
+        },
+        {
+          "es": "Spring Boot",
+          "en": "Spring Boot"
+        },
+        {
+          "es": "Python",
+          "en": "Python"
+        },
+        {
+          "es": "Django",
+          "en": "Django"
+        },
+        {
+          "es": "Node.js",
+          "en": "Node.js"
+        },
+        {
+          "es": "AWS",
+          "en": "AWS"
+        }
+      ],
+      "cases": [
+        {
+          "text": {
+            "es": "Bootcamps de Talento Digital que he dictado",
+            "en": "Talento Digital bootcamps I have taught"
+          },
+          "href": {
+            "es": "/es/talento-digital/#bootcamps-title",
+            "en": "/en/talento-digital/#bootcamps-title"
+          }
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "icon": "module-plan",
+      "name": {
+        "es": "Diseño instruccional y planes formativos",
+        "en": "Instructional design and training plans"
+      },
+      "description": {
+        "es": "Cursos diseñados con objetivos claros, material propio y forma de evaluar.",
+        "en": "Courses designed with clear objectives, their own materials and a way to assess."
+      },
+      "audience": {
+        "es": "OTEC e instituciones que necesitan diseñar un curso o un plan formativo.",
+        "en": "Training providers and institutions that need to design a course or a training plan."
+      },
+      "includes": [
+        {
+          "es": "Objetivos de aprendizaje y secuencia de contenidos",
+          "en": "Learning objectives and content sequence"
+        },
+        {
+          "es": "Material didáctico",
+          "en": "Teaching materials"
+        },
+        {
+          "es": "Instrumentos de evaluación",
+          "en": "Assessment instruments"
+        },
+        {
+          "es": "Adaptación para clases remotas y aula virtual",
+          "en": "Adaptation for remote classes and virtual classrooms"
+        }
+      ],
+      "technologies": [
+        {
+          "es": "Diseño instruccional",
+          "en": "Instructional design"
+        },
+        {
+          "es": "Diseño curricular",
+          "en": "Curriculum design"
+        },
+        {
+          "es": "Moodle",
+          "en": "Moodle"
+        }
+      ],
+      "cases": [
+        {
+          "text": {
+            "es": "Cursos que diseñé y dicté para OTEC",
+            "en": "Courses I designed and taught for training providers"
+          },
+          "href": {
+            "es": "/es/instructor/#teaching-title",
+            "en": "/en/instructor/#teaching-title"
+          }
+        }
+      ]
+    },
+    {
+      "number": 14,
+      "icon": "chat-bubbles",
+      "name": {
+        "es": "Mentoría para egresados de bootcamp",
+        "en": "Mentoring for bootcamp graduates"
+      },
+      "description": {
+        "es": "Acompañamiento individual para buscar tu primer trabajo, como el que he dado a egresados de INACAP, Duoc UC y Talento Digital.",
+        "en": "One-to-one support for your first job search, like the mentoring I have given graduates of INACAP, Duoc UC and Talento Digital."
+      },
+      "audience": {
+        "es": "Personas que buscan su primer trabajo como desarrolladores.",
+        "en": "People looking for their first job as developers."
+      },
+      "includes": [
+        {
+          "es": "Revisión de tu portafolio y repositorios",
+          "en": "Review of your portfolio and repositories"
+        },
+        {
+          "es": "Revisión de tu CV y perfil de LinkedIn",
+          "en": "Review of your CV and LinkedIn profile"
+        },
+        {
+          "es": "Preparación técnica para entrevistas",
+          "en": "Technical interview preparation"
+        },
+        {
+          "es": "Plan de estudio para las semanas siguientes",
+          "en": "A study plan for the following weeks"
+        }
+      ],
+      "technologies": [
+        {
+          "es": "Git",
+          "en": "Git"
+        },
+        {
+          "es": "GitHub",
+          "en": "GitHub"
+        },
+        {
+          "es": "LinkedIn",
+          "en": "LinkedIn"
+        },
+        {
+          "es": "Portafolio web",
+          "en": "Web portfolio"
+        }
+      ],
+      "cases": [
+        {
+          "text": {
+            "es": "Mentor y jurado en «Duplas Intergeneracionales 2026» (Desafío Latam y Entel): mi LinkedIn",
+            "en": "Mentor and judge at “Duplas Intergeneracionales 2026” (Desafío Latam and Entel): my LinkedIn"
+          },
+          "href": {
+            "es": "https://www.linkedin.com/in/ffelipecuevasc/",
+            "en": "https://www.linkedin.com/in/ffelipecuevasc/"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": {
+        "es": "Conversamos.",
+        "en": "We talk."
+      },
+      "text": {
+        "es": "En 15 minutos me cuentas quiénes van a aprender y qué necesitan.",
+        "en": "In 15 minutes you tell me who will learn and what they need."
+      }
+    },
+    {
+      "title": {
+        "es": "Programa.",
+        "en": "Program."
+      },
+      "text": {
+        "es": "Recibes el temario, la duración y el valor.",
+        "en": "You get the syllabus, length and price."
+      }
+    },
+    {
+      "title": {
+        "es": "Clases.",
+        "en": "Classes."
+      },
+      "text": {
+        "es": "Con práctica sobre casos cercanos a tu trabajo.",
+        "en": "With practice on cases close to your work."
+      }
+    },
+    {
+      "title": {
+        "es": "Cierre.",
+        "en": "Wrap-up."
+      },
+      "text": {
+        "es": "Entrego el material y revisamos cómo resultó.",
+        "en": "I hand over the materials and we review how it went."
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": {
+        "es": "¿Cómo son las clases?",
+        "en": "How are classes delivered?"
+      },
+      "answer": {
+        "es": "Remotas y en vivo, por videollamada.",
+        "en": "Remotely and live, by video call."
+      }
+    },
+    {
+      "question": {
+        "es": "¿Cuánto dura un curso?",
+        "en": "How long is a course?"
+      },
+      "answer": {
+        "es": "Depende del temario. He dictado desde cursos de 8 horas hasta bootcamps de más de 400.",
+        "en": "It depends on the syllabus. I have taught everything from 8-hour courses to bootcamps of more than 400 hours."
+      }
+    },
+    {
+      "question": {
+        "es": "¿Se necesita acceso a Claude?",
+        "en": "Do participants need access to Claude?"
+      },
+      "answer": {
+        "es": "En los cursos con Claude, cada participante necesita acceso a Claude o a su API. Lo definimos en la propuesta.",
+        "en": "In courses with Claude, each participant needs access to Claude or its API. We settle this in the proposal."
+      }
+    },
+    {
+      "question": {
+        "es": "¿El material queda para los participantes?",
+        "en": "Do participants keep the materials?"
+      },
+      "answer": {
+        "es": "Sí, reciben el material del curso.",
+        "en": "Yes, they receive the course materials."
+      }
+    },
+    {
+      "question": {
+        "es": "¿Cuánto cuesta?",
+        "en": "How much does it cost?"
+      },
+      "answer": {
+        "es": "Se cotiza según la duración y la cantidad de participantes.",
+        "en": "It is quoted according to length and number of participants."
+      }
+    }
+  ]
+}

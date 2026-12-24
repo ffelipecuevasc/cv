@@ -1,5 +1,5 @@
 # E230 · Servicios
-- **Prioridad de la épica:** P1 · **Estado:** [~] En curso (desde el 24-12-2026; E230-I01, E230-I02 y E230-I03 terminadas)
+- **Prioridad de la épica:** P1 · **Estado:** [~] En curso (desde el 24-12-2026; E230-I01 a E230-I04 terminadas)
 - **Redactada:** 24-12-2026 por Claude (chat del proyecto), a pedido de Felipe, sobre `main` en `322947f` (verificado en el repositorio). Numeración de ADR y AT **tentativa**: la confirma el agente contra `decisiones.md` y `auditoria-tecnica.md` antes de registrar (ver «Numeración»).
 
 > Estados posibles: [ ] Pendiente · [~] En curso · [x] Terminada · [!] Bloqueada
@@ -74,7 +74,7 @@ Tres páginas nuevas por idioma, sin equivalente en el sitio antiguo. El agente 
 | [E230-I01](E230-I01-decisiones-catalogo.md) | Decisiones, catálogo y textos de los servicios | P0 | S | — | [x] Terminada |
 | [E230-I02](E230-I02-plantilla-desarrollo.md) | Plantilla de página de servicio y Desarrollo de Software | P1 | M | E230-I01 | [x] Terminada |
 | [E230-I03](E230-I03-asesoria-ia.md) | Página Asesoría de IA | P1 | S | E230-I02 | [x] Terminada |
-| [E230-I04](E230-I04-capacitacion.md) | Página Capacitación | P1 | S | E230-I02 | [ ] Pendiente |
+| [E230-I04](E230-I04-capacitacion.md) | Página Capacitación | P1 | S | E230-I02 | [x] Terminada |
 | [E230-I05](E230-I05-barra-navegacion.md) | Grupo «Servicios» en la barra de navegación | P1 | S | E230-I03, E230-I04 | [ ] Pendiente |
 | [E230-I06](E230-I06-verificacion-salida.md) | Verificación, PageSpeed y salida a producción | P0 | S | E230-I05 | [ ] Pendiente |
 
@@ -89,6 +89,7 @@ Al 23-12-2026 el último ADR registrado es **ADR-135** y el último AT es **AT-1
 | ADR-137 | Composición de la página de servicio (`DESIGN.md` 11, sección nueva) | I02 |
 | ADR-138 | Grupo «Servicios» en la barra (sustituye en parte a ADR-008 y `DESIGN.md` 2.1) | I05 |
 | ADR-151 | Bloque «Credenciales» de las páginas de servicio, con insignias compartidas con Educación (complementa ADR-137) | I03 |
+| ADR-152 | Ficha de los cursos para empresas (complementa ADR-137) | I04 |
 
 E240 sigue desde ADR-139 (ver su `epica.md`).
 
