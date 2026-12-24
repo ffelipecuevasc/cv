@@ -1,5 +1,5 @@
 # E230 · Servicios
-- **Prioridad de la épica:** P1 · **Estado:** [ ] Pendiente
+- **Prioridad de la épica:** P1 · **Estado:** [~] En curso (desde el 24-12-2026; E230-I01 terminada)
 - **Redactada:** 24-12-2026 por Claude (chat del proyecto), a pedido de Felipe, sobre `main` en `322947f` (verificado en el repositorio). Numeración de ADR y AT **tentativa**: la confirma el agente contra `decisiones.md` y `auditoria-tecnica.md` antes de registrar (ver «Numeración»).
 
 > Estados posibles: [ ] Pendiente · [~] En curso · [x] Terminada · [!] Bloqueada
@@ -37,11 +37,13 @@ Nombres de trabajo en `es-CL`. Los textos finales en `es-CL` y `en-US` se redact
 13. **Diseño instruccional y planes formativos:** OTEC e instituciones que necesitan diseñar un curso o un plan para SENCE.
 14. **Mentoría para egresados de bootcamp:** personas que buscan su primer trabajo como desarrolladores.
 
-Notas: la capacitación en Claude Code salió de Asesoría de IA para no repetirse (va en el servicio 10). Felipe pidió «cursos para empresas» en lugar de «cursos corporativos» y que traten el desarrollo de aplicaciones con Claude y la automatización de procesos con Claude; los cursos de Gemini y Copilot de la propuesta anterior no quedan en el catálogo. Si Felipe prefiere un solo servicio «Cursos para empresas» con los dos cursos dentro, se ajusta en E230-I01.
+Notas: la capacitación en Claude Code salió de Asesoría de IA para no repetirse (va en el servicio 10). Felipe pidió «cursos para empresas» en lugar de «cursos corporativos» y que traten el desarrollo de aplicaciones con Claude y la automatización de procesos con Claude; los cursos de Gemini y Copilot de la propuesta anterior no quedan en el catálogo. Decidido por Felipe el 24-12-2026: los cursos para empresas son **dos servicios** (14 en total).
+
+Textos finales en `es-CL` y `en-US`, aprobados el 24-12-2026: `99_bitacora/2026-12-24_E230-I01-revision-textos.md`. Si un nombre difiere de esta lista, prevalece ese archivo.
 
 ## Alcance
-- Tres páginas nuevas por idioma (rutas propuestas, se confirman en I01 con ADR-047, barra final):
-  - `/es/servicios/desarrollo-de-software/` ↔ `/en/services/software-development/`;
+- Tres páginas nuevas por idioma (rutas confirmadas por Felipe el 24-12-2026; ADR-047, barra final):
+  - `/es/servicios/desarrollo-software/` ↔ `/en/services/software-development/`;
   - `/es/servicios/asesoria-ia/` ↔ `/en/services/ai-consulting/`;
   - `/es/servicios/capacitacion/` ↔ `/en/services/training/`.
 - Una plantilla común de página de servicio y una fuente única de datos por categoría (colección de contenido con esquema en `content.config.ts`), para que E240 lea las mismas categorías.
@@ -52,7 +54,7 @@ Notas: la capacitación en Claude Code salió de Asesoría de IA para no repetir
 
 ## Fuera de alcance
 - La agenda propia, su formulario y su endpoint: **E240 · Agenda**.
-- Precios publicados, cobros o pagos en línea (salvo que Felipe decida mostrar precios en I01).
+- Precios publicados (decisión del 24-12-2026: «a cotizar»), cobros o pagos en línea.
 - Retirar Calendly de Contacto (E240-I07).
 - El logotipo de Claude o de Anthropic fuera de las insignias de certificación que ya usa el sitio, y cualquier frase que sugiera patrocinio o alianza con Anthropic.
 - Dependencias nuevas.
@@ -62,14 +64,14 @@ Tres páginas nuevas por idioma, sin equivalente en el sitio antiguo. El agente 
 
 ## Dependencias
 - E210 sigue abierta como épica permanente (ADR-128); E230 no se mezcla con ella: rama, bitácoras y ADR propios.
-- **Orden con E220:** E220 (Analizador de CV) está pendiente y el orden de ejecución del plan es numérico (`_planificacion/README.md`). Si Felipe ejecuta E230 y E240 antes que E220, se registra en `registro-log.md` al iniciar E230-I01.
+- **Orden con E220 (decisión de Felipe, 24-12-2026):** E230 parte ya, en paralelo con E220-I01 (rama `e220-i01`, sin merge). Después va E240. E230 y E240 salen a `main` como dicen sus fichas y luego Felipe lleva `main` a `e220-i01`. Anotado en `registro-log.md`.
 - Reutiliza: `nav-items.ts` y el menú móvil (ADR-008, AT-008), `Card`, `Tag`, `SectionHeader`, `Band`, `ContourLines` y los fondos de la épica E200, el patrón de pasos del Foro (`StepsBand`), el portafolio (`src/content/portfolio/page.json`) y las relatorías de Instructor como casos reales, y el JSON-LD de `structured-data.ts`.
 - **Rama:** una sola rama para la épica, creada desde `main` por Felipe (propuesta: `servicios`), para que la barra y las páginas salgan juntas. Nunca se trabaja en `main`. Revisión en local (ADR-124).
 
 ## Iteraciones
 | ID | Iteración | Prioridad | Tamaño | Depende de | Estado |
 |---|---|---|---|---|---|
-| [E230-I01](E230-I01-decisiones-catalogo.md) | Decisiones, catálogo y textos de los servicios | P0 | S | — | [ ] Pendiente |
+| [E230-I01](E230-I01-decisiones-catalogo.md) | Decisiones, catálogo y textos de los servicios | P0 | S | — | [x] Terminada |
 | [E230-I02](E230-I02-plantilla-desarrollo.md) | Plantilla de página de servicio y Desarrollo de Software | P1 | M | E230-I01 | [ ] Pendiente |
 | [E230-I03](E230-I03-asesoria-ia.md) | Página Asesoría de IA | P1 | S | E230-I02 | [ ] Pendiente |
 | [E230-I04](E230-I04-capacitacion.md) | Página Capacitación | P1 | S | E230-I02 | [ ] Pendiente |
@@ -103,4 +105,4 @@ E240 sigue desde ADR-139 (ver su `epica.md`).
 - **Ancho de la barra:** un sexto elemento en la barra de escritorio puede no caber a 1.280 px junto al logotipo y su máquina de escribir. I05 lo mide antes de cerrar; si no cabe, el ADR decide entre etiquetas más cortas o un punto de quiebre mayor.
 - **Marca Claude:** nombrar Claude en el texto es descriptivo, pero el logotipo pide aprobación de Anthropic y nunca se sugiere alianza (pautas de marca de Anthropic, ya anotadas en E220).
 - **Promesas comerciales:** cada servicio describe lo que Felipe hace hoy y lo respalda un caso real; nada de cifras de resultados que no se puedan mostrar.
-- **Página índice:** `/es/servicios/` no existe como página (el grupo no es navegable en móvil, igual que «Experiencia» y «Comunidad»). I01 decide si queda en 404 o con una redirección.
+- **Página índice:** `/es/servicios/` y `/en/services/` no existen como página (el grupo no es navegable en móvil, igual que «Experiencia» y «Comunidad») y quedan en 404 (decisión de Felipe, 24-12-2026).

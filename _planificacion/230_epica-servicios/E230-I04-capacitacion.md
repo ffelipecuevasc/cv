@@ -15,8 +15,9 @@ Publicar con la plantilla de E230-I02 la página **Capacitación** en `es-CL` y 
 
 ## Alcance
 - Entrada `capacitacion` en `src/content/services/` y páginas `src/pages/es/servicios/capacitacion.astro` ↔ `src/pages/en/services/training.astro`.
-- Para los dos cursos para empresas: modalidad (presencial o remota), duración orientativa y temario breve, según lo que apruebe Felipe en I01.
-- Casos reales enlazados a Instructor y Talento Digital.
+- Para los dos cursos para empresas: modalidad (solo remota y en vivo, decisión de Felipe del 24-12-2026), duración orientativa y temario breve, según lo aprobado en I01.
+- Casos reales (de 1 a 3 por servicio) según los textos aprobados: Instructor, Talento Digital y LinkedIn.
+- Rótulo, pasos de trabajo y preguntas frecuentes, como las otras dos páginas (ADR-136, `DESIGN.md` 11.16).
 - JSON-LD `Service` por servicio (valorar `Course` solo si Felipe publica cursos con fechas; por defecto no); SEO; controles de `verify:seo` para 5 servicios.
 
 ## Fuera de alcance

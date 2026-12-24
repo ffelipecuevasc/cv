@@ -1690,18 +1690,24 @@ Reglas del registro:
 
 ## ADR-136 · Sección Servicios: tres páginas por categoría, fuente única de datos y llamado a agendar provisorio
 - **Contexto:** E230-I01. Felipe quiere ofrecer servicios profesionales desde el sitio, con una opción «Servicios» en la barra y tres menús: Desarrollo de Software, Asesoría de IA y Capacitación (decisión del 23-12-2026). Aprobó un catálogo de 14 servicios el 24-12-2026 (`230_epica-servicios/epica.md`). La agenda propia de cada página es E240 (ADR-139); hasta entonces la única agenda del sitio es la de Contacto (Calendly, ADR-083).
-- **Decisión (de Felipe, 23-12-2026 y 24-12-2026; los puntos marcados «por confirmar» se cierran en E230-I01):**
-    - tres páginas nuevas por idioma, una por categoría: `/es/servicios/desarrollo-de-software/` ↔ `/en/services/software-development/`, `/es/servicios/asesoria-ia/` ↔ `/en/services/ai-consulting/` y `/es/servicios/capacitacion/` ↔ `/en/services/training/` (ADR-047, barra final);
-    - sin página índice: `/es/servicios/` y `/en/services/` quedan en 404 (por confirmar; alternativa: redirección 301 a Desarrollo de Software);
+- **Decisión (de Felipe, 23-12-2026 y 24-12-2026):**
+    - tres páginas nuevas por idioma, una por categoría: `/es/servicios/desarrollo-software/` ↔ `/en/services/software-development/`, `/es/servicios/asesoria-ia/` ↔ `/en/services/ai-consulting/` y `/es/servicios/capacitacion/` ↔ `/en/services/training/` (ADR-047, barra final);
+    - sin página índice: `/es/servicios/` y `/en/services/` quedan en 404;
     - categorías con identificador fijo `desarrollo`, `ia` y `capacitacion`, compartidas con E240;
     - fuente única: una entrada por categoría en `src/content/services/`, con esquema en `content.config.ts`; ninguna página repite textos a mano;
     - llamado a agendar provisorio: botón «Agenda una reunión» hacia la agenda de Contacto y enlace al correo; E240 lo reemplaza por la agenda propia en el ancla `#agenda`;
     - marca Claude: se nombra en el texto como herramienta de trabajo; se pueden mostrar las insignias de certificación de Anthropic que ya usa Educación; sin el logotipo de Claude ni frases que sugieran alianza o respaldo de Anthropic;
-    - precios: «a cotizar» (por confirmar; alternativa: precios «desde» con monto);
+    - precios: «a cotizar»;
+    - 14 servicios: los dos cursos para empresas son dos servicios;
+    - las tres páginas llevan rótulo, pasos de trabajo (3 a 4) y preguntas frecuentes (3 a 5) (`DESIGN.md` 11.16);
+    - cada franja muestra la descripción del servicio y de 1 a 3 enlaces a casos reales; los externos se abren en pestaña nueva y con aviso;
+    - Felipe trabaja solo en remoto: ningún servicio ofrece modalidad presencial (la experiencia pasada no cambia);
+    - la tarjeta de reserva estática se titula «Horario de reuniones» / «Meeting hours» y su horario coincide con el Calendly de Felipe;
+    - publicación: E230 y E240 salen a `main` como dicen sus fichas; después Felipe lleva `main` a `e220-i01`;
     - sin JavaScript de terceros ni dependencias nuevas.
 - **Sustituye en parte:** —. ADR-008 (barra) cambia en E230-I05 con su propio ADR.
 - **Consecuencias:** el mapa de rutas suma tres claves; el sitemap y los controles de paridad crecen; `DESIGN.md` suma una composición de página de servicio (E230-I02, bloque que aplica Felipe por ADR-033). **Numeración:** ADR-137 queda reservado para E230-I02 (composición de la página de servicio) y ADR-138 para E230-I05 (grupo «Servicios» en la barra); E240 usa ADR-139 a ADR-143; E220 corre su numeración tentativa desde ADR-144.
-- **Origen:** E230-I01, decisiones de Felipe del 23-12-2026 y 24-12-2026. **Estado:** Propuesta (registrada el 24-12-2026, antes de iniciar E230-I01; pasa a Aceptada cuando Felipe confirme los puntos pendientes).
+- **Origen:** E230-I01, decisiones de Felipe del 23-12-2026 y 24-12-2026. **Estado:** Aceptada (24-12-2026; registrada como Propuesta antes de iniciar E230-I01). Textos es-CL y en-US aprobados por Felipe (`99_bitacora/2026-12-24_E230-I01-revision-textos.md`). E230 no se publica sin las dos frases de respaldo de La Jardinera y Alun (E230-I02).
 
 ## ADR-139 · Agenda propia con Google Calendar y Meet: arquitectura y reglas de horario
 - **Contexto:** E240-I01. Felipe quiere que cada página de servicio de E230 tenga su propia agenda para reuniones de 15 minutos con enlace de Google Meet, sin pagar Calendly Standard (el plan gratis permite un solo tipo de evento activo) ni un plan de Google (decisión del 23-12-2026). Con Gmail personal no sirve una cuenta de servicio (exige delegación de dominio de Workspace); el modo personal de Google Auth Platform permite una app restringida a la cuenta de Felipe, sin verificación ni vencimiento de 7 días del token (support.google.com/cloud/answer/15544987, leído el 23-12-2026). Google no dice si una cuenta personal puede crear conferencias `hangoutsMeet` desde la API: se prueba en E240-I01 antes de construir.

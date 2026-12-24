@@ -17,6 +17,7 @@ Publicar con la plantilla de E230-I02 la página **Asesoría de IA** en `es-CL` 
 - Entrada `ia` en `src/content/services/` y páginas `src/pages/es/servicios/asesoria-ia.astro` ↔ `src/pages/en/services/ai-consulting.astro`.
 - Bloque opcional «Credenciales» con las insignias de IA que ya usa Educación, leídas de `certifications.ts` (ADR-053), sin duplicar datos.
 - Enlaces internos al artículo de especs y a la experiencia de Alun en Instructor.
+- Rótulo, pasos de trabajo y preguntas frecuentes, como las otras dos páginas (ADR-136, `DESIGN.md` 11.16).
 - JSON-LD `Service` por servicio; SEO; controles de `verify:seo` para 4 servicios.
 
 ## Fuera de alcance
