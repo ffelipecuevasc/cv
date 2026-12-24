@@ -1,0 +1,56 @@
+# E240-I03 · Endpoint de reserva con defensas y evento con Meet
+- **Estado:** [ ] Pendiente
+- **Épica:** E240 · Agenda propia con Google Calendar y Meet · **Prioridad:** P0 · **Tamaño:** M
+- **Depende de:** E240-I02 · **Hallazgos que cierra:** — · **ADR relacionados:** ADR-035, ADR-083, ADR-084, ADR-085, ADR-139; registra ADR-140 (tentativo)
+- **Rama:** `agenda`.
+
+> Estados posibles: [ ] Pendiente · [~] En curso · [x] Terminada · [!] Bloqueada
+
+## Objetivo
+Recibir una reserva en `POST /api/agenda/reservar`, validarla por completo, crear el evento con enlace de Meet en el calendario de Felipe, invitar a la persona y avisarle a Felipe por correo.
+
+## Alcance
+- **Contrato** (JSON, como Contacto): `nombre`, `telefono`, `correo`, `empresa`, `categoria`, `asunto`, `nota` (opcional), `inicio` (UTC), `consentimiento`, `versionPolitica`, `idioma` y `turnstileToken`. Responde `{ ok: true, reunion }` o `{ ok: false, error }` en el idioma del formulario.
+- **Orden de controles (ADR-140):**
+  1. interruptor `AGENDA_ENABLED`;
+  2. tamaño máximo del cuerpo;
+  3. campos y largos de `epica.md` (nombre 120, correo 254, empresa 150, asunto 100, nota 1.000, teléfono en formato internacional, correo válido, categoría de la lista);
+  4. consentimiento y versión vigente de la política;
+  5. Turnstile con Siteverify y una acción propia (`agenda`);
+  6. límite por visitante (mecanismo a elegir: binding de límite de solicitudes de Workers u otro; se verifica que el plan lo permita);
+  7. el horario cumple las reglas del módulo de I02;
+  8. revisión final con `freebusy.query` justo antes de crear el evento;
+  9. creación del evento.
+- **Evento:** título «Reunión 15 min · <categoría> · <empresa>», descripción con asunto, nombre, teléfono, correo, empresa, nota, idioma y la evidencia del consentimiento (fecha, hora y versión); la persona como invitada; `conferenceDataVersion=1` con `createRequest` y un `requestId` nuevo; `sendUpdates=all`.
+- **Aviso a Felipe:** correo con los datos de la reserva por el mismo canal de Contacto (`contact.ts`).
+- **Una reserva vigente por correo** (propuesta): se guarda una huella del correo en las propiedades privadas del evento y se rechaza una segunda reserva futura con el mismo correo; se verifica en la iteración que el alcance de ADR-139 permite consultarla.
+- **Registros:** solo códigos de error; nunca datos personales, tokens ni respuestas completas de Google.
+
+## Fuera de alcance
+- Un código de verificación por correo para la persona: se evalúa solo si las pruebas de I06 muestran abuso y si el canal de correo del Worker puede escribir a direcciones externas (por verificar; se anota como AT si no).
+- La interfaz (I05).
+
+## Tareas
+- [ ] Registrar ADR-140.
+- [ ] Validación compartida de campos (los mismos límites que usará el formulario).
+- [ ] Turnstile con acción `agenda` y límite por visitante.
+- [ ] Revisión final del horario y creación del evento con Meet.
+- [ ] Correo a Felipe.
+- [ ] Pruebas de cada rechazo (campo faltante, largo excedido, teléfono o correo inválido, categoría falsa, sin consentimiento, Turnstile inválido, horario fuera de reglas, horario recién tomado, agenda apagada).
+
+## Archivos previstos
+- Crear: `src/worker/agenda/booking.ts`, `src/worker/agenda/validation.ts`.
+- Modificar: `src/worker/index.ts`, `src/worker/agenda/google.ts`; `src/worker/contact.ts` solo para reutilizar el envío de correo sin cambiar su contrato.
+
+## Criterios de aceptación
+- [ ] Una reserva válida crea el evento con Meet, la persona recibe la invitación de Google y Felipe recibe el correo.
+- [ ] Cada caso de rechazo devuelve su error en es y en, sin crear nada.
+- [ ] Ninguna reserva entra sin Turnstile válido ni consentimiento.
+- [ ] Los registros no contienen datos personales ni tokens.
+- [ ] Cumple la Definition of Done global.
+
+## Cierre obligatorio
+- [ ] Actualizar estado en este archivo, en `_planificacion/README.md` y en `00_producto/registro-log.md`
+- [ ] Registrar hallazgos nuevos en `auditoria-tecnica.md` y decisiones nuevas en `decisiones.md`
+- [ ] Escribir la bitácora en `99_bitacora/`
+- [ ] Sugerir mensaje de commit (máx. 200 caracteres)

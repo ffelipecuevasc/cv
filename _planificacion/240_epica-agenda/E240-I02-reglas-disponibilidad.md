@@ -1,0 +1,48 @@
+# E240-I02 · Módulo de reglas y endpoint de disponibilidad
+- **Estado:** [ ] Pendiente
+- **Épica:** E240 · Agenda propia con Google Calendar y Meet · **Prioridad:** P0 · **Tamaño:** M
+- **Depende de:** E240-I01 · **Hallazgos que cierra:** — · **ADR relacionados:** ADR-084, ADR-085, ADR-139
+- **Rama:** `agenda`.
+
+> Estados posibles: [ ] Pendiente · [~] En curso · [x] Terminada · [!] Bloqueada
+
+## Objetivo
+Calcular en el servidor qué horarios puede elegir una persona hoy, con las reglas de ADR-139 y los rangos ocupados del calendario de Felipe, y exponerlos en `GET /api/agenda/disponibilidad`.
+
+## Alcance
+- **Módulo de reglas** en TypeScript puro (`src/worker/agenda/rules.ts`, nombre propuesto), sin acceso a red, que recibe «ahora» y los rangos ocupados y devuelve los días y horarios libres:
+  - días permitidos, horarios de 8:00 a 10:45 cada 15 minutos, aviso mínimo y tope, en hora de Chile con el desfase de cada fecha (`Intl.DateTimeFormat` con `timeZone`);
+  - descarta todo horario que se cruce con un rango ocupado (inicio inclusivo, fin exclusivo, como `freebusy.query`).
+- **Pruebas automáticas** del módulo con `node --test`, sin dependencias nuevas (se confirma que la versión de Node del proyecto lo permite con TypeScript; si no, se propone la alternativa con su ADR). Casos mínimos: la tabla del aviso mínimo de `epica.md` (los 7 días de la semana), el ejemplo de Felipe (23-12-2026 → último día 20-01-2027, o el que fije ADR-139), un horario ocupado a medias, un día completo ocupado, y fechas a ambos lados de los cambios de hora de Chile.
+- **Cliente de Google** (`src/worker/agenda/google.ts`): obtiene el token de acceso con el token de actualización y llama a `freebusy.query`; reintento único ante un error de red; nunca registra tokens ni respuestas completas.
+- **Endpoint** `GET /api/agenda/disponibilidad?categoria=<id>`:
+  - valida la categoría contra `desarrollo`, `ia` y `capacitacion`;
+  - responde los días y horarios libres en UTC con su fecha de Chile, sin datos del calendario (ni títulos ni eventos);
+  - con `AGENDA_ENABLED` distinto de `true`, responde que la agenda está apagada;
+  - caché corta en el borde (propuesta: 60 s) para no consultar Google en cada visita; se decide en la iteración.
+
+## Fuera de alcance
+- Crear eventos (I03) y la interfaz (I05).
+
+## Tareas
+- [ ] Módulo de reglas y sus pruebas.
+- [ ] Cliente de Google para el token y `freebusy.query`.
+- [ ] Endpoint con validación, interruptor y caché.
+- [ ] Probar en local con `wrangler dev` y los secretos de Felipe en `.dev.vars` (no versionado; lo configura Felipe).
+
+## Archivos previstos
+- Crear: `src/worker/agenda/rules.ts`, `src/worker/agenda/google.ts`, `src/worker/agenda/availability.ts`, pruebas del módulo.
+- Modificar: `src/worker/index.ts` (ruteo), `package.json` solo si se suma un script de pruebas (sin dependencias).
+
+## Criterios de aceptación
+- [ ] Todas las pruebas del módulo pasan, incluida la tabla completa del aviso mínimo.
+- [ ] El endpoint nunca devuelve un horario ocupado, fuera de lunes, miércoles o viernes, fuera de 8:00–10:45 o fuera del aviso mínimo y del tope.
+- [ ] La respuesta no expone nada del calendario de Felipe salvo los horarios libres.
+- [ ] `check`, `lint` y `format:check` sin errores.
+- [ ] Cumple la Definition of Done global.
+
+## Cierre obligatorio
+- [ ] Actualizar estado en este archivo, en `_planificacion/README.md` y en `00_producto/registro-log.md`
+- [ ] Registrar hallazgos nuevos en `auditoria-tecnica.md` y decisiones nuevas en `decisiones.md`
+- [ ] Escribir la bitácora en `99_bitacora/`
+- [ ] Sugerir mensaje de commit (máx. 200 caracteres)
