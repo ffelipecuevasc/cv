@@ -20,6 +20,7 @@ import {
 } from '../src/data/certifications.ts';
 import { socialLinks } from '../src/components/layout/social-links.ts';
 import { PRIVACY_POLICY_VERSION } from '../src/data/privacy-policy.ts';
+import { BOOKING_LIMITS } from '../src/worker/agenda/validation.ts';
 import { symbolIcons } from '../src/components/ui/icons.ts';
 
 const SITE = 'https://felipecuevas.dev';
@@ -3250,6 +3251,11 @@ const PRIVACY_TERMS = [
   'rutas-progreso',
 ];
 const PRIVACY_DISCLAIMER = { es: 'no constituye asesoría legal', en: 'not legal advice' };
+// Lo que hace la interfaz de la agenda (E240-I05): consulta al abrir y Turnstile con el foco.
+const PRIVACY_AGENDA = {
+  es: ['cuando abres una página de servicio', 'en cada uno de los dos formularios se carga'],
+  en: ['when you open a service page', 'on both forms, it loads'],
+};
 const privacy = {};
 for (const [lang, info] of Object.entries(LANGS)) {
   const route = PRIVACY_ROUTES[lang];
@@ -3320,6 +3326,10 @@ for (const [lang, info] of Object.entries(LANGS)) {
     'fecha de vigencia visible con <time datetime>',
   );
   check(mainText.includes(PRIVACY_DISCLAIMER[lang]), 'declara que no es asesoría legal');
+  check(
+    PRIVACY_AGENDA[lang].every((phrase) => mainText.includes(phrase)),
+    'dice cuándo se consultan los horarios y cuándo se carga Turnstile',
+  );
 
   // Índice con anclas: una por sección y cada una existe.
   const indexHtml = /<nav[^>]*class="index[^"]*"[\s\S]*?<\/nav>/.exec(mainHtml)?.[0] ?? '';
@@ -4423,9 +4433,11 @@ if (!existsSync(headersPath)) {
         });
       }
 
-      // Agenda: la tarjeta lleva a #agenda y #agenda a la agenda de Contacto (ADR-136).
+      // Agenda (E240-I05, ADR-142): tarjeta, formulario y respaldo sin JavaScript.
       const contact = routeOf('contact')[lang];
-      const agenda = /<section\b[^>]*id="agenda"[^>]*>([\s\S]*?)<\/section>/.exec(main)?.[1] ?? '';
+      const agendaTag = /<section\b[^>]*id="agenda"[^>]*>/.exec(main)?.[0] ?? '';
+      const agendaSection =
+        /<section\b[^>]*id="agenda"[^>]*>[\s\S]*?<\/section>/.exec(main)?.[0] ?? '';
       const card = main.slice(
         main.indexOf('data-booking-card'),
         main.indexOf('data-service-index'),
@@ -4435,21 +4447,105 @@ if (!existsSync(headersPath)) {
         'el botón de la tarjeta lleva a #agenda',
       );
       check(
-        tags(agenda, 'a').some((a) => a.href === `${contact}#contact-calendly-title`) &&
-          read(fileOf(contact)).includes('id="contact-calendly-title"'),
-        'el botón de #agenda lleva a la agenda de Contacto',
+        ['data-card-nav', 'data-card-date', 'data-card-slots'].every((name) =>
+          new RegExp(`\\b${name}\\b[^>]*\\shidden\\b`).test(card),
+        ) && all(card, /<p\b[^>]*data-card-static[^>]*>([\s\S]*?)<\/p>/g).length === 2,
+        'tarjeta en estado estático en el HTML, con lo de la disponibilidad oculto',
+      );
+      check(attrs(agendaTag)['data-category'] === category, '#agenda declara su categoría');
+
+      const openTag = (name) =>
+        new RegExp(`<[a-z]+\\b[^>]*\\b${name}\\b[^>]*>`).exec(agendaSection)?.[0] ?? '';
+      check(
+        attrs(openTag('data-agenda-form')).method === 'dialog',
+        'el formulario no se envía sin JavaScript',
       );
       check(
-        tags(agenda, 'a').some((a) => a.href === `mailto:contacto@felipecuevas.dev`),
-        'correo en #agenda',
+        /\sdata-js-only\b/.test(openTag('data-agenda-app')),
+        'la agenda se oculta sin JavaScript',
+      );
+      const controls = all(agendaSection, /(<(?:input|textarea)\b[^>]*>)/g);
+      const control = (id) => controls.find((tag) => attrs(tag).id === id) ?? '';
+      const fields = {
+        nombre: 'agenda-name',
+        telefono: 'agenda-phone',
+        correo: 'agenda-email',
+        empresa: 'agenda-company',
+        asunto: 'agenda-subject',
+        nota: 'agenda-note',
+      };
+      const wrong = Object.entries(fields).filter(([name, id]) => {
+        const tag = control(id);
+        return !(
+          attrs(tag).name === name &&
+          attrs(tag).maxlength === String(BOOKING_LIMITS[name]) &&
+          /\srequired\b/.test(tag) === (name !== 'nota') &&
+          agendaSection.includes(`<label for="${id}"`)
+        );
+      });
+      check(
+        wrong.length === 0,
+        `campos con etiqueta, maxlength del servidor y obligatoriedad (${wrong.map(([name]) => name).join(', ') || 'todos'})`,
+      );
+      const fixedTag = control('agenda-category');
+      check(
+        /\sreadonly\b/.test(fixedTag) && attrs(fixedTag).value === data.name[lang],
+        'categoría visible y fija',
+      );
+      const consent = control('agenda-consent');
+      check(
+        attrs(consent).type === 'checkbox' && /\srequired\b/.test(consent),
+        'casilla de la política obligatoria',
       );
       check(
-        !/<button|<input|<select|<dialog/.test(main),
-        'sin controles que dependan de JavaScript',
+        controls.some(
+          (tag) =>
+            attrs(tag).name === 'versionPolitica' && attrs(tag).value === PRIVACY_POLICY_VERSION,
+        ),
+        `versión de la política = constante (${PRIVACY_POLICY_VERSION})`,
       );
+      const policy = tags(agendaSection, 'a').find(
+        (a) => a.href === `${routeOf('privacy')[lang]}#agenda`,
+      );
+      check(policy?.target === '_blank', 'la política se abre en pestaña nueva, en su sección');
+      check(
+        attrs(openTag('data-turnstile'))['data-script']?.startsWith(
+          'https://challenges.cloudflare.com/',
+        ) === true,
+        'Turnstile declarado para cargarse desde la interfaz',
+      );
+      check(
+        /<noscript>[\s\S]*?<\/noscript>/.test(agendaSection) &&
+          tags(agendaSection, 'a').some((a) => a.href === contact) &&
+          tags(agendaSection, 'a').some((a) => a.href === `mailto:contacto@felipecuevas.dev`),
+        'sin JavaScript: aviso, Contacto y correo',
+      );
+      const outside = main
+        .replace(agendaSection, '')
+        .replace(/<div\b[^>]*data-card-nav[^>]*>[\s\S]*?<\/div>/, '');
+      check(
+        !/<button|<input|<select|<dialog|<textarea/.test(outside),
+        'sin otros controles que dependan de JavaScript',
+      );
+
       const base = scriptsOf(read(fileOf(routeOf('privacy')[lang])));
       const own = scriptsOf(html).filter((script) => !base.includes(script));
-      check(own.length === 0, `sin scripts propios (${own.length})`);
+      check(
+        own.length === 1 && own[0].startsWith('/_astro/Agenda.'),
+        `un solo script propio y externo (${own.length})`,
+      );
+      check(
+        scriptsOf(html).every((script) => !/^(https?:)?\/\//.test(script)),
+        'sin scripts de terceros en el HTML',
+      );
+      if (own.length === 1 && own[0].startsWith('/_astro/')) {
+        const code = read(own[0].slice(1));
+        check(/action:\s*["'`]agenda["'`]/.test(code), 'Turnstile con la acción «agenda»');
+        check(
+          !/localStorage|sessionStorage|document\.cookie|indexedDB/.test(code),
+          'la agenda no guarda nada en el navegador',
+        );
+      }
 
       // Marca (ADR-136): Claude como herramienta, sin alianza; Anthropic solo como emisor de
       // las credenciales. Cursos y mentoría solo remotos (E230-I04). Sin Course (ADR-136).

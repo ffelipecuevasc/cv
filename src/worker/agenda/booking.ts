@@ -43,6 +43,7 @@ import {
   type CalendarEvent,
   type GoogleEnv,
 } from './google.ts';
+import { UNCERTAIN } from './uncertain.ts';
 import { MEETING_MINUTES, TIME_ZONE, chileDate, isBookableStart, overlaps } from './rules.ts';
 import { validateBooking, type BookingData, type BookingError } from './validation.ts';
 
@@ -117,8 +118,7 @@ const MESSAGES = {
     ocupado: 'Ese horario se acaba de ocupar. Elige otro.',
     no_disponible:
       'No puedo agendar en este momento. Inténtalo más tarde o escríbeme a contacto@felipecuevas.dev.',
-    incierto:
-      'No pude confirmar tu reserva. Antes de intentar de nuevo, revisa tu correo: si te llegó la invitación, quedó agendada. Si no, escríbeme a contacto@felipecuevas.dev.',
+    incierto: `${UNCERTAIN.es.title}. ${UNCERTAIN.es.body}`,
     meetPendiente: 'El enlace de Google Meet te llegará con la invitación.',
     meetFallo: 'La reunión quedó agendada. Te enviaré el enlace de Google Meet por correo.',
   },
@@ -143,8 +143,7 @@ const MESSAGES = {
     ocupado: 'That time has just been taken. Choose another one.',
     no_disponible:
       'I cannot book the meeting right now. Try again later or email me at contacto@felipecuevas.dev.',
-    incierto:
-      'I could not confirm your booking. Before trying again, check your email: if you received the invitation, the meeting is booked. If not, email me at contacto@felipecuevas.dev.',
+    incierto: `${UNCERTAIN.en.title}. ${UNCERTAIN.en.body}`,
     meetPendiente: 'The Google Meet link will arrive with the invitation.',
     meetFallo: 'Your meeting is booked. I will email you the Google Meet link.',
   },

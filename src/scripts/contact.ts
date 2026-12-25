@@ -17,76 +17,11 @@
  * - Calendly: no se descarga nada hasta que se pulsa «Cargar el calendario» (AT-024).
  */
 
-interface TurnstileApi {
-  render: (container: HTMLElement, options: Record<string, unknown>) => string;
-  reset: (widgetId?: string) => void;
-}
-declare global {
-  interface Window {
-    turnstile?: TurnstileApi;
-  }
-}
+import { initTurnstile, loadScript } from './turnstile';
 
 const DONE_DELAY = 600;
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
-const loadScript = (src: string): Promise<void> =>
-  new Promise((resolve, reject) => {
-    const script = document.createElement('script');
-    script.src = src;
-    script.async = true;
-    script.addEventListener('load', () => resolve(), { once: true });
-    script.addEventListener('error', () => reject(new Error(src)), { once: true });
-    document.head.appendChild(script);
-  });
-
-const isDark = () => document.documentElement.classList.contains('dark');
-
-function initTurnstile(form: HTMLFormElement, onDown: () => void) {
-  const container = form.querySelector<HTMLElement>('[data-turnstile]');
-  let token = '';
-  let widgetId: string | undefined;
-  let loading: Promise<void> | undefined;
-
-  const start = (): Promise<void> => {
-    if (!container) return Promise.resolve();
-    loading ??= loadScript(container.dataset.script ?? '')
-      .then(() => {
-        if (!window.turnstile) throw new Error('turnstile');
-        widgetId = window.turnstile.render(container, {
-          sitekey: container.dataset.sitekey,
-          language: container.dataset.language,
-          theme: isDark() ? 'dark' : 'light',
-          retry: 'auto',
-          callback: (value: string) => {
-            token = value;
-          },
-          'expired-callback': () => {
-            token = '';
-          },
-          'error-callback': () => {
-            token = '';
-            onDown();
-            return true;
-          },
-        });
-      })
-      .catch(() => onDown());
-    return loading;
-  };
-
-  form.addEventListener('focusin', () => void start(), { once: true });
-
-  return {
-    start,
-    token: () => token,
-    reset: () => {
-      token = '';
-      if (window.turnstile && widgetId) window.turnstile.reset(widgetId);
-    },
-  };
-}
 
 export function initContactForm(): void {
   const form = document.querySelector<HTMLFormElement>('[data-contact-form]');

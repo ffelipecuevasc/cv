@@ -1,18 +1,20 @@
 ---
 /*
- * Tarjeta de reserva tipo invitación (DESIGN.md 7.16, ADR-137), en su estado estático: sin
- * JavaScript, con el horario de reuniones y el botón hacia #agenda (ADR-136). E240-I05 la llena
- * con la disponibilidad real dentro de las mismas filas reservadas (fila superior, fecha y
- * horarios tienen alto mínimo), así que el cambio de estado no produce CLS.
+ * Tarjeta de reserva tipo invitación (DESIGN.md 7.16, ADR-137 y ADR-142). El HTML es el estado
+ * estático: sin JavaScript o sin disponibilidad, con el horario de reuniones y el botón hacia
+ * #agenda. src/scripts/agenda-card.ts la llena con la disponibilidad real dentro de las mismas
+ * filas reservadas (fila superior, fecha y horarios tienen alto mínimo), sin CLS.
  */
 import Button from '../ui/Button.astro';
 import Icon from '../ui/Icon.astro';
 import ServiceIcon from './ServiceIcon.astro';
 import { langFromLocale } from '../../i18n/lang';
+import { useTranslations } from '../../i18n/ui';
 import { getServicesShared } from './services-data';
 
 const lang = langFromLocale(Astro.currentLocale);
 const { card } = await getServicesShared();
+const t = useTranslations(lang).agenda;
 ---
 
 <div class="booking" data-booking-card>
@@ -23,10 +25,31 @@ const { card } = await getServicesShared();
     <span class="corner bottom-end" aria-hidden="true"></span>
     <div class="top-row">
       <ServiceIcon name="calendar" size={22} id="service-icon-card" />
-      <p class="card-title">{card.title[lang]}</p>
+      <p class="card-title" data-card-title>
+        {card.title[lang]}
+      </p>
+      <div class="day-nav" data-card-nav hidden>
+        <button type="button" aria-label={t.previousDay} data-card-previous>
+          <Icon name="arrow-left" size={16} />
+        </button>
+        <button type="button" aria-label={t.nextDay} data-card-next>
+          <Icon name="arrow-right" size={16} />
+        </button>
+      </div>
     </div>
     <div class="date-row">
-      <p class="date">{card.date[lang]}</p>
+      <p class="date" data-card-static>
+        {card.date[lang]}
+      </p>
+      <div data-card-date hidden>
+        <p class="live-date">
+          <span class="day-number" data-card-number></span>
+          <span class="day-meta">
+            <span class="month" data-card-month></span>
+            <span class="weekday" data-card-weekday></span>
+          </span>
+        </p>
+      </div>
     </div>
     <div class="rule" aria-hidden="true">
       <span class="line"></span>
@@ -34,11 +57,14 @@ const { card } = await getServicesShared();
       <span class="line"></span>
     </div>
     <div class="slots">
-      <p class="hours">{card.hours[lang]}</p>
+      <p class="hours" data-card-static>
+        {card.hours[lang]}
+      </p>
+      <div class="card-slots" role="radiogroup" aria-label={t.time} data-card-slots hidden></div>
     </div>
-    <div class="action">
+    <div class="action" data-card-action>
       <Button size="large" href="#agenda">
-        {card.button[lang]}
+        <span data-card-label>{card.button[lang]}</span>
       </Button>
     </div>
     <ul class="meta">
@@ -101,18 +127,20 @@ const { card } = await getServicesShared();
     display: flex;
     align-items: center;
     gap: 10px;
-    min-height: 36px;
+    /* Dos líneas de título: con las flechas, en pantallas angostas se corta sin mover nada. */
+    min-height: 44px;
   }
   .card-title {
     color: var(--color-text-soft);
     font-size: 14px;
+    line-height: 22px;
   }
   /* 5.2: la fecha estática ocupa el alto de la numérica (mínimo 5,2 rem). */
   .date-row {
     display: flex;
     align-items: center;
     min-height: 5.2rem;
-    margin-top: 12px;
+    margin-top: 8px;
   }
   .date {
     color: var(--color-heading);
@@ -122,6 +150,105 @@ const { card } = await getServicesShared();
     letter-spacing: -0.02em;
     line-height: 1.15;
     text-wrap: balance;
+  }
+  [hidden] {
+    display: none;
+  }
+  .day-nav {
+    display: flex;
+    margin-inline-start: auto;
+  }
+  .day-nav button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 36px;
+    border: 1px solid transparent;
+    background: none;
+    color: var(--color-icon);
+    cursor: pointer;
+    transition: border-color var(--duration-base) ease;
+  }
+  .day-nav button:hover {
+    border-color: var(--color-vibrant);
+  }
+  .live-date {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+  }
+  .day-number {
+    color: var(--color-heading);
+    font-family: var(--font-display);
+    font-size: 6.5rem;
+    font-weight: 300;
+    letter-spacing: -0.04em;
+    line-height: 0.8;
+    font-variant-numeric: lining-nums;
+  }
+  .day-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .month {
+    color: var(--color-heading);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .weekday {
+    color: var(--color-text-soft);
+    font-size: 15px;
+    line-height: 1.2;
+  }
+  .card-slots {
+    display: grid;
+    flex: 1;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+  }
+  /* Radios creados por el script: el control nativo cubre su etiqueta. */
+  .card-slots :global(label) {
+    position: relative;
+    display: flex;
+  }
+  .card-slots :global(input) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .card-slots :global(span) {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text);
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    line-height: 1;
+    font-variant-numeric: tabular-nums lining-nums;
+    pointer-events: none;
+  }
+  .card-slots :global(input:hover + span) {
+    border-bottom-color: var(--color-vibrant);
+  }
+  .card-slots :global(input:checked + span) {
+    border-bottom: 2px solid var(--service-gold);
+    color: var(--color-heading);
+    font-weight: 600;
+  }
+  .card-slots :global(input:focus-visible + span) {
+    outline: 2px solid var(--color-focus);
+    outline-offset: -2px;
   }
   .rule {
     display: flex;

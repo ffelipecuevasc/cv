@@ -1,0 +1,664 @@
+---
+/*
+ * Agenda propia en #agenda (E240-I05, ADR-142; DESIGN.md 11.16): día y horario a la izquierda y
+ * formulario a la derecha desde 1.024 px. Lo llena src/scripts/agenda.ts.
+ * - La categoría es la de la página: se ve en un campo de solo lectura y no se puede cambiar.
+ * - El formulario se dibuja desde el primer pintado, con el alto de días, horarios y Turnstile ya
+ *   reservado, para que no haya CLS. Sin JavaScript se oculta (`data-js-only`) y quedan el aviso,
+ *   Contacto y el correo. Contacto y el correo están siempre a la vista.
+ * - `method="dialog"`: si el script no llegara a cargar, enviar el formulario no hace nada (no
+ *   manda los datos a ninguna parte).
+ * - El enlace a la política abre en pestaña nueva, para no perder lo escrito.
+ * - Límites y versión de la política: los mismos del servidor (validation.ts y privacy-policy.ts).
+ */
+import Button from '../ui/Button.astro';
+import Container from '../ui/Container.astro';
+import ExternalLink from '../ui/ExternalLink.astro';
+import Icon from '../ui/Icon.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+import { contactEmail } from '../seo/structured-data';
+import { CONTACT, TURNSTILE_LANG } from '../contact/contact-data';
+import { langFromLocale } from '../../i18n/lang';
+import { getRoute } from '../../i18n/routes';
+import { useTranslations } from '../../i18n/ui';
+import { PRIVACY_POLICY_VERSION } from '../../data/privacy-policy';
+import { BOOKING_LIMITS } from '../../worker/agenda/validation';
+import { UNCERTAIN } from '../../worker/agenda/uncertain';
+import { getServicesShared, type ServiceCategory, type ServicePageData } from './services-data';
+
+interface Props {
+  category: ServiceCategory;
+  name: ServicePageData['name'];
+}
+const { category, name } = Astro.props;
+const lang = langFromLocale(Astro.currentLocale);
+const ui = useTranslations(lang);
+const t = ui.agenda;
+const { agenda } = await getServicesShared();
+const email = contactEmail();
+
+const counter = (max: number) => t.counter.replace('{n}', '0').replace('{max}', String(max));
+
+const fields = [
+  { id: 'agenda-name', name: 'nombre', type: 'text', autocomplete: 'name', label: t.name },
+  {
+    id: 'agenda-phone',
+    name: 'telefono',
+    type: 'tel',
+    autocomplete: 'tel',
+    label: t.phone,
+    hint: t.phoneHint,
+  },
+  { id: 'agenda-email', name: 'correo', type: 'email', autocomplete: 'email', label: t.email },
+  {
+    id: 'agenda-company',
+    name: 'empresa',
+    type: 'text',
+    autocomplete: 'organization',
+    label: t.company,
+    counted: true,
+  },
+  { id: 'agenda-category', name: 'categoria', label: t.category, fixed: name[lang] },
+  {
+    id: 'agenda-subject',
+    name: 'asunto',
+    type: 'text',
+    autocomplete: 'off',
+    label: t.subject,
+    counted: true,
+  },
+] as const;
+
+/** Textos que necesita el script: los de la agenda y los avisos compartidos con Contacto. */
+const texts = {
+  ...t,
+  turnstileWait: ui.contactForm.errorTurnstile,
+  turnstileDown: ui.contactForm.errorTurnstileDown,
+  uncertainBody: UNCERTAIN[lang].body,
+};
+---
+
+<section
+  id="agenda"
+  class="service-agenda"
+  aria-labelledby="agenda-title"
+  data-agenda
+  data-lang={lang}
+  data-category={category}
+  data-texts={JSON.stringify(texts)}
+>
+  <Container>
+    <div class="scroll-reveal">
+      <SectionHeader kicker={agenda.kicker[lang]} title={agenda.title[lang]} id="agenda-title" />
+    </div>
+    <p class="text" data-js-only data-agenda-intro>
+      {agenda.text[lang]}
+    </p>
+    <noscript>
+      <p class="text">{t.off}</p>
+    </noscript>
+
+    <div class="panel" data-js-only data-agenda-app>
+      <form class="booking-form" method="dialog" data-agenda-form>
+        <div class="when">
+          <fieldset class="group" data-days>
+            <legend>{t.day}</legend>
+            <div class="day-list" data-day-list>
+              {Array.from({ length: 5 }, () => (
+                <div class="week" aria-hidden="true">
+                  <span class="skeleton week-label" />
+                  <div class="week-days">
+                    <span class="skeleton" />
+                    <span class="skeleton" />
+                    <span class="skeleton" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </fieldset>
+          <fieldset class="group" data-times>
+            <legend>{t.time}</legend>
+            <p class="zone" data-zone>
+              {t.loading}
+            </p>
+            <div class="slot-list" data-slot-list>
+              {Array.from({ length: 12 }, () => (
+                <span class="skeleton" aria-hidden="true" />
+              ))}
+            </div>
+            <p class="field-error" id="agenda-slot-error" hidden data-slot-error>
+              <Icon name="alert" size={18} />
+              <span>{t.errorSlot}</span>
+            </p>
+          </fieldset>
+        </div>
+
+        <div class="who" data-fields>
+          <input type="hidden" name="versionPolitica" value={PRIVACY_POLICY_VERSION} />
+          <div class="grid-fields">
+            {fields.map((field) =>
+              'fixed' in field ? (
+                <div class="field">
+                  <label for={field.id}>{field.label}</label>
+                  <input id={field.id} type="text" value={field.fixed} readonly />
+                </div>
+              ) : (
+                <div class="field">
+                  <label for={field.id}>
+                    {field.label} <span class="sr-only">{ui.contactForm.required}</span>
+                  </label>
+                  <input
+                    id={field.id}
+                    name={field.name}
+                    type={field.type}
+                    autocomplete={field.autocomplete}
+                    maxlength={BOOKING_LIMITS[field.name]}
+                    required
+                    aria-describedby={
+                      'hint' in field
+                        ? `${field.id}-hint`
+                        : 'counted' in field
+                          ? `${field.id}-count`
+                          : undefined
+                    }
+                  />
+                  {'hint' in field && (
+                    <p class="note" id={`${field.id}-hint`}>
+                      {field.hint}
+                    </p>
+                  )}
+                  {'counted' in field && (
+                    <p class="note count" id={`${field.id}-count`} data-count-for={field.id}>
+                      {counter(BOOKING_LIMITS[field.name])}
+                    </p>
+                  )}
+                  <p class="field-error" id={`${field.id}-error`} hidden data-error-for={field.id}>
+                    <Icon name="alert" size={18} />
+                    <span />
+                  </p>
+                </div>
+              ),
+            )}
+            <div class="field wide">
+              <label for="agenda-note">{t.note}</label>
+              <textarea
+                id="agenda-note"
+                name="nota"
+                rows="4"
+                maxlength={BOOKING_LIMITS.nota}
+                aria-describedby="agenda-note-count"
+              />
+              <p class="note count" id="agenda-note-count" data-count-for="agenda-note">
+                {counter(BOOKING_LIMITS.nota)}
+              </p>
+              <p class="field-error" id="agenda-note-error" hidden data-error-for="agenda-note">
+                <Icon name="alert" size={18} />
+                <span />
+              </p>
+            </div>
+          </div>
+
+          <div class="consent">
+            <div class="consent-row">
+              <input id="agenda-consent" name="consentimiento" type="checkbox" required />
+              <label for="agenda-consent">
+                {ui.bookingForm.consentBefore}
+                <ExternalLink href={`${getRoute('privacy', lang)}#agenda`} lang={lang}>
+                  {ui.bookingForm.consentLink}
+                </ExternalLink>
+                {ui.bookingForm.consentAfter} <span class="sr-only">{ui.contactForm.required}</span>
+              </label>
+            </div>
+            <p class="field-error" id="agenda-consent-error" hidden data-error-for="agenda-consent">
+              <Icon name="alert" size={18} />
+              <span>{t.errorConsent}</span>
+            </p>
+          </div>
+
+          <div
+            class="turnstile"
+            data-turnstile
+            data-sitekey={CONTACT.turnstile.siteKey}
+            data-script={CONTACT.turnstile.script}
+            data-language={TURNSTILE_LANG[lang]}
+          />
+
+          <p class="summary" data-summary></p>
+          <div class="submit-row" data-submit>
+            <Button type="submit">{t.submit}</Button>
+          </div>
+          <p class="message" id="agenda-message" data-message></p>
+        </div>
+      </form>
+
+      <div class="result" data-panel="booked" hidden>
+        <h3 tabindex="-1">{t.booked}</h3>
+        <p class="when-text" data-booked-when></p>
+        <p data-booked-invitation></p>
+        <p data-booked-meet hidden>
+          {/* Sin href hasta que llega el enlace de la reunión. */}
+          <a class="meet" target="_blank" rel="noopener noreferrer" data-meet-link>
+            {t.joinMeet}
+            <Icon name="external-link" size={14} />
+            <span class="sr-only">{ui.footer.newTab}</span>
+          </a>
+        </p>
+        <p data-booked-notice hidden></p>
+        <p>{t.reschedule}</p>
+      </div>
+      <div class="result" data-panel="uncertain" hidden>
+        <h3 tabindex="-1">{UNCERTAIN[lang].title}</h3>
+        <p data-uncertain-body>{UNCERTAIN[lang].body}</p>
+      </div>
+      <div class="result" data-panel="empty" hidden>
+        <p tabindex="-1">{t.empty}</p>
+      </div>
+      <div class="result" data-panel="error" hidden>
+        <p data-error-text>{t.loadError}</p>
+        <div data-retry>
+          <Button variant="secondary">{t.retry}</Button>
+        </div>
+      </div>
+      <div class="result" data-panel="off" hidden>
+        <p tabindex="-1">{t.off}</p>
+      </div>
+    </div>
+
+    <p class="sr-only" role="status" data-announce></p>
+
+    <div class="actions">
+      <Button variant="secondary" href={getRoute('contact', lang)}>
+        {ui.nav.contact}
+      </Button>
+      <a class="email" href={`mailto:${email}`}>
+        {email}
+      </a>
+    </div>
+  </Container>
+</section>
+
+<script>
+  import { initAgenda } from '../../scripts/agenda';
+
+  initAgenda();
+</script>
+
+<style>
+  .service-agenda {
+    padding-block: 80px;
+    background-color: var(--color-bg-alt);
+    scroll-margin-top: 8px;
+  }
+  .text {
+    max-width: 52ch;
+    margin-top: 20px;
+    color: var(--color-text-muted);
+  }
+  .panel {
+    margin-top: 48px;
+    padding: 24px 16px;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-card);
+  }
+  .booking-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+  }
+  .booking-form[hidden],
+  .result[hidden],
+  .result [hidden] {
+    display: none;
+  }
+  .group {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .group + .group {
+    margin-top: 32px;
+  }
+  legend,
+  .field label {
+    color: var(--color-text-soft);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+  legend {
+    margin-bottom: 16px;
+    padding: 0;
+  }
+
+  /* Días: una fila por semana, con lunes, miércoles y viernes en su columna. */
+  .day-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    /* Cinco semanas: el horizonte de 28 días nunca ocupa más. */
+    min-height: calc(5 * 72px + 4 * 16px);
+  }
+  .day-list :global(.week-label),
+  .week-label {
+    display: block;
+    height: 20px;
+    color: var(--color-text-soft);
+    font-size: 13px;
+    line-height: 20px;
+  }
+  .day-list :global(.week-days),
+  .week-days {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .week-days .skeleton {
+    height: 44px;
+  }
+  .week > .week-label.skeleton {
+    width: 45%;
+    height: 12px;
+    margin-block: 4px;
+  }
+  .zone {
+    min-height: 42px;
+    margin: -8px 0 12px;
+    color: var(--color-text-soft);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .slot-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(56px, auto);
+    gap: 8px;
+    min-height: calc(6 * 56px + 5 * 8px);
+    align-content: start;
+  }
+  .skeleton {
+    display: block;
+    background-color: var(--color-border);
+  }
+
+  /* Radios nativos cubiertos por su etiqueta: el elegido se invierte, no depende del color. */
+  .panel :global(.choice) {
+    position: relative;
+    display: flex;
+  }
+  .panel :global(.choice input) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .panel :global(.choice span.box) {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 6px 4px;
+    border: 1px solid var(--color-border-strong);
+    color: var(--color-text);
+    font-size: 15px;
+    line-height: 1.3;
+    text-align: center;
+    pointer-events: none;
+    transition:
+      border-color var(--duration-base) ease,
+      background-color var(--duration-base) ease;
+  }
+  .panel :global(.choice .time) {
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  .panel :global(.choice .extra) {
+    font-size: 12px;
+    opacity: 0.85;
+  }
+  .panel :global(.choice input:hover + .box) {
+    border-color: var(--color-vibrant);
+  }
+  .panel :global(.choice input:checked + .box) {
+    border-color: var(--button-primary-bg);
+    background-color: var(--button-primary-bg);
+    color: var(--button-primary-fg);
+    font-weight: 600;
+  }
+  .panel :global(.choice input:focus-visible + .box) {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  .grid-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+  input:not([type='checkbox']):not([type='hidden']),
+  textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 16px;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 0;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 16px;
+    transition: border-color var(--duration-base) ease;
+  }
+  textarea {
+    min-height: 120px;
+    resize: vertical;
+  }
+  input:not([type='checkbox']):hover,
+  textarea:hover {
+    border-color: var(--color-vibrant);
+  }
+  /* Solo lectura: sin contorno de campo editable. */
+  input[readonly]:not([type='checkbox']) {
+    border-style: dashed;
+    background-color: var(--color-bg-alt);
+  }
+  input[readonly]:not([type='checkbox']):hover {
+    border-color: var(--color-border-strong);
+  }
+  [aria-invalid='true'] {
+    border-color: var(--color-focus) !important;
+    box-shadow: inset 0 0 0 1px var(--color-focus);
+  }
+  .note {
+    margin: 0;
+    color: var(--color-text-soft);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .count {
+    font-variant-numeric: tabular-nums lining-nums;
+    text-align: right;
+  }
+  .field-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    color: var(--color-text);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .field-error[hidden] {
+    display: none;
+  }
+  .field-error :global(svg) {
+    flex: none;
+    margin-top: 1px;
+    color: var(--color-accent);
+  }
+  [data-slot-error] {
+    margin-top: 12px;
+  }
+  .consent {
+    margin-top: 24px;
+  }
+  .consent-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .consent-row input {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    margin: 1px 0 0;
+    accent-color: var(--color-accent);
+    cursor: pointer;
+  }
+  .consent-row label {
+    color: var(--color-text);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  /* El enlace va dentro de la frase: sigue la línea en vez de ser una caja aparte. */
+  .consent-row :global(.external-link) {
+    display: inline;
+    font-weight: 600;
+  }
+  .consent-row :global(.external-link svg) {
+    display: inline;
+    margin-inline-start: 4px;
+    vertical-align: -2px;
+  }
+  .consent .field-error {
+    margin-top: 8px;
+  }
+  /* Alto del widget reservado: cargarlo no mueve el botón. */
+  .turnstile {
+    min-height: 65px;
+    margin-top: 24px;
+  }
+  .summary {
+    min-height: 1.5em;
+    margin-top: 24px;
+    color: var(--color-heading);
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .message {
+    min-height: 3em;
+    margin-top: 12px;
+    color: var(--color-text);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .submit-row {
+    margin-top: 12px;
+  }
+  .submit-row :global(button[aria-busy='true']) {
+    cursor: progress;
+  }
+  .result {
+    max-width: 52ch;
+    color: var(--color-text);
+  }
+  .result > * + * {
+    margin-top: 16px;
+  }
+  .result h3 {
+    font-family: var(--font-display);
+    font-size: 1.625rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .when-text {
+    font-weight: 600;
+  }
+  .meet {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    color: var(--color-accent);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 32px;
+    margin-top: 32px;
+  }
+  .email {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-text);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+    transition: color var(--duration-base) ease;
+  }
+  .email:hover {
+    color: var(--color-heading);
+  }
+  @media (max-width: 25rem) {
+    /* Turnstile mide 300 px como mínimo. */
+    .turnstile {
+      margin-inline: -8px;
+    }
+  }
+  @media (min-width: 30rem) {
+    .slot-list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      min-height: calc(4 * 56px + 3 * 8px);
+    }
+  }
+  @media (min-width: 40rem) {
+    .panel {
+      padding: 40px 34px;
+    }
+    .grid-fields {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .field.wide {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (min-width: 48rem) {
+    .service-agenda {
+      padding-block: 96px;
+    }
+  }
+  @media (min-width: 64rem) {
+    .booking-form {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      align-items: start;
+    }
+    /* En dos columnas manda el alto del formulario: los días no necesitan reservar la quinta semana. */
+    .day-list {
+      min-height: 0;
+    }
+  }
+</style>

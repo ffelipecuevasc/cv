@@ -2,13 +2,13 @@
 /*
  * Plantilla común de página de servicio (E230-I02, ADR-136 y ADR-137; DESIGN.md 11.16). Sirve a
  * las tres categorías: todo sale de src/content/services/<categoría>.json, shared.json y la
- * entrada de SEO de su ruta. Sin JavaScript propio hasta E240-I05.
+ * entrada de SEO de su ruta. Su único JavaScript es el de la agenda (E240-I05).
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import JsonLd from '../seo/JsonLd.astro';
 import { getHomeOgImage } from '../seo/home-og-image';
 import { buildServices } from '../seo/structured-data';
-import ServiceAgenda from './ServiceAgenda.astro';
+import Agenda from './Agenda.astro';
 import ServiceCredentials from './ServiceCredentials.astro';
 import ServiceFaq from './ServiceFaq.astro';
 import ServiceHeader from './ServiceHeader.astro';
@@ -64,5 +64,5 @@ const jsonLd = buildServices(
   {data.credentials && <ServiceCredentials credentials={data.credentials} />}
   <ServiceSteps steps={data.steps} />
   <ServiceFaq faq={data.faq} />
-  <ServiceAgenda />
+  <Agenda category={category} name={data.name} />
 </BaseLayout>

@@ -46,3 +46,8 @@ Intentar romper la agenda antes de publicarla, encenderla en producción y medir
 - Comprobar en producción la política (10 secciones y versión en es y en): es el criterio pendiente de E240-I04.
 - Comprobar que la frase de Turnstile de la política coincide con lo que hace la interfaz de I05.
 - La guía de mantención incluye el borrado mensual de BL-11, con las papeleras de Calendar y Gmail.
+
+## Nota de E240-I05 (25-12-2026, ADR-142)
+- **Contacto, envío real:** después del merge, mandar un mensaje real desde `/es/contacto/` y comprobar que llega. Contacto comparte con la agenda la carga de Turnstile (`src/scripts/turnstile.ts`) y su script cambió.
+- **Agenda encendida recién al publicar:** con `AGENDA_ENABLED=false` la consulta responde 503 y el navegador lo anota en la consola de las páginas de servicio. Felipe decidió no cambiar el servidor: se enciende junto con la publicación y PageSpeed se mide encendida.
+- Probar con lector de pantalla real, y Safari y Firefox: en I05 no se pudo.

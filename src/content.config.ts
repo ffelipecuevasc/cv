@@ -1299,7 +1299,7 @@ const servicesShared = defineCollection({
     areaServed: z.object({ country: localized(), region: localized() }),
     steps: section(),
     faq: section(),
-    agenda: section().extend({ text: localized(), button: localized() }),
+    agenda: section().extend({ text: localized() }),
     card: z.object({
       title: localized(),
       date: localized(),

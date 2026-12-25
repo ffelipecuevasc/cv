@@ -87,12 +87,8 @@
       "en": "Let’s talk for 15 minutes"
     },
     "text": {
-      "es": "Cuéntame qué necesitas. Agenda una videollamada desde la página de contacto o escríbeme un correo.",
-      "en": "Tell me what you need. Book a video call from the contact page or send me an email."
-    },
-    "button": {
-      "es": "Agenda una reunión",
-      "en": "Book a meeting"
+      "es": "Elige día y horario para una videollamada de 15 minutos.",
+      "en": "Choose a day and time for a 15-minute video call."
     }
   },
   "card": {

@@ -1834,3 +1834,17 @@ Reglas del registro:
 - **Ley 21.719:** su vigencia es el **15-10-2027**, verificado el 25-12-2026 en fuente oficial: Ley 21.855, artículo único, numeral 2 (Diario Oficial núm. 44.606, 23-11-2026, CVE 2907953, https://www.diariooficial.interior.gob.cl/publicaciones/2026/11/23/44606/01/2907953.pdf).
 - **Consecuencias:** `verify:seo` controla las 10 secciones y que se nombren Google Calendar y Google Meet. `DESIGN.md` 11.14 pasa a 10 secciones: el bloque está en la bitácora `2026-12-25_E240-I04.md` y lo aplica Felipe (ADR-033). Tras publicar, una página de Contacto abierta con la versión anterior recibe «La política de privacidad cambió» y debe recargarse. Sin dependencias ni JavaScript nuevos.
 - **Origen:** E240-I04. **Estado:** Aceptada (25-12-2026).
+
+## ADR-142 · Agenda: composición de la tarjeta, la sección y el formulario
+- **Contexto:** E240-I05. La disponibilidad y la reserva existen desde E240-I02 e I03 y la política desde I04; faltaba la interfaz en las tres páginas de servicio, con la tarjeta de ADR-137 en su estado estático.
+- **Decisión (de Felipe, 25-12-2026):**
+    - **sección `#agenda`:** desde 1.024 px, día y horario a la izquierda y formulario a la derecha; bajo esa medida, una columna. Días agrupados por semana (lunes, miércoles y viernes en su columna) y horarios como botones de radio nativos;
+    - **tarjeta:** los **primeros 4 horarios libres** del día, siempre en hora de Chile; las flechas cambian de día y dan la vuelta. «Agendar a las …» deja ese día y horario elegidos en la sección, con el foco en el horario;
+    - **zonas horarias:** la sección muestra la hora local y la de Santiago; si coinciden, una sola vez. Si la fecha local difiere de la de Chile, la fecha local acompaña a la hora y aparece en el resumen y la confirmación. Los días se agrupan por fecha de Chile;
+    - **disponibilidad:** se pide después de cargar la página, una sola vez para la tarjeta y la sección, sin afectar el LCP;
+    - **«No pude confirmar»:** panel aparte, sin invitar a reintentar, con el texto `incierto` del servidor (también ante un corte de red o el plazo vencido);
+    - **política:** el enlace de la casilla se abre en pestaña nueva y lo avisa, para no borrar lo escrito.
+- **Consecuencias:** `src/components/services/Agenda.astro` reemplaza a `ServiceAgenda.astro`; scripts `agenda.ts`, `agenda-card.ts`, `agenda-logic.ts` (puro, con pruebas) y `turnstile.ts` (carga compartida con Contacto). El texto `incierto` pasa a `src/worker/agenda/uncertain.ts`, que usan el Worker y la página. El script de Contacto deja de ir en línea, así que la CSP tiene un hash que sobra (lo quita Felipe, ADR-033). Sin almacenamiento en el navegador, dependencias ni orígenes nuevos. La confirmación muestra el enlace de Meet; la invitación llega por correo (el servidor no entrega un enlace a ella, como preveía la ficha).
+- **Riesgos aceptados:** la lista de días reserva 5 semanas bajo 1.024 px para no mover nada al cargar, así que con 4 queda un espacio libre; desde 1.024 px no reserva y, con 4 semanas, los horarios suben si alguien ya mira la sección mientras carga.
+- **`DESIGN.md`:** 7.1, 7.10, 7.16, 7.17 (nueva) y 11.16 cambian; los bloques están en la bitácora `2026-12-25_E240-I05.md` y los aplica Felipe.
+- **Origen:** E240-I05. **Estado:** Aceptada (25-12-2026); probada en local con respuestas simuladas.
