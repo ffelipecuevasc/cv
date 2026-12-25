@@ -1,5 +1,5 @@
 # E240-I05 · Interfaz de la agenda en las tres páginas de servicio
-- **Estado:** [~] En curso (25-12-2026): falta que Felipe revise la tarjeta «Reservando tu reunión…»
+- **Estado:** [x] Terminada (25-12-2026)
 - **Épica:** E240 · Agenda propia con Google Calendar y Meet · **Prioridad:** P1 · **Tamaño:** L
 - **Depende de:** E240-I03, E240-I04 y E230-I02 (ancla `#agenda`) · **Hallazgos que cierra:** — · **ADR relacionados:** ADR-005, ADR-015, ADR-063, ADR-083, ADR-092, ADR-129, ADR-134, ADR-136, ADR-137; registra ADR-142 (tentativo)
 - **Rama:** `agenda`.
@@ -38,21 +38,21 @@ Poner en cada página de servicio una agenda propia en TypeScript puro, sin Reac
 - [x] Componente y script, con los mismos límites de campos que el servidor.
 - [x] Carga de disponibilidad y estado de «cargando», «sin horarios» y «agenda apagada».
 - [x] Envío, errores por campo y confirmación (con respuestas simuladas).
-- [ ] Revisión visual en local: es/en, claro y oscuro, 360 a 1.920 px, teclado, sin JavaScript, reduced motion.
+- [x] Revisión visual en local: es/en, claro y oscuro, 360 a 1.920 px, teclado, sin JavaScript, reduced motion.
 
 ## Criterios de aceptación
 - [x] En las tres páginas la persona puede reservar de punta a punta con teclado. (Prueba local de Felipe; las tres comparten componente.)
 - [x] La categoría se ve en el formulario y no se puede cambiar; el servidor la recibe correcta.
 - [x] Sin JavaScript, la sección ofrece el correo y Contacto.
-- [ ] Sin CLS y sin scripts de terceros nuevos. (Sin terceros y sin CLS al cargar ni al confirmar; al rechazar, 0,17 a 0,90, ADR-142.)
+- [x] Sin CLS y sin scripts de terceros nuevos. **Con una excepción aceptada por Felipe (25-12-2026):** al rechazar una reserva vuelve el formulario y queda CLS de 0,17 a 0,90 (ADR-142). Sin CLS al cargar ni al confirmar.
 - [x] `build`, `check`, `lint`, `format:check`, `verify`, `verify:seo` y `check:i18n` sin errores.
-- [ ] Cumple la Definition of Done global.
+- [x] Cumple la Definition of Done global, con esa excepción al punto de Core Web Vitals.
 
 ## Cierre obligatorio
-- [ ] Actualizar estado en este archivo, en `_planificacion/README.md` y en `00_producto/registro-log.md`
-- [ ] Registrar hallazgos nuevos en `auditoria-tecnica.md` y decisiones nuevas en `decisiones.md`
-- [ ] Escribir la bitácora en `99_bitacora/`
-- [ ] Sugerir mensaje de commit (máx. 200 caracteres)
+- [x] Actualizar estado en este archivo, en `_planificacion/README.md` y en `00_producto/registro-log.md`
+- [x] Registrar hallazgos nuevos en `auditoria-tecnica.md` y decisiones nuevas en `decisiones.md`
+- [x] Escribir la bitácora en `99_bitacora/`
+- [x] Sugerir mensaje de commit (máx. 200 caracteres)
 
 ## Nota de E240-I03 (25-12-2026)
 - El formulario reutiliza `src/worker/agenda/validation.ts` (`BOOKING_LIMITS`, `fieldError`, `normalizePhone`).
@@ -67,5 +67,5 @@ Poner en cada página de servicio una agenda propia en TypeScript puro, sin Reac
 
 ## Estado al 25-12-2026
 - Felipe probó en local y pasó; pidió la confirmación como invitación compacta (`0b06267`) y después la tarjeta «Reservando tu reunión…», ya hecha.
-- **Falta para cerrar:** revisión de Felipe, incluido el salto que queda al rechazar.
+- **Cerrada:** Felipe probó en local la tarjeta «Reservando» (reserva real, duplicada, 360 px y tema oscuro), aplicó `DESIGN.md` (`04260de`) y aceptó el CLS al rechazar. AT-192 cerrado.
 - Detalle y bloques de `DESIGN.md` en `99_bitacora/2026-12-25_E240-I05.md`.

@@ -1575,8 +1575,8 @@ Severidades: Crítica · Alta · Media · Baja. Estados: Abierto · Resuelto (co
 > **Estado de la numeración (25-12-2026, E240-I03):** AT-191 queda registrado arriba. El siguiente libre es **AT-192**.
 
 ### AT-192 · `DESIGN.md` 11.14 da 12,5 px a los rótulos de la cabecera de Privacidad y el código usa 12 px
-- **Severidad:** Baja · **Estado:** Abierto · **Resuelve:** Felipe, al aplicar el bloque de 11.14 de E240-I04. Registrado el 25-12-2026.
-- **Dato:** 11.14 dice «`dt` de 12,5 px»; `src/components/privacy/PrivacyHeader.astro` usa 12 px en IBM Plex Mono, como la escala de `DESIGN.md` 5.2 para los rótulos `dt`. Es anterior a E240.
+- **Severidad:** Baja · **Estado:** Resuelto (25-12-2026): Felipe aplicó el bloque de 11.14 en `7f8f9a9`; verificado al cerrar E240-I05 (11.14 dice 12 px, igual que `PrivacyHeader.astro`). Registrado el 25-12-2026.
+- **Dato:** 11.14 decía «`dt` de 12,5 px»; `src/components/privacy/PrivacyHeader.astro` usa 12 px en IBM Plex Mono, como la escala de `DESIGN.md` 5.2 para los rótulos `dt`. Es anterior a E240.
 - **Recomendación:** cambiar 11.14 a 12 px (ya va en el bloque de la bitácora).
 
 ### Confirmación de AT-179 y nota a AT-105 (25-12-2026, E240-I04)
