@@ -1555,12 +1555,21 @@ Severidades: Crítica · Alta · Media · Baja. Estados: Abierto · Resuelto (co
 > **Estado de la numeración (25-12-2026, E240-I03):** AT-188 y AT-189 quedan registrados arriba. El siguiente libre es **AT-190**.
 
 ### AT-190 · Agenda: cada reserva deja dos correos porque el envío se aborta antes de saber si salió
-- **Severidad:** Media · **Estado:** Abierto · **Resuelve:** E240-I03. Registrado el 25-12-2026 con la prueba local de Felipe.
+- **Severidad:** Media · **Estado:** Resuelto en E240-I03 (25-12-2026). Registrado el 25-12-2026 con la prueba local de Felipe.
 - **Dato:** 6 reservas y 12 correos, 2 por id de evento; `email_unreachable` en las 6 y `reserva_correo_no_enviado` en 5, con los correos recibidos. Cada reserva tardó unos 12 s.
 - **Causa:** `notify` (`src/worker/agenda/booking.ts`) corta el envío con `AbortSignal.timeout(5000)` y lo reintenta. Cortar la espera no anula el envío que la API ya recibió. Reproducido con un envío lento simulado: dos intentos con `email_unreachable` y dos correos recibidos.
 - **Además:** si el 200 llega y el cuerpo se demora, `sendEmail` (`src/worker/contact.ts`) lo registra como `email_rejected status=200`. La persona espera el envío antes de recibir su respuesta.
 - **No verificado:** cuánto demora la API real; su documentación no publica latencia, plazo ni clave de idempotencia (developers.cloudflare.com/email-service/, leído el 25-12-2026).
 - **Contacto:** no reintenta ni corta, así que no duplica; la persona sí espera el envío. Sin cambios.
-- **Corrección (25-12-2026, ADR-153):** un solo intento, en segundo plano y con plazo de 20 s; probada con respuestas lentas simuladas. Falta la prueba con una reserva real.
+- **Corrección (25-12-2026, ADR-153):** un solo intento, en segundo plano y con plazo de 20 s; probada con respuestas lentas simuladas.
+- **Prueba local (25-12-2026, commit `36f2094`):** 4 reservas con 200 en 2,1 a 2,8 s; 4 `correo_enviado` (7261, 5662, 5260 y 4588 ms), ningún reintento y un solo correo por reserva (la conversación en Gmail pasó de 12 a 16). En producción aún no se ha medido (E240-I06).
 
 > **Estado de la numeración (25-12-2026, E240-I03):** AT-190 queda registrado arriba. El siguiente libre es **AT-191**.
+
+### AT-191 · Agenda: el ejemplo de la prueba del tope usaba direcciones que podían ser de un tercero
+- **Severidad:** Media · **Estado:** Resuelto en E240-I03 (25-12-2026).
+- **Dato:** la bitácora de E240-I03 sugería «variantes de tu correo» con el ejemplo literal `nombre+1@gmail.com`. La prueba 7 se ejecutó con `nombre+1`, `nombre+2` y `nombre+3` `@gmail.com`, que pueden ser de un tercero.
+- **Efecto:** ese tercero puede haber recibido hasta 3 invitaciones reales, con el título y la descripción fijos, el enlace de Meet y el Gmail de Felipe como organizador; sin datos de ningún visitante.
+- **Corrección:** el ejemplo usa `@example.com` y la bitácora advierte que toda dirección que reciba una invitación debe ser propia o de `@example.com`.
+
+> **Estado de la numeración (25-12-2026, E240-I03):** AT-191 queda registrado arriba. El siguiente libre es **AT-192**.

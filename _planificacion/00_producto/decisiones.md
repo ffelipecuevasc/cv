@@ -1801,7 +1801,7 @@ Reglas del registro:
 - **Sustituye en parte:** —.
 - **Sustituida en parte por ADR-153** (25-12-2026): el reintento del correo a Felipe.
 - **Numeración:** ADR-140 estaba reservado para E240-I03 (ADR-139); se registra en E240-I02 y se completa en E240-I03.
-- **Origen:** E240-I02 e I03, decisiones de Felipe. **Estado:** Aceptada (24-12-2026; límite y caché probados en E240-I02; reserva completada el 25-12-2026, pendiente de la prueba local de Felipe).
+- **Origen:** E240-I02 e I03, decisiones de Felipe. **Estado:** Aceptada (24-12-2026; límite y caché probados en E240-I02; reserva completada el 25-12-2026 y probada en local por Felipe).
 
 ## ADR-153 · Agenda: el correo a Felipe va en segundo plano y con un solo intento (sustituye en parte a ADR-140)
 - **Contexto:** AT-190. En la prueba local de E240-I03, 6 reservas dejaron 12 correos y cada una tardó unos 12 s: el envío se cortaba a los 5 s y se reintentaba, aunque la API ya lo había recibido. La documentación de Email Sending no publica latencia, plazo ni clave de idempotencia (leída el 25-12-2026).
@@ -1818,4 +1818,4 @@ Reglas del registro:
     3. **Execute**, iniciar sesión y buscar la reunión por `start` o `attendees`.
 - **Riesgos aceptados:** un rechazo o un envío sin confirmar no se repite y Felipe puede quedarse sin aviso, aunque el evento sigue en su calendario. En el caso `incierto`, si el evento no llegó a crearse y el aviso «REVISAR» tampoco sale, los datos no quedan en ninguna parte; la respuesta le pide a la persona escribir a contacto@felipecuevas.dev.
 - **Sustituye en parte:** ADR-140, solo en «si el correo falla, un reintento». El resto sigue vigente.
-- **Origen:** E240-I03, AT-190. **Estado:** Aceptada (25-12-2026); falta probarla con una reserva real.
+- **Origen:** E240-I03, AT-190. **Estado:** Aceptada (25-12-2026); probada en local (4 reservas en 2,1 a 2,8 s; envíos de 4,6 a 7,3 s; un correo por reserva). Sin medir en producción.

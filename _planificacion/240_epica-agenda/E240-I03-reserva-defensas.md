@@ -1,5 +1,5 @@
 # E240-I03 · Endpoint de reserva con defensas y evento con Meet
-- **Estado:** [~] En curso
+- **Estado:** [x] Terminada (25-12-2026, probada en local; sin encender en producción)
 - **Épica:** E240 · Agenda propia con Google Calendar y Meet · **Prioridad:** P0 · **Tamaño:** M
 - **Depende de:** E240-I02 · **Hallazgos que cierra:** — · **ADR relacionados:** ADR-035, ADR-083, ADR-084, ADR-085, ADR-139; completa ADR-140; registra ADR-153 (AT-190)
 - **Rama:** `agenda`.
@@ -52,14 +52,14 @@ Recibir una reserva en `POST /api/agenda/reservar`, validarla por completo, crea
 - Modificar: `src/worker/index.ts`, `src/worker/agenda/google.ts`; `src/worker/contact.ts` solo para reutilizar el envío de correo sin cambiar su contrato.
 
 ## Criterios de aceptación
-- [ ] Una reserva válida crea el evento con Meet, la persona recibe la invitación de Google y Felipe recibe el correo.
-- [ ] Cada caso de rechazo devuelve su error en es y en, sin crear nada.
-- [ ] Ninguna reserva entra sin Turnstile válido ni consentimiento.
-- [ ] Los registros no contienen datos personales ni tokens.
-- [ ] Cumple la Definition of Done global.
+- [x] Una reserva válida crea el evento con Meet, la persona recibe la invitación de Google y Felipe recibe el correo.
+- [x] Cada caso de rechazo devuelve su error en es y en, sin crear nada.
+- [x] Ninguna reserva entra sin Turnstile válido ni consentimiento.
+- [x] Los registros no contienen datos personales ni tokens.
+- [x] Cumple la Definition of Done global.
 
 ## Cierre obligatorio
-- [ ] Actualizar estado en este archivo, en `_planificacion/README.md` y en `00_producto/registro-log.md`
-- [ ] Registrar hallazgos nuevos en `auditoria-tecnica.md` y decisiones nuevas en `decisiones.md`
-- [ ] Escribir la bitácora en `99_bitacora/`
-- [ ] Sugerir mensaje de commit (máx. 200 caracteres)
+- [x] Actualizar estado en este archivo, en `_planificacion/README.md` y en `00_producto/registro-log.md`
+- [x] Registrar hallazgos nuevos en `auditoria-tecnica.md` y decisiones nuevas en `decisiones.md`
+- [x] Escribir la bitácora en `99_bitacora/`
+- [x] Sugerir mensaje de commit (máx. 200 caracteres)

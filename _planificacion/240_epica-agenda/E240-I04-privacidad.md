@@ -38,3 +38,4 @@ Que la política de privacidad describa el tratamiento de los datos de la agenda
 ## Nota de E240-I03 (25-12-2026)
 - La política debe decir que el evento del calendario de Felipe guarda nombre, teléfono, empresa, categoría, asunto, nota, idioma y la evidencia del consentimiento como propiedades privadas (no visibles en la invitación), además del correo como invitado, y que Felipe recibe los mismos datos por correo (ADR-140).
 - Mientras la política no describa la agenda, `AGENDA_ENABLED` sigue en `false`.
+- La persona invitada ve como organizador la dirección de Gmail de la cuenta del calendario (observado por Felipe en la prueba local de E240-I03, 25-12-2026): tenerlo presente al redactar la política.

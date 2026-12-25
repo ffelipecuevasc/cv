@@ -38,3 +38,5 @@ Intentar romper la agenda antes de publicarla, encenderla en producción y medir
 ## Nota de E240-I03 (25-12-2026)
 - Con una reserva real, comprobar que la invitación (correo, archivo `.ics` y vista del invitado en Google Calendar) no muestra nombre, teléfono, empresa, asunto, nota ni idioma: solo el título y la descripción fijos (ADR-140).
 - Comprobar que el widget de Turnstile de producción no admite `localhost`.
+- Medir en producción el envío del correo (`correo_enviado ms=…`), que solo se midió en local (AT-190), y confirmar un solo correo por reserva.
+- Antes de habilitar: feriados (por ejemplo el 01-01-2027) bloqueados como «Ocupado» en el calendario principal.
