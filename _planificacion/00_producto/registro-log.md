@@ -285,13 +285,13 @@ Registrada el 24-12-2026 e iniciada el mismo día en la rama `servicios`, en par
 - Llevar `main` a `e220-i01` cuando corresponda según el orden del 24-12-2026 (Felipe).
 
 ### E240 · Agenda propia con Google Calendar y Meet (`240_epica-agenda/`)
-Registrada el 24-12-2026. ADR-139 Aceptada (24-12-2026); ADR-140 registrada en I02 (se completa en I03); ADR-141 a ADR-143 reservados. I01 a I04 pueden ir en paralelo con E230; I05 necesita E230-I02. I07 es opcional y requiere el visto bueno de Felipe.
+Registrada el 24-12-2026. ADR-139 Aceptada (24-12-2026); ADR-140 registrada en I02 y completada en I03; ADR-141 a ADR-143 reservados. I01 a I04 pueden ir en paralelo con E230; I05 necesita E230-I02. I07 es opcional y requiere el visto bueno de Felipe.
 
 | Prioridad | ID | Iteración | Tamaño | Depende de | Estado |
 |---|---|---|---|---|---|
 | P0 | E240-I01 | Prueba técnica con Google, reglas y cuenta | S | — | [x] Terminada |
 | P0 | E240-I02 | Módulo de reglas y endpoint de disponibilidad | M | E240-I01 | [x] Terminada |
-| P0 | E240-I03 | Endpoint de reserva con defensas y evento con Meet | M | E240-I02 | [ ] Pendiente |
+| P0 | E240-I03 | Endpoint de reserva con defensas y evento con Meet | M | E240-I02 | [~] En curso |
 | P0 | E240-I04 | Privacidad y consentimiento de la agenda | S | E240-I01 | [ ] Pendiente |
 | P0 | E240-I06 | Pruebas de abuso, verificación y salida a producción | M | E240-I05 | [ ] Pendiente |
 | P1 | E240-I05 | Interfaz de la agenda en las tres páginas de servicio | L | E240-I03, E240-I04, E230-I02 | [ ] Pendiente |
@@ -300,6 +300,8 @@ Registrada el 24-12-2026. ADR-139 Aceptada (24-12-2026); ADR-140 registrada en I
 **Pendientes de E240-I02 (25-12-2026):**
 - **Operativo (Felipe):** antes de habilitar la agenda (`AGENDA_ENABLED=true`), los feriados (ej. 01-01-2027) deben estar como «Ocupado» en el calendario principal. Hoy el 01-01-2027 aparece libre.
 - Validar los textos `en-US` de los errores del endpoint (ADR-017).
+
+**E240-I03 en curso (25-12-2026):** código y pruebas automáticas listos (ADR-140; abre AT-188 y AT-189). Falta, de Felipe: pegar el bloque `ratelimits` de la bitácora en `wrangler.jsonc`, la prueba local y validar los textos `en-US` (ADR-017).
 
 ## Backlog no agendado
 Estas tareas **no están agendadas** en ninguna iteración. Se agendan con una iteración nueva o se descartan con una entrada en `decisiones.md`.

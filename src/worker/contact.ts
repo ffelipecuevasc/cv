@@ -14,11 +14,15 @@
  */
 import { PRIVACY_POLICY_VERSION } from '../data/privacy-policy.ts';
 
-export interface ContactEnv {
+/** Lo que necesita el envío de correo; lo comparte la agenda (E240-I03). */
+export interface MailEnv {
   CF_ACCOUNT_ID?: string;
   CF_EMAIL_TOKEN?: string;
-  TURNSTILE_SECRET_KEY?: string;
   CONTACTO_DESTINO?: string;
+}
+
+export interface ContactEnv extends MailEnv {
+  TURNSTILE_SECRET_KEY?: string;
 }
 
 type Lang = 'es' | 'en';
@@ -167,9 +171,15 @@ export function buildEmail(fields: ContactFields, acceptedAt: Date) {
   return { subject, text };
 }
 
-/** Entrega el mensaje con la API de correo de Cloudflare (proveedor de main). */
-async function deliver(fields: ContactFields, env: Required<ContactEnv>): Promise<boolean> {
-  const { subject, text } = buildEmail(fields, new Date());
+/**
+ * Envía un correo a Felipe con la API de Cloudflare (proveedor de main). Devuelve null si salió bien,
+ * o un código sin datos personales para que quien llama lo registre.
+ */
+export async function sendEmail(
+  env: Required<MailEnv>,
+  { replyTo, subject, text }: { replyTo: string; subject: string; text: string },
+  signal?: AbortSignal,
+): Promise<string | null> {
   const url = `https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/email/sending/send`;
   try {
     const response = await fetch(url, {
@@ -181,20 +191,29 @@ async function deliver(fields: ContactFields, env: Required<ContactEnv>): Promis
       body: JSON.stringify({
         from: SENDER,
         to: env.CONTACTO_DESTINO,
-        reply_to: fields.correo,
+        reply_to: replyTo,
         subject,
         text,
       }),
+      signal,
     });
     // La API responde 200 con success:false ante errores de validación: se miran los dos.
     const result = (await response.json().catch(() => null)) as { success?: boolean } | null;
-    if (response.ok && result?.success === true) return true;
-    log('email_rejected', `status=${response.status}`);
-    return false;
+    if (response.ok && result?.success === true) return null;
+    return `email_rejected status=${response.status}`;
   } catch {
-    log('email_unreachable');
-    return false;
+    return 'email_unreachable';
   }
+}
+
+/** Entrega el mensaje del formulario de contacto. */
+async function deliver(fields: ContactFields, env: Required<ContactEnv>): Promise<boolean> {
+  const failure = await sendEmail(env, {
+    replyTo: fields.correo,
+    ...buildEmail(fields, new Date()),
+  });
+  if (failure) log(failure);
+  return !failure;
 }
 
 const missingSecrets = (env: ContactEnv) =>

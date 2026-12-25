@@ -67,6 +67,7 @@ function setup(t: TestContext, env: Partial<AvailabilityEnv> = {}, allow = true)
     put: async (request, response) => {
       stored.set(request.url, response);
     },
+    delete: async (request) => stored.delete(request.url),
   };
 
   const call = async (

@@ -53,3 +53,8 @@ Poner en cada página de servicio una agenda propia en TypeScript puro, sin Reac
 - [ ] Registrar hallazgos nuevos en `auditoria-tecnica.md` y decisiones nuevas en `decisiones.md`
 - [ ] Escribir la bitácora en `99_bitacora/`
 - [ ] Sugerir mensaje de commit (máx. 200 caracteres)
+
+## Nota de E240-I03 (25-12-2026)
+- El formulario reutiliza `src/worker/agenda/validation.ts` (`BOOKING_LIMITS`, `fieldError`, `normalizePhone`).
+- Pedir un token de Turnstile nuevo, con la acción `agenda`, después de **cada** intento: el token se gasta aunque la respuesta sea `ocupado`, `tope` o `duplicada`.
+- Tratar `incierto` aparte: no invitar a reintentar. Si `reunion.meet` es `null`, mostrar `reunion.aviso`.

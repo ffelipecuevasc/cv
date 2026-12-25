@@ -80,6 +80,18 @@ function bookableDays(now: number) {
   return days;
 }
 
+/** Fecha de Chile (AAAA-MM-DD) de ese instante. */
+export const chileDate = (instant: number) =>
+  new Date(chileWallTime(instant)).toISOString().slice(0, 10);
+
+/** El inicio es uno de los horarios que las reglas permiten ahora. No mira el calendario. */
+export const isBookableStart = (now: number, start: number) =>
+  bookableDays(now).some((day) => day.starts.includes(start));
+
+/** La reunión que parte en `start` se cruza con algún rango ocupado. */
+export const overlaps = (start: number, busy: readonly BusyRange[]) =>
+  busy.some(([from, to]) => from < start + MEETING && to > start);
+
 /** Desde el primer horario reservable hasta el fin del último. */
 export function searchWindow(now: number): SearchWindow {
   const starts = bookableDays(now).flatMap((day) => day.starts);
@@ -90,7 +102,7 @@ export function searchWindow(now: number): SearchWindow {
 export function freeDays(now: number, busy: readonly BusyRange[]): AgendaDay[] {
   return bookableDays(now).flatMap(({ fecha, starts }) => {
     const horarios = starts
-      .filter((start) => !busy.some(([from, to]) => from < start + MEETING && to > start))
+      .filter((start) => !overlaps(start, busy))
       .map((start) => new Date(start).toISOString());
     return horarios.length > 0 ? [{ fecha, horarios }] : [];
   });

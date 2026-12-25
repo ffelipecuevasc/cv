@@ -92,7 +92,7 @@ Empresa, asunto y nota muestran un contador de caracteres.
 |---|---|---|---|---|---|
 | [E240-I01](E240-I01-prueba-google-reglas.md) | Prueba técnica con Google, reglas y cuenta | P0 | S | — | [x] Terminada |
 | [E240-I02](E240-I02-reglas-disponibilidad.md) | Módulo de reglas y endpoint de disponibilidad | P0 | M | E240-I01 | [x] Terminada |
-| [E240-I03](E240-I03-reserva-defensas.md) | Endpoint de reserva con defensas y evento con Meet | P0 | M | E240-I02 | [ ] Pendiente |
+| [E240-I03](E240-I03-reserva-defensas.md) | Endpoint de reserva con defensas y evento con Meet | P0 | M | E240-I02 | [~] En curso |
 | [E240-I04](E240-I04-privacidad.md) | Privacidad y consentimiento de la agenda | P0 | S | E240-I01 | [ ] Pendiente |
 | [E240-I05](E240-I05-interfaz-agenda.md) | Interfaz de la agenda en las tres páginas de servicio | P1 | L | E240-I03, E240-I04, E230-I02 | [ ] Pendiente |
 | [E240-I06](E240-I06-pruebas-salida.md) | Pruebas de abuso, verificación y salida a producción | P0 | M | E240-I05 | [ ] Pendiente |

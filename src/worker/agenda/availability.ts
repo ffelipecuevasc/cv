@@ -37,6 +37,7 @@ export interface AvailabilityEnv extends GoogleEnv {
 export interface BusyCache {
   match(request: Request): Promise<Response | undefined>;
   put(request: Request, response: Response): Promise<void>;
+  delete(request: Request): Promise<boolean>;
 }
 
 export interface WorkerContext {
@@ -77,6 +78,9 @@ const fail = (lang: Lang, estado: State, status: number, headers?: Record<string
 
 /** Registro sin datos personales: solo códigos. */
 const log = (detail: string) => console.error(`[agenda] ${detail}`);
+
+/** Entrada de la caché: la reserva la borra para que el horario deje de verse libre. */
+export const busyCacheKey = (request: Request) => new Request(new URL(CACHE_PATH, request.url));
 
 /**
  * Identifica al visitante para el límite. En IPv6 usa el bloque /64 (los primeros 4 grupos), porque
@@ -142,7 +146,7 @@ async function busyRanges(
   cache: BusyCache,
   needed: SearchWindow,
 ): Promise<BusyRange[]> {
-  const key = new Request(new URL(CACHE_PATH, request.url));
+  const key = busyCacheKey(request);
   const cached = await readCache(cache, key, needed);
   if (cached) return cached;
 

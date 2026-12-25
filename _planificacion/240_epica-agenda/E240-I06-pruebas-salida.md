@@ -34,3 +34,7 @@ Intentar romper la agenda antes de publicarla, encenderla en producción y medir
 - [ ] Registrar hallazgos nuevos en `auditoria-tecnica.md` y decisiones nuevas en `decisiones.md`
 - [ ] Escribir la bitácora en `99_bitacora/`
 - [ ] Sugerir mensaje de commit (máx. 200 caracteres)
+
+## Nota de E240-I03 (25-12-2026)
+- Con una reserva real, comprobar que la invitación (correo, archivo `.ics` y vista del invitado en Google Calendar) no muestra nombre, teléfono, empresa, asunto, nota ni idioma: solo el título y la descripción fijos (ADR-140).
+- Comprobar que el widget de Turnstile de producción no admite `localhost`.

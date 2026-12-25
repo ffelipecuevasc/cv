@@ -1,5 +1,5 @@
 # E240-I03 · Endpoint de reserva con defensas y evento con Meet
-- **Estado:** [ ] Pendiente
+- **Estado:** [~] En curso
 - **Épica:** E240 · Agenda propia con Google Calendar y Meet · **Prioridad:** P0 · **Tamaño:** M
 - **Depende de:** E240-I02 · **Hallazgos que cierra:** — · **ADR relacionados:** ADR-035, ADR-083, ADR-084, ADR-085, ADR-139; completa ADR-140
 - **Rama:** `agenda`.
@@ -33,13 +33,19 @@ Recibir una reserva en `POST /api/agenda/reservar`, validarla por completo, crea
 - La interfaz (I05).
 
 ## Tareas
-- [ ] Completar ADR-140.
-- [ ] Validación compartida de campos (los mismos límites que usará el formulario).
-- [ ] Turnstile (éxito, acción `agenda` y dominio) y límite por visitante.
-- [ ] Tope de 4 reservas nuevas por día y neutralización de HTML (ADR-140).
-- [ ] Revisión final del horario y creación del evento con Meet.
-- [ ] Correo a Felipe.
-- [ ] Pruebas de cada rechazo (campo faltante, largo excedido, teléfono o correo inválido, categoría falsa, sin consentimiento, Turnstile inválido, horario fuera de reglas, horario recién tomado, agenda apagada).
+- [x] Completar ADR-140.
+- [x] Validación compartida de campos (los mismos límites que usará el formulario).
+- [x] Turnstile (éxito, acción `agenda` y dominio) y límite por visitante.
+- [x] Tope de 4 reservas nuevas por día y neutralización de HTML (ADR-140).
+- [x] Revisión final del horario y creación del evento con Meet.
+- [x] Correo a Felipe.
+- [x] Pruebas de cada rechazo (campo faltante, largo excedido, teléfono o correo inválido, categoría falsa, sin consentimiento, Turnstile inválido, horario fuera de reglas, horario recién tomado, agenda apagada).
+
+## Cambios aprobados sobre este alcance (25-12-2026, ADR-140)
+- El evento **no** lleva datos del visitante a la vista: reemplaza el punto «Evento» (opción «A+»).
+- El límite por visitante y las reglas de horario van antes de Turnstile.
+- El reintento ante error de red no se aplica a la creación del evento.
+- La respuesta de error suma `estado`, como la disponibilidad.
 
 ## Archivos previstos
 - Crear: `src/worker/agenda/booking.ts`, `src/worker/agenda/validation.ts`.

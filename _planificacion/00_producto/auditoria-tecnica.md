@@ -1537,3 +1537,19 @@ Severidades: Crítica · Alta · Media · Baja. Estados: Abierto · Resuelto (co
 - **Recomendación:** declarar `@types/node` 24 como dependencia de desarrollo, con su ADR. Sin cambios por ahora (decisión de Felipe, 24-12-2026).
 
 > **Estado de la numeración (24-12-2026, E240-I02):** AT-187 queda registrado arriba. AT-180 y AT-181 siguen reservados para E220. El siguiente libre es **AT-188**.
+
+> **Estado de la numeración (25-12-2026):** AT-180 y AT-181 siguen reservados para E220.
+
+### AT-188 · Agenda: en el plan gratis el Worker no puede escribir a la persona que reserva
+- **Severidad:** Baja · **Estado:** Abierto · **Resuelve:** sin agendar. Registrado el 25-12-2026 en E240-I03.
+- **Dato:** en el plan Workers Free, Cloudflare Email Sending solo envía a direcciones de destino verificadas de la cuenta; para cualquier otro destinatario pide el plan Workers Paid (developers.cloudflare.com/email-service/, leído el 25-12-2026).
+- **Efecto:** el código de verificación por correo que E240-I03 dejó fuera de alcance no es posible sin plan pagado. La persona solo recibe la invitación de Google.
+- **Recomendación:** evaluarlo solo si las pruebas de I06 muestran abuso.
+
+### AT-189 · Contacto no comprueba la acción ni el dominio del token de Turnstile
+- **Severidad:** Baja · **Estado:** Abierto · **Resuelve:** sin agendar (backlog de E210). Registrado el 25-12-2026 en E240-I03.
+- **Dato:** `src/worker/contact.ts` solo exige `success`; la agenda exige además `action` y `hostname`. Contacto usa el mismo widget, así que acepta un token pedido para la agenda.
+- **Riesgo:** bajo: el token sigue siendo de un solo uso y emitido para los dominios del widget.
+- **Recomendación:** si se toca Contacto (E240-I07), sumar la comprobación de dominio y de una acción propia. Sin cambios en E240-I03.
+
+> **Estado de la numeración (25-12-2026, E240-I03):** AT-188 y AT-189 quedan registrados arriba. El siguiente libre es **AT-190**.

@@ -34,3 +34,7 @@ Que la política de privacidad describa el tratamiento de los datos de la agenda
 - [ ] Registrar hallazgos nuevos en `auditoria-tecnica.md` y decisiones nuevas en `decisiones.md`
 - [ ] Escribir la bitácora en `99_bitacora/`
 - [ ] Sugerir mensaje de commit (máx. 200 caracteres)
+
+## Nota de E240-I03 (25-12-2026)
+- La política debe decir que el evento del calendario de Felipe guarda nombre, teléfono, empresa, categoría, asunto, nota, idioma y la evidencia del consentimiento como propiedades privadas (no visibles en la invitación), además del correo como invitado, y que Felipe recibe los mismos datos por correo (ADR-140).
+- Mientras la política no describa la agenda, `AGENDA_ENABLED` sigue en `false`.
