@@ -27,6 +27,8 @@ Poner en cada página de servicio una agenda propia en TypeScript puro, sin Reac
 - Controles en `verify:seo`: la sección `#agenda` existe en las 3 páginas por idioma con su categoría, y el formulario tiene los campos obligatorios y sus `maxlength`.
 - Bloques de `DESIGN.md` 7 y 11 en la bitácora, para que los aplique Felipe.
 
+- **Por definir antes de programar la tarjeta (anotado en I01, 24-12-2026):** hay 12 horarios por día y la tarjeta muestra 4 (`DESIGN.md` 7.16): falta decidir cuáles. También en qué zona horaria: el pie de la tarjeta dice «hora de Chile», y la composición de esta ficha muestra la hora local de la persona junto a la de Chile.
+
 ## Fuera de alcance
 - Contacto (I07).
 - Reagendar o cancelar desde el sitio.

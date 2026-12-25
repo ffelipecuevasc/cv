@@ -16,6 +16,8 @@ Que la política de privacidad describa el tratamiento de los datos de la agenda
 - Calendly sigue en la política mientras Contacto lo use (hasta I07).
 - Revisar la fecha de vigencia de la Ley 21.719 con BL-08 (pendiente anotado en E220: la Ley 21.855 la posterga al 15-10-2027 según Garrigues; confirmar en el Diario Oficial).
 
+- **`DESIGN.md` 11.14 cambiará (anotado en I01, 24-12-2026):** hoy fija 9 secciones y su orden; con «Agenda de reuniones» serán 10. También nombra los enlaces a terceros (Cloudflare, Calendly y GitHub), donde se sumaría Google. Definir la posición de la sección y dejar el bloque exacto en la bitácora para que lo aplique Felipe.
+
 ## Tareas
 - [ ] Registrar ADR-141.
 - [ ] Felipe decide el plazo de conservación de los eventos.

@@ -1,5 +1,5 @@
 # E220 · Analizador de CV con IA (Comunidad > Recursos)
-- **Prioridad de la épica:** P1 · **Estado:** [ ] Pendiente
+- **Prioridad de la épica:** P1 · **Estado:** [ ] Pendiente (en pausa hasta cerrar E240, decisión de Felipe del 24-12-2026)
 - **Redactada:** 09-12-2026 en el proyecto de planificación (Tech Lead). Numeración de ADR y AT **tentativa**: la confirma Claude Code contra `decisiones.md` y `auditoria-tecnica.md` antes de registrar (ver «Numeración»). **Confirmada el 24-12-2026.**
 
 > Estados posibles: [ ] Pendiente · [~] En curso · [x] Terminada · [!] Bloqueada

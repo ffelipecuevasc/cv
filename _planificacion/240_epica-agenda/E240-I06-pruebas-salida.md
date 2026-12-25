@@ -13,7 +13,8 @@ Intentar romper la agenda antes de publicarla, encenderla en producción y medir
 - **Pruebas de abuso** en local: envíos sin Turnstile, con token repetido, campos al límite y por encima, categoría inventada, horario fuera de reglas o ya tomado, dos reservas casi simultáneas al mismo horario, varias reservas con el mismo correo, ráfagas desde un mismo visitante, cuerpo enorme, contenido con HTML o scripts en los campos (el evento y el correo los muestran como texto).
 - **Fallas de Google:** token revocado o vencido, error de red y respuesta lenta; la página ofrece el correo y el Worker no expone detalles.
 - **Guía de mantención** en la bitácora: cómo autorizar de nuevo la cuenta de Google, cómo apagar la agenda con `AGENDA_ENABLED` y cómo borrar los eventos según el plazo de I04.
-- **Salida:** Felipe mergea a `main` y cambia `AGENDA_ENABLED=true`; se hace una reserva real de prueba y se borra.
+- **CPU del Worker (viene de I01):** con la agenda desplegada, confirmar en las métricas de Cloudflare que los dos endpoints quedan bajo 10 ms de CPU (esperar la red no cuenta).
+- **Salida:** Felipe mergea a `main` y cambia el secreto `AGENDA_ENABLED` a `true`; se hace una reserva real de prueba y se borra.
 - **Medición:** PageSpeed de las tres páginas de servicio en `/es/` y `/en/`, contra su medición de E230-I06.
 
 ## Criterios de aceptación

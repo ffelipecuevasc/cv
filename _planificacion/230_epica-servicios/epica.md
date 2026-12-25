@@ -99,7 +99,7 @@ E240 sigue desde ADR-139 (ver su `epica.md`).
 - [x] Los 14 servicios del catálogo aprobado aparecen en su categoría, con textos validados por Felipe en ambos idiomas.
 - [x] La barra de escritorio y el menú móvil muestran «Servicios ▾» con las tres páginas, sin CLS, con teclado y con Escape que cierra el desplegable; el logotipo y su máquina de escribir no se tocan (`DESIGN.md` 3).
 - [x] Cada página tiene un solo `<h1>`, encabezados sin saltos, `<main>` con todo el contenido y datos estructurados `Service` válidos.
-- [x] Ninguna página nueva carga JavaScript de terceros; el llamado a agendar funciona sin JavaScript. (Las páginas no suman ninguno; en producción Cloudflare inyecta en todo el sitio el beacon de Web Analytics, ADR-131.)
+- [x] Ninguna página nueva carga JavaScript de terceros; el llamado a agendar funciona sin JavaScript. (Las páginas no suman ninguno; en producción Cloudflare inyecta en todo el sitio el beacon de Web Analytics, ADR-131. Felipe confirmó el 24-12-2026 que no incumple este criterio y que E230 queda cerrada.)
 - [x] PageSpeed de las páginas nuevas en producción: rendimiento ≥ 99 en móvil y 100 en escritorio, CLS 0 (ADR-015); Inicio y Contacto sin regresión.
 - [x] Sitemap, `verify`, `verify:seo`, `check:i18n`, `check`, `lint` y `format:check` sin errores.
 - [x] Todas las iteraciones terminadas, con la Definition of Done global de `_planificacion/README.md`.
