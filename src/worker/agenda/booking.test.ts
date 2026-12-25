@@ -55,7 +55,7 @@ const networkError = (): Response => {
 const MEET = 'https://meet.google.com/abc-defg-hij';
 
 interface Fakes {
-  turnstile?: () => Response;
+  turnstile?: (form: FormData) => Response;
   busy?: { start: string; end: string }[];
   /** Reemplaza la respuesta de la creación; `save` guarda el evento como lo haría Google. */
   insert?: (save: () => Json) => Response;
@@ -99,7 +99,7 @@ function setup(
       return (
         fakes.turnstile ??
         (() => reply({ success: true, action: 'agenda', hostname: 'felipecuevas.dev' }))
-      )();
+      )(init.body as FormData);
     }
     if (input === 'https://oauth2.googleapis.com/token') {
       calls.token++;
@@ -374,6 +374,7 @@ const REJECTIONS: [string, Json, number, string][] = [
   ['a las 11:00 de Chile', { inicio: '2026-12-30T14:00:00Z' }, 400, 'horario'],
   ['a las 8:05', { inicio: '2026-12-30T11:05:00Z' }, 400, 'horario'],
   ['más allá de 28 días', { inicio: '2027-02-01T11:00:00Z' }, 400, 'horario'],
+  ['un milisegundo corrido', { inicio: '2026-12-30T11:00:00.001Z' }, 400, 'horario'],
 ];
 
 test('cada rechazo de los datos: error en es y en, sin llamar a nadie', async (t) => {
@@ -809,4 +810,106 @@ test('validación compartida: teléfono, limpieza y nota opcional', () => {
   const result = validateBooking({ ...BODY, nota: undefined, idioma: 'fr' });
   assert.ok(result.ok);
   assert.deepEqual([result.data.nota, result.data.idioma], ['', 'es']);
+});
+
+test('cada campo justo en su tope se acepta', async (t) => {
+  const { call } = setup(t);
+  const { status } = await call({
+    nombre: 'a'.repeat(120),
+    telefono: `+56${' '.repeat(18)}912345678`,
+    correo: `${'a'.repeat(249)}@x.cl`,
+    empresa: 'a'.repeat(150),
+    asunto: 'a'.repeat(100),
+    nota: 'a'.repeat(1000),
+    turnstileToken: 'a'.repeat(2048),
+  });
+  assert.equal(status, 200);
+});
+
+test('token de Turnstile repetido: la segunda vez no pasa', async (t) => {
+  const used = new Set<unknown>();
+  const turnstile = (form: FormData) => {
+    assert.equal(form.get('secret'), SECRETS.TURNSTILE_SECRET_KEY);
+    assert.equal(form.get('remoteip'), '203.0.113.7');
+    const token = form.get('response');
+    const first = !used.has(token);
+    used.add(token);
+    return reply(
+      first
+        ? { success: true, action: 'agenda', hostname: 'felipecuevas.dev' }
+        : { success: false, 'error-codes': ['timeout-or-duplicate'] },
+    );
+  };
+  const { call, calls } = setup(t, { turnstile });
+  assert.equal((await call()).status, 200);
+  const again = await call({ correo: 'otra@example.com', inicio: '2026-12-30T11:15:00.000Z' });
+  assert.deepEqual([again.status, again.body.estado], [403, 'humano']);
+  assert.equal(calls.insert, 1);
+});
+
+test('segunda reserva con el mismo correo, en otro horario: no se crea', async (t) => {
+  const { call, calls } = setup(t);
+  assert.equal((await call()).status, 200);
+  const again = await call({ correo: 'ANA@example.com', inicio: '2027-01-01T11:00:00.000Z' });
+  assert.deepEqual([again.status, again.body.estado], [409, 'duplicada']);
+  assert.equal(calls.insert, 1);
+});
+
+test('tope: la quinta reserva del día se rechaza, contando las hechas por el Worker', async (t) => {
+  const { call, calls, mails } = setup(t);
+  const book = (n: number) =>
+    call({
+      correo: `persona${n}@example.com`,
+      inicio: new Date(Date.parse(SLOT) + n * 900_000).toISOString(),
+    });
+  for (let n = 0; n < 4; n++) assert.equal((await book(n)).status, 200, `reserva ${n + 1}`);
+  const fifth = await book(4);
+  assert.deepEqual([fifth.status, fifth.body.estado], [429, 'tope']);
+  assert.deepEqual([calls.insert, mails.length], [4, 4]);
+});
+
+test('HTML y saltos de línea en los campos: el correo va en texto plano', async (t) => {
+  const { call, mails } = setup(t);
+  const { status } = await call({
+    nombre: '<img src=x onerror=alert(1)>\r\nBcc: otro@example.com',
+    asunto: '<a href="https://sitio-falso.com">entra</a>',
+    nota: '<script>alert(1)</script>',
+  });
+  assert.equal(status, 200);
+  const [mail] = mails;
+  assert.deepEqual(Object.keys(mail), ['from', 'to', 'reply_to', 'subject', 'text']);
+  assert.equal(mail.to, SECRETS.CONTACTO_DESTINO);
+  assert.ok(!/[\r\n]/.test(mail.subject), 'el asunto es de una sola línea');
+  assert.ok(mail.text.includes('<script>alert(1)</script>'), 'se ve tal cual, como texto');
+});
+
+test('ráfaga de un visitante: al sexto intento 429, aunque los anteriores fallen', async (t) => {
+  let count = 0;
+  const { call, calls } = setup(
+    t,
+    { turnstile: () => reply({ success: false }) },
+    { AGENDA_BOOKING_RATE_LIMITER: { limit: async () => ({ success: ++count <= 5 }) } },
+  );
+  const states: unknown[] = [];
+  for (let n = 0; n < 6; n++) states.push((await call()).body.estado);
+  assert.deepEqual(states, ['humano', 'humano', 'humano', 'humano', 'humano', 'limite']);
+  assert.equal(calls.turnstile, 5);
+  noneCreated(calls, 'ráfaga');
+});
+
+test('límite de la reserva caído o con respuesta rara: no disponible', async (t) => {
+  const limits = [
+    async () => {
+      throw new Error('caído');
+    },
+    async () => ({}) as { success: boolean },
+  ];
+  for (const limit of limits) {
+    const { call, calls } = setup(t, {}, { AGENDA_BOOKING_RATE_LIMITER: { limit } });
+    const { status, body } = await call();
+    assert.deepEqual([status, body.estado], [503, 'no_disponible']);
+    assert.equal(calls.turnstile, 0);
+    noneCreated(calls, 'límite caído');
+    t.mock.restoreAll();
+  }
 });

@@ -1,5 +1,5 @@
 # E240 · Agenda propia con Google Calendar y Meet
-- **Prioridad de la épica:** P1 · **Estado:** [~] En curso (E240-I01 terminada el 24-12-2026; E240-I02, E240-I03 y E240-I04 el 25-12-2026; E240-I05 el 25-12-2026)
+- **Prioridad de la épica:** P1 · **Estado:** [~] En curso (E240-I01 terminada el 24-12-2026; E240-I02, E240-I03 y E240-I04 el 25-12-2026; E240-I05 el 25-12-2026; E240-I06 en curso desde el 25-12-2026)
 - **Redactada:** 24-12-2026 por Claude (chat del proyecto), a pedido de Felipe, sobre `main` en `322947f`. Numeración de ADR y AT **tentativa** (ver «Numeración»).
 
 > Estados posibles: [ ] Pendiente · [~] En curso · [x] Terminada · [!] Bloqueada
@@ -95,7 +95,7 @@ Empresa, asunto y nota muestran un contador de caracteres.
 | [E240-I03](E240-I03-reserva-defensas.md) | Endpoint de reserva con defensas y evento con Meet | P0 | M | E240-I02 | [x] Terminada |
 | [E240-I04](E240-I04-privacidad.md) | Privacidad y consentimiento de la agenda | P0 | S | E240-I01 | [x] Terminada |
 | [E240-I05](E240-I05-interfaz-agenda.md) | Interfaz de la agenda en las tres páginas de servicio | P1 | L | E240-I03, E240-I04, E230-I02 | [x] Terminada |
-| [E240-I06](E240-I06-pruebas-salida.md) | Pruebas de abuso, verificación y salida a producción | P0 | M | E240-I05 | [ ] Pendiente |
+| [E240-I06](E240-I06-pruebas-salida.md) | Pruebas de abuso, verificación y salida a producción | P0 | M | E240-I05 | [~] En curso |
 | [E240-I07](E240-I07-contacto-sin-calendly.md) | Contacto con la agenda propia y retiro de Calendly (opcional) | P1 | M | E240-I06 | [ ] Pendiente |
 
 **Orden:** I01 prueba que Google crea el Meet con la cuenta de Felipe antes de construir nada: si no lo crea, la épica se replantea sin costo. I02 y I03 levantan el servidor. I04 deja listas las reglas de datos. I05 construye la interfaz. I06 intenta romper todo antes de publicar. I07 solo con el visto bueno de Felipe sobre la agenda en producción.

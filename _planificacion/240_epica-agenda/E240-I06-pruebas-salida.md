@@ -1,5 +1,5 @@
 # E240-I06 · Pruebas de abuso, verificación y salida a producción
-- **Estado:** [ ] Pendiente
+- **Estado:** [~] En curso (fase 1 iniciada el 25-12-2026)
 - **Épica:** E240 · Agenda propia con Google Calendar y Meet · **Prioridad:** P0 · **Tamaño:** M
 - **Depende de:** E240-I05 · **Hallazgos que cierra:** — · **ADR relacionados:** ADR-015, ADR-033, ADR-124, ADR-139 a ADR-142
 - **Rama:** `agenda`.
