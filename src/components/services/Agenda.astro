@@ -23,6 +23,7 @@ import { getRoute } from '../../i18n/routes';
 import { useTranslations } from '../../i18n/ui';
 import { PRIVACY_POLICY_VERSION } from '../../data/privacy-policy';
 import { BOOKING_LIMITS } from '../../worker/agenda/validation';
+import { MEET_NOTICES } from '../../worker/agenda/meet-notices';
 import { UNCERTAIN } from '../../worker/agenda/uncertain';
 import InvitationDate from './InvitationDate.astro';
 import InvitationFrame from './InvitationFrame.astro';
@@ -125,15 +126,16 @@ const texts = {
             <p class="zone" data-zone>
               {t.loading}
             </p>
+            {/* Sobre los horarios: el foco va al primero y el aviso tiene que verse con él. */}
+            <p class="field-error" id="agenda-slot-error" hidden data-slot-error>
+              <Icon name="alert" size={18} />
+              <span>{t.errorSlot}</span>
+            </p>
             <div class="slot-list" data-slot-list>
               {Array.from({ length: 12 }, () => (
                 <span class="skeleton" aria-hidden="true" />
               ))}
             </div>
-            <p class="field-error" id="agenda-slot-error" hidden data-slot-error>
-              <Icon name="alert" size={18} />
-              <span>{t.errorSlot}</span>
-            </p>
           </fieldset>
         </div>
 
@@ -235,39 +237,63 @@ const texts = {
         </div>
       </form>
 
-      <div class="result compact" data-panel="booked" hidden>
+      {/*
+       * Una sola tarjeta para «Reservando…», «Reunión agendada» y «No pude confirmar»: los tres
+       * estados se apilan en la misma celda, así que mide lo de la confirmación desde que se
+       * envía y la respuesta no mueve la página (CLS).
+       */}
+      <div class="result compact" data-panel="result" hidden>
         <InvitationFrame>
-          <div class="result-head">
-            <ServiceIcon name="calendar" size={22} id="service-icon-booked" />
-            <h3 tabindex="-1">{t.booked}</h3>
+          <div class="states">
+            <div class="state centered" data-state="sending">
+              <div class="result-head">
+                <ServiceIcon name="calendar" size={22} id="service-icon-sending" />
+                <h3 tabindex="-1">{t.sending}</h3>
+              </div>
+              <InvitationRule />
+            </div>
+
+            <div class="state" data-state="booked">
+              <div class="result-head">
+                <ServiceIcon name="calendar" size={22} id="service-icon-booked" />
+                <h3 tabindex="-1">{t.booked}</h3>
+              </div>
+              {/* La frase completa para lectores de pantalla; a la vista va la composición. */}
+              <p class="sr-only" data-booked-when></p>
+              <div class="moment" aria-hidden="true">
+                <InvitationDate name="booked" />
+                <p class="moment-time" data-booked-time></p>
+                <p class="moment-santiago" data-booked-santiago hidden></p>
+              </div>
+              <InvitationRule />
+              <div class="meet-slot">
+                <div class="meet-option" data-booked-meet>
+                  {/* El href llega con la respuesta. */}
+                  <Button href="#agenda" external={lang} full class="meet-button">
+                    {t.joinMeet}
+                  </Button>
+                </div>
+                <p class="meet-option notice" data-booked-notice></p>
+                {/* Nunca se ven: reservan el alto del aviso más largo. */}
+                {Object.values(MEET_NOTICES[lang]).map((text) => (
+                  <p class="meet-option notice" aria-hidden="true">
+                    {text}
+                  </p>
+                ))}
+              </div>
+              <p data-booked-invitation></p>
+              <p class="soft">{t.reschedule}</p>
+            </div>
+
+            <div class="state centered" data-state="uncertain">
+              <div class="result-head">
+                <Icon name="alert" size={22} />
+                <h3 tabindex="-1">{UNCERTAIN[lang].title}</h3>
+              </div>
+              <InvitationRule />
+              <p data-uncertain-body>{UNCERTAIN[lang].body}</p>
+            </div>
           </div>
-          {/* La frase completa para lectores de pantalla; a la vista va la composición. */}
-          <p class="sr-only" data-booked-when></p>
-          <div class="moment" aria-hidden="true">
-            <InvitationDate name="booked" />
-            <p class="moment-time" data-booked-time></p>
-            <p class="moment-santiago" data-booked-santiago hidden></p>
-          </div>
-          <InvitationRule />
-          <div data-booked-meet hidden>
-            {/* El href llega con la respuesta. */}
-            <Button href="#agenda" external={lang} full class="meet-button">
-              {t.joinMeet}
-            </Button>
-          </div>
-          <p class="notice" data-booked-notice hidden></p>
-          <p data-booked-invitation></p>
-          <p class="soft">{t.reschedule}</p>
-        </InvitationFrame>
-      </div>
-      <div class="result compact" data-panel="uncertain" hidden>
-        <InvitationFrame>
-          <div class="result-head">
-            <Icon name="alert" size={22} />
-            <h3 tabindex="-1">{UNCERTAIN[lang].title}</h3>
-          </div>
-          <InvitationRule />
-          <p data-uncertain-body>{UNCERTAIN[lang].body}</p>
         </InvitationFrame>
       </div>
       <div class="result" data-panel="empty" hidden>
@@ -536,7 +562,7 @@ const texts = {
     color: var(--color-accent);
   }
   [data-slot-error] {
-    margin-top: 12px;
+    margin: 0 0 12px;
   }
   .consent {
     margin-top: 24px;
@@ -665,9 +691,46 @@ const texts = {
     font-size: 14px;
     line-height: 1.5;
   }
+  .states {
+    display: grid;
+  }
+  .state {
+    grid-area: 1 / 1;
+    min-width: 0;
+    visibility: hidden;
+  }
+  .state.centered {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .state.centered .result-head {
+    margin-bottom: 0;
+  }
+  .meet-slot {
+    display: grid;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  .meet-option {
+    grid-area: 1 / 1;
+    min-width: 0;
+    visibility: hidden;
+  }
+  /* `inherit`, no `visible`: dentro de un estado oculto, la opción sigue oculta. */
+  .state.is-active,
+  .meet-option.is-active {
+    visibility: inherit;
+  }
+  /* El foco pasa al título apenas cambia el estado: con movimiento reducido, global.css daría a
+     la visibilidad una transición (y a la heredada) y el título todavía no sería enfocable. */
+  .state,
+  .result-head,
+  .result-head h3 {
+    transition-property: none;
+  }
   .result.compact :global(.meet-button) {
     min-height: 56px;
-    margin-bottom: 20px;
   }
   .result.compact p {
     overflow-wrap: anywhere;
@@ -675,8 +738,8 @@ const texts = {
   .result.compact p + p {
     margin-top: 12px;
   }
-  .result.compact .notice {
-    margin-bottom: 20px;
+  .result.compact .meet-slot > p {
+    margin: 0;
     font-weight: 600;
   }
   .actions {

@@ -150,20 +150,30 @@ export function initAgenda(): void {
   const showPanel = (name: string | null) => {
     form.hidden = name !== null;
     for (const panel of panels) panel.hidden = panel.dataset.panel !== name;
-    // Reserva hecha o incierta: la invitación compacta reemplaza al panel del formulario.
-    app.classList.toggle('is-compact', name === 'booked' || name === 'uncertain');
+    // Enviando, hecha o incierta: la tarjeta compacta reemplaza al panel del formulario.
+    app.classList.toggle('is-compact', name === 'result');
   };
   const focusPanel = (name: string) =>
     q<HTMLElement>(`[data-panel="${name}"] [tabindex="-1"]`).focus();
+  const result = q('[data-panel="result"]');
+  const states = [...result.querySelectorAll<HTMLElement>('[data-state]')];
   /**
-   * Muestra la invitación bajo la barra y con el foco en su título. El desplazamiento es suave solo
-   * sin movimiento reducido: lo decide `scroll-behavior` (global.css).
+   * Muestra la tarjeta en ese estado, bajo la barra y con el foco en su título (así se anuncia). El
+   * desplazamiento es suave solo sin movimiento reducido: lo decide `scroll-behavior` (global.css).
    */
-  const reveal = (name: 'booked' | 'uncertain') => {
+  const reveal = (name: 'sending' | 'booked' | 'uncertain') => {
     intro.hidden = true;
-    showPanel(name);
-    q<HTMLElement>(`[data-panel="${name}"] [tabindex="-1"]`).focus({ preventScroll: true });
-    q(`[data-panel="${name}"]`).scrollIntoView({ block: 'start' });
+    for (const state of states) state.classList.toggle('is-active', state.dataset.state === name);
+    showPanel('result');
+    result
+      .querySelector<HTMLElement>(`[data-state="${name}"] [tabindex="-1"]`)!
+      .focus({ preventScroll: true });
+    result.scrollIntoView({ block: 'start' });
+  };
+  /** La reserva no se hizo: vuelve el formulario, con lo escrito. */
+  const backToForm = () => {
+    intro.hidden = false;
+    showPanel(null);
   };
 
   const currentDay = () => days.find((day) => day.fecha === selectedDay);
@@ -176,7 +186,9 @@ export function initAgenda(): void {
       : '';
   };
 
-  const setSlotError = (visible: boolean) => {
+  /** Sobre los horarios: falta elegir uno, o el elegido ya no sirve (mensaje del servidor). */
+  const setSlotError = (visible: boolean, text: string = texts.errorSlot) => {
+    slotError.querySelector('span')!.textContent = text;
     slotError.hidden = !visible;
     if (visible) times.setAttribute('aria-describedby', slotError.id);
     else times.removeAttribute('aria-describedby');
@@ -262,7 +274,7 @@ export function initAgenda(): void {
     lang,
     texts,
     onPick: (fecha, iso) => {
-      if (closed || state.status !== 'ready') return;
+      if (closed || sending || state.status !== 'ready') return;
       selectedDay = fecha;
       selectedSlot = iso;
       renderAvailability();
@@ -396,16 +408,10 @@ export function initAgenda(): void {
     else button.removeAttribute('aria-busy');
   };
 
-  function showBooked(meeting: Meeting) {
-    closed = true;
-    card?.render(removeSlot(days, meeting.inicio));
-    q('[data-booked-when]').textContent = describeMoment(
-      meeting.inicio,
-      lang,
-      zone,
-      texts.inSantiago,
-    );
-    const invitation = describeInvitation(meeting.inicio, lang, zone, texts.inSantiago);
+  /** Fecha, hora y correo de la confirmación: se conocen al enviar y fijan el alto de la tarjeta. */
+  function fillInvitation(inicio: string) {
+    q('[data-booked-when]').textContent = describeMoment(inicio, lang, zone, texts.inSantiago);
+    const invitation = describeInvitation(inicio, lang, zone, texts.inSantiago);
     q('[data-booked-number]').textContent = invitation.number;
     q('[data-booked-month]').textContent = invitation.month;
     q('[data-booked-weekday]').textContent = invitation.weekday;
@@ -416,17 +422,23 @@ export function initAgenda(): void {
     q('[data-booked-invitation]').textContent = fill(texts.invitation, {
       email: q<HTMLInputElement>('#agenda-email').value.trim(),
     });
-    const meet = q('[data-booked-meet]');
-    meet.hidden = !meeting.meet;
+  }
+
+  function showBooked(meeting: Meeting) {
+    closed = true;
+    card?.render(removeSlot(days, meeting.inicio));
+    fillInvitation(meeting.inicio);
+    q('[data-booked-meet]').classList.toggle('is-active', Boolean(meeting.meet));
     if (meeting.meet) q<HTMLAnchorElement>('[data-booked-meet] a').href = meeting.meet;
     const notice = q('[data-booked-notice]');
-    notice.hidden = !meeting.aviso;
+    notice.classList.toggle('is-active', Boolean(meeting.aviso));
     notice.textContent = meeting.aviso ?? '';
     reveal('booked');
   }
 
   async function handle(status: number, body: unknown, slot: string) {
     const outcome = readBooking(status, body);
+    if (outcome.kind !== 'booked' && outcome.kind !== 'uncertain') backToForm();
     switch (outcome.kind) {
       case 'booked':
         show('');
@@ -442,15 +454,24 @@ export function initAgenda(): void {
         selectedSlot = null;
         const rest = removeSlot(days, slot);
         setState(rest.length > 0 ? { status: 'ready', days: rest } : { status: 'empty' });
-        show(outcome.message ?? '');
-        if (rest.length > 0) focusSlots();
-        else focusPanel('empty');
+        show('');
+        if (rest.length === 0) return focusPanel('empty');
+        // El mensaje va junto a los horarios, donde queda el foco.
+        if (outcome.message) {
+          setSlotError(true, outcome.message);
+          say(outcome.message);
+        }
+        focusSlots();
         return;
       }
       case 'stale':
         selectedSlot = null;
         await load();
-        show(outcome.message ?? '');
+        show('');
+        if (outcome.message) {
+          setSlotError(true, outcome.message);
+          say(outcome.message);
+        }
         focusSlots();
         return;
       case 'field': {
@@ -482,7 +503,9 @@ export function initAgenda(): void {
           outcome.message ??
             (outcome.fallback === 'limit' ? texts.errorLimit : texts.errorUnavailable),
         );
-        button.focus();
+        // Centrado: el mensaje va bajo el botón y tiene que verse.
+        button.focus({ preventScroll: true });
+        button.scrollIntoView({ block: 'center' });
     }
   }
 
@@ -523,8 +546,10 @@ export function initAgenda(): void {
     // Desde aquí un segundo clic no hace nada, también mientras se descarga Turnstile.
     sending = true;
     setBusy(true);
-    show(texts.sending);
+    // El aviso bajo el botón solo si Turnstile tarda: la tarjeta «Reservando…» se anuncia sola.
+    const waiting = window.setTimeout(() => show(texts.sending), 300);
     await turnstile.start();
+    window.clearTimeout(waiting);
     const token = turnstile.token();
     if (!token) {
       sending = false;
@@ -532,6 +557,12 @@ export function initAgenda(): void {
       show(texts.turnstileWait);
       return;
     }
+
+    // Con token: la tarjeta toma el alto de la confirmación antes de enviar, dentro de los 500 ms
+    // del clic, así que ese cambio no cuenta como salto de diseño.
+    show('');
+    fillInvitation(slot);
+    reveal('sending');
 
     const { status, body } = await request('/api/agenda/reservar', {
       method: 'POST',

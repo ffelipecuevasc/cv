@@ -43,6 +43,7 @@ import {
   type CalendarEvent,
   type GoogleEnv,
 } from './google.ts';
+import { MEET_NOTICES } from './meet-notices.ts';
 import { UNCERTAIN } from './uncertain.ts';
 import { MEETING_MINUTES, TIME_ZONE, chileDate, isBookableStart, overlaps } from './rules.ts';
 import { validateBooking, type BookingData, type BookingError } from './validation.ts';
@@ -119,8 +120,7 @@ const MESSAGES = {
     no_disponible:
       'No puedo agendar en este momento. Inténtalo más tarde o escríbeme a contacto@felipecuevas.dev.',
     incierto: `${UNCERTAIN.es.title}. ${UNCERTAIN.es.body}`,
-    meetPendiente: 'El enlace de Google Meet te llegará con la invitación.',
-    meetFallo: 'La reunión quedó agendada. Te enviaré el enlace de Google Meet por correo.',
+    ...MEET_NOTICES.es,
   },
   en: {
     apagada: 'Scheduling is not enabled. Email me at contacto@felipecuevas.dev.',
@@ -144,8 +144,7 @@ const MESSAGES = {
     no_disponible:
       'I cannot book the meeting right now. Try again later or email me at contacto@felipecuevas.dev.',
     incierto: `${UNCERTAIN.en.title}. ${UNCERTAIN.en.body}`,
-    meetPendiente: 'The Google Meet link will arrive with the invitation.',
-    meetFallo: 'Your meeting is booked. I will email you the Google Meet link.',
+    ...MEET_NOTICES.en,
   },
 } as const satisfies Record<Lang, Record<State | 'meetPendiente' | 'meetFallo', string>>;
 
