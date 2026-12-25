@@ -16,12 +16,17 @@
     "not_found_handling": "404-page",
     "run_worker_first": ["/api/*"],
   },
-  // Límite por visitante de la agenda (E240, ADR-140): 30 solicitudes por minuto.
+  // Límite por visitante de la agenda (E240, ADR-140): disponibilidad 30 y reserva 5 por minuto.
   "ratelimits": [
     {
       "name": "AGENDA_RATE_LIMITER",
       "namespace_id": "2401",
       "simple": { "limit": 30, "period": 60 },
+    },
+    {
+      "name": "AGENDA_BOOKING_RATE_LIMITER",
+      "namespace_id": "2402",
+      "simple": { "limit": 5, "period": 60 },
     },
   ],
   "workers_dev": false,
