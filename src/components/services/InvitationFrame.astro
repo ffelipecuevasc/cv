@@ -1,0 +1,66 @@
+---
+/*
+ * Panel tipo invitación (DESIGN.md 7.16, ADR-137): superficie con sombra y un marco de 1 px con
+ * cuatro esquinas doradas. Lo comparten la tarjeta de la cabecera y la confirmación de la agenda
+ * (ADR-142). Los atributos pasan al contenedor.
+ */
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = HTMLAttributes<'div'>;
+const { class: className, ...rest } = Astro.props;
+---
+
+<div class:list={['booking', className]} {...rest}>
+  <div class="frame">
+    <span class="corner top-start" aria-hidden="true"></span>
+    <span class="corner top-end" aria-hidden="true"></span>
+    <span class="corner bottom-start" aria-hidden="true"></span>
+    <span class="corner bottom-end" aria-hidden="true"></span>
+    <slot />
+  </div>
+</div>
+
+<style>
+  .booking {
+    background-color: var(--color-surface);
+    box-shadow:
+      0 0 0 1px var(--card-outline),
+      var(--shadow-card);
+    padding: 10px;
+  }
+  .frame {
+    position: relative;
+    border: 1px solid var(--color-border);
+    padding: 30px 32px 26px;
+  }
+  .corner {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border: 0 solid var(--service-gold);
+  }
+  .top-start {
+    top: -1px;
+    left: -1px;
+    border-top-width: 1px;
+    border-left-width: 1px;
+  }
+  .top-end {
+    top: -1px;
+    right: -1px;
+    border-top-width: 1px;
+    border-right-width: 1px;
+  }
+  .bottom-start {
+    bottom: -1px;
+    left: -1px;
+    border-bottom-width: 1px;
+    border-left-width: 1px;
+  }
+  .bottom-end {
+    right: -1px;
+    bottom: -1px;
+    border-right-width: 1px;
+    border-bottom-width: 1px;
+  }
+</style>

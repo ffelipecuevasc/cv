@@ -7,6 +7,9 @@
  */
 import Button from '../ui/Button.astro';
 import Icon from '../ui/Icon.astro';
+import InvitationDate from './InvitationDate.astro';
+import InvitationFrame from './InvitationFrame.astro';
+import InvitationRule from './InvitationRule.astro';
 import ServiceIcon from './ServiceIcon.astro';
 import { langFromLocale } from '../../i18n/lang';
 import { useTranslations } from '../../i18n/ui';
@@ -17,112 +20,54 @@ const { card } = await getServicesShared();
 const t = useTranslations(lang).agenda;
 ---
 
-<div class="booking" data-booking-card>
-  <div class="frame">
-    <span class="corner top-start" aria-hidden="true"></span>
-    <span class="corner top-end" aria-hidden="true"></span>
-    <span class="corner bottom-start" aria-hidden="true"></span>
-    <span class="corner bottom-end" aria-hidden="true"></span>
-    <div class="top-row">
-      <ServiceIcon name="calendar" size={22} id="service-icon-card" />
-      <p class="card-title" data-card-title>
-        {card.title[lang]}
-      </p>
-      <div class="day-nav" data-card-nav hidden>
-        <button type="button" aria-label={t.previousDay} data-card-previous>
-          <Icon name="arrow-left" size={16} />
-        </button>
-        <button type="button" aria-label={t.nextDay} data-card-next>
-          <Icon name="arrow-right" size={16} />
-        </button>
-      </div>
+<InvitationFrame data-booking-card>
+  <div class="top-row">
+    <ServiceIcon name="calendar" size={22} id="service-icon-card" />
+    <p class="card-title" data-card-title>
+      {card.title[lang]}
+    </p>
+    <div class="day-nav" data-card-nav hidden>
+      <button type="button" aria-label={t.previousDay} data-card-previous>
+        <Icon name="arrow-left" size={16} />
+      </button>
+      <button type="button" aria-label={t.nextDay} data-card-next>
+        <Icon name="arrow-right" size={16} />
+      </button>
     </div>
-    <div class="date-row">
-      <p class="date" data-card-static>
-        {card.date[lang]}
-      </p>
-      <div data-card-date hidden>
-        <p class="live-date">
-          <span class="day-number" data-card-number></span>
-          <span class="day-meta">
-            <span class="month" data-card-month></span>
-            <span class="weekday" data-card-weekday></span>
-          </span>
-        </p>
-      </div>
-    </div>
-    <div class="rule" aria-hidden="true">
-      <span class="line"></span>
-      <span class="diamond"></span>
-      <span class="line"></span>
-    </div>
-    <div class="slots">
-      <p class="hours" data-card-static>
-        {card.hours[lang]}
-      </p>
-      <div class="card-slots" role="radiogroup" aria-label={t.time} data-card-slots hidden></div>
-    </div>
-    <div class="action" data-card-action>
-      <Button size="large" href="#agenda">
-        <span data-card-label>{card.button[lang]}</span>
-      </Button>
-    </div>
-    <ul class="meta">
-      <li>
-        <Icon name="videocam" size={15} />
-        {card.meet[lang]}
-      </li>
-      <li>
-        <Icon name="schedule" size={15} />
-        {card.duration[lang]}
-      </li>
-    </ul>
   </div>
-</div>
+  <div class="date-row">
+    <p class="date" data-card-static>
+      {card.date[lang]}
+    </p>
+    <div data-card-date hidden>
+      <InvitationDate name="card" />
+    </div>
+  </div>
+  <InvitationRule />
+  <div class="slots">
+    <p class="hours" data-card-static>
+      {card.hours[lang]}
+    </p>
+    <div class="card-slots" role="radiogroup" aria-label={t.time} data-card-slots hidden></div>
+  </div>
+  <div class="action" data-card-action>
+    <Button size="large" href="#agenda">
+      <span data-card-label>{card.button[lang]}</span>
+    </Button>
+  </div>
+  <ul class="meta">
+    <li>
+      <Icon name="videocam" size={15} />
+      {card.meet[lang]}
+    </li>
+    <li>
+      <Icon name="schedule" size={15} />
+      {card.duration[lang]}
+    </li>
+  </ul>
+</InvitationFrame>
 
 <style>
-  .booking {
-    background-color: var(--color-surface);
-    box-shadow:
-      0 0 0 1px var(--card-outline),
-      var(--shadow-card);
-    padding: 10px;
-  }
-  .frame {
-    position: relative;
-    border: 1px solid var(--color-border);
-    padding: 30px 32px 26px;
-  }
-  .corner {
-    position: absolute;
-    width: 14px;
-    height: 14px;
-    border: 0 solid var(--service-gold);
-  }
-  .top-start {
-    top: -1px;
-    left: -1px;
-    border-top-width: 1px;
-    border-left-width: 1px;
-  }
-  .top-end {
-    top: -1px;
-    right: -1px;
-    border-top-width: 1px;
-    border-right-width: 1px;
-  }
-  .bottom-start {
-    bottom: -1px;
-    left: -1px;
-    border-bottom-width: 1px;
-    border-left-width: 1px;
-  }
-  .bottom-end {
-    right: -1px;
-    bottom: -1px;
-    border-right-width: 1px;
-    border-bottom-width: 1px;
-  }
   .top-row {
     display: flex;
     align-items: center;
@@ -173,37 +118,6 @@ const t = useTranslations(lang).agenda;
   .day-nav button:hover {
     border-color: var(--color-vibrant);
   }
-  .live-date {
-    display: flex;
-    align-items: flex-end;
-    gap: 16px;
-  }
-  .day-number {
-    color: var(--color-heading);
-    font-family: var(--font-display);
-    font-size: 6.5rem;
-    font-weight: 300;
-    letter-spacing: -0.04em;
-    line-height: 0.8;
-    font-variant-numeric: lining-nums;
-  }
-  .day-meta {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-  .month {
-    color: var(--color-heading);
-    font-family: var(--font-display);
-    font-size: 1.25rem;
-    font-weight: 600;
-    line-height: 1.2;
-  }
-  .weekday {
-    color: var(--color-text-soft);
-    font-size: 15px;
-    line-height: 1.2;
-  }
   .card-slots {
     display: grid;
     flex: 1;
@@ -249,23 +163,6 @@ const t = useTranslations(lang).agenda;
   .card-slots :global(input:focus-visible + span) {
     outline: 2px solid var(--color-focus);
     outline-offset: -2px;
-  }
-  .rule {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-block: 24px;
-  }
-  .line {
-    flex: 1;
-    height: 1px;
-    background-color: var(--color-border);
-  }
-  .diamond {
-    width: 7px;
-    height: 7px;
-    border: 1px solid var(--service-gold);
-    rotate: 45deg;
   }
   .slots {
     display: flex;

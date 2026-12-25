@@ -1,0 +1,29 @@
+---
+/* Regla con rombo de la invitación (DESIGN.md 7.16). Decorativa. */
+---
+
+<div class="rule" aria-hidden="true">
+  <span class="line"></span>
+  <span class="diamond"></span>
+  <span class="line"></span>
+</div>
+
+<style>
+  .rule {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-block: 24px;
+  }
+  .line {
+    flex: 1;
+    height: 1px;
+    background-color: var(--color-border);
+  }
+  .diamond {
+    width: 7px;
+    height: 7px;
+    border: 1px solid var(--service-gold);
+    rotate: 45deg;
+  }
+</style>

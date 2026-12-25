@@ -1,0 +1,53 @@
+---
+/*
+ * Fecha grande de la invitación (DESIGN.md 5.2 y 7.16): número del día con el mes y el día de la
+ * semana al lado. La llena un script por `data-<name>-number`, `-month` y `-weekday`.
+ */
+interface Props {
+  name: 'card' | 'booked';
+}
+const { name } = Astro.props;
+const part = (suffix: string) => ({ [`data-${name}-${suffix}`]: true });
+---
+
+<p class="live-date">
+  <span class="day-number" {...part('number')}></span>
+  <span class="day-meta">
+    <span class="month" {...part('month')}></span>
+    <span class="weekday" {...part('weekday')}></span>
+  </span>
+</p>
+
+<style>
+  .live-date {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+  }
+  .day-number {
+    color: var(--color-heading);
+    font-family: var(--font-display);
+    font-size: 6.5rem;
+    font-weight: 300;
+    letter-spacing: -0.04em;
+    line-height: 0.8;
+    font-variant-numeric: lining-nums;
+  }
+  .day-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .month {
+    color: var(--color-heading);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .weekday {
+    color: var(--color-text-soft);
+    font-size: 15px;
+    line-height: 1.2;
+  }
+</style>

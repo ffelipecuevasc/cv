@@ -201,9 +201,20 @@ export function describeSlot(iso: string, lang: Lang, localZone: string): SlotTe
   };
 }
 
+/** «… en Santiago» si el reloj de la persona difiere; con otra fecha local, lleva el día de Chile. */
+function santiagoNote(instant: number, lang: Lang, localZone: string, inSantiago: string) {
+  const local = wallClock(instant, localZone);
+  const chile = wallClock(instant, SANTIAGO);
+  if (local.date === chile.date && local.time === chile.time) return null;
+  const time = formatTime(instant, lang, SANTIAGO);
+  return fill(inSantiago, {
+    time: local.date === chile.date ? time : `${longDay(chile.date, lang)}, ${time}`,
+  });
+}
+
 /**
- * Día y hora para el resumen y la confirmación. `inSantiago` es la plantilla «{time} en Santiago».
- * Con otra fecha local, el paréntesis lleva también el día de Chile.
+ * Día y hora en una frase, para el resumen y la confirmación. `inSantiago` es la plantilla
+ * «{time} en Santiago».
  */
 export function describeMoment(
   iso: string,
@@ -213,13 +224,22 @@ export function describeMoment(
 ): string {
   const instant = Date.parse(iso);
   const local = wallClock(instant, localZone);
-  const chile = wallClock(instant, SANTIAGO);
   const moment = `${longDay(local.date, lang)}, ${formatTime(instant, lang, localZone)}`;
-  if (local.date === chile.date && local.time === chile.time) return moment;
-  const santiagoTime = formatTime(instant, lang, SANTIAGO);
-  const santiago =
-    local.date === chile.date ? santiagoTime : `${longDay(chile.date, lang)}, ${santiagoTime}`;
-  return `${moment} (${fill(inSantiago, { time: santiago })})`;
+  const note = santiagoNote(instant, lang, localZone, inSantiago);
+  return note ? `${moment} (${note})` : moment;
+}
+
+/** Las partes de la invitación de confirmación: la fecha grande es la local de la persona. */
+export function describeInvitation(iso: string, lang: Lang, localZone: string, inSantiago: string) {
+  const instant = Date.parse(iso);
+  const { date } = wallClock(instant, localZone);
+  return {
+    number: dayNumber(date),
+    month: monthLong(date, lang),
+    weekday: weekdayLong(date, lang),
+    time: formatTime(instant, lang, localZone),
+    santiago: santiagoNote(instant, lang, localZone, inSantiago),
+  };
 }
 
 /** Los relojes de la zona y de Santiago marcan lo mismo en todos esos instantes. */

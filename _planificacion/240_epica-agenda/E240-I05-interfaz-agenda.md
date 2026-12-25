@@ -1,5 +1,5 @@
 # E240-I05 · Interfaz de la agenda en las tres páginas de servicio
-- **Estado:** [!] Bloqueada (25-12-2026): `verify:seo` da 1 error hasta que Felipe quite un hash de `public/_headers`
+- **Estado:** [~] En curso (25-12-2026): falta que Felipe revise la confirmación nueva y decida sobre el CLS
 - **Épica:** E240 · Agenda propia con Google Calendar y Meet · **Prioridad:** P1 · **Tamaño:** L
 - **Depende de:** E240-I03, E240-I04 y E230-I02 (ancla `#agenda`) · **Hallazgos que cierra:** — · **ADR relacionados:** ADR-005, ADR-015, ADR-063, ADR-083, ADR-092, ADR-129, ADR-134, ADR-136, ADR-137; registra ADR-142 (tentativo)
 - **Rama:** `agenda`.
@@ -41,11 +41,11 @@ Poner en cada página de servicio una agenda propia en TypeScript puro, sin Reac
 - [ ] Revisión visual en local: es/en, claro y oscuro, 360 a 1.920 px, teclado, sin JavaScript, reduced motion.
 
 ## Criterios de aceptación
-- [ ] En las tres páginas la persona puede reservar de punta a punta con teclado.
+- [x] En las tres páginas la persona puede reservar de punta a punta con teclado. (Prueba local de Felipe; las tres comparten componente.)
 - [x] La categoría se ve en el formulario y no se puede cambiar; el servidor la recibe correcta.
-- [ ] Sin JavaScript, la sección ofrece el correo y Contacto.
-- [ ] Sin CLS y sin scripts de terceros nuevos.
-- [ ] `build`, `check`, `lint`, `format:check`, `verify`, `verify:seo` y `check:i18n` sin errores.
+- [x] Sin JavaScript, la sección ofrece el correo y Contacto.
+- [ ] Sin CLS y sin scripts de terceros nuevos. (Sin CLS en la carga y sin terceros; al confirmar hay CLS, ADR-142.)
+- [x] `build`, `check`, `lint`, `format:check`, `verify`, `verify:seo` y `check:i18n` sin errores.
 - [ ] Cumple la Definition of Done global.
 
 ## Cierre obligatorio
@@ -66,5 +66,6 @@ Poner en cada página de servicio una agenda propia en TypeScript puro, sin Reac
 - **Navegador:** la política no declara nada guardado por la agenda. Si la interfaz guarda algo, o suma un tercero, cambia el texto y la versión.
 
 ## Estado al 25-12-2026
-- **Falta para cerrar:** (1) Felipe quita el hash de `public/_headers` y `verify:seo` pasa completo; (2) prueba local de Felipe con el widget de Turnstile de `localhost`, que cubre «reservar de punta a punta» (el agente solo simuló respuestas); (3) sin JavaScript en un navegador real.
+- Felipe probó en local y pasó; pidió la confirmación como invitación compacta, ya hecha.
+- **Falta para cerrar:** revisión del cambio y decisión sobre el CLS al confirmar.
 - Detalle y bloques de `DESIGN.md` en `99_bitacora/2026-12-25_E240-I05.md`.

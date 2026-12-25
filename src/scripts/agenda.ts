@@ -10,6 +10,7 @@
  *   ilegible) no se invita a reintentar.
  */
 import {
+  describeInvitation,
   describeMoment,
   describeSlot,
   dayNumber,
@@ -149,9 +150,21 @@ export function initAgenda(): void {
   const showPanel = (name: string | null) => {
     form.hidden = name !== null;
     for (const panel of panels) panel.hidden = panel.dataset.panel !== name;
+    // Reserva hecha o incierta: la invitación compacta reemplaza al panel del formulario.
+    app.classList.toggle('is-compact', name === 'booked' || name === 'uncertain');
   };
   const focusPanel = (name: string) =>
     q<HTMLElement>(`[data-panel="${name}"] [tabindex="-1"]`).focus();
+  /**
+   * Muestra la invitación bajo la barra y con el foco en su título. El desplazamiento es suave solo
+   * sin movimiento reducido: lo decide `scroll-behavior` (global.css).
+   */
+  const reveal = (name: 'booked' | 'uncertain') => {
+    intro.hidden = true;
+    showPanel(name);
+    q<HTMLElement>(`[data-panel="${name}"] [tabindex="-1"]`).focus({ preventScroll: true });
+    q(`[data-panel="${name}"]`).scrollIntoView({ block: 'start' });
+  };
 
   const currentDay = () => days.find((day) => day.fecha === selectedDay);
 
@@ -392,19 +405,24 @@ export function initAgenda(): void {
       zone,
       texts.inSantiago,
     );
+    const invitation = describeInvitation(meeting.inicio, lang, zone, texts.inSantiago);
+    q('[data-booked-number]').textContent = invitation.number;
+    q('[data-booked-month]').textContent = invitation.month;
+    q('[data-booked-weekday]').textContent = invitation.weekday;
+    q('[data-booked-time]').textContent = invitation.time;
+    const santiago = q('[data-booked-santiago]');
+    santiago.hidden = !invitation.santiago;
+    santiago.textContent = invitation.santiago ?? '';
     q('[data-booked-invitation]').textContent = fill(texts.invitation, {
       email: q<HTMLInputElement>('#agenda-email').value.trim(),
     });
     const meet = q('[data-booked-meet]');
     meet.hidden = !meeting.meet;
-    if (meeting.meet) q<HTMLAnchorElement>('[data-meet-link]').href = meeting.meet;
+    if (meeting.meet) q<HTMLAnchorElement>('[data-booked-meet] a').href = meeting.meet;
     const notice = q('[data-booked-notice]');
     notice.hidden = !meeting.aviso;
     notice.textContent = meeting.aviso ?? '';
-    // El panel conserva el alto que tenía el formulario: la respuesta no mueve la página.
-    app.style.minHeight = `${app.offsetHeight}px`;
-    showPanel('booked');
-    focusPanel('booked');
+    reveal('booked');
   }
 
   async function handle(status: number, body: unknown, slot: string) {
@@ -418,9 +436,7 @@ export function initAgenda(): void {
         closed = true;
         show('');
         // El título ya lo dice: el cuerpo es el resto del texto `incierto` del servidor.
-        app.style.minHeight = `${app.offsetHeight}px`;
-        showPanel('uncertain');
-        focusPanel('uncertain');
+        reveal('uncertain');
         return;
       case 'taken': {
         selectedSlot = null;

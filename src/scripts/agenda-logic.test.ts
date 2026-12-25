@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
   cardTime,
+  describeInvitation,
   describeMoment,
   describeSlot,
   fill,
@@ -59,6 +60,24 @@ test('en Nueva Zelanda la fecha local difiere y se muestra', () => {
     describeMoment(MONDAY_8, 'en', 'Pacific/Auckland', '{time} in Santiago'),
     'Tuesday, January 5, 12:00 AM (Monday, January 4, 8:00 AM in Santiago)',
   );
+});
+
+test('la invitación separa la fecha local, la hora y la de Santiago', () => {
+  assert.deepEqual(describeInvitation(MONDAY_915, 'es', 'America/Santiago', '{time} en Santiago'), {
+    number: '4',
+    month: 'enero',
+    weekday: 'lunes',
+    time: '9:15',
+    santiago: null,
+  });
+  // En Nueva Zelanda ya es martes 5: la fecha grande es la suya y abajo va la de Chile.
+  assert.deepEqual(describeInvitation(MONDAY_8, 'en', 'Pacific/Auckland', '{time} in Santiago'), {
+    number: '5',
+    month: 'January',
+    weekday: 'Tuesday',
+    time: '12:00 AM',
+    santiago: 'Monday, January 4, 8:00 AM in Santiago',
+  });
 });
 
 test('la tarjeta usa la hora de Chile, sin AM', () => {
