@@ -1,7 +1,7 @@
 # E240-I04 · Privacidad y consentimiento de la agenda
-- **Estado:** [ ] Pendiente
+- **Estado:** [x] Terminada (25-12-2026; la política se publica recién al integrar a `main`)
 - **Épica:** E240 · Agenda propia con Google Calendar y Meet · **Prioridad:** P0 · **Tamaño:** S
-- **Depende de:** E240-I01 · **Hallazgos que cierra:** — · **ADR relacionados:** ADR-035, ADR-083, ADR-087, ADR-099, ADR-131; registra ADR-141 (tentativo)
+- **Depende de:** E240-I01 · **Hallazgos que cierra:** — · **ADR relacionados:** ADR-035, ADR-083, ADR-087, ADR-099, ADR-131; registra ADR-141
 - **Rama:** `agenda`.
 
 > Estados posibles: [ ] Pendiente · [~] En curso · [x] Terminada · [!] Bloqueada
@@ -19,21 +19,21 @@ Que la política de privacidad describa el tratamiento de los datos de la agenda
 - **`DESIGN.md` 11.14 cambiará (anotado en I01, 24-12-2026):** hoy fija 9 secciones y su orden; con «Agenda de reuniones» serán 10. También nombra los enlaces a terceros (Cloudflare, Calendly y GitHub), donde se sumaría Google. Definir la posición de la sección y dejar el bloque exacto en la bitácora para que lo aplique Felipe.
 
 ## Tareas
-- [ ] Registrar ADR-141.
-- [ ] Felipe decide el plazo de conservación de los eventos.
-- [ ] Redactar la sección y la casilla; Felipe valida es y en (ADR-017).
-- [ ] Subir la versión de la política y comprobar que Contacto envía la versión nueva.
+- [x] Registrar ADR-141.
+- [x] Felipe decide el plazo de conservación de los eventos: 6 meses después de la reunión, con borrado manual.
+- [x] Redactar la sección y la casilla; Felipe valida es y en (ADR-017).
+- [x] Subir la versión de la política y comprobar que Contacto envía la versión nueva.
 
 ## Criterios de aceptación
-- [ ] La política publicada describe la agenda y muestra la versión nueva en es y en.
-- [ ] El endpoint de I03 rechaza una reserva con una versión de política distinta de la vigente.
-- [ ] Cumple la Definition of Done global.
+- [ ] La política publicada describe la agenda y muestra la versión nueva en es y en. **Pendiente:** el build local ya lo cumple; se publica al integrar a `main` (E240-I06).
+- [x] El endpoint de I03 rechaza una reserva con una versión de política distinta de la vigente (`src/worker/agenda/booking.test.ts`).
+- [x] Cumple la Definition of Done global.
 
 ## Cierre obligatorio
-- [ ] Actualizar estado en este archivo, en `_planificacion/README.md` y en `00_producto/registro-log.md`
-- [ ] Registrar hallazgos nuevos en `auditoria-tecnica.md` y decisiones nuevas en `decisiones.md`
-- [ ] Escribir la bitácora en `99_bitacora/`
-- [ ] Sugerir mensaje de commit (máx. 200 caracteres)
+- [x] Actualizar estado en este archivo, en `_planificacion/README.md` y en `00_producto/registro-log.md`
+- [x] Registrar hallazgos nuevos en `auditoria-tecnica.md` y decisiones nuevas en `decisiones.md`
+- [x] Escribir la bitácora en `99_bitacora/`
+- [x] Sugerir mensaje de commit (máx. 200 caracteres)
 
 ## Nota de E240-I03 (25-12-2026)
 - La política debe decir que el evento del calendario de Felipe guarda nombre, teléfono, empresa, categoría, asunto, nota, idioma y la evidencia del consentimiento como propiedades privadas (no visibles en la invitación), además del correo como invitado, y que Felipe recibe los mismos datos por correo (ADR-140).

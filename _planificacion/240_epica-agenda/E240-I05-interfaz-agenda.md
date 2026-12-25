@@ -58,3 +58,9 @@ Poner en cada página de servicio una agenda propia en TypeScript puro, sin Reac
 - El formulario reutiliza `src/worker/agenda/validation.ts` (`BOOKING_LIMITS`, `fieldError`, `normalizePhone`).
 - Pedir un token de Turnstile nuevo, con la acción `agenda`, después de **cada** intento: el token se gasta aunque la respuesta sea `ocupado`, `tope` o `duplicada`.
 - Tratar `incierto` aparte: no invitar a reintentar. Si `reunion.meet` es `null`, mostrar `reunion.aviso`.
+
+## Nota de E240-I04 (25-12-2026, ADR-141)
+- **Turnstile:** cargarlo como en Contacto, al hacer foco en el formulario o al enviar. Con la interfaz lista, unir la frase en `src/content/privacy/page.json` (sección `turnstile`): «En los dos formularios se carga cuando haces foco en él o lo envías», en es y en, antes de publicar.
+- **Casilla:** texto en `bookingForm` de `src/i18n/ui.ts`, con enlace a la política (se sugiere el ancla `#agenda`). Cuidar que abrir el enlace no borre lo escrito.
+- **Versión:** enviar `versionPolitica` con `PRIVACY_POLICY_VERSION`; no escribir la fecha en otro archivo.
+- **Navegador:** la política no declara nada guardado por la agenda. Si la interfaz guarda algo, o suma un tercero, cambia el texto y la versión.

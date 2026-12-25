@@ -40,3 +40,9 @@ Intentar romper la agenda antes de publicarla, encenderla en producción y medir
 - Comprobar que el widget de Turnstile de producción no admite `localhost`.
 - Medir en producción el envío del correo (`correo_enviado ms=…`), que solo se midió en local (AT-190), y confirmar un solo correo por reserva.
 - Antes de habilitar: feriados (por ejemplo el 01-01-2027) bloqueados como «Ocupado» en el calendario principal.
+
+## Nota de E240-I04 (25-12-2026, ADR-141)
+- **La política se publica con el merge a `main`.** Antes del merge, ajustar la fecha a la de publicación en `src/data/privacy-policy.ts` y en la sección «Versión y cambios» de `src/content/privacy/page.json` (es y en).
+- Comprobar en producción la política (10 secciones y versión en es y en): es el criterio pendiente de E240-I04.
+- Comprobar que la frase de Turnstile de la política coincide con lo que hace la interfaz de I05.
+- La guía de mantención incluye el borrado mensual de BL-11, con las papeleras de Calendar y Gmail.

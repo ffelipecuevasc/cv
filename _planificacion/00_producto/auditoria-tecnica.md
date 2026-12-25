@@ -1482,7 +1482,7 @@ Severidades: Crítica · Alta · Media · Baja. Estados: Abierto · Resuelto (co
 > **Estado de la numeración (cierre de E210-I06, 22-12-2026):** AT-178 queda registrado arriba. El siguiente libre es **AT-179**. La tabla tentativa de E220 se corre desde AT-179.
 
 ### AT-179 · Los documentos dan la Ley 21.719 vigente desde el 01-12-2026 y habría sido postergada al 15-10-2027
-- **Severidad:** Media · **Estado:** Abierto · **Resuelve:** confirmación de Felipe en el Diario Oficial; la política, en E220-I04 y BL-08. Registrado el 24-12-2026 al registrar E220 (en la épica figuraba como AT-170).
+- **Severidad:** Media · **Estado:** Resuelto (E240-I04, 25-12-2026; confirmación al final de este archivo) · **Resuelve:** confirmación de Felipe en el Diario Oficial; la política, en E220-I04 y BL-08. Registrado el 24-12-2026 al registrar E220 (en la épica figuraba como AT-170).
 - **Dato:** según Garrigues, la Ley 21.855 (D. O. 23-11-2026) posterga la vigencia de la Ley 21.719 al **15-10-2027**. **No verificado** por el agente ni en el Diario Oficial (fuente citada en `220_epica-analizador-cv/epica.md`, «Hechos verificados»).
 - **Menciones de la fecha anterior (24-12-2026, por `grep`):**
     - `_planificacion/00_producto/auditoria-tecnica.md:500` (AT-047) y `:919` (AT-105);
@@ -1573,3 +1573,14 @@ Severidades: Crítica · Alta · Media · Baja. Estados: Abierto · Resuelto (co
 - **Corrección:** el ejemplo usa `@example.com` y la bitácora advierte que toda dirección que reciba una invitación debe ser propia o de `@example.com`.
 
 > **Estado de la numeración (25-12-2026, E240-I03):** AT-191 queda registrado arriba. El siguiente libre es **AT-192**.
+
+### AT-192 · `DESIGN.md` 11.14 da 12,5 px a los rótulos de la cabecera de Privacidad y el código usa 12 px
+- **Severidad:** Baja · **Estado:** Abierto · **Resuelve:** Felipe, al aplicar el bloque de 11.14 de E240-I04. Registrado el 25-12-2026.
+- **Dato:** 11.14 dice «`dt` de 12,5 px»; `src/components/privacy/PrivacyHeader.astro` usa 12 px en IBM Plex Mono, como la escala de `DESIGN.md` 5.2 para los rótulos `dt`. Es anterior a E240.
+- **Recomendación:** cambiar 11.14 a 12 px (ya va en el bloque de la bitácora).
+
+### Confirmación de AT-179 y nota a AT-105 (25-12-2026, E240-I04)
+- **AT-179, confirmado en fuente oficial:** la Ley 21.855 (Diario Oficial núm. 44.606, 23-11-2026, CVE 2907953), artículo único, numeral 2, reemplaza en el artículo primero transitorio de la Ley 21.719 la frase «día primero del mes vigésimo cuarto posterior a la publicación de esta ley en el Diario Oficial» por **«15 de octubre de 2027»**. Las menciones anteriores de la fecha no se editan.
+- **AT-105, avance parcial:** la política ya dice el plazo de conservación de la agenda (ADR-141). Sigue abierto: los mensajes de Contacto no tienen plazo ni se dice dónde se guardan, y faltan base legal, domicilio y derechos (BL-08).
+
+> **Estado de la numeración (25-12-2026, E240-I04):** AT-192 queda registrado arriba. AT-180 y AT-181 siguen reservados para E220. El siguiente libre es **AT-193**.

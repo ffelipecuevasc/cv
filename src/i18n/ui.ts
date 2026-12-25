@@ -88,6 +88,13 @@ const es = {
     noscript:
       'Este formulario necesita JavaScript para verificar que no eres un robot. Si prefieres no activarlo, escríbeme a contacto@felipecuevas.dev o por LinkedIn.',
   },
+  // Casilla de consentimiento de la agenda (E240-I04, ADR-141); se arma como la de Contacto. La usa
+  // el formulario de E240-I05.
+  bookingForm: {
+    consentBefore: 'Leí y acepto la ',
+    consentLink: 'política de privacidad',
+    consentAfter: ', que explica cómo se usan mis datos para agendar la reunión.',
+  },
   // Página de agradecimiento (E150-I01, ADR-086). Textos en-US por validar (ADR-017).
   thankYou: {
     metaTitle: 'Mensaje enviado | Felipe Cuevas',
@@ -197,6 +204,11 @@ const en: Dictionary = {
       'Your message could not be sent. Please try again in a few minutes or email me at contacto@felipecuevas.dev.',
     noscript:
       'This form needs JavaScript to check that you are not a robot. If you prefer not to enable it, email me at contacto@felipecuevas.dev or reach me on LinkedIn.',
+  },
+  bookingForm: {
+    consentBefore: 'I have read and accept the ',
+    consentLink: 'privacy policy',
+    consentAfter: ', which explains how my data is used to book the meeting.',
   },
   thankYou: {
     metaTitle: 'Message sent | Felipe Cuevas',

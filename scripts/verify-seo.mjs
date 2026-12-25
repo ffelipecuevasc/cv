@@ -3228,15 +3228,18 @@ const PRIVACY_SECTIONS = [
   'datos',
   'analitica',
   'formulario',
-  'turnstile',
   'agenda',
+  'turnstile',
+  'calendly',
   'conversaciones',
   'navegador',
   'cambios',
 ];
-// Cada tratamiento de ADR-035 debe nombrarse en la página (texto en minúsculas).
+// Cada tratamiento de ADR-035 y ADR-141 debe nombrarse en la página (texto en minúsculas).
 const PRIVACY_TERMS = [
   'turnstile',
+  'google calendar',
+  'google meet',
   'calendly',
   'giscus',
   'github',

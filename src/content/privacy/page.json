@@ -104,6 +104,61 @@
       ]
     },
     {
+      "id": "agenda",
+      "title": { "es": "Agenda de reuniones", "en": "Meeting scheduler" },
+      "paragraphs": [
+        {
+          "es": "En las páginas de Desarrollo de Software, Asesoría de IA y Capacitación puedes agendar conmigo una reunión de 15 minutos por Google Meet. Se piden tu nombre, teléfono, correo, empresa, la categoría (la de la página desde la que agendas), un asunto, una nota opcional y el horario que elijas. También se registra el idioma de la página.",
+          "en": "On the Software Development, AI Consulting and Training pages you can book a 15-minute Google Meet meeting with me. You are asked for your name, phone number, email address, company, category (the one for the page you book from), a subject, an optional note and the time you choose. The language of the page is also recorded."
+        },
+        {
+          "es": "Uso estos datos para coordinar y realizar la reunión, y para evitar abusos: antes de reservar, el sitio revisa mi calendario para comprobar que no tengas ya otra reunión pendiente con el mismo correo.",
+          "en": "I use this data to arrange and hold the meeting, and to prevent abuse: before booking, the site checks my calendar to make sure you do not already have another upcoming meeting with the same email address."
+        },
+        {
+          "es": "Al reservar se crea un evento en mi Google Calendar. Tu correo queda como invitado, y tu nombre, teléfono, empresa, categoría, asunto, nota e idioma quedan en propiedades privadas del evento, que no aparecen en tu invitación. La invitación tiene un título y una descripción fijos: el título nombra la categoría y no incluye tu nombre ni lo que escribiste.",
+          "en": "Booking creates an event in my Google Calendar. Your email address is added as a guest, and your name, phone number, company, category, subject, note and language are kept in private properties of the event, which do not appear in your invitation. The invitation has a fixed title and description: the title names the category and includes neither your name nor anything you typed."
+        },
+        {
+          "es": "El sitio también me envía un correo, mediante el servicio de correo de Cloudflare, con tus datos, el horario y el enlace de Meet, para que pueda responderte. Si no logra confirmar que el evento se creó, me envía ese aviso para revisarlo. El sitio no guarda las reservas en una base de datos propia.",
+          "en": "The site also emails me, through the Cloudflare email service, your details, the meeting time and the Meet link, so that I can reply to you. If it cannot confirm that the event was created, it sends me that notice so I can check. The site does not store bookings in a database of its own."
+        },
+        {
+          "es": "Google aloja mi calendario y el correo donde recibo el aviso, crea el enlace de Google Meet y te envía la invitación. Como organizador verás la dirección de Gmail de ese calendario, no contacto@felipecuevas.dev. Google trata estos datos según su propia política.",
+          "en": "Google hosts my calendar and the inbox where I receive the notice, creates the Google Meet link and sends you the invitation. As the organizer you will see the Gmail address of that calendar, not contacto@felipecuevas.dev. Google handles this data under its own policy."
+        },
+        {
+          "es": "Cloudflare comprueba con Turnstile que quien reserva es una persona (ver «Verificación de seguridad»). Además, para limitar las solicitudes seguidas, tu dirección IP (en IPv6, su bloque) se cuenta cada vez que la agenda consulta los horarios o recibe una reserva. La IP no se guarda en el evento ni en el correo.",
+          "en": "Cloudflare checks with Turnstile that the person booking is human (see “Security check”). In addition, to limit repeated requests, your IP address (for IPv6, its address block) is counted each time the scheduler looks up available times or receives a booking. The IP address is not stored in the event or in the email."
+        },
+        {
+          "es": "Para poder demostrar que aceptaste esta política, el evento y el correo guardan que la aceptaste, su versión y la fecha y hora. Los registros técnicos que escribe el sitio llevan solo códigos y tiempos de respuesta, sin tus datos.",
+          "en": "So that I can show that you accepted this policy, the event and the email record that you accepted it, its version, and the date and time. The technical logs written by the site contain only codes and response times, never your data."
+        },
+        {
+          "es": "Conservo el evento y el correo de aviso durante 6 meses después de la reunión y luego los borro a mano. Si quieres que los borre antes, escríbeme a contacto@felipecuevas.dev. El correo con la invitación queda en tu casilla y lo administras tú.",
+          "en": "I keep the event and the notice email for 6 months after the meeting and then delete them by hand. If you want me to delete them sooner, write to me at contacto@felipecuevas.dev. The invitation email stays in your inbox and is yours to manage."
+        }
+      ],
+      "links": [
+        {
+          "label": { "es": "Política de privacidad de Google", "en": "Google privacy policy" },
+          "href": "https://policies.google.com/privacy"
+        },
+        {
+          "label": {
+            "es": "Política de privacidad de Cloudflare",
+            "en": "Cloudflare privacy policy"
+          },
+          "href": "https://www.cloudflare.com/privacypolicy/"
+        },
+        {
+          "label": { "es": "Escribirme por correo", "en": "Email me" },
+          "href": "mailto:contacto@felipecuevas.dev"
+        }
+      ]
+    },
+    {
       "id": "turnstile",
       "title": {
         "es": "Verificación de seguridad (Turnstile)",
@@ -111,12 +166,16 @@
       },
       "paragraphs": [
         {
-          "es": "El formulario usa Turnstile, un servicio de Cloudflare que comprueba que quien escribe es una persona y no un robot.",
-          "en": "The form uses Turnstile, a Cloudflare service that checks that the sender is a person and not a bot."
+          "es": "El formulario de contacto y la agenda de reuniones usan Turnstile, un servicio de Cloudflare que comprueba que quien escribe o reserva es una persona y no un robot.",
+          "en": "The contact form and the meeting scheduler use Turnstile, a Cloudflare service that checks that the person writing or booking is human and not a bot."
         },
         {
-          "es": "Se carga cuando haces foco en el formulario o lo envías. En ese momento tu navegador se conecta a challenges.cloudflare.com y Cloudflare recibe datos técnicos de tu navegador para hacer la verificación.",
-          "en": "It loads when you focus on the form or submit it. At that point your browser connects to challenges.cloudflare.com and Cloudflare receives technical data from your browser to run the check."
+          "es": "En el formulario de contacto se carga cuando haces foco en él o lo envías. Al cargarse, tu navegador se conecta a challenges.cloudflare.com y Cloudflare recibe datos técnicos de tu navegador para hacer la verificación.",
+          "en": "On the contact form it loads when you focus on the form or submit it. Once it loads, your browser connects to challenges.cloudflare.com and Cloudflare receives technical data from your browser to run the check."
+        },
+        {
+          "es": "Cuando envías un mensaje o una reserva, el servidor del sitio le pide a Cloudflare que confirme la verificación y le envía su comprobante y tu dirección IP.",
+          "en": "When you send a message or a booking, the site's server asks Cloudflare to confirm the check and sends it the verification token and your IP address."
         }
       ],
       "links": [
@@ -130,12 +189,12 @@
       ]
     },
     {
-      "id": "agenda",
-      "title": { "es": "Agenda de reuniones (Calendly)", "en": "Meeting scheduler (Calendly)" },
+      "id": "calendly",
+      "title": { "es": "Calendly", "en": "Calendly" },
       "paragraphs": [
         {
-          "es": "La agenda usa Calendly. No se carga al abrir la página: solo cuando pulsas «Cargar el calendario». Desde ese momento tu navegador se conecta a Calendly, que trata los datos que ingreses al agendar según su propia política.",
-          "en": "The scheduler uses Calendly. It does not load when you open the page, only when you press “Load the calendar”. From then on your browser connects to Calendly, which handles the data you enter when booking under its own policy."
+          "es": "La página de Contacto usa además Calendly para agendar. No se carga al abrir la página: solo cuando pulsas «Cargar el calendario». Desde ese momento tu navegador se conecta a Calendly, que trata los datos que ingreses al agendar según su propia política. Lo mismo pasa si abres el calendario en calendly.com con el enlace de esa página.",
+          "en": "The Contact page also uses Calendly for booking. It does not load when you open the page, only when you press “Load the calendar”. From then on your browser connects to Calendly, which handles the data you enter when booking under its own policy. The same applies if you open the calendar on calendly.com through the link on that page."
         },
         {
           "es": "Si prefieres no usarlo, puedes escribirme por el formulario o por correo.",
@@ -222,8 +281,8 @@
       "title": { "es": "Versión y cambios", "en": "Version and changes" },
       "paragraphs": [
         {
-          "es": "Si cambia el texto de esta política o se agrega un servicio de terceros, publicaré una versión nueva y actualizaré la fecha de vigencia. La versión y la fecha aparecen al inicio de esta página. La versión del 8 de diciembre de 2026 agrega Cloudflare Web Analytics (sección «Estadísticas de visitas»).",
-          "en": "If the text of this policy changes or a third-party service is added, I will publish a new version and update the effective date. The version and the date appear at the top of this page. The version of December 8, 2026 adds Cloudflare Web Analytics (“Visit statistics” section)."
+          "es": "Si cambia el texto de esta política o se agrega un servicio de terceros, publicaré una versión nueva y actualizaré la fecha de vigencia. La versión y la fecha aparecen al inicio de esta página. La versión del 25 de diciembre de 2026 agrega la agenda de reuniones propia, con Google Calendar y Google Meet (sección «Agenda de reuniones»).",
+          "en": "If the text of this policy changes or a third-party service is added, I will publish a new version and update the effective date. The version and the date appear at the top of this page. The version of December 25, 2026 adds my own meeting scheduler, with Google Calendar and Google Meet (“Meeting scheduler” section)."
         }
       ]
     }
