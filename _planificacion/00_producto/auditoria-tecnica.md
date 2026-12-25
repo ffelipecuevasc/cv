@@ -1529,3 +1529,11 @@ Severidades: Crítica · Alta · Media · Baja. Estados: Abierto · Resuelto (co
 - **Recomendación:** actualizar la frase al tocar el README.
 
 > **Estado de la numeración (24-12-2026, E230-I06):** AT-184 a AT-186 quedan registrados arriba. AT-180 y AT-181 siguen reservados para E220. El siguiente libre es **AT-187**.
+
+### AT-187 · Pruebas: los tipos de Node llegan de forma indirecta
+- **Severidad:** Baja · **Estado:** Abierto · **Resuelve:** sin agendar (backlog de E210). Registrado el 24-12-2026 en E240-I02.
+- **Dato:** las pruebas (`src/worker/agenda/*.test.ts`) importan `node:test` y `node:assert`. `pnpm check` reconoce sus tipos gracias a `@types/node` 26.6.6, que no está declarado en `package.json`: llega como dependencia transitiva (`pnpm why @types/node`: vite, sharp y sitemap). Además es de Node 26 y el proyecto corre en Node 24.
+- **Riesgo:** si una actualización deja de traerlos, `pnpm check` falla; y puede dar por buena una API que Node 24 no tiene.
+- **Recomendación:** declarar `@types/node` 24 como dependencia de desarrollo, con su ADR. Sin cambios por ahora (decisión de Felipe, 24-12-2026).
+
+> **Estado de la numeración (24-12-2026, E240-I02):** AT-187 queda registrado arriba. AT-180 y AT-181 siguen reservados para E220. El siguiente libre es **AT-188**.

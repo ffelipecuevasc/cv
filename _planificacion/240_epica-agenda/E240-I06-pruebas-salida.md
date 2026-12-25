@@ -11,6 +11,9 @@ Intentar romper la agenda antes de publicarla, encenderla en producción y medir
 
 ## Alcance
 - **Pruebas de abuso** en local: envíos sin Turnstile, con token repetido, campos al límite y por encima, categoría inventada, horario fuera de reglas o ya tomado, dos reservas casi simultáneas al mismo horario, varias reservas con el mismo correo, ráfagas desde un mismo visitante, cuerpo enorme, contenido con HTML o scripts en los campos (el evento y el correo los muestran como texto).
+- **Defensas de ADR-140 (las cinco se prueban):** límite por visitante; caché única que ignora los parámetros de la URL; tope de 4 reservas nuevas por día; HTML neutralizado en el evento; Turnstile con éxito, acción `agenda` y dominio.
+- **Regla WAF (la configura Felipe, antes de encender la agenda):** sobre `/api/agenda/`, sin afectar a Contacto (`/api/contacto`). La regla WAF del plan gratis usa ventanas de 10 s, tanto para contar como para bloquear (documentación, 24-12-2026); cuántas reglas admite se confirma en el panel.
+- **Límite de Workers (viene de I02):** confirmar que el despliegue acepta el binding `ratelimits` en el plan gratis (la documentación no lo dice) y que `/api/agenda/disponibilidad` responde 429 al superarlo en producción.
 - **Fallas de Google:** token revocado o vencido, error de red y respuesta lenta; la página ofrece el correo y el Worker no expone detalles.
 - **Guía de mantención** en la bitácora: cómo autorizar de nuevo la cuenta de Google, cómo apagar la agenda con `AGENDA_ENABLED` y cómo borrar los eventos según el plazo de I04.
 - **CPU del Worker (viene de I01):** con la agenda desplegada, confirmar en las métricas de Cloudflare que los dos endpoints quedan bajo 10 ms de CPU (esperar la red no cuenta).
@@ -19,6 +22,7 @@ Intentar romper la agenda antes de publicarla, encenderla en producción y medir
 
 ## Criterios de aceptación
 - [ ] Todas las pruebas de abuso terminan sin evento creado y con el error correcto.
+- [ ] Las cinco defensas de ADR-140 están probadas, y la regla WAF está activa antes de encender la agenda sin afectar a Contacto.
 - [ ] La reserva real en producción crea el evento con Meet y llega la invitación.
 - [ ] PageSpeed sin regresión frente a E230-I06 (ADR-015), CLS 0.
 - [ ] Criterios de la épica marcados (salvo I07) y pendientes explícitos anotados (lector de pantalla real, Safari y Firefox si no se pudieron hacer).

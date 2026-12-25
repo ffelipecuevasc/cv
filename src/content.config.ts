@@ -16,6 +16,7 @@ import {
   type StrokeIconName,
   type SymbolIconName,
 } from './components/ui/icons';
+import { SERVICE_CATEGORIES } from './data/service-categories';
 import { PLAN_CODES } from './data/training-plans';
 
 /** Texto con paridad obligatoria es-CL / en-US. */
@@ -1217,8 +1218,6 @@ const privacyPage = defineCollection({
  * E240. shared.json reúne los textos comunes a las tres páginas. `header.lead` admite
  * `{teachingYears}`, que sale de stats.json (ADR-053).
  */
-export const SERVICE_CATEGORIES = ['desarrollo', 'ia', 'capacitacion'] as const;
-
 /** Destino de un caso real: ruta interna del idioma o URL externa https. */
 const caseHref = z
   .object({

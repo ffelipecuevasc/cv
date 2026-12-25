@@ -91,7 +91,7 @@ Empresa, asunto y nota muestran un contador de caracteres.
 | ID | Iteración | Prioridad | Tamaño | Depende de | Estado |
 |---|---|---|---|---|---|
 | [E240-I01](E240-I01-prueba-google-reglas.md) | Prueba técnica con Google, reglas y cuenta | P0 | S | — | [x] Terminada |
-| [E240-I02](E240-I02-reglas-disponibilidad.md) | Módulo de reglas y endpoint de disponibilidad | P0 | M | E240-I01 | [ ] Pendiente |
+| [E240-I02](E240-I02-reglas-disponibilidad.md) | Módulo de reglas y endpoint de disponibilidad | P0 | M | E240-I01 | [~] En curso |
 | [E240-I03](E240-I03-reserva-defensas.md) | Endpoint de reserva con defensas y evento con Meet | P0 | M | E240-I02 | [ ] Pendiente |
 | [E240-I04](E240-I04-privacidad.md) | Privacidad y consentimiento de la agenda | P0 | S | E240-I01 | [ ] Pendiente |
 | [E240-I05](E240-I05-interfaz-agenda.md) | Interfaz de la agenda en las tres páginas de servicio | P1 | L | E240-I03, E240-I04, E230-I02 | [ ] Pendiente |
@@ -106,7 +106,7 @@ Sigue a E230 (ADR-136 a ADR-138). ADR-139 está Aceptada desde el 24-12-2026; E2
 | Número | Tema | Iteración |
 |---|---|---|
 | ADR-139 | Agenda propia: arquitectura (Worker, `fetch` sin SDK, modo personal de Google, alcances mínimos, secretos, interruptor) y reglas de horario | I01 |
-| ADR-140 | Defensas de la reserva: orden de controles, Turnstile con acción propia, límite por visitante, revisión final del horario | I03 |
+| ADR-140 | Defensas de la disponibilidad y de la reserva: límite por visitante, caché única, tope diario, HTML, Turnstile, orden de controles y revisión final del horario | I02 (se completa en I03) |
 | ADR-141 | Tratamiento de datos de la agenda y versión nueva de la política | I04 |
 | ADR-142 | Composición de la agenda y del formulario (`DESIGN.md` 7 y 11) | I05 |
 | ADR-143 | Contacto con la agenda propia y retiro de Calendly (sustituye en parte a ADR-083 y ADR-092) | I07 |

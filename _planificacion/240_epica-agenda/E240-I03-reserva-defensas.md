@@ -1,7 +1,7 @@
 # E240-I03 · Endpoint de reserva con defensas y evento con Meet
 - **Estado:** [ ] Pendiente
 - **Épica:** E240 · Agenda propia con Google Calendar y Meet · **Prioridad:** P0 · **Tamaño:** M
-- **Depende de:** E240-I02 · **Hallazgos que cierra:** — · **ADR relacionados:** ADR-035, ADR-083, ADR-084, ADR-085, ADR-139; registra ADR-140 (tentativo)
+- **Depende de:** E240-I02 · **Hallazgos que cierra:** — · **ADR relacionados:** ADR-035, ADR-083, ADR-084, ADR-085, ADR-139; completa ADR-140
 - **Rama:** `agenda`.
 
 > Estados posibles: [ ] Pendiente · [~] En curso · [x] Terminada · [!] Bloqueada
@@ -16,12 +16,14 @@ Recibir una reserva en `POST /api/agenda/reservar`, validarla por completo, crea
   2. tamaño máximo del cuerpo;
   3. campos y largos de `epica.md` (nombre 120, correo 254, empresa 150, asunto 100, nota 1.000, teléfono en formato internacional, correo válido, categoría de la lista);
   4. consentimiento y versión vigente de la política;
-  5. Turnstile con Siteverify y una acción propia (`agenda`);
+  5. Turnstile con Siteverify: exige éxito, acción `agenda` y dominio del sitio (ADR-140);
   6. límite por visitante (mecanismo a elegir: binding de límite de solicitudes de Workers u otro; se verifica que el plan lo permita);
   7. el horario cumple las reglas del módulo de I02;
   8. revisión final con `freebusy.query` justo antes de crear el evento;
   9. creación del evento.
 - **Evento:** título «Reunión 15 min · <categoría> · <empresa>», descripción con asunto, nombre, teléfono, correo, empresa, nota, idioma y la evidencia del consentimiento (fecha, hora y versión); la persona como invitada; `conferenceDataVersion=1` con `createRequest` y un `requestId` nuevo; `sendUpdates=all`.
+- **Tope diario (ADR-140):** como máximo 4 reservas nuevas por día de creación (hora de Chile). No hay base de datos: se verifica cómo contarlas en el calendario con el alcance de ADR-139 y qué pasa con dos solicitudes simultáneas.
+- **HTML (ADR-140):** el HTML que venga en los campos se neutraliza antes de escribirlo en el evento.
 - **Aviso a Felipe:** correo con los datos de la reserva por el mismo canal de Contacto (`contact.ts`).
 - **Una reserva vigente por correo** (propuesta): se guarda una huella del correo en las propiedades privadas del evento y se rechaza una segunda reserva futura con el mismo correo; se verifica en la iteración que el alcance de ADR-139 permite consultarla.
 - **Registros:** solo códigos de error; nunca datos personales, tokens ni respuestas completas de Google.
@@ -31,9 +33,10 @@ Recibir una reserva en `POST /api/agenda/reservar`, validarla por completo, crea
 - La interfaz (I05).
 
 ## Tareas
-- [ ] Registrar ADR-140.
+- [ ] Completar ADR-140.
 - [ ] Validación compartida de campos (los mismos límites que usará el formulario).
-- [ ] Turnstile con acción `agenda` y límite por visitante.
+- [ ] Turnstile (éxito, acción `agenda` y dominio) y límite por visitante.
+- [ ] Tope de 4 reservas nuevas por día y neutralización de HTML (ADR-140).
 - [ ] Revisión final del horario y creación del evento con Meet.
 - [ ] Correo a Felipe.
 - [ ] Pruebas de cada rechazo (campo faltante, largo excedido, teléfono o correo inválido, categoría falsa, sin consentimiento, Turnstile inválido, horario fuera de reglas, horario recién tomado, agenda apagada).

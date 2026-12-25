@@ -1775,3 +1775,19 @@ Reglas del registro:
 - **Consecuencias:** `verify:seo` comprueba que la ficha esté solo en los servicios 10 y 11, con los datos, en su lugar y con modalidad remota. En las otras dos páginas de servicio el HTML no cambia; la hoja de estilos suma reglas que no se usan en ellas. Sin dependencias ni JavaScript nuevos.
 - **Numeración:** ADR-138 y ADR-140 a ADR-150 siguen reservados (E230-I05, E240 y E220). El siguiente libre es **ADR-153**.
 - **Origen:** E230-I04. **Estado:** Aceptada (24-12-2026).
+
+## ADR-140 · Agenda propia: defensas de la disponibilidad y de la reserva
+- **Contexto:** E240-I02. Los dos endpoints de la agenda son públicos y gastan cuota de Google; el de reserva además envía invitaciones a correos que escribe el visitante (riesgo «Abuso de invitaciones», `240_epica-agenda/epica.md`). Felipe decide las defensas antes de programarlas, sin iteraciones nuevas.
+- **Decisión (de Felipe, 24-12-2026):**
+    - disponibilidad (E240-I02): límite por visitante y una sola caché de rangos ocupados, que ignora los parámetros de la URL;
+    - reserva (E240-I03): tope de 4 reservas nuevas por día de creación (hora de Chile); el HTML de los campos se neutraliza en el evento; Turnstile exige éxito, acción `agenda` y dominio del sitio;
+    - pruebas y salida (E240-I06): se prueban esos cinco puntos y, antes de encender la agenda, Felipe configura una regla WAF sobre `/api/agenda/` que no afecta a Contacto.
+- **Límite y caché (E240-I02, aprobados por Felipe el 24-12-2026):**
+    - límite con el binding `ratelimits` de Workers (`AGENDA_RATE_LIMITER`): 30 solicitudes por 60 s por IP, y por bloque `/64` en IPv6; si el binding falta o falla, la respuesta es «no disponible»; al superarlo, 429;
+    - orden en disponibilidad: interruptor, validación, límite y recién después la caché o Google;
+    - una sola caché de 60 s (Cache API), solo con los rangos ocupados y el tramo que cubren; un error nunca se guarda y las reglas se recalculan en cada solicitud.
+- **Riesgos aceptados:** el tope diario puede excederse levemente con solicitudes simultáneas (no hay base de datos). El límite de Workers es aproximado y por ubicación de Cloudflare; la documentación no dice si está en el plan gratis (se confirma al desplegar, E240-I06).
+- **Por definir (E240-I03):** orden de controles de la reserva, revisión final del horario y cómo se cuenta el tope.
+- **Sustituye en parte:** —.
+- **Numeración:** ADR-140 estaba reservado para E240-I03 (ADR-139); se registra en E240-I02 y se completa en E240-I03.
+- **Origen:** E240-I02, decisiones de Felipe. **Estado:** Aceptada en lo decidido (24-12-2026); se completa en E240-I02 y E240-I03.

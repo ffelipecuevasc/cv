@@ -1,7 +1,7 @@
 # E240-I02 · Módulo de reglas y endpoint de disponibilidad
-- **Estado:** [ ] Pendiente
+- **Estado:** [~] En curso (24-12-2026): código y pruebas listos; falta la prueba local de Felipe.
 - **Épica:** E240 · Agenda propia con Google Calendar y Meet · **Prioridad:** P0 · **Tamaño:** M
-- **Depende de:** E240-I01 · **Hallazgos que cierra:** — · **ADR relacionados:** ADR-084, ADR-085, ADR-139
+- **Depende de:** E240-I01 · **Hallazgos que cierra:** — · **ADR relacionados:** ADR-084, ADR-085, ADR-139, ADR-140
 - **Rama:** `agenda`.
 
 > Estados posibles: [ ] Pendiente · [~] En curso · [x] Terminada · [!] Bloqueada
@@ -21,15 +21,25 @@ Calcular en el servidor qué horarios puede elegir una persona hoy, con las regl
   - responde los días y horarios libres en UTC con su fecha de Chile, sin datos del calendario (ni títulos ni eventos);
   - con `AGENDA_ENABLED` distinto de `true`, responde que la agenda está apagada;
   - caché corta en el borde (propuesta: 60 s) para no consultar Google en cada visita; se decide en la iteración.
+- **Defensas (ADR-140, decisión de Felipe del 24-12-2026):**
+  - límite por visitante; mecanismo y cifra se deciden en la iteración;
+  - una sola caché, solo de los rangos ocupados, que ignora los parámetros de la URL; las reglas se recalculan en cada solicitud.
+
+## Verificado en la documentación oficial (24-12-2026)
+- `freebusy.query`: los errores por calendario llegan en `calendars.<id>.errors[]`. La referencia no dice con qué estado HTTP ni que la clave sea igual al `id` enviado, así que un calendario ausente es «no disponible». El límite de uso llega como 403 o 429.
+- Cache API: funciona en un Custom Domain; la caché es de cada centro de datos y no se replica.
+- Límite de solicitudes de Workers (`ratelimits`): períodos de 10 o 60 s, conteo aproximado y por ubicación, Wrangler 4.36.0 o posterior. La documentación **no dice** si está en el plan gratis.
+- Node: ejecutar TypeScript es estable desde 24.12; en local (24.16.0), `node --test` corre un archivo `.ts`. `pnpm check` reconoce `node:test` con los tipos que ya llegan como dependencia transitiva.
 
 ## Fuera de alcance
 - Crear eventos (I03) y la interfaz (I05).
 
 ## Tareas
-- [ ] Verificar en la documentación cómo `freebusy.query` informa errores por calendario.
-- [ ] Módulo de reglas y sus pruebas.
-- [ ] Cliente de Google para el token y `freebusy.query`.
-- [ ] Endpoint con validación, interruptor y caché.
+- [x] Verificar en la documentación cómo `freebusy.query` informa errores por calendario.
+- [x] Límite por visitante y caché única de ocupados (ADR-140).
+- [x] Módulo de reglas y sus pruebas.
+- [x] Cliente de Google para el token y `freebusy.query`.
+- [x] Endpoint con validación, interruptor y caché.
 - [ ] Probar en local con `wrangler dev` y los secretos de Felipe en `.dev.vars` (no versionado; lo configura Felipe).
 
 ## Archivos previstos
@@ -37,11 +47,12 @@ Calcular en el servidor qué horarios puede elegir una persona hoy, con las regl
 - Modificar: `src/worker/index.ts` (ruteo), `package.json` solo si se suma un script de pruebas (sin dependencias).
 
 ## Criterios de aceptación
-- [ ] Todas las pruebas del módulo pasan, incluida la tabla completa del aviso mínimo.
-- [ ] El endpoint nunca devuelve un horario ocupado, fuera de lunes, miércoles o viernes, fuera de 8:00–10:45 o fuera del aviso mínimo y del tope.
-- [ ] Un error de `freebusy.query`, también el de un calendario dentro de una respuesta exitosa, nunca produce horarios libres (con prueba).
-- [ ] La respuesta no expone nada del calendario de Felipe salvo los horarios libres.
-- [ ] `check`, `lint` y `format:check` sin errores.
+- [x] Todas las pruebas del módulo pasan, incluida la tabla completa del aviso mínimo.
+- [x] El endpoint nunca devuelve un horario ocupado, fuera de lunes, miércoles o viernes, fuera de 8:00–10:45 o fuera del aviso mínimo y del tope.
+- [x] Un error de `freebusy.query`, también el de un calendario dentro de una respuesta exitosa, nunca produce horarios libres (con prueba).
+- [x] La respuesta no expone nada del calendario de Felipe salvo los horarios libres.
+- [x] Un visitante que supera el límite recibe un rechazo, y los parámetros extra en la URL no evitan la caché (con prueba).
+- [x] `check`, `lint` y `format:check` sin errores.
 - [ ] Cumple la Definition of Done global.
 
 ## Cierre obligatorio
