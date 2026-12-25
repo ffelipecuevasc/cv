@@ -7,6 +7,7 @@
  * - Orden de controles (ADR-140): interruptor; método, Origin y Content-Type; tamaño y JSON; campos;
  *   consentimiento y versión; secretos; límite por visitante; reglas de horario; Turnstile; tope del
  *   día y reserva vigente del mismo correo; freebusy sin caché; crear el evento.
+ * - El correo a Felipe va en segundo plano (ctx.waitUntil), con un solo intento (ADR-153).
  * - Sin base de datos: el tope y «una reserva por correo» se cuentan en el calendario, y el id del
  *   evento sale del horario. Con solicitudes simultáneas ninguno de los tres es absoluto.
  * - Registros: solo códigos, nunca datos personales, tokens ni respuestas completas.
@@ -14,13 +15,14 @@
  *   GOOGLE_*, TURNSTILE_SECRET_KEY, CF_ACCOUNT_ID, CF_EMAIL_TOKEN y CONTACTO_DESTINO. Binding
  *   AGENDA_BOOKING_RATE_LIMITER en wrangler.jsonc.
  */
-import { json, sendEmail, type MailEnv } from '../contact.ts';
+import { json, postEmail, type MailEnv } from '../contact.ts';
 import {
   busyCacheKey,
   visitorKey,
   type AvailabilityEnv,
   type BusyCache,
   type RateLimiter,
+  type WorkerContext,
 } from './availability.ts';
 import {
   REQUEST_KEY,
@@ -74,6 +76,8 @@ const DAILY_CAP = 4;
 /** Ids que se prueban por horario: solo se gastan si Felipe borró o movió reservas de ese horario. */
 const ID_ATTEMPTS = 5;
 const TIMEOUT_MS = 5000;
+/** Plazo del correo: deja registrar el resultado antes de que waitUntil cancele, a los 30 s. */
+const EMAIL_TIMEOUT_MS = 20_000;
 /** Ventana del límite declarado en wrangler.jsonc. */
 const LIMIT_PERIOD_SECONDS = 60;
 const MEETING = MEETING_MINUTES * 60_000;
@@ -215,6 +219,8 @@ interface Booking {
   data: BookingData;
   token: string;
   now: number;
+  ctx: WorkerContext;
+  emailTimeoutMs: number;
   cache?: BusyCache;
 }
 
@@ -228,21 +234,54 @@ async function clearCache({ request, cache }: Booking) {
   }
 }
 
-/** Correo a Felipe, con un reintento: repetirlo solo le duplica el aviso a él. */
-async function notify(
-  { env, data, now }: Booking,
+/**
+ * Un solo intento (ADR-153): dejar de esperar no anula un envío que la API ya recibió, así que
+ * repetirlo duplica el correo. El registro separa «rechazado» (la API contestó que no) de «no
+ * confirmado» (no se sabe si salió). Nunca lanza: corre en segundo plano.
+ */
+async function sendNotice(
+  env: Config,
+  message: Parameters<typeof postEmail>[1],
+  timeoutMs: number,
+) {
+  const started = Date.now();
+  const ms = () => `ms=${Date.now() - started}`;
+  const signal = AbortSignal.timeout(timeoutMs);
+  let response: Response;
+  try {
+    response = await postEmail(env, message, signal);
+  } catch {
+    log(`correo_no_confirmado motivo=${signal.aborted ? 'plazo' : 'red'} ${ms()}`);
+    return;
+  }
+  const result = (await response.json().catch(() => null)) as {
+    success?: unknown;
+    errors?: { code?: unknown }[];
+  } | null;
+  const { status } = response;
+  if (response.ok && result?.success === true) {
+    console.log(`[agenda] correo_enviado ${ms()}`);
+  } else if (result?.success === false || (status >= 400 && status < 500)) {
+    // Solo el código numérico de Cloudflare: el texto del error podría citar la dirección.
+    const code = result?.errors?.[0]?.code;
+    const detail = typeof code === 'number' ? code : '-';
+    log(`correo_rechazado status=${status} codigo=${detail} ${ms()}`);
+  } else {
+    const reason = signal.aborted ? 'plazo' : 'respuesta';
+    log(`correo_no_confirmado motivo=${reason} status=${status} ${ms()}`);
+  }
+}
+
+/** Correo a Felipe en segundo plano: la persona no lo espera para recibir su respuesta. */
+function notify(
+  { env, data, now, ctx, emailTimeoutMs }: Booking,
   details: { eventId: string; meet: string | null; flag?: NoticeFlag },
 ) {
   const message = {
     replyTo: data.correo,
     ...buildNotice(data, { ...details, acceptedAt: now }),
   };
-  for (let attempt = 1; attempt <= 2; attempt++) {
-    const failure = await sendEmail(env, message, AbortSignal.timeout(TIMEOUT_MS));
-    if (!failure) return;
-    log(failure);
-  }
-  log('reserva_correo_no_enviado');
+  ctx.waitUntil(sendNotice(env, message, emailTimeoutMs));
 }
 
 /** El evento ya existe: completa el enlace de Meet, avisa y responde. Desde aquí nada falla. */
@@ -259,7 +298,7 @@ async function confirm(booking: Booking, id: string, event: CalendarEvent) {
   }
   if (meetFailed) log('meet_fallo');
   await clearCache(booking);
-  await notify(booking, {
+  notify(booking, {
     eventId: id,
     meet,
     flag: meetFailed ? 'SIN ENLACE DE MEET' : undefined,
@@ -309,7 +348,7 @@ async function create(booking: Booking) {
       }
       log('reserva_incierta');
       await clearCache(booking);
-      await notify(booking, { eventId: id, meet: null, flag: 'REVISAR' });
+      notify(booking, { eventId: id, meet: null, flag: 'REVISAR' });
       return fail(data.idioma, 'incierto', 502);
     }
 
@@ -350,11 +389,12 @@ async function book(booking: Omit<Booking, 'token'>) {
 const langFromReferer = (request: Request): Lang =>
   /\/en\//.test(request.headers.get('Referer') ?? '') ? 'en' : 'es';
 
-/** `deps` solo lo usan las pruebas, para fijar la hora y simular la caché. */
+/** `deps` solo lo usan las pruebas: hora fija, caché simulada y un plazo de correo corto. */
 export async function handleBooking(
   request: Request,
   env: BookingEnv,
-  deps: { now?: number; cache?: BusyCache } = {},
+  ctx: WorkerContext,
+  deps: { now?: number; cache?: BusyCache; emailTimeoutMs?: number } = {},
 ): Promise<Response> {
   let lang = langFromReferer(request);
 
@@ -405,7 +445,8 @@ export async function handleBooking(
   }
 
   try {
-    return await book({ request, env: config, data, now, cache: deps.cache });
+    const { cache, emailTimeoutMs = EMAIL_TIMEOUT_MS } = deps;
+    return await book({ request, env: config, data, now, ctx, emailTimeoutMs, cache });
   } catch (error) {
     log(error instanceof GoogleError ? error.message : 'error_interno');
     return fail(lang, 'no_disponible', 503);

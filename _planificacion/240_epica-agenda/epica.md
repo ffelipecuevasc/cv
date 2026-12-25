@@ -110,6 +110,7 @@ Sigue a E230 (ADR-136 a ADR-138). ADR-139 está Aceptada desde el 24-12-2026; E2
 | ADR-141 | Tratamiento de datos de la agenda y versión nueva de la política | I04 |
 | ADR-142 | Composición de la agenda y del formulario (`DESIGN.md` 7 y 11) | I05 |
 | ADR-143 | Contacto con la agenda propia y retiro de Calendly (sustituye en parte a ADR-083 y ADR-092) | I07 |
+| ADR-153 | Correo a Felipe en segundo plano y con un solo intento (sustituye en parte a ADR-140; fuera del tramo reservado) | I03 |
 
 ## Criterios de aceptación de la épica
 - [ ] Cada página de servicio tiene su agenda, con la categoría visible y fija.

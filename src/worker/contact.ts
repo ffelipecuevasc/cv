@@ -172,48 +172,47 @@ export function buildEmail(fields: ContactFields, acceptedAt: Date) {
 }
 
 /**
- * Envía un correo a Felipe con la API de Cloudflare (proveedor de main). Devuelve null si salió bien,
- * o un código sin datos personales para que quien llama lo registre.
+ * Llamada a la API de correo de Cloudflare (proveedor de main); la comparte la agenda. Cada quien
+ * interpreta la respuesta. Contacto no pone plazo ni reintenta.
  */
-export async function sendEmail(
+export function postEmail(
   env: Required<MailEnv>,
   { replyTo, subject, text }: { replyTo: string; subject: string; text: string },
   signal?: AbortSignal,
-): Promise<string | null> {
+): Promise<Response> {
   const url = `https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/email/sending/send`;
-  try {
-    const response = await fetch(url, {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${env.CF_EMAIL_TOKEN}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        from: SENDER,
-        to: env.CONTACTO_DESTINO,
-        reply_to: replyTo,
-        subject,
-        text,
-      }),
-      signal,
-    });
-    // La API responde 200 con success:false ante errores de validación: se miran los dos.
-    const result = (await response.json().catch(() => null)) as { success?: boolean } | null;
-    if (response.ok && result?.success === true) return null;
-    return `email_rejected status=${response.status}`;
-  } catch {
-    return 'email_unreachable';
-  }
+  return fetch(url, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${env.CF_EMAIL_TOKEN}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      from: SENDER,
+      to: env.CONTACTO_DESTINO,
+      reply_to: replyTo,
+      subject,
+      text,
+    }),
+    signal,
+  });
 }
 
 /** Entrega el mensaje del formulario de contacto. */
 async function deliver(fields: ContactFields, env: Required<ContactEnv>): Promise<boolean> {
-  const failure = await sendEmail(env, {
-    replyTo: fields.correo,
-    ...buildEmail(fields, new Date()),
-  });
-  if (failure) log(failure);
-  return !failure;
+  try {
+    const response = await postEmail(env, {
+      replyTo: fields.correo,
+      ...buildEmail(fields, new Date()),
+    });
+    // La API responde 200 con success:false ante errores de validación: se miran los dos.
+    const result = (await response.json().catch(() => null)) as { success?: boolean } | null;
+    if (response.ok && result?.success === true) return true;
+    log('email_rejected', `status=${response.status}`);
+  } catch {
+    log('email_unreachable');
+  }
+  return false;
 }
 
 const missingSecrets = (env: ContactEnv) =>

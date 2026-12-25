@@ -1799,5 +1799,23 @@ Reglas del registro:
     - **después de crear:** si el correo falla, un reintento y la reserva sigue siendo un éxito (los datos quedan en las propiedades privadas); Meet pendiente: una consulta más y, si sigue igual, éxito sin enlace; Meet fallido: éxito y correo marcado «SIN ENLACE DE MEET»; se borra la caché de ocupados (solo en la ubicación de Cloudflare que atendió; en otras dura hasta 60 s).
 - **Riesgos aceptados (E240-I03):** con solicitudes simultáneas puede haber más de 4 reservas en el día o dos del mismo correo; alguien puede agotar los 4 cupos del día o enviar hasta 4 invitaciones de texto fijo a terceros; las variantes de un correo (`+algo`) cuentan como correos distintos; el rechazo por correo repetido revela que ese correo tiene una reserva.
 - **Sustituye en parte:** —.
+- **Sustituida en parte por ADR-153** (25-12-2026): el reintento del correo a Felipe.
 - **Numeración:** ADR-140 estaba reservado para E240-I03 (ADR-139); se registra en E240-I02 y se completa en E240-I03.
 - **Origen:** E240-I02 e I03, decisiones de Felipe. **Estado:** Aceptada (24-12-2026; límite y caché probados en E240-I02; reserva completada el 25-12-2026, pendiente de la prueba local de Felipe).
+
+## ADR-153 · Agenda: el correo a Felipe va en segundo plano y con un solo intento (sustituye en parte a ADR-140)
+- **Contexto:** AT-190. En la prueba local de E240-I03, 6 reservas dejaron 12 correos y cada una tardó unos 12 s: el envío se cortaba a los 5 s y se reintentaba, aunque la API ya lo había recibido. La documentación de Email Sending no publica latencia, plazo ni clave de idempotencia (leída el 25-12-2026).
+- **Decisión (de Felipe, 25-12-2026):**
+    - **un solo intento** por reserva, sin reintentos, tampoco ante un rechazo;
+    - **en segundo plano** con `ctx.waitUntil`: la persona no espera el correo. Cloudflare deja hasta 30 s después de enviar la respuesta y luego cancela;
+    - **plazo de 20 s**, para registrar el resultado antes de esa cancelación;
+    - el aviso «REVISAR» del caso `incierto` sigue las mismas reglas;
+    - **registro sin datos personales:** `correo_enviado ms=…`, `correo_rechazado status=… codigo=… ms=…` (la API contestó que no) y `correo_no_confirmado motivo=plazo|red|respuesta … ms=…` (no se sabe si salió);
+    - **Contacto no cambia:** comparte solo la llamada a la API, sin plazo ni reintento.
+- **Si el correo no llega:** los datos del visitante solo están en `extendedProperties.private` del evento; Google Calendar no las muestra en pantalla. Se consultan con la cuenta del calendario, sin claves de la aplicación:
+    1. abrir https://developers.google.com/workspace/calendar/api/v3/reference/events/list y usar el panel **Try it**;
+    2. completar `calendarId` = `primary` (o el ID del calendario de la agenda, si es otro), `privateExtendedProperty` = `agenda=reserva`, `singleEvents` = `true` y `timeMin` = una fecha anterior a la reunión, como `2026-12-25T00:00:00Z`;
+    3. **Execute**, iniciar sesión y buscar la reunión por `start` o `attendees`.
+- **Riesgos aceptados:** un rechazo o un envío sin confirmar no se repite y Felipe puede quedarse sin aviso, aunque el evento sigue en su calendario. En el caso `incierto`, si el evento no llegó a crearse y el aviso «REVISAR» tampoco sale, los datos no quedan en ninguna parte; la respuesta le pide a la persona escribir a contacto@felipecuevas.dev.
+- **Sustituye en parte:** ADR-140, solo en «si el correo falla, un reintento». El resto sigue vigente.
+- **Origen:** E240-I03, AT-190. **Estado:** Aceptada (25-12-2026); falta probarla con una reserva real.

@@ -28,7 +28,7 @@ export default {
       return handleAvailability(request, env, ctx);
     }
     if (pathname === '/api/agenda/reservar' || pathname === '/api/agenda/reservar/') {
-      return handleBooking(request, env);
+      return handleBooking(request, env, ctx);
     }
     if (pathname === '/api' || pathname.startsWith('/api/')) {
       return json({ ok: false, error: 'Not found' }, 404);

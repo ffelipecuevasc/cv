@@ -301,7 +301,7 @@ Registrada el 24-12-2026. ADR-139 Aceptada (24-12-2026); ADR-140 registrada en I
 - **Operativo (Felipe):** antes de habilitar la agenda (`AGENDA_ENABLED=true`), los feriados (ej. 01-01-2027) deben estar como «Ocupado» en el calendario principal. Hoy el 01-01-2027 aparece libre.
 - Validar los textos `en-US` de los errores del endpoint (ADR-017).
 
-**E240-I03 en curso (25-12-2026):** código y pruebas automáticas listos (ADR-140; abre AT-188 y AT-189). Falta, de Felipe: pegar el bloque `ratelimits` de la bitácora en `wrangler.jsonc`, la prueba local y validar los textos `en-US` (ADR-017).
+**E240-I03 en curso (25-12-2026):** código y pruebas automáticas listos (ADR-140 y ADR-153; abre AT-188, AT-189 y AT-190). La prueba local pasó y mostró correos duplicados (AT-190), ya corregidos. Falta, de Felipe: probar una reserva real y validar los textos `en-US` (ADR-017).
 
 ## Backlog no agendado
 Estas tareas **no están agendadas** en ninguna iteración. Se agendan con una iteración nueva o se descartan con una entrada en `decisiones.md`.

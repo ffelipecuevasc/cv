@@ -1553,3 +1553,14 @@ Severidades: Crítica · Alta · Media · Baja. Estados: Abierto · Resuelto (co
 - **Recomendación:** si se toca Contacto (E240-I07), sumar la comprobación de dominio y de una acción propia. Sin cambios en E240-I03.
 
 > **Estado de la numeración (25-12-2026, E240-I03):** AT-188 y AT-189 quedan registrados arriba. El siguiente libre es **AT-190**.
+
+### AT-190 · Agenda: cada reserva deja dos correos porque el envío se aborta antes de saber si salió
+- **Severidad:** Media · **Estado:** Abierto · **Resuelve:** E240-I03. Registrado el 25-12-2026 con la prueba local de Felipe.
+- **Dato:** 6 reservas y 12 correos, 2 por id de evento; `email_unreachable` en las 6 y `reserva_correo_no_enviado` en 5, con los correos recibidos. Cada reserva tardó unos 12 s.
+- **Causa:** `notify` (`src/worker/agenda/booking.ts`) corta el envío con `AbortSignal.timeout(5000)` y lo reintenta. Cortar la espera no anula el envío que la API ya recibió. Reproducido con un envío lento simulado: dos intentos con `email_unreachable` y dos correos recibidos.
+- **Además:** si el 200 llega y el cuerpo se demora, `sendEmail` (`src/worker/contact.ts`) lo registra como `email_rejected status=200`. La persona espera el envío antes de recibir su respuesta.
+- **No verificado:** cuánto demora la API real; su documentación no publica latencia, plazo ni clave de idempotencia (developers.cloudflare.com/email-service/, leído el 25-12-2026).
+- **Contacto:** no reintenta ni corta, así que no duplica; la persona sí espera el envío. Sin cambios.
+- **Corrección (25-12-2026, ADR-153):** un solo intento, en segundo plano y con plazo de 20 s; probada con respuestas lentas simuladas. Falta la prueba con una reserva real.
+
+> **Estado de la numeración (25-12-2026, E240-I03):** AT-190 queda registrado arriba. El siguiente libre es **AT-191**.

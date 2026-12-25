@@ -60,18 +60,28 @@ interface Fakes {
   /** Reemplaza la respuesta de la creación; `save` guarda el evento como lo haría Google. */
   insert?: (save: () => Json) => Response;
   list?: (url: URL) => Response;
-  mail?: (attempt: number) => Response;
+  mail?: (signal: AbortSignal) => Response | Promise<Response>;
   meet?: 'listo' | 'pendiente' | 'tarda' | 'fallo';
 }
 
 /** Google, Turnstile y el correo simulados, con un calendario que rechaza ids repetidos. */
-function setup(t: TestContext, fakes: Fakes = {}, env: Partial<BookingEnv> = {}) {
+function setup(
+  t: TestContext,
+  fakes: Fakes = {},
+  env: Partial<BookingEnv> = {},
+  emailTimeoutMs?: number,
+) {
   const calendar = new Map<string, Json>();
   const calls = { turnstile: 0, token: 0, list: 0, busy: 0, insert: 0, get: 0, mail: 0 };
   const inserted: { url: string; event: Json }[] = [];
   const mails: { subject: string; text: string; reply_to: string; to: string }[] = [];
   const logs: string[] = [];
   t.mock.method(console, 'error', (line: string) => logs.push(line));
+  t.mock.method(console, 'log', (line: string) => logs.push(line));
+  /** Lo que el Worker deja en segundo plano. */
+  const pending: Promise<unknown>[] = [];
+  const settled = () => Promise.all(pending);
+  const ctx = { waitUntil: (promise: Promise<unknown>) => void pending.push(promise) };
 
   const conference = (state: 'listo' | 'pendiente' | 'fallo') => ({
     ...(state === 'listo' && { hangoutLink: MEET }),
@@ -102,7 +112,7 @@ function setup(t: TestContext, fakes: Fakes = {}, env: Partial<BookingEnv> = {})
     if (input === MAIL) {
       calls.mail++;
       mails.push(JSON.parse(init.body as string));
-      return (fakes.mail ?? (() => reply({ success: true })))(calls.mail);
+      return (fakes.mail ?? (() => reply({ success: true })))(init.signal as AbortSignal);
     }
     assert.ok(input.startsWith(EVENTS), input);
     const url = new URL(input);
@@ -157,7 +167,8 @@ function setup(t: TestContext, fakes: Fakes = {}, env: Partial<BookingEnv> = {})
   };
 
   const send = async (request: Request) => {
-    const response = await handleBooking(request, fullEnv, { now: NOW, cache });
+    const deps = { now: NOW, cache, emailTimeoutMs };
+    const response = await handleBooking(request, fullEnv, ctx, deps);
     const body = (await response.json()) as {
       ok: boolean;
       estado?: string;
@@ -194,14 +205,14 @@ function setup(t: TestContext, fakes: Fakes = {}, env: Partial<BookingEnv> = {})
       ...over,
     });
 
-  return { call, seed, calendar, calls, inserted, mails, logs, keys, deleted };
+  return { call, seed, calendar, calls, inserted, mails, logs, keys, deleted, pending, settled };
 }
 
 const noneCreated = (calls: { insert: number; mail: number }, name: string) =>
   assert.deepEqual([calls.insert, calls.mail], [0, 0], `${name}: no se creó nada ni se avisó`);
 
 test('reserva válida: crea el evento con Meet, invita, avisa a Felipe y borra la caché', async (t) => {
-  const { call, inserted, mails, deleted, keys, logs } = setup(t);
+  const { call, inserted, mails, deleted, keys, logs, settled } = setup(t);
   const { status, headers, body } = await call();
 
   assert.equal(status, 200);
@@ -245,7 +256,9 @@ test('reserva válida: crea el evento con Meet, invita, avisa a Felipe y borra l
 
   assert.deepEqual(deleted, ['https://felipecuevas.dev/api/agenda/ocupados']);
   assert.deepEqual(keys, ['reservar:203.0.113.7']);
-  assert.deepEqual(logs, []);
+  await settled();
+  assert.equal(logs.length, 1);
+  assert.match(logs[0], /^\[agenda\] correo_enviado ms=\d+$/);
 });
 
 test('ningún dato del visitante aparece en los campos visibles del evento', async (t) => {
@@ -633,19 +646,108 @@ test('un rechazo claro de Google no se reintenta ni avisa', async (t) => {
   }
 });
 
-test('el correo a Felipe se reintenta una vez y la reserva sigue siendo un éxito', async (t) => {
-  const once = setup(t, {
-    mail: (attempt) => (attempt === 1 ? networkError() : reply({ success: true })),
+/** Responde después de `ms`, salvo que antes se cumpla el plazo, como haría fetch. */
+const after = <T>(ms: number, value: T, signal: AbortSignal) =>
+  new Promise<T>((resolve, reject) => {
+    const timer = setTimeout(() => resolve(value), ms);
+    signal.addEventListener('abort', () => {
+      clearTimeout(timer);
+      reject(signal.reason);
+    });
   });
-  assert.equal((await once.call()).status, 200);
-  assert.equal(once.calls.mail, 2);
-  t.mock.restoreAll();
 
-  const never = setup(t, { mail: () => reply({ success: false }, 200) });
-  assert.equal((await never.call()).status, 200);
-  assert.equal(never.calls.mail, 2);
-  assert.equal(never.logs.at(-1), '[agenda] reserva_correo_no_enviado');
-  assert.ok(!PRIVATE.test(never.logs.join(' ')));
+/** Un correo que no contesta hasta que la prueba lo suelta. */
+function held() {
+  let release = () => {};
+  const response = new Promise<Response>((resolve) => {
+    release = () => resolve(reply({ success: true }));
+  });
+  return { mail: () => response, release: () => release() };
+}
+
+test('la persona recibe su respuesta sin esperar el correo', async (t) => {
+  const { mail, release } = held();
+  const timeouts = t.mock.method(AbortSignal, 'timeout');
+  const { call, calls, logs, pending, settled } = setup(t, { mail });
+
+  assert.equal((await call()).status, 200);
+  assert.deepEqual([calls.mail, pending.length, logs.length], [1, 1, 0]);
+  assert.equal(timeouts.mock.calls.at(-1)?.arguments[0], 20_000, 'plazo del correo');
+
+  release();
+  await settled();
+  assert.match(logs[0], /^\[agenda\] correo_enviado ms=\d+$/);
+});
+
+test('respuesta lenta: un solo intento y queda como «no confirmado»', async (t) => {
+  const cases: [string, (signal: AbortSignal) => Promise<Response>, RegExp][] = [
+    [
+      'sin respuesta',
+      (signal) => after(500, reply({ success: true }), signal),
+      /^\[agenda\] correo_no_confirmado motivo=plazo ms=\d+$/,
+    ],
+    [
+      'estado 200 a tiempo y cuerpo lento',
+      async (signal) => {
+        const json = () => after(500, { success: true }, signal);
+        return { ok: true, status: 200, json } as Response;
+      },
+      /^\[agenda\] correo_no_confirmado motivo=plazo status=200 ms=\d+$/,
+    ],
+  ];
+  for (const [name, mail, line] of cases) {
+    const { call, calls, logs, settled } = setup(t, { mail }, {}, 20);
+    assert.equal((await call()).status, 200, name);
+    await settled();
+    assert.equal(calls.mail, 1, name);
+    assert.equal(logs.length, 1, name);
+    assert.match(logs[0], line, name);
+    t.mock.restoreAll();
+  }
+});
+
+test('el registro separa «rechazado» de «no confirmado», sin datos personales', async (t) => {
+  const refusal = { success: false, errors: [{ code: 10203, message: 'ana@example.com' }] };
+  const cases: [string, () => Response, string][] = [
+    ['403', () => reply(refusal, 403), 'rechazado status=403 codigo=10203'],
+    ['200 con error', () => reply(refusal), 'rechazado status=200 codigo=10203'],
+    ['500 con error', () => reply(refusal, 500), 'rechazado status=500 codigo=10203'],
+    [
+      '400 ilegible',
+      () => new Response('<html>', { status: 400 }),
+      'rechazado status=400 codigo=-',
+    ],
+    ['sin conexión', networkError, 'no_confirmado motivo=red'],
+    [
+      '502',
+      () => new Response('<html>', { status: 502 }),
+      'no_confirmado motivo=respuesta status=502',
+    ],
+    ['200 ilegible', () => new Response('<html>'), 'no_confirmado motivo=respuesta status=200'],
+  ];
+  for (const [name, mail, expected] of cases) {
+    const { call, calls, logs, settled } = setup(t, { mail });
+    assert.equal((await call()).status, 200, name);
+    await settled();
+    assert.equal(calls.mail, 1, name);
+    assert.equal(logs.length, 1, name);
+    assert.equal(logs[0].replace(/ ms=\d+$/, ''), `[agenda] correo_${expected}`, name);
+    assert.ok(!PRIVATE.test(logs[0]), name);
+    t.mock.restoreAll();
+  }
+});
+
+test('el aviso REVISAR también va en segundo plano y con un solo intento', async (t) => {
+  const { mail, release } = held();
+  const { call, calls, mails, pending, settled } = setup(t, { insert: networkError, mail });
+
+  assert.equal((await call()).body.estado, 'incierto');
+  assert.deepEqual([calls.mail, pending.length], [1, 1]);
+  assert.match(mails[0].subject, /^\[Agenda\]\[REVISAR\]/);
+
+  release();
+  await settled();
+  assert.equal(calls.mail, 1);
 });
 
 test('Meet que tarda: se consulta una vez más', async (t) => {

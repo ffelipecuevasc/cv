@@ -1,7 +1,7 @@
 # E240-I03 · Endpoint de reserva con defensas y evento con Meet
 - **Estado:** [~] En curso
 - **Épica:** E240 · Agenda propia con Google Calendar y Meet · **Prioridad:** P0 · **Tamaño:** M
-- **Depende de:** E240-I02 · **Hallazgos que cierra:** — · **ADR relacionados:** ADR-035, ADR-083, ADR-084, ADR-085, ADR-139; completa ADR-140
+- **Depende de:** E240-I02 · **Hallazgos que cierra:** — · **ADR relacionados:** ADR-035, ADR-083, ADR-084, ADR-085, ADR-139; completa ADR-140; registra ADR-153 (AT-190)
 - **Rama:** `agenda`.
 
 > Estados posibles: [ ] Pendiente · [~] En curso · [x] Terminada · [!] Bloqueada

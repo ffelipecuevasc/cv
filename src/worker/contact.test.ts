@@ -29,18 +29,20 @@ const request = () =>
 
 function fake(t: TestContext, mail: () => Response) {
   const sent: Record<string, unknown>[] = [];
+  const signals: unknown[] = [];
   const logs: string[] = [];
   t.mock.method(console, 'error', (line: string) => logs.push(line));
   t.mock.method(globalThis, 'fetch', async (input: string, init: RequestInit) => {
     if (input.includes('siteverify')) return new Response('{"success":true}');
     sent.push(JSON.parse(init.body as string));
+    signals.push(init.signal);
     return mail();
   });
-  return { sent, logs };
+  return { sent, signals, logs };
 }
 
 test('Contacto: mismo correo y misma respuesta', async (t) => {
-  const { sent, logs } = fake(t, () => new Response('{"success":true}'));
+  const { sent, signals, logs } = fake(t, () => new Response('{"success":true}'));
   const response = await handleContact(request(), ENV);
 
   assert.deepEqual([response.status, await response.json()], [200, { ok: true }]);
@@ -49,6 +51,7 @@ test('Contacto: mismo correo y misma respuesta', async (t) => {
   assert.equal(sent[0].reply_to, 'ana@example.com');
   assert.equal(sent[0].subject, '[Contacto] Hola — Ana');
   assert.deepEqual(logs, []);
+  assert.deepEqual(signals, [undefined], 'Contacto no pone plazo al envío');
 });
 
 test('Contacto: si el correo falla, 502 y el mismo registro de antes', async (t) => {
@@ -58,4 +61,15 @@ test('Contacto: si el correo falla, 502 y el mismo registro de antes', async (t)
   assert.equal(response.status, 502);
   assert.equal(sent.length, 1, 'Contacto no reintenta');
   assert.deepEqual(logs, ['[contacto] email_rejected status=403']);
+});
+
+test('Contacto: sin conexión, 502, un intento y el mismo registro de antes', async (t) => {
+  const { sent, logs } = fake(t, () => {
+    throw new TypeError('fetch failed');
+  });
+  const response = await handleContact(request(), ENV);
+
+  assert.equal(response.status, 502);
+  assert.equal(sent.length, 1);
+  assert.deepEqual(logs, ['[contacto] email_unreachable']);
 });
