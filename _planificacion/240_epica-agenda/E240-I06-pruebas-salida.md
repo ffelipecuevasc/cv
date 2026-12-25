@@ -17,6 +17,7 @@ Intentar romper la agenda antes de publicarla, encenderla en producción y medir
 - **Fallas de Google:** token revocado o vencido, error de red y respuesta lenta; la página ofrece el correo y el Worker no expone detalles.
 - **Guía de mantención** en la bitácora: cómo autorizar de nuevo la cuenta de Google, cómo apagar la agenda con `AGENDA_ENABLED` y cómo borrar los eventos según el plazo de I04.
 - **CPU del Worker (viene de I01):** con la agenda desplegada, confirmar en las métricas de Cloudflare que los dos endpoints quedan bajo 10 ms de CPU (esperar la red no cuenta).
+- **Precondición operativa (viene de I02):** antes de habilitar la agenda (`AGENDA_ENABLED=true`), los feriados (ej. 01-01-2027) deben estar como «Ocupado» en el calendario principal; revisar todos los que caigan dentro de los 28 días, porque los eventos de día completo suelen nacer como «Disponible».
 - **Salida:** Felipe mergea a `main` y cambia el secreto `AGENDA_ENABLED` a `true`; se hace una reserva real de prueba y se borra.
 - **Medición:** PageSpeed de las tres páginas de servicio en `/es/` y `/en/`, contra su medición de E230-I06.
 

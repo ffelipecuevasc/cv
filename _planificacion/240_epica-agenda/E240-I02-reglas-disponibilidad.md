@@ -1,5 +1,5 @@
 # E240-I02 · Módulo de reglas y endpoint de disponibilidad
-- **Estado:** [~] En curso (24-12-2026): código y pruebas listos; falta la prueba local de Felipe.
+- **Estado:** [x] Terminada (25-12-2026), con la prueba local de Felipe contra Google Calendar real.
 - **Épica:** E240 · Agenda propia con Google Calendar y Meet · **Prioridad:** P0 · **Tamaño:** M
 - **Depende de:** E240-I01 · **Hallazgos que cierra:** — · **ADR relacionados:** ADR-084, ADR-085, ADR-139, ADR-140
 - **Rama:** `agenda`.
@@ -31,6 +31,20 @@ Calcular en el servidor qué horarios puede elegir una persona hoy, con las regl
 - Límite de solicitudes de Workers (`ratelimits`): períodos de 10 o 60 s, conteo aproximado y por ubicación, Wrangler 4.36.0 o posterior. La documentación **no dice** si está en el plan gratis.
 - Node: ejecutar TypeScript es estable desde 24.12; en local (24.16.0), `node --test` corre un archivo `.ts`. `pnpm check` reconoce `node:test` con los tipos que ya llegan como dependencia transitiva.
 
+## Prueba local contra Google Calendar real (Felipe, 25-12-2026)
+| Caso | Resultado |
+|---|---|
+| Listado | 200; 12 días (28-12-2026 a 22-01-2027), 12 horarios por día, 08:00 a 10:45 de `America/Santiago` |
+| Evento el 28-12 de 09:00 a 09:30 | Desaparecen 09:00 y 09:15; 08:45 y 09:30 siguen libres |
+| Categoría inválida | 400, `categoria` |
+| 65 solicitudes seguidas | 30 con 200 y 35 con 429 |
+| Caché | Según el registro de `wrangler`: unos 550 ms sin caché y 15 ms con caché |
+| Calendario inexistente | 503 `no_disponible`; registro `[agenda] freebusy calendario_con_error notFound` |
+| Calendario restaurado | 200 |
+| `AGENDA_ENABLED=false` | 503 `apagada` |
+
+Resuelve lo que la documentación no decía: Google nombra cada calendario con el `id` enviado, informa el calendario inexistente dentro de una respuesta exitosa y acepta un tramo de casi 4 semanas. El comando de tiempos para la caché falló, así que los parámetros extra quedan cubiertos solo por la prueba automática.
+
 ## Fuera de alcance
 - Crear eventos (I03) y la interfaz (I05).
 
@@ -40,7 +54,7 @@ Calcular en el servidor qué horarios puede elegir una persona hoy, con las regl
 - [x] Módulo de reglas y sus pruebas.
 - [x] Cliente de Google para el token y `freebusy.query`.
 - [x] Endpoint con validación, interruptor y caché.
-- [ ] Probar en local con `wrangler dev` y los secretos de Felipe en `.dev.vars` (no versionado; lo configura Felipe).
+- [x] Probar en local con `wrangler dev` y los secretos de Felipe en `.dev.vars` (no versionado; lo configura Felipe).
 
 ## Archivos previstos
 - Crear: `src/worker/agenda/rules.ts`, `src/worker/agenda/google.ts`, `src/worker/agenda/availability.ts`, pruebas del módulo.
@@ -53,10 +67,10 @@ Calcular en el servidor qué horarios puede elegir una persona hoy, con las regl
 - [x] La respuesta no expone nada del calendario de Felipe salvo los horarios libres.
 - [x] Un visitante que supera el límite recibe un rechazo, y los parámetros extra en la URL no evitan la caché (con prueba).
 - [x] `check`, `lint` y `format:check` sin errores.
-- [ ] Cumple la Definition of Done global.
+- [x] Cumple la Definition of Done global.
 
 ## Cierre obligatorio
-- [ ] Actualizar estado en este archivo, en `_planificacion/README.md` y en `00_producto/registro-log.md`
-- [ ] Registrar hallazgos nuevos en `auditoria-tecnica.md` y decisiones nuevas en `decisiones.md`
-- [ ] Escribir la bitácora en `99_bitacora/`
-- [ ] Sugerir mensaje de commit (máx. 200 caracteres)
+- [x] Actualizar estado en este archivo, en `_planificacion/README.md` y en `00_producto/registro-log.md`
+- [x] Registrar hallazgos nuevos en `auditoria-tecnica.md` y decisiones nuevas en `decisiones.md`
+- [x] Escribir la bitácora en `99_bitacora/`
+- [x] Sugerir mensaje de commit (máx. 200 caracteres)

@@ -1,5 +1,5 @@
 # E240 · Agenda propia con Google Calendar y Meet
-- **Prioridad de la épica:** P1 · **Estado:** [~] En curso (E240-I01 terminada el 24-12-2026)
+- **Prioridad de la épica:** P1 · **Estado:** [~] En curso (E240-I01 terminada el 24-12-2026 y E240-I02 el 25-12-2026)
 - **Redactada:** 24-12-2026 por Claude (chat del proyecto), a pedido de Felipe, sobre `main` en `322947f`. Numeración de ADR y AT **tentativa** (ver «Numeración»).
 
 > Estados posibles: [ ] Pendiente · [~] En curso · [x] Terminada · [!] Bloqueada
@@ -91,7 +91,7 @@ Empresa, asunto y nota muestran un contador de caracteres.
 | ID | Iteración | Prioridad | Tamaño | Depende de | Estado |
 |---|---|---|---|---|---|
 | [E240-I01](E240-I01-prueba-google-reglas.md) | Prueba técnica con Google, reglas y cuenta | P0 | S | — | [x] Terminada |
-| [E240-I02](E240-I02-reglas-disponibilidad.md) | Módulo de reglas y endpoint de disponibilidad | P0 | M | E240-I01 | [~] En curso |
+| [E240-I02](E240-I02-reglas-disponibilidad.md) | Módulo de reglas y endpoint de disponibilidad | P0 | M | E240-I01 | [x] Terminada |
 | [E240-I03](E240-I03-reserva-defensas.md) | Endpoint de reserva con defensas y evento con Meet | P0 | M | E240-I02 | [ ] Pendiente |
 | [E240-I04](E240-I04-privacidad.md) | Privacidad y consentimiento de la agenda | P0 | S | E240-I01 | [ ] Pendiente |
 | [E240-I05](E240-I05-interfaz-agenda.md) | Interfaz de la agenda en las tres páginas de servicio | P1 | L | E240-I03, E240-I04, E230-I02 | [ ] Pendiente |

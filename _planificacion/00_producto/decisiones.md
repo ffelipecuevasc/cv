@@ -1790,4 +1790,4 @@ Reglas del registro:
 - **Por definir (E240-I03):** orden de controles de la reserva, revisión final del horario y cómo se cuenta el tope.
 - **Sustituye en parte:** —.
 - **Numeración:** ADR-140 estaba reservado para E240-I03 (ADR-139); se registra en E240-I02 y se completa en E240-I03.
-- **Origen:** E240-I02, decisiones de Felipe. **Estado:** Aceptada en lo decidido (24-12-2026); se completa en E240-I02 y E240-I03.
+- **Origen:** E240-I02, decisiones de Felipe. **Estado:** Aceptada en lo decidido (24-12-2026); límite y caché implementados y probados en E240-I02 (25-12-2026); se completa en E240-I03.
