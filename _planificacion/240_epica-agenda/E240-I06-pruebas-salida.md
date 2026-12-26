@@ -1,5 +1,5 @@
 # E240-I06 · Pruebas de abuso, verificación y salida a producción
-- **Estado:** [~] En curso (fase 1 iniciada el 25-12-2026)
+- **Estado:** [~] En curso (fase 1 cerrada el 25-12-2026; faltan las fases 2 y 3)
 - **Épica:** E240 · Agenda propia con Google Calendar y Meet · **Prioridad:** P0 · **Tamaño:** M
 - **Depende de:** E240-I05 · **Hallazgos que cierra:** — · **ADR relacionados:** ADR-015, ADR-033, ADR-124, ADR-139 a ADR-142
 - **Rama:** `agenda`.
@@ -22,8 +22,8 @@ Intentar romper la agenda antes de publicarla, encenderla en producción y medir
 - **Medición:** PageSpeed de las tres páginas de servicio en `/es/` y `/en/`, contra su medición de E230-I06.
 
 ## Criterios de aceptación
-- [ ] Todas las pruebas de abuso terminan sin evento creado y con el error correcto.
-- [ ] Las cinco defensas de ADR-140 están probadas, y la regla WAF está activa antes de encender la agenda sin afectar a Contacto.
+- [x] Todas las pruebas de abuso terminan sin evento creado y con el error correcto.
+- [x] Las cinco defensas de ADR-140 están probadas, y la regla WAF está activa antes de encender la agenda sin afectar a Contacto.
 - [ ] La reserva real en producción crea el evento con Meet y llega la invitación.
 - [ ] PageSpeed sin regresión frente a E230-I06 (ADR-015), CLS 0.
 - [ ] Criterios de la épica marcados (salvo I07) y pendientes explícitos anotados (lector de pantalla real, Safari y Firefox si no se pudieron hacer).

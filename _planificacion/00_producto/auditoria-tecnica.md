@@ -1584,3 +1584,11 @@ Severidades: Crítica · Alta · Media · Baja. Estados: Abierto · Resuelto (co
 - **AT-105, avance parcial:** la política ya dice el plazo de conservación de la agenda (ADR-141). Sigue abierto: los mensajes de Contacto no tienen plazo ni se dice dónde se guardan, y faltan base legal, domicilio y derechos (BL-08).
 
 > **Estado de la numeración (25-12-2026, E240-I04):** AT-192 queda registrado arriba. AT-180 y AT-181 siguen reservados para E220. El siguiente libre es **AT-193**.
+
+### AT-193 · Agenda: la guía de pruebas pedía armar variantes del correo y salieron invitaciones a direcciones ajenas
+- **Severidad:** Media · **Estado:** Resuelto en E240-I06 (25-12-2026). Relacionado con AT-191.
+- **Dato:** la guía de la fase 1 pedía usar «otra dirección tuya» con `+agenda1`, `+agenda2`, etc. La instrucción no era clara y en las pruebas reales 1 y 2 se escribieron las variantes sin el «+», que forman direcciones que no son de Felipe.
+- **Efecto:** Google envió invitaciones reales fuera de las cuentas de Felipe, sin datos del formulario (título y descripción fijos, ADR-140), pero con el enlace de Meet y el Gmail del calendario como organizador. Felipe borró los eventos enviando la cancelación y repitió la prueba 1 con un correo propio.
+- **Corrección:** la guía de la bitácora usa dos direcciones propias que ya existen, escritas completas. Regla para toda guía de pruebas: la dirección que reciba una invitación es propia y se escribe completa, sin variantes que haya que armar.
+
+> **Estado de la numeración (25-12-2026, E240-I06):** AT-193 queda registrado arriba. AT-180 y AT-181 siguen reservados para E220. El siguiente libre es **AT-194**.
