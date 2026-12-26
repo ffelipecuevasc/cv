@@ -1852,3 +1852,11 @@ Reglas del registro:
 - **Excepción aceptada (Felipe, 25-12-2026):** se acepta ese salto al rechazar una reserva, como excepción al criterio «Sin CLS» de E240-I05 y al umbral de CLS de ADR-015. Solo para ese caso: la carga, la confirmación y «No pude confirmar» siguen sin CLS.
 - **`DESIGN.md`:** 7.1, 7.10, 7.16, 7.17 (nueva) y 11.16 cambian; los bloques están en la bitácora `2026-12-25_E240-I05.md` y Felipe los aplicó (`04260de`).
 - **Origen:** E240-I05. **Estado:** Aceptada (25-12-2026); probada en local por Felipe con reservas reales.
+
+## ADR-154 · Agenda: los feriados no se bloquean (sustituye la precondición de E240-I02 e I06)
+- **Contexto:** E240-I02 dejó como precondición, y E240-I06 recogió, marcar los feriados (ej. 01-01-2027) como «Ocupado» en el calendario principal antes de encender la agenda.
+- **Decisión (de Felipe, 26-12-2026):** no se bloquean: el sitio es internacional, los feriados cambian según el país y Felipe puede atender esos días.
+- **Sustituye:** esa precondición operativa, en las notas de I02 e I06, en el registro y en la regla «Ocupado» de `240_epica-agenda/epica.md`. El texto anterior no se borra. ADR-139 no cambia: un horario que se cruza con un evento ocupado no se ofrece.
+- **Consecuencias:** la agenda ofrece los feriados (el 01-01-2027 aparece en producción, comprobado el 26-12-2026). Sin cambios de código. Para no atender un día puntual, Felipe lo marca como «Ocupado» (los eventos de día completo suelen nacer como «Disponible»).
+- **Riesgo aceptado:** pueden entrar reservas en feriados de Chile; si Felipe no puede, reagenda por correo.
+- **Origen:** E240-I06. **Estado:** Aceptada (26-12-2026).

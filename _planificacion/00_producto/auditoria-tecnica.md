@@ -1592,3 +1592,11 @@ Severidades: Crítica · Alta · Media · Baja. Estados: Abierto · Resuelto (co
 - **Corrección:** la guía de la bitácora usa dos direcciones propias que ya existen, escritas completas. Regla para toda guía de pruebas: la dirección que reciba una invitación es propia y se escribe completa, sin variantes que haya que armar.
 
 > **Estado de la numeración (25-12-2026, E240-I06):** AT-193 queda registrado arriba. AT-180 y AT-181 siguen reservados para E220. El siguiente libre es **AT-194**.
+
+### AT-194 · Agenda: la CPU de reservar no se pudo confirmar por separado y el gráfico muestra un pico cercano a 19 ms
+- **Severidad:** Baja · **Estado:** Abierto. Registrado en E240-I06 (26-12-2026).
+- **Dato (métricas de Cloudflare, leídas por Felipe):** con 108 invocaciones, P50 1,5 ms, P90 3,4 ms y P99 8 ms, con un pico en el gráfico cercano a 19 ms; con 281, P99 entre 4,2 y 6,2 ms según el panel. Errores 0 %. Las métricas vistas no separan por endpoint.
+- **Efecto:** no se puede afirmar que `/api/agenda/reservar` queda bajo los 10 ms de CPU del plan gratis (alcance de E240-I06). No se observaron errores ni cortes. A qué solicitud corresponde el pico: no verificado.
+- **Acción propuesta:** tras varias reservas reales, revisar la CPU por invocación en los registros o métricas del Worker (qué vista la separa: no verificado) y, si reservar pasa de 10 ms de forma repetida, decidir.
+
+> **Estado de la numeración (26-12-2026, E240-I06):** AT-194 queda registrado arriba. AT-180 y AT-181 siguen reservados para E220. El siguiente libre es **AT-195**.

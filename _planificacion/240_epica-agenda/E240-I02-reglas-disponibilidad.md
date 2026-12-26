@@ -74,3 +74,6 @@ Resuelve lo que la documentación no decía: Google nombra cada calendario con e
 - [x] Registrar hallazgos nuevos en `auditoria-tecnica.md` y decisiones nuevas en `decisiones.md`
 - [x] Escribir la bitácora en `99_bitacora/`
 - [x] Sugerir mensaje de commit (máx. 200 caracteres)
+
+## Nota de E240-I06 (26-12-2026, ADR-154)
+- La precondición de bloquear los feriados como «Ocupado» antes de encender la agenda queda sustituida: los feriados no se bloquean. Las reglas y el código no cambian.

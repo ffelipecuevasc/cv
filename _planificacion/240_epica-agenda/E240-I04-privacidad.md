@@ -25,7 +25,7 @@ Que la política de privacidad describa el tratamiento de los datos de la agenda
 - [x] Subir la versión de la política y comprobar que Contacto envía la versión nueva.
 
 ## Criterios de aceptación
-- [ ] La política publicada describe la agenda y muestra la versión nueva en es y en. **Pendiente:** el build local ya lo cumple; se publica al integrar a `main` (E240-I06).
+- [x] La política publicada describe la agenda y muestra la versión nueva en es y en. **Pendiente:** el build local ya lo cumple; se publica al integrar a `main` (E240-I06). **Cumplido el 26-12-2026:** `/es/privacidad/` y `/en/privacy/` en producción tienen 10 secciones, «Agenda de reuniones» / «Meeting scheduler» y versión 2026-12-25.
 - [x] El endpoint de I03 rechaza una reserva con una versión de política distinta de la vigente (`src/worker/agenda/booking.test.ts`).
 - [x] Cumple la Definition of Done global.
 

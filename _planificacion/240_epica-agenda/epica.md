@@ -1,5 +1,5 @@
 # E240 · Agenda propia con Google Calendar y Meet
-- **Prioridad de la épica:** P1 · **Estado:** [~] En curso (E240-I01 terminada el 24-12-2026; E240-I02, E240-I03 y E240-I04 el 25-12-2026; E240-I05 el 25-12-2026; E240-I06 en curso desde el 25-12-2026)
+- **Prioridad de la épica:** P1 · **Estado:** [~] En curso (I01 a I06 terminadas entre el 24 y el 26-12-2026; agenda publicada. I07 está pendiente de la decisión de Felipe: la épica no se cierra)
 - **Redactada:** 24-12-2026 por Claude (chat del proyecto), a pedido de Felipe, sobre `main` en `322947f`. Numeración de ADR y AT **tentativa** (ver «Numeración»).
 
 > Estados posibles: [ ] Pendiente · [~] En curso · [x] Terminada · [!] Bloqueada
@@ -43,7 +43,7 @@ Que cualquier persona agende una reunión de 15 minutos con Felipe desde cada p�
 | domingo | miércoles |
 
 - **Tope de anticipación:** hoy + 28 días, como el ejemplo de Felipe (entrando el miércoles 23-12-2026, el último día es el miércoles 20-01-2027). Se descartó el mes calendario (ADR-139).
-- **Ocupado:** un horario no se ofrece si se cruza con cualquier evento ocupado del calendario de Felipe. Los feriados (por ejemplo el viernes 01-01-2027) quedan fuera si Felipe los bloquea en su calendario como «Ocupado».
+- **Ocupado:** un horario no se ofrece si se cruza con cualquier evento ocupado del calendario de Felipe. Los feriados (por ejemplo el viernes 01-01-2027) quedan fuera si Felipe los bloquea en su calendario como «Ocupado». **Desde el 26-12-2026 (ADR-154):** no se exige bloquear los feriados.
 - **Calendario compartido:** las tres agendas escriben en el mismo calendario; un horario tomado desde una página desaparece en las otras.
 - **Reagendar:** Felipe le escribe por correo a la persona si necesita mover la reunión. La persona puede rechazar la invitación desde su correo.
 
@@ -95,7 +95,7 @@ Empresa, asunto y nota muestran un contador de caracteres.
 | [E240-I03](E240-I03-reserva-defensas.md) | Endpoint de reserva con defensas y evento con Meet | P0 | M | E240-I02 | [x] Terminada |
 | [E240-I04](E240-I04-privacidad.md) | Privacidad y consentimiento de la agenda | P0 | S | E240-I01 | [x] Terminada |
 | [E240-I05](E240-I05-interfaz-agenda.md) | Interfaz de la agenda en las tres páginas de servicio | P1 | L | E240-I03, E240-I04, E230-I02 | [x] Terminada |
-| [E240-I06](E240-I06-pruebas-salida.md) | Pruebas de abuso, verificación y salida a producción | P0 | M | E240-I05 | [~] En curso |
+| [E240-I06](E240-I06-pruebas-salida.md) | Pruebas de abuso, verificación y salida a producción | P0 | M | E240-I05 | [x] Terminada |
 | [E240-I07](E240-I07-contacto-sin-calendly.md) | Contacto con la agenda propia y retiro de Calendly (opcional) | P1 | M | E240-I06 | [ ] Pendiente |
 
 **Orden:** I01 prueba que Google crea el Meet con la cuenta de Felipe antes de construir nada: si no lo crea, la épica se replantea sin costo. I02 y I03 levantan el servidor. I04 deja listas las reglas de datos. I05 construye la interfaz. I06 intenta romper todo antes de publicar. I07 solo con el visto bueno de Felipe sobre la agenda en producción.
@@ -111,18 +111,19 @@ Sigue a E230 (ADR-136 a ADR-138). ADR-139 está Aceptada desde el 24-12-2026; E2
 | ADR-142 | Composición de la agenda y del formulario (`DESIGN.md` 7 y 11) | I05 |
 | ADR-143 | Contacto con la agenda propia y retiro de Calendly (sustituye en parte a ADR-083 y ADR-092) | I07 |
 | ADR-153 | Correo a Felipe en segundo plano y con un solo intento (sustituye en parte a ADR-140; fuera del tramo reservado) | I03 |
+| ADR-154 | Los feriados no se bloquean (sustituye la precondición de I02 e I06) | I06 |
 
 ## Criterios de aceptación de la épica
-- [ ] Cada página de servicio tiene su agenda, con la categoría visible y fija.
-- [ ] Solo se ofrecen lunes, miércoles y viernes, de 8:00 a 10:45 (inicios), en bloques de 15 minutos, con el aviso mínimo y el tope de las reglas, y nunca un horario ocupado.
-- [ ] Al reservar, el evento aparece en el calendario de Felipe con enlace de Meet y la persona recibe la invitación de Google en su correo.
-- [ ] Todos los campos se validan en el navegador y en el servidor; ninguna reserva entra sin Turnstile válido ni consentimiento.
-- [ ] Las credenciales de Google viven solo como secretos del Worker; nunca llegan al navegador ni al repositorio.
-- [ ] Un interruptor apaga la agenda sin desplegar código, y la página ofrece entonces el correo como alternativa.
-- [ ] Ningún script de terceros nuevo en el navegador; PageSpeed de las páginas de servicio sin regresión (ADR-015).
-- [ ] La política de privacidad describe el tratamiento y sube de versión. (Hecho en I04; se publica al integrar a `main`.)
-- [ ] Accesible por teclado y lector de pantalla; sin JavaScript, la página ofrece el correo.
-- [ ] Todas las iteraciones terminadas, con la Definition of Done global.
+- [x] Cada página de servicio tiene su agenda, con la categoría visible y fija. (Las 6 páginas en producción, 26-12-2026.)
+- [x] Solo se ofrecen lunes, miércoles y viernes, de 8:00 a 10:45 (inicios), en bloques de 15 minutos, con el aviso mínimo y el tope de las reglas, y nunca un horario ocupado. (Producción, 26-12-2026: 12 días del 28-12 al 22-01 con 12 horarios; lo ocupado, con las pruebas automáticas y la prueba real en local.)
+- [x] Al reservar, el evento aparece en el calendario de Felipe con enlace de Meet y la persona recibe la invitación de Google en su correo. (Reserva real en producción; enlace de Meet comprobado con la captura del evento en el calendario de Felipe, 26-12-2026.)
+- [x] Todos los campos se validan en el navegador y en el servidor; ninguna reserva entra sin Turnstile válido ni consentimiento.
+- [x] Las credenciales de Google viven solo como secretos del Worker; nunca llegan al navegador ni al repositorio.
+- [x] Un interruptor apaga la agenda sin desplegar código, y la página ofrece entonces el correo como alternativa. (Probado en local en I05 e I06. En producción, el 25-12-2026, después de publicar y antes de encender, la disponibilidad respondió «apagada»: curl de Felipe.)
+- [x] Ningún script de terceros nuevo en el navegador; PageSpeed de las páginas de servicio sin regresión (ADR-015). (Turnstile, ya usado en Contacto, se descarga recién al usar el formulario.)
+- [x] La política de privacidad describe el tratamiento y sube de versión. (Publicada: versión 2026-12-25, comprobada en producción el 26-12-2026.)
+- [ ] Accesible por teclado y lector de pantalla; sin JavaScript, la página ofrece el correo. **Falta el lector de pantalla real** (teclado y sin JavaScript, probados en I05).
+- [ ] Todas las iteraciones terminadas, con la Definition of Done global. (Falta I07, que espera la decisión de Felipe.)
 
 ## Riesgos
 - **Meet con cuenta personal:** despejado en I01 (24-12-2026): la API entrega el enlace. Si Google dejara de hacerlo, Felipe decide (Calendly Standard o un plan de Google).
