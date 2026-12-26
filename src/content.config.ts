@@ -1130,8 +1130,9 @@ const resourcesPage = defineCollection({
 
 /*
  * Contacto (E140-I01, ADR-083): composición A. Cabecera, banda con los 4 canales de main (sin Discord, ADR-044) y
- * formulario + Calendly en dos columnas. Los textos de interfaz del formulario viven en el
- * diccionario (src/i18n/ui.ts); la configuración pública, en src/data/contact.ts.
+ * formulario; debajo, la agenda propia con la categoría «General» (ADR-143). Los textos de
+ * interfaz del formulario y de la agenda viven en el diccionario (src/i18n/ui.ts); la
+ * configuración pública, en src/data/contact.ts.
  */
 const contactPage = defineCollection({
   loader: glob({ pattern: 'page.json', base: './src/content/contact' }),
@@ -1157,13 +1158,13 @@ const contactPage = defineCollection({
       location: localized(),
       response: localized(),
     }),
-    calendly: z.object({
+    agenda: z.object({
       kicker: localized(),
       title: localized(),
-      notice: localized(),
-      load: localized(),
-      loading: localized(),
-      direct: localized(),
+      text: localized(),
+      category: localized(),
+      off: localized(),
+      formLink: localized(),
     }),
   }),
 });

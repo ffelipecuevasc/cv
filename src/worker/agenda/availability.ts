@@ -11,7 +11,7 @@
  * - Secretos (los configura Felipe; sin valores en el repositorio): AGENDA_ENABLED y los cuatro
  *   GOOGLE_* de google.ts. Binding AGENDA_RATE_LIMITER en wrangler.jsonc.
  */
-import { SERVICE_CATEGORIES } from '../../data/service-categories.ts';
+import { AGENDA_CATEGORIES } from '../../data/service-categories.ts';
 import { json } from '../contact.ts';
 import { GOOGLE_SECRETS, GoogleError, queryBusy, type GoogleEnv } from './google.ts';
 import {
@@ -182,7 +182,7 @@ export async function handleAvailability(
   // 2. Validación.
   if (request.method !== 'GET') return fail(lang, 'metodo', 405, { Allow: 'GET' });
   const category = url.searchParams.get('categoria');
-  if (!SERVICE_CATEGORIES.some((valid) => valid === category)) {
+  if (!AGENDA_CATEGORIES.some((valid) => valid === category)) {
     return fail(lang, 'categoria', 400);
   }
 

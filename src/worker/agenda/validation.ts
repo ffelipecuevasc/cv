@@ -5,7 +5,7 @@
  * - El teléfono sigue la regla de ADR-139 (E.164): «+», código de país y de 8 a 15 dígitos en total.
  */
 import { PRIVACY_POLICY_VERSION } from '../../data/privacy-policy.ts';
-import { SERVICE_CATEGORIES } from '../../data/service-categories.ts';
+import { AGENDA_CATEGORIES, type AgendaCategory } from '../../data/service-categories.ts';
 
 /** Topes de cada campo: los mismos para el `maxlength` del formulario. */
 export const BOOKING_LIMITS = {
@@ -32,15 +32,13 @@ export type FieldError = 'faltan' | 'largo' | 'correo' | 'telefono';
 export type BookingError =
   FieldError | 'formato' | 'categoria' | 'horario' | 'consentimiento' | 'politica' | 'humano';
 
-export type ServiceCategory = (typeof SERVICE_CATEGORIES)[number];
-
 export interface BookingData {
   nombre: string;
   /** Ya normalizado: «+» y dígitos. */
   telefono: string;
   correo: string;
   empresa: string;
-  categoria: ServiceCategory;
+  categoria: AgendaCategory;
   asunto: string;
   /** Vacía si la persona no escribió nada. */
   nota: string;
@@ -99,7 +97,7 @@ export function validateBooking(input: unknown): BookingValidation {
   const format = errors.find((error) => error !== null);
   if (format) return { ok: false, key: format };
 
-  const category = SERVICE_CATEGORIES.find((valid) => valid === categoria);
+  const category = AGENDA_CATEGORIES.find((valid) => valid === categoria);
   if (!category) return { ok: false, key: 'categoria' };
   const start = INSTANT.test(inicio) ? Date.parse(inicio) : NaN;
   if (Number.isNaN(start)) return { ok: false, key: 'horario' };

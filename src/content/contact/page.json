@@ -91,7 +91,7 @@
       "en": "Response time: 24 to 48 hours"
     }
   },
-  "calendly": {
+  "agenda": {
     "kicker": {
       "es": "Videollamada",
       "en": "Video call"
@@ -100,21 +100,21 @@
       "es": "Agenda una reunión (15 min)",
       "en": "Book a meeting (15 min)"
     },
-    "notice": {
-      "es": "El calendario es de Calendly, un servicio externo. No se carga hasta que lo pidas.",
-      "en": "The calendar is provided by Calendly, an external service. It does not load until you ask for it."
+    "text": {
+      "es": "Elige día y horario para una videollamada de 15 minutos por Google Meet.",
+      "en": "Choose a day and time for a 15-minute Google Meet video call."
     },
-    "load": {
-      "es": "Cargar el calendario",
-      "en": "Load the calendar"
+    "category": {
+      "es": "General",
+      "en": "General"
     },
-    "loading": {
-      "es": "Cargando el calendario…",
-      "en": "Loading the calendar…"
+    "off": {
+      "es": "La agenda no está disponible. Escríbeme por correo.",
+      "en": "Scheduling is not available. Email me instead."
     },
-    "direct": {
-      "es": "Abrir el calendario en Calendly",
-      "en": "Open the calendar on Calendly"
+    "formLink": {
+      "es": "Envíame un mensaje",
+      "en": "Send me a message"
     }
   }
 }

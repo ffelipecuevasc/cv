@@ -1860,3 +1860,19 @@ Reglas del registro:
 - **Consecuencias:** la agenda ofrece los feriados (el 01-01-2027 aparece en producción, comprobado el 26-12-2026). Sin cambios de código. Para no atender un día puntual, Felipe lo marca como «Ocupado» (los eventos de día completo suelen nacer como «Disponible»).
 - **Riesgo aceptado:** pueden entrar reservas en feriados de Chile; si Felipe no puede, reagenda por correo.
 - **Origen:** E240-I06. **Estado:** Aceptada (26-12-2026).
+
+## ADR-143 · Contacto con la agenda propia y retiro de Calendly (sustituye en parte a ADR-083 y ADR-092)
+- **Contexto:** E240-I07. La agenda propia está publicada en las páginas de servicio y Contacto seguía con Calendly (ADR-083).
+- **Decisión (de Felipe, 26-12-2026):**
+    - se hace I07; la agenda en producción está aprobada;
+    - Contacto usa una cuarta categoría fija, **«General»** (`general`);
+    - la agenda va en **una sección propia bajo el formulario**, con el componente de I05, no en la columna angosta;
+    - formulario sobre `bg`, en 5 + 7 columnas desde 1.024 px (encabezado y ficha; panel);
+    - bajo la agenda, «Envíame un mensaje» / «Send me a message» (secundario), que sube al formulario;
+    - con la agenda apagada o sin JavaScript el texto no manda al formulario, que sin JavaScript tampoco envía: «La agenda no está disponible. Escríbeme por correo.» / «Scheduling is not available. Email me instead.»;
+    - la excepción de CLS al rechazar una reserva (ADR-142) se extiende a Contacto;
+    - Felipe desactiva el evento de Calendly después de verificar producción.
+- **Sustituye:** en ADR-083, el panel de Calendly y la composición de las dos columnas; en ADR-092, los orígenes de Calendly en la CSP. El texto anterior no se borra.
+- **Consecuencias:** `general` es válida solo en la agenda (`AGENDA_CATEGORIES`); las categorías de servicio no cambian. `CalendlyPanel.astro` se elimina. Turnstile se descarga una vez para los dos formularios y el de Contacto reserva su alto. La agenda de Contacto no aparece al hacer scroll. Sin JavaScript no se muestra el botón al formulario. La política pierde la sección de Calendly (9 secciones) y sube a la versión `2026-12-26`. La CSP la aplica Felipe (ADR-033). Sin dependencias ni orígenes nuevos.
+- **`DESIGN.md`:** cambian 7.1, 7.17, 8, 11.12 y 11.14; los bloques están en la bitácora `2026-12-26_E240-I07.md` y los aplica Felipe.
+- **Origen:** E240-I07. **Estado:** Aceptada (26-12-2026).

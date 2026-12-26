@@ -10,20 +10,25 @@
  *   varias propiedades (agendaNota, agendaNota2…).
  */
 import { PRIVACY_POLICY_VERSION } from '../../data/privacy-policy.ts';
+import type { AgendaCategory } from '../../data/service-categories.ts';
 import { MEETING_MINUTES, TIME_ZONE } from './rules.ts';
-import type { BookingData, ServiceCategory } from './validation.ts';
+import type { BookingData } from './validation.ts';
 
 /** Marca que distingue las reservas del resto del calendario. */
 export const RESERVATION_MARKER = { key: 'agenda', value: 'reserva' } as const;
 /** Código al azar de cada solicitud: permite reconocer el evento si la respuesta se pierde. */
 export const REQUEST_KEY = 'agendaSolicitud';
 
-/** Mismos nombres que el menú (src/i18n/ui.ts); una prueba comprueba que coincidan. */
+/**
+ * Los de servicio, los mismos del menú (src/i18n/ui.ts); «General», el de Contacto
+ * (src/content/contact/page.json). Una prueba comprueba que coincidan.
+ */
 export const CATEGORY_NAMES = {
   desarrollo: { es: 'Desarrollo de Software', en: 'Software Development' },
   ia: { es: 'Asesoría de IA', en: 'AI Consulting' },
   capacitacion: { es: 'Capacitación', en: 'Training' },
-} as const satisfies Record<ServiceCategory, { es: string; en: string }>;
+  general: { es: 'General', en: 'General' },
+} as const satisfies Record<AgendaCategory, { es: string; en: string }>;
 
 const VISIBLE = {
   es: {

@@ -108,8 +108,8 @@
       "title": { "es": "Agenda de reuniones", "en": "Meeting scheduler" },
       "paragraphs": [
         {
-          "es": "En las páginas de Desarrollo de Software, Asesoría de IA y Capacitación puedes agendar conmigo una reunión de 15 minutos por Google Meet. Se piden tu nombre, teléfono, correo, empresa, la categoría (la de la página desde la que agendas), un asunto, una nota opcional y el horario que elijas. También se registra el idioma de la página.",
-          "en": "On the Software Development, AI Consulting and Training pages you can book a 15-minute Google Meet meeting with me. You are asked for your name, phone number, email address, company, category (the one for the page you book from), a subject, an optional note and the time you choose. The language of the page is also recorded."
+          "es": "En las páginas de Desarrollo de Software, Asesoría de IA y Capacitación, y en la de Contacto, puedes agendar conmigo una reunión de 15 minutos por Google Meet. Se piden tu nombre, teléfono, correo, empresa, la categoría (la del servicio desde cuya página agendas, o «General» si agendas desde Contacto), un asunto, una nota opcional y el horario que elijas. También se registra el idioma de la página.",
+          "en": "On the Software Development, AI Consulting and Training pages, and on the Contact page, you can book a 15-minute Google Meet meeting with me. You are asked for your name, phone number, email address, company, category (the service of the page you book from, or “General” if you book from Contact), a subject, an optional note and the time you choose. The language of the page is also recorded."
         },
         {
           "es": "Uso estos datos para coordinar y realizar la reunión, y para evitar abusos: antes de reservar, el sitio revisa mi calendario para comprobar que no tengas ya otra reunión pendiente con el mismo correo.",
@@ -128,8 +128,8 @@
           "en": "Google hosts my calendar and the inbox where I receive the notice, creates the Google Meet link and sends you the invitation. As the organizer you will see the Gmail address of that calendar, not contacto@felipecuevas.dev. Google handles this data under its own policy."
         },
         {
-          "es": "Cloudflare comprueba con Turnstile que quien reserva es una persona (ver «Verificación de seguridad»). Además, para limitar las solicitudes seguidas, tu dirección IP (en IPv6, su bloque) se cuenta cuando abres una página de servicio, porque se consultan los horarios, y cuando envías una reserva. La IP no se guarda en el evento ni en el correo.",
-          "en": "Cloudflare checks with Turnstile that the person booking is human (see “Security check”). In addition, to limit repeated requests, your IP address (for IPv6, its address block) is counted when you open a service page, because available times are looked up, and when you send a booking. The IP address is not stored in the event or in the email."
+          "es": "Cloudflare comprueba con Turnstile que quien reserva es una persona (ver «Verificación de seguridad»). Además, para limitar las solicitudes seguidas, tu dirección IP (en IPv6, su bloque) se cuenta cuando abres una página de servicio o la de Contacto, porque se consultan los horarios, y cuando envías una reserva. La IP no se guarda en el evento ni en el correo.",
+          "en": "Cloudflare checks with Turnstile that the person booking is human (see “Security check”). In addition, to limit repeated requests, your IP address (for IPv6, its address block) is counted when you open a service page or the Contact page, because available times are looked up, and when you send a booking. The IP address is not stored in the event or in the email."
         },
         {
           "es": "Para poder demostrar que aceptaste esta política, el evento y el correo guardan que la aceptaste, su versión y la fecha y hora. Los registros técnicos que escribe el sitio llevan solo códigos y tiempos de respuesta, sin tus datos.",
@@ -185,26 +185,6 @@
             "en": "Cloudflare privacy policy"
           },
           "href": "https://www.cloudflare.com/privacypolicy/"
-        }
-      ]
-    },
-    {
-      "id": "calendly",
-      "title": { "es": "Calendly", "en": "Calendly" },
-      "paragraphs": [
-        {
-          "es": "La página de Contacto usa además Calendly para agendar. No se carga al abrir la página: solo cuando pulsas «Cargar el calendario». Desde ese momento tu navegador se conecta a Calendly, que trata los datos que ingreses al agendar según su propia política. Lo mismo pasa si abres el calendario en calendly.com con el enlace de esa página.",
-          "en": "The Contact page also uses Calendly for booking. It does not load when you open the page, only when you press “Load the calendar”. From then on your browser connects to Calendly, which handles the data you enter when booking under its own policy. The same applies if you open the calendar on calendly.com through the link on that page."
-        },
-        {
-          "es": "Si prefieres no usarlo, puedes escribirme por el formulario o por correo.",
-          "en": "If you prefer not to use it, you can write to me through the form or by email."
-        }
-      ],
-      "links": [
-        {
-          "label": { "es": "Política de privacidad de Calendly", "en": "Calendly privacy policy" },
-          "href": "https://calendly.com/privacy"
         }
       ]
     },
@@ -281,8 +261,8 @@
       "title": { "es": "Versión y cambios", "en": "Version and changes" },
       "paragraphs": [
         {
-          "es": "Si cambia el texto de esta política o se agrega un servicio de terceros, publicaré una versión nueva y actualizaré la fecha de vigencia. La versión y la fecha aparecen al inicio de esta página. La versión del 25 de diciembre de 2026 agrega la agenda de reuniones propia, con Google Calendar y Google Meet (sección «Agenda de reuniones»).",
-          "en": "If the text of this policy changes or a third-party service is added, I will publish a new version and update the effective date. The version and the date appear at the top of this page. The version of December 25, 2026 adds my own meeting scheduler, with Google Calendar and Google Meet (“Meeting scheduler” section)."
+          "es": "Si cambia el texto de esta política o se agrega un servicio de terceros, publicaré una versión nueva y actualizaré la fecha de vigencia. La versión y la fecha aparecen al inicio de esta página. La versión del 26 de diciembre de 2026 suma la agenda de reuniones a la página de Contacto y retira el servicio externo de agenda que usaba esa página.",
+          "en": "If the text of this policy changes or a third-party service is added, I will publish a new version and update the effective date. The version and the date appear at the top of this page. The version of December 26, 2026 adds the meeting scheduler to the Contact page and removes the external booking service that page used."
         }
       ]
     }

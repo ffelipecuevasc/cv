@@ -282,6 +282,14 @@ const inputs = [
   .turnstile:not(:empty) {
     margin-top: 24px;
   }
+  /* Alto del widget reservado (sin JavaScript no hay widget): cargarlo no mueve el botón ni la
+     agenda que va debajo (ADR-143). */
+  @media (scripting: enabled) {
+    .turnstile {
+      min-height: 65px;
+      margin-top: 24px;
+    }
+  }
   .noscript-notice {
     margin: 24px 0 0;
     padding: 16px 20px;

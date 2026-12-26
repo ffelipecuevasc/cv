@@ -1,5 +1,5 @@
 /*
- * Formulario de contacto y Calendly (E140-I01; ADR-035 y ADR-083). Mejora progresiva: sin
+ * Formulario de contacto (E140-I01; ADR-035 y ADR-083). Mejora progresiva: sin
  * JavaScript el formulario se ve, el navegador valida los campos y un aviso ofrece el correo.
  * - Validación propia (novalidate): cada error se muestra bajo su campo, se asocia con
  *   aria-describedby solo mientras existe, marca aria-invalid y el foco va al primer error.
@@ -14,10 +14,9 @@
  *   solo a los lectores de pantalla (sr-only). Si sale bien, data-state="done" (relleno dorado y ✓)
  *   y la redirección espera 600 ms (inmediata con movimiento reducido). Si falla, el botón vuelve a
  *   la normalidad y el error se ve y se anuncia como antes.
- * - Calendly: no se descarga nada hasta que se pulsa «Cargar el calendario» (AT-024).
  */
 
-import { initTurnstile, loadScript } from './turnstile';
+import { initTurnstile } from './turnstile';
 
 const DONE_DELAY = 600;
 
@@ -163,39 +162,4 @@ export function initContactForm(): void {
     turnstile.reset();
     sending = false;
   });
-
-  initCalendly();
-}
-
-function initCalendly(): void {
-  const panel = document.querySelector<HTMLElement>('[data-calendly]');
-  const button = panel?.querySelector<HTMLButtonElement>('[data-calendly-load] button');
-  if (!panel || !button) return;
-  const status = panel.querySelector<HTMLElement>('[data-calendly-status]');
-
-  button.addEventListener(
-    'click',
-    () => {
-      if (status) status.textContent = panel.dataset.loadingText ?? '';
-      const widget = document.createElement('div');
-      widget.className = 'calendly-inline-widget';
-      widget.dataset.url = panel.dataset.url ?? '';
-      // El widget se agrega oculto y reemplaza al marcador cuando existe su iframe (sin CLS).
-      widget.hidden = true;
-      panel.appendChild(widget);
-      const watcher = new MutationObserver(() => {
-        if (!widget.querySelector('iframe')) return;
-        watcher.disconnect();
-        panel.querySelector('[data-calendly-placeholder]')?.remove();
-        widget.hidden = false;
-      });
-      watcher.observe(widget, { childList: true, subtree: true });
-      loadScript(panel.dataset.script ?? '').catch(() => {
-        watcher.disconnect();
-        if (status) status.textContent = '';
-        button.focus();
-      });
-    },
-    { once: true },
-  );
 }

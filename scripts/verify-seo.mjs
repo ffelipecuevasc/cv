@@ -2975,7 +2975,7 @@ for (const [lang, info] of Object.entries(LANGS)) {
     'el selector de idioma lleva a la página equivalente',
   );
 
-  // Composición A: canales en banda → formulario → Calendly.
+  // Canales en banda → formulario → agenda (ADR-083 y ADR-143).
   const channels = /<ul[^>]*data-channels[^>]*>([\s\S]*?)<\/ul>/.exec(mainHtml)?.[1] ?? '';
   const channelLinks = tags(channels, 'a');
   check(
@@ -2997,12 +2997,12 @@ for (const [lang, info] of Object.entries(LANGS)) {
     /texture-band[^>]*>[\s\S]*data-channels/.test(mainHtml),
     'los canales van en una banda (7.8)',
   );
-  const order = ['data-channels', 'data-contact-form', 'data-calendly'].map((m) =>
+  const order = ['data-channels', 'data-contact-form', 'data-agenda-form'].map((m) =>
     mainHtml.indexOf(m),
   );
   check(
     order.every((pos, i) => pos > 0 && (i === 0 || pos > order[i - 1])),
-    'orden: canales → formulario → Calendly',
+    'orden: canales → formulario → agenda',
   );
 
   // Formulario: destino, campos con etiqueta, consentimiento y versión de la política.
@@ -3081,23 +3081,15 @@ for (const [lang, info] of Object.entries(LANGS)) {
     'botón de envío: capas aria-hidden, degradado de id único y el mismo texto',
   );
 
-  // Terceros diferidos: ni Turnstile ni Calendly se cargan en el HTML (AT-024).
+  // Terceros diferidos: Turnstile no se carga en el HTML (AT-024), en ninguno de los dos widgets.
   check(
-    !/<script[^>]*(challenges\.cloudflare\.com|calendly\.com)/.test(html) &&
-      !/<iframe[\s>]/.test(mainHtml),
-    'Turnstile y Calendly no se cargan en el HTML',
+    !/<script[^>]*challenges\.cloudflare\.com/.test(html) && !/<iframe[\s>]/.test(mainHtml),
+    'Turnstile no se carga en el HTML',
   );
+  const widgets = [...mainHtml.matchAll(/<div[^>]*data-turnstile[^>]*>/g)].map((m) => attrs(m[0]));
   check(
-    attrs(/<div[^>]*data-turnstile[^>]*>/.exec(mainHtml)?.[0] ?? '')['data-language'] === lang,
-    `Turnstile en el idioma de la página (${lang})`,
-  );
-  check(
-    /<noscript>[\s\S]*data-calendly-load/.test(mainHtml),
-    'sin JavaScript se oculta «Cargar el calendario»',
-  );
-  check(
-    mainHtml.includes('href="https://calendly.com/ffelipecuevasc/entrevista-breve"'),
-    'enlace directo a Calendly',
+    widgets.length === 2 && widgets.every((widget) => widget['data-language'] === lang),
+    `dos widgets de Turnstile en el idioma de la página (${lang}): formulario y agenda`,
   );
   check(
     !/(client_secret|TURNSTILE_SECRET|CF_EMAIL_TOKEN|api[_-]?key|token=)/i.test(html),
@@ -3112,7 +3104,10 @@ for (const [lang, info] of Object.entries(LANGS)) {
         .filter((h) => h?.startsWith('/')),
     ),
   ];
-  const unresolved = internal.filter((h) => !routeExists(h) && !PENDING_ROUTES.includes(h));
+  // Sin el ancla: la de la política (`#agenda`) la exige la lista de secciones de Privacidad.
+  const unresolved = internal.filter(
+    (h) => !routeExists(h.split('#')[0]) && !PENDING_ROUTES.includes(h),
+  );
   check(
     unresolved.length === 0,
     `enlaces internos existentes (${unresolved.join(', ') || 'todos'})`,
@@ -3231,7 +3226,6 @@ const PRIVACY_SECTIONS = [
   'formulario',
   'agenda',
   'turnstile',
-  'calendly',
   'conversaciones',
   'navegador',
   'cambios',
@@ -3241,7 +3235,6 @@ const PRIVACY_TERMS = [
   'turnstile',
   'google calendar',
   'google meet',
-  'calendly',
   'giscus',
   'github',
   'cloudflare',
@@ -3253,8 +3246,11 @@ const PRIVACY_TERMS = [
 const PRIVACY_DISCLAIMER = { es: 'no constituye asesoría legal', en: 'not legal advice' };
 // Lo que hace la interfaz de la agenda (E240-I05): consulta al abrir y Turnstile con el foco.
 const PRIVACY_AGENDA = {
-  es: ['cuando abres una página de servicio', 'en cada uno de los dos formularios se carga'],
-  en: ['when you open a service page', 'on both forms, it loads'],
+  es: [
+    'cuando abres una página de servicio o la de contacto',
+    'en cada uno de los dos formularios se carga',
+  ],
+  en: ['when you open a service page or the contact page', 'on both forms, it loads'],
 };
 const privacy = {};
 for (const [lang, info] of Object.entries(LANGS)) {
@@ -4049,6 +4045,15 @@ console.log('\nSitemap, robots.txt y canónicas');
   }
 }
 
+// --- Sin Calendly (E240-I07, ADR-143): ninguna página ni archivo publicado lo nombra ---
+{
+  console.log('\nSin Calendly (ADR-143)');
+  const named = readdirSync(DIST, { recursive: true }).filter(
+    (file) => /\.(html|js|css|xml|txt|json)$/.test(file) && /calendly/i.test(read(file)),
+  );
+  check(named.length === 0, `ningún archivo de dist/ nombra a Calendly (${named.length})`);
+}
+
 // --- Cabeceras de seguridad (E170-I03, ADR-092): hashes de la CSP frente a los scripts en línea ---
 // `public/_headers` lo pega Felipe (ADR-033). Mientras no exista, el control informa «pendiente»
 // y no falla. `HEADERS_FILE` permite revisar otro archivo (por ejemplo, el bloque de la bitácora).
@@ -4061,6 +4066,7 @@ if (!existsSync(headersPath)) {
   const headersText = readFileSync(headersPath, 'utf8');
   const csp = /^\s*Content-Security-Policy:\s*(.+)$/m.exec(headersText)?.[1] ?? '';
   const scriptSrc = /(?:^|;)\s*script-src\s+([^;]*)/.exec(csp)?.[1] ?? '';
+  check(!/calendly/i.test(csp), 'la CSP no autoriza a Calendly (ADR-143)');
   const declared = new Set([...scriptSrc.matchAll(/'sha256-([A-Za-z0-9+/=]+)'/g)].map((m) => m[1]));
   // Scripts en línea que el navegador ejecuta: sin `src` y que no sean datos (JSON-LD).
   const inline = new Map();
@@ -4156,6 +4162,83 @@ if (!existsSync(headersPath)) {
       .filter((m) => !/application\/ld\+json/.test(m[1]))
       .map((m) => attrs(`<script ${m[1]}>`).src ?? m[2]);
 
+  // Agenda (ADR-142): lo que comparten las páginas de servicio y Contacto (ADR-143).
+  const checkAgendaForm = (agendaSection, { lang, category, name }) => {
+    const openTag = (name) =>
+      new RegExp(`<[a-z]+\\b[^>]*\\b${name}\\b[^>]*>`).exec(agendaSection)?.[0] ?? '';
+    check(
+      attrs(openTag('data-agenda'))['data-category'] === category,
+      '#agenda declara su categoría',
+    );
+
+    check(
+      attrs(openTag('data-agenda-form')).method === 'dialog',
+      'el formulario no se envía sin JavaScript',
+    );
+    check(
+      /\sdata-js-only\b/.test(openTag('data-agenda-app')),
+      'la agenda se oculta sin JavaScript',
+    );
+    const controls = all(agendaSection, /(<(?:input|textarea)\b[^>]*>)/g);
+    const control = (id) => controls.find((tag) => attrs(tag).id === id) ?? '';
+    const fields = {
+      nombre: 'agenda-name',
+      telefono: 'agenda-phone',
+      correo: 'agenda-email',
+      empresa: 'agenda-company',
+      asunto: 'agenda-subject',
+      nota: 'agenda-note',
+    };
+    const wrong = Object.entries(fields).filter(([name, id]) => {
+      const tag = control(id);
+      return !(
+        attrs(tag).name === name &&
+        attrs(tag).maxlength === String(BOOKING_LIMITS[name]) &&
+        /\srequired\b/.test(tag) === (name !== 'nota') &&
+        agendaSection.includes(`<label for="${id}"`)
+      );
+    });
+    check(
+      wrong.length === 0,
+      `campos con etiqueta, maxlength del servidor y obligatoriedad (${wrong.map(([name]) => name).join(', ') || 'todos'})`,
+    );
+    const fixedTag = control('agenda-category');
+    check(
+      /\sreadonly\b/.test(fixedTag) && attrs(fixedTag).value === name,
+      'categoría visible y fija',
+    );
+    const consent = control('agenda-consent');
+    check(
+      attrs(consent).type === 'checkbox' && /\srequired\b/.test(consent),
+      'casilla de la política obligatoria',
+    );
+    check(
+      controls.some(
+        (tag) =>
+          attrs(tag).name === 'versionPolitica' && attrs(tag).value === PRIVACY_POLICY_VERSION,
+      ),
+      `versión de la política = constante (${PRIVACY_POLICY_VERSION})`,
+    );
+    const policy = tags(agendaSection, 'a').find(
+      (a) => a.href === `${routeOf('privacy')[lang]}#agenda`,
+    );
+    check(policy?.target === '_blank', 'la política se abre en pestaña nueva, en su sección');
+    check(
+      attrs(openTag('data-turnstile'))['data-script']?.startsWith(
+        'https://challenges.cloudflare.com/',
+      ) === true,
+      'Turnstile declarado para cargarse desde la interfaz',
+    );
+  };
+  const checkAgendaScript = (script) => {
+    if (!script?.startsWith('/_astro/')) return;
+    const code = read(script.slice(1));
+    check(/action:\s*["'`]agenda["'`]/.test(code), 'Turnstile con la acción «agenda»');
+    check(
+      !/localStorage|sessionStorage|document\.cookie|indexedDB/.test(code),
+      'la agenda no guarda nada en el navegador',
+    );
+  };
   for (const [category, expected] of Object.entries(EXPECTED_SERVICES)) {
     const data = json(`content/services/${category}.json`);
     const paths = routeOf(data.route);
@@ -4435,7 +4518,6 @@ if (!existsSync(headersPath)) {
 
       // Agenda (E240-I05, ADR-142): tarjeta, formulario y respaldo sin JavaScript.
       const contact = routeOf('contact')[lang];
-      const agendaTag = /<section\b[^>]*id="agenda"[^>]*>/.exec(main)?.[0] ?? '';
       const agendaSection =
         /<section\b[^>]*id="agenda"[^>]*>[\s\S]*?<\/section>/.exec(main)?.[0] ?? '';
       const card = main.slice(
@@ -4452,68 +4534,7 @@ if (!existsSync(headersPath)) {
         ) && all(card, /<p\b[^>]*data-card-static[^>]*>([\s\S]*?)<\/p>/g).length === 2,
         'tarjeta en estado estático en el HTML, con lo de la disponibilidad oculto',
       );
-      check(attrs(agendaTag)['data-category'] === category, '#agenda declara su categoría');
-
-      const openTag = (name) =>
-        new RegExp(`<[a-z]+\\b[^>]*\\b${name}\\b[^>]*>`).exec(agendaSection)?.[0] ?? '';
-      check(
-        attrs(openTag('data-agenda-form')).method === 'dialog',
-        'el formulario no se envía sin JavaScript',
-      );
-      check(
-        /\sdata-js-only\b/.test(openTag('data-agenda-app')),
-        'la agenda se oculta sin JavaScript',
-      );
-      const controls = all(agendaSection, /(<(?:input|textarea)\b[^>]*>)/g);
-      const control = (id) => controls.find((tag) => attrs(tag).id === id) ?? '';
-      const fields = {
-        nombre: 'agenda-name',
-        telefono: 'agenda-phone',
-        correo: 'agenda-email',
-        empresa: 'agenda-company',
-        asunto: 'agenda-subject',
-        nota: 'agenda-note',
-      };
-      const wrong = Object.entries(fields).filter(([name, id]) => {
-        const tag = control(id);
-        return !(
-          attrs(tag).name === name &&
-          attrs(tag).maxlength === String(BOOKING_LIMITS[name]) &&
-          /\srequired\b/.test(tag) === (name !== 'nota') &&
-          agendaSection.includes(`<label for="${id}"`)
-        );
-      });
-      check(
-        wrong.length === 0,
-        `campos con etiqueta, maxlength del servidor y obligatoriedad (${wrong.map(([name]) => name).join(', ') || 'todos'})`,
-      );
-      const fixedTag = control('agenda-category');
-      check(
-        /\sreadonly\b/.test(fixedTag) && attrs(fixedTag).value === data.name[lang],
-        'categoría visible y fija',
-      );
-      const consent = control('agenda-consent');
-      check(
-        attrs(consent).type === 'checkbox' && /\srequired\b/.test(consent),
-        'casilla de la política obligatoria',
-      );
-      check(
-        controls.some(
-          (tag) =>
-            attrs(tag).name === 'versionPolitica' && attrs(tag).value === PRIVACY_POLICY_VERSION,
-        ),
-        `versión de la política = constante (${PRIVACY_POLICY_VERSION})`,
-      );
-      const policy = tags(agendaSection, 'a').find(
-        (a) => a.href === `${routeOf('privacy')[lang]}#agenda`,
-      );
-      check(policy?.target === '_blank', 'la política se abre en pestaña nueva, en su sección');
-      check(
-        attrs(openTag('data-turnstile'))['data-script']?.startsWith(
-          'https://challenges.cloudflare.com/',
-        ) === true,
-        'Turnstile declarado para cargarse desde la interfaz',
-      );
+      checkAgendaForm(agendaSection, { lang, category, name: data.name[lang] });
       check(
         /<noscript>[\s\S]*?<\/noscript>/.test(agendaSection) &&
           tags(agendaSection, 'a').some((a) => a.href === contact) &&
@@ -4538,14 +4559,7 @@ if (!existsSync(headersPath)) {
         scriptsOf(html).every((script) => !/^(https?:)?\/\//.test(script)),
         'sin scripts de terceros en el HTML',
       );
-      if (own.length === 1 && own[0].startsWith('/_astro/')) {
-        const code = read(own[0].slice(1));
-        check(/action:\s*["'`]agenda["'`]/.test(code), 'Turnstile con la acción «agenda»');
-        check(
-          !/localStorage|sessionStorage|document\.cookie|indexedDB/.test(code),
-          'la agenda no guarda nada en el navegador',
-        );
-      }
+      if (own.length === 1) checkAgendaScript(own[0]);
 
       // Marca (ADR-136): Claude como herramienta, sin alianza; Anthropic solo como emisor de
       // las credenciales. Cursos y mentoría solo remotos (E230-I04). Sin Course (ADR-136).
@@ -4597,6 +4611,69 @@ if (!existsSync(headersPath)) {
       shape[lang] = stripes.map((s) => [s.id, all(s.html, /<li\b([^>]*)>/g).length]);
     }
     check(same(shape.es, shape.en), `${category}: misma estructura en es y en`);
+  }
+
+  // Contacto (E240-I07, ADR-143): la misma agenda, con «General», debajo del formulario.
+  const { agenda: contactAgenda } = json('content/contact/page.json');
+  for (const lang of Object.keys(LANGS)) {
+    const path = routeOf('contact')[lang];
+    console.log(`\nAgenda de Contacto, ${path}`);
+    const html = read(fileOf(path));
+    const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+    const agendaSection =
+      /<section\b[^>]*id="agenda"[^>]*>[\s\S]*?<\/section>/.exec(main)?.[0] ?? '';
+    checkAgendaForm(agendaSection, {
+      lang,
+      category: 'general',
+      name: contactAgenda.category[lang],
+    });
+    check(!main.includes('data-booking-card'), 'sin tarjeta de reserva');
+    check(
+      agendaSection.length > 0 && !agendaSection.includes('scroll-reveal'),
+      'el encabezado no aparece al hacer scroll (mapa de DESIGN.md 8)',
+    );
+    const off = contactAgenda.off[lang];
+    const noscript = /<noscript>([\s\S]*?)<\/noscript>/.exec(agendaSection)?.[1] ?? '';
+    const offPanel = /data-panel="off"[^>]*>\s*<p\b[^>]*>([\s\S]*?)<\/p>/.exec(agendaSection)?.[1];
+    const texts = /data-texts="([^"]*)"/.exec(agendaSection)?.[1] ?? '';
+    check(
+      text(noscript) === off &&
+        text(offPanel ?? '') === off &&
+        texts !== '' &&
+        JSON.parse(decode(texts)).off === off,
+      'sin JavaScript y apagada: el mismo aviso, que no manda al formulario',
+    );
+    check(
+      tags(agendaSection, 'a').some((a) => a.href === 'mailto:contacto@felipecuevas.dev'),
+      'ofrece el correo',
+    );
+    check(
+      /<div\b[^>]*data-js-only[^>]*>\s*<a\b[^>]*href="#contact-form-section"/.test(agendaSection) &&
+        /<section\b[^>]*id="contact-form-section"/.test(main),
+      'botón al formulario, oculto sin JavaScript',
+    );
+    check(
+      !tags(agendaSection, 'a').some((a) => a.href === path),
+      'la agenda no enlaza a su propia página',
+    );
+    const ids = all(html, /\sid="([^"]+)"/g);
+    const repeated = ids.filter((id, i) => ids.indexOf(id) !== i);
+    check(
+      repeated.length === 0,
+      `sin ids repetidos con los dos formularios (${repeated.join(', ') || 'ninguno'})`,
+    );
+    const base = scriptsOf(read(fileOf(routeOf('privacy')[lang])));
+    const own = scriptsOf(html).filter((script) => !base.includes(script));
+    const agendaScript = own.find((script) => script.startsWith('/_astro/Agenda.'));
+    check(
+      own.length === 2 && Boolean(agendaScript),
+      `dos scripts propios, el del formulario y el de la agenda (${own.length})`,
+    );
+    check(
+      scriptsOf(html).every((script) => !/^(https?:)?\/\//.test(script)),
+      'sin scripts de terceros en el HTML',
+    );
+    checkAgendaScript(agendaScript);
   }
 
   // Frases de respaldo de los casos (E230-I01): sin ellas, E230 no se publica.

@@ -133,7 +133,7 @@ test('validación: categoría y método, antes del límite', async (t) => {
   assert.equal(keys.length, 0);
   assert.deepEqual(calls, { token: 0, busy: 0 });
 
-  for (const category of ['desarrollo', 'ia', 'capacitacion']) {
+  for (const category of ['desarrollo', 'ia', 'capacitacion', 'general']) {
     assert.equal((await call(`?categoria=${category}`)).status, 200, category);
   }
 });

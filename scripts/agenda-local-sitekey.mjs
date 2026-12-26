@@ -1,7 +1,8 @@
 // Para probar la agenda en local con el widget de Turnstile de localhost (E240-I05, ADR-142).
 // El build lleva la clave de sitio de producción, que no sirve en localhost. Esto la cambia solo
-// en el formulario de la agenda de las páginas de servicio ya construidas en dist/: no toca el
-// código, ni Contacto, ni el servidor, y el siguiente `pnpm build` lo deshace. Uso, con la clave
+// en las páginas ya construidas en dist/ que tienen la agenda (las de servicio y Contacto, donde
+// cambia también el widget del formulario): no toca el código ni el servidor, y el siguiente
+// `pnpm build` lo deshace. Uso, con la clave
 // de SITIO (pública) del widget de pruebas:
 //   pnpm build && node scripts/agenda-local-sitekey.mjs <clave-de-sitio> && pnpm wrangler dev
 // Luego abre http://localhost:8787 (no 127.0.0.1: el servidor exige el nombre «localhost»).

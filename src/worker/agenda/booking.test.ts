@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test, { type TestContext } from 'node:test';
+import contactPage from '../../content/contact/page.json' with { type: 'json' };
 import { PRIVACY_POLICY_VERSION } from '../../data/privacy-policy.ts';
 import { ui } from '../../i18n/ui.ts';
 import worker from '../index.ts';
@@ -301,6 +302,25 @@ test('el texto visible va en el idioma de la persona', async (t) => {
   const [{ event }] = inserted;
   assert.equal(event.summary, '15-min meeting · AI Consulting · Felipe Cuevas');
   assert.match(event.description as string, /decline the invitation/);
+});
+
+test('Contacto agenda con la categoría «General», en es y en (ADR-143)', async (t) => {
+  for (const [idioma, summary] of [
+    ['es', 'Reunión 15 min · General · Felipe Cuevas'],
+    ['en', '15-min meeting · General · Felipe Cuevas'],
+  ]) {
+    const { call, inserted, mails, settled } = setup(t);
+    const { status } = await call({ categoria: 'general', idioma });
+    await settled();
+    assert.equal(status, 200, idioma);
+    const [{ event }] = inserted;
+    assert.equal(event.summary, summary);
+    const saved = event.extendedProperties as { private: Record<string, string> };
+    assert.equal(saved.private.agendaCategoria, 'general');
+    assert.equal(mails[0].subject, '[Agenda] General — Ana Pérez');
+    assert.ok(mails[0].text.includes('Categoría: General'));
+    t.mock.restoreAll();
+  }
 });
 
 test('respaldo privado: todos los datos, sin etiquetas HTML', async (t) => {
@@ -783,11 +803,12 @@ test('el Worker atiende la ruta de reserva', async () => {
   assert.equal(((await response.json()) as { estado: string }).estado, 'apagada');
 });
 
-test('los nombres de categoría son los del menú', () => {
+test('los nombres de categoría son los del menú y, «General», el de Contacto', () => {
   for (const lang of ['es', 'en'] as const) {
     assert.equal(CATEGORY_NAMES.desarrollo[lang], ui[lang].nav.servicesDevelopment);
     assert.equal(CATEGORY_NAMES.ia[lang], ui[lang].nav.servicesAiConsulting);
     assert.equal(CATEGORY_NAMES.capacitacion[lang], ui[lang].nav.servicesTraining);
+    assert.equal(CATEGORY_NAMES.general[lang], contactPage.agenda.category[lang]);
   }
 });
 

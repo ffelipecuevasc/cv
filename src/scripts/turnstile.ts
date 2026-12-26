@@ -4,6 +4,8 @@
  *   página y el tema de la clase `.dark` de <html> (ADR-023). La clave de sitio, el idioma y la URL
  *   del script salen de los atributos `data-*` del contenedor `[data-turnstile]`.
  * - El token sirve una sola vez: hay que llamar a `reset()` después de cada intento.
+ * - Contacto tiene dos formularios con widget (ADR-143): cada uno dibuja el suyo y avisa su
+ *   propio error, pero `api.js` se descarga una sola vez por página.
  */
 
 interface TurnstileApi {
@@ -22,7 +24,7 @@ export interface TurnstileHandle {
   reset: () => void;
 }
 
-export const loadScript = (src: string): Promise<void> =>
+const loadScript = (src: string): Promise<void> =>
   new Promise((resolve, reject) => {
     const script = document.createElement('script');
     script.src = src;
@@ -31,6 +33,8 @@ export const loadScript = (src: string): Promise<void> =>
     script.addEventListener('error', () => reject(new Error(src)), { once: true });
     document.head.appendChild(script);
   });
+
+let api: Promise<void> | undefined;
 
 const isDark = () => document.documentElement.classList.contains('dark');
 
@@ -46,7 +50,8 @@ export function initTurnstile(
 
   const start = (): Promise<void> => {
     if (!container) return Promise.resolve();
-    loading ??= loadScript(container.dataset.script ?? '')
+    api ??= loadScript(container.dataset.script ?? '');
+    loading ??= api
       .then(() => {
         if (!window.turnstile) throw new Error('turnstile');
         widgetId = window.turnstile.render(container, {

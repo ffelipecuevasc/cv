@@ -1,5 +1,5 @@
 # E240 · Agenda propia con Google Calendar y Meet
-- **Prioridad de la épica:** P1 · **Estado:** [~] En curso (I01 a I06 terminadas entre el 24 y el 26-12-2026; agenda publicada. I07 está pendiente de la decisión de Felipe: la épica no se cierra)
+- **Prioridad de la épica:** P1 · **Estado:** [~] En curso (I01 a I06 terminadas entre el 24 y el 26-12-2026; agenda publicada. I07 en curso desde el 26-12-2026: la épica no se cierra)
 - **Redactada:** 24-12-2026 por Claude (chat del proyecto), a pedido de Felipe, sobre `main` en `322947f`. Numeración de ADR y AT **tentativa** (ver «Numeración»).
 
 > Estados posibles: [ ] Pendiente · [~] En curso · [x] Terminada · [!] Bloqueada
@@ -56,7 +56,7 @@ Todos obligatorios salvo la nota. Se valida en el navegador **y** en el servidor
 | Teléfono | Formato internacional de cualquier país: «+» y código de país, entre 8 y 15 dígitos en total (E.164); se aceptan espacios, guiones, puntos y paréntesis, que se quitan al validar. Sin librería (ADR-139) |
 | Correo | Validado con el mismo criterio de Contacto, máx. 254 caracteres |
 | Empresa | Texto, máx. 150 caracteres |
-| Categoría | Fija según la página (`desarrollo`, `ia` o `capacitacion`, ADR-136) y **visible** como campo de solo lectura con su nombre («Capacitación»); el servidor solo acepta esos tres valores |
+| Categoría | Fija según la página (`desarrollo`, `ia` o `capacitacion`, ADR-136) y **visible** como campo de solo lectura con su nombre («Capacitación»); en Contacto, «General» (`general`, ADR-143); el servidor solo acepta esos cuatro valores |
 | Asunto | Texto, máx. 100 caracteres |
 | Nota o mensaje | Opcional, máx. 1.000 caracteres |
 | Consentimiento | Casilla obligatoria con la versión vigente de la política (ADR-035) |
@@ -96,7 +96,7 @@ Empresa, asunto y nota muestran un contador de caracteres.
 | [E240-I04](E240-I04-privacidad.md) | Privacidad y consentimiento de la agenda | P0 | S | E240-I01 | [x] Terminada |
 | [E240-I05](E240-I05-interfaz-agenda.md) | Interfaz de la agenda en las tres páginas de servicio | P1 | L | E240-I03, E240-I04, E230-I02 | [x] Terminada |
 | [E240-I06](E240-I06-pruebas-salida.md) | Pruebas de abuso, verificación y salida a producción | P0 | M | E240-I05 | [x] Terminada |
-| [E240-I07](E240-I07-contacto-sin-calendly.md) | Contacto con la agenda propia y retiro de Calendly (opcional) | P1 | M | E240-I06 | [ ] Pendiente |
+| [E240-I07](E240-I07-contacto-sin-calendly.md) | Contacto con la agenda propia y retiro de Calendly (opcional) | P1 | M | E240-I06 | [~] En curso |
 
 **Orden:** I01 prueba que Google crea el Meet con la cuenta de Felipe antes de construir nada: si no lo crea, la épica se replantea sin costo. I02 y I03 levantan el servidor. I04 deja listas las reglas de datos. I05 construye la interfaz. I06 intenta romper todo antes de publicar. I07 solo con el visto bueno de Felipe sobre la agenda en producción.
 
@@ -123,7 +123,7 @@ Sigue a E230 (ADR-136 a ADR-138). ADR-139 está Aceptada desde el 24-12-2026; E2
 - [x] Ningún script de terceros nuevo en el navegador; PageSpeed de las páginas de servicio sin regresión (ADR-015). (Turnstile, ya usado en Contacto, se descarga recién al usar el formulario.)
 - [x] La política de privacidad describe el tratamiento y sube de versión. (Publicada: versión 2026-12-25, comprobada en producción el 26-12-2026.)
 - [ ] Accesible por teclado y lector de pantalla; sin JavaScript, la página ofrece el correo. **Falta el lector de pantalla real** (teclado y sin JavaScript, probados en I05).
-- [ ] Todas las iteraciones terminadas, con la Definition of Done global. (Falta I07, que espera la decisión de Felipe.)
+- [ ] Todas las iteraciones terminadas, con la Definition of Done global. (Falta cerrar I07, en curso.)
 
 ## Riesgos
 - **Meet con cuenta personal:** despejado en I01 (24-12-2026): la API entrega el enlace. Si Google dejara de hacerlo, Felipe decide (Calendly Standard o un plan de Google).

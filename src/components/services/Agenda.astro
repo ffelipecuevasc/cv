@@ -9,6 +9,9 @@
  * - `method="dialog"`: si el script no llegara a cargar, enviar el formulario no hace nada (no
  *   manda los datos a ninguna parte).
  * - El enlace a la política abre en pestaña nueva, para no perder lo escrito.
+ * - Contacto usa la misma agenda (ADR-143) y pasa sus textos en `contact`. Ahí el encabezado no
+ *   aparece al hacer scroll y el botón secundario sube al formulario; sin JavaScript se oculta,
+ *   porque el formulario tampoco envía.
  * - Límites y versión de la política: los mismos del servidor (validation.ts y privacy-policy.ts).
  */
 import Button from '../ui/Button.astro';
@@ -18,10 +21,11 @@ import Icon from '../ui/Icon.astro';
 import SectionHeader from '../ui/SectionHeader.astro';
 import { contactEmail } from '../seo/structured-data';
 import { CONTACT, TURNSTILE_LANG } from '../contact/contact-data';
-import { langFromLocale } from '../../i18n/lang';
+import { langFromLocale, type Lang } from '../../i18n/lang';
 import { getRoute } from '../../i18n/routes';
 import { useTranslations } from '../../i18n/ui';
 import { PRIVACY_POLICY_VERSION } from '../../data/privacy-policy';
+import type { AgendaCategory } from '../../data/service-categories';
 import { BOOKING_LIMITS } from '../../worker/agenda/validation';
 import { MEET_NOTICES } from '../../worker/agenda/meet-notices';
 import { UNCERTAIN } from '../../worker/agenda/uncertain';
@@ -29,18 +33,32 @@ import InvitationDate from './InvitationDate.astro';
 import InvitationFrame from './InvitationFrame.astro';
 import InvitationRule from './InvitationRule.astro';
 import ServiceIcon from './ServiceIcon.astro';
-import { getServicesShared, type ServiceCategory, type ServicePageData } from './services-data';
+import { getServicesShared } from './services-data';
 
 interface Props {
-  category: ServiceCategory;
-  name: ServicePageData['name'];
+  category: AgendaCategory;
+  name: Record<Lang, string>;
+  /** Lo que Contacto cambia; sin esto, es la agenda de una página de servicio. */
+  contact?: {
+    kicker: string;
+    title: string;
+    text: string;
+    off: string;
+    link: { href: string; label: string };
+  };
 }
-const { category, name } = Astro.props;
+const { category, name, contact } = Astro.props;
 const lang = langFromLocale(Astro.currentLocale);
 const ui = useTranslations(lang);
 const t = ui.agenda;
 const { agenda } = await getServicesShared();
 const email = contactEmail();
+const heading = {
+  kicker: contact?.kicker ?? agenda.kicker[lang],
+  title: contact?.title ?? agenda.title[lang],
+  text: contact?.text ?? agenda.text[lang],
+};
+const off = contact?.off ?? t.off;
 
 const counter = (max: number) => t.counter.replace('{n}', '0').replace('{max}', String(max));
 
@@ -77,6 +95,7 @@ const fields = [
 /** Textos que necesita el script: los de la agenda y los avisos compartidos con Contacto. */
 const texts = {
   ...t,
+  off,
   turnstileWait: ui.contactForm.errorTurnstile,
   turnstileDown: ui.contactForm.errorTurnstileDown,
   uncertainBody: UNCERTAIN[lang].body,
@@ -93,14 +112,14 @@ const texts = {
   data-texts={JSON.stringify(texts)}
 >
   <Container>
-    <div class="scroll-reveal">
-      <SectionHeader kicker={agenda.kicker[lang]} title={agenda.title[lang]} id="agenda-title" />
+    <div class:list={[{ 'scroll-reveal': !contact }]}>
+      <SectionHeader kicker={heading.kicker} title={heading.title} id="agenda-title" />
     </div>
     <p class="text" data-js-only data-agenda-intro>
-      {agenda.text[lang]}
+      {heading.text}
     </p>
     <noscript>
-      <p class="text">{t.off}</p>
+      <p class="text">{off}</p>
     </noscript>
 
     <div class="panel" data-js-only data-agenda-app>
@@ -306,16 +325,24 @@ const texts = {
         </div>
       </div>
       <div class="result" data-panel="off" hidden>
-        <p tabindex="-1">{t.off}</p>
+        <p tabindex="-1">{off}</p>
       </div>
     </div>
 
     <p class="sr-only" role="status" data-announce></p>
 
     <div class="actions">
-      <Button variant="secondary" href={getRoute('contact', lang)}>
-        {ui.nav.contact}
-      </Button>
+      {contact ? (
+        <div data-js-only>
+          <Button variant="secondary" href={contact.link.href}>
+            {contact.link.label}
+          </Button>
+        </div>
+      ) : (
+        <Button variant="secondary" href={getRoute('contact', lang)}>
+          {ui.nav.contact}
+        </Button>
+      )}
       <a class="email" href={`mailto:${email}`}>
         {email}
       </a>
