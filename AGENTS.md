@@ -73,6 +73,7 @@ No uses como insumo el `README.md`, `DESIGN.md` ni `AGENTS.md` antiguos del siti
 6. **Commit sugerido:** propone un mensaje de 200 caracteres o menos, en español de Chile.
 7. **Bitácora:** escribe `_planificacion/99_bitacora/AAAA-MM-DD_<ID>.md` con la plantilla `_plantilla-bitacora.md`.
 8. **Entrega:** resume a Felipe lo hecho, lista **todos** los archivos cambiados (documentos incluidos, para que ninguno quede fuera del commit) y el mensaje de commit, y **espera**: no avances a la iteración siguiente sin que te lo pidan.
+- En las guías de prueba, toda dirección que reciba correo o invitaciones es propia y se escribe completa, sin variantes que haya que armar (AT-193).
 
 ## 6. Detenerse y preguntar
 
