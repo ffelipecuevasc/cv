@@ -1,5 +1,5 @@
 # E240 · Agenda propia con Google Calendar y Meet
-- **Prioridad de la épica:** P1 · **Estado:** [~] En curso (I01 a I06 terminadas entre el 24 y el 26-12-2026; agenda publicada. I07 en curso desde el 26-12-2026: la épica no se cierra)
+- **Prioridad de la épica:** P1 · **Estado:** [x] Terminada (27-12-2026; I01 a I07 terminadas entre el 24 y el 27-12-2026. Cerrada por decisión de Felipe con el lector de pantalla como pendiente explícito)
 - **Redactada:** 24-12-2026 por Claude (chat del proyecto), a pedido de Felipe, sobre `main` en `322947f`. Numeración de ADR y AT **tentativa** (ver «Numeración»).
 
 > Estados posibles: [ ] Pendiente · [~] En curso · [x] Terminada · [!] Bloqueada
@@ -96,7 +96,7 @@ Empresa, asunto y nota muestran un contador de caracteres.
 | [E240-I04](E240-I04-privacidad.md) | Privacidad y consentimiento de la agenda | P0 | S | E240-I01 | [x] Terminada |
 | [E240-I05](E240-I05-interfaz-agenda.md) | Interfaz de la agenda en las tres páginas de servicio | P1 | L | E240-I03, E240-I04, E230-I02 | [x] Terminada |
 | [E240-I06](E240-I06-pruebas-salida.md) | Pruebas de abuso, verificación y salida a producción | P0 | M | E240-I05 | [x] Terminada |
-| [E240-I07](E240-I07-contacto-sin-calendly.md) | Contacto con la agenda propia y retiro de Calendly (opcional) | P1 | M | E240-I06 | [~] En curso |
+| [E240-I07](E240-I07-contacto-sin-calendly.md) | Contacto con la agenda propia y retiro de Calendly (opcional) | P1 | M | E240-I06 | [x] Terminada |
 
 **Orden:** I01 prueba que Google crea el Meet con la cuenta de Felipe antes de construir nada: si no lo crea, la épica se replantea sin costo. I02 y I03 levantan el servidor. I04 deja listas las reglas de datos. I05 construye la interfaz. I06 intenta romper todo antes de publicar. I07 solo con el visto bueno de Felipe sobre la agenda en producción.
 
@@ -122,8 +122,11 @@ Sigue a E230 (ADR-136 a ADR-138). ADR-139 está Aceptada desde el 24-12-2026; E2
 - [x] Un interruptor apaga la agenda sin desplegar código, y la página ofrece entonces el correo como alternativa. (Probado en local en I05 e I06. En producción, el 25-12-2026, después de publicar y antes de encender, la disponibilidad respondió «apagada»: curl de Felipe.)
 - [x] Ningún script de terceros nuevo en el navegador; PageSpeed de las páginas de servicio sin regresión (ADR-015). (Turnstile, ya usado en Contacto, se descarga recién al usar el formulario.)
 - [x] La política de privacidad describe el tratamiento y sube de versión. (Publicada: versión 2026-12-25, comprobada en producción el 26-12-2026.)
-- [ ] Accesible por teclado y lector de pantalla; sin JavaScript, la página ofrece el correo. **Falta el lector de pantalla real** (teclado y sin JavaScript, probados en I05).
-- [ ] Todas las iteraciones terminadas, con la Definition of Done global. (Falta cerrar I07, en curso.)
+- [ ] Accesible por teclado y lector de pantalla; sin JavaScript, la página ofrece el correo. **No cumplido del todo: el lector de pantalla real no se probó** (teclado y sin JavaScript, probados en I05 y en I07). Pendiente explícito al cerrar la épica (decisión de Felipe, 27-12-2026).
+- [x] Todas las iteraciones terminadas, con la Definition of Done global. (I07 terminada el 27-12-2026.)
+
+## Cierre (27-12-2026)
+Felipe decidió cerrar la épica con el **lector de pantalla como pendiente explícito**: el criterio queda sin marcar. Tampoco se probaron Safari ni Firefox. Resumen, pendientes y hallazgos abiertos en `99_bitacora/2026-12-27_E240-cierre.md`; guía de mantención en `99_bitacora/2026-12-25_E240-I06.md`.
 
 ## Riesgos
 - **Meet con cuenta personal:** despejado en I01 (24-12-2026): la API entrega el enlace. Si Google dejara de hacerlo, Felipe decide (Calendly Standard o un plan de Google).
