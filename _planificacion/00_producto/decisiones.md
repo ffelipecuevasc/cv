@@ -1876,3 +1876,4 @@ Reglas del registro:
 - **Consecuencias:** `general` es válida solo en la agenda (`AGENDA_CATEGORIES`); las categorías de servicio no cambian. `CalendlyPanel.astro` se elimina. Turnstile se descarga una vez para los dos formularios y el de Contacto reserva su alto. La agenda de Contacto no aparece al hacer scroll. Sin JavaScript no se muestra el botón al formulario. La política pierde la sección de Calendly (9 secciones) y sube a la versión `2026-12-26`. La CSP la aplica Felipe (ADR-033). Sin dependencias ni orígenes nuevos.
 - **`DESIGN.md`:** cambian 7.1, 7.17, 8, 11.12 y 11.14; los bloques están en la bitácora `2026-12-26_E240-I07.md` y los aplica Felipe.
 - **Origen:** E240-I07. **Estado:** Aceptada (26-12-2026).
+- **Nota (27-12-2026):** la política se publicó el 27-12-2026 con la versión `2026-12-27` (`cbf5478`), no con la `2026-12-26` que dice «Consecuencias». La decisión no cambia.

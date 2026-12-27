@@ -311,8 +311,7 @@ Registrada el 24-12-2026. ADR-139 Aceptada (24-12-2026); ADR-140 registrada en I
 
 **Pendientes abiertos de E240 al cierre (27-12-2026):**
 - **Lector de pantalla real** (criterio de la épica sin cumplir), Safari y Firefox: no probados (Felipe).
-- Desactivar el evento en Calendly (ADR-143) y comprobar antes que las reuniones que sigan pendientes estén como «Ocupado» en el calendario principal (Felipe; sin informe).
-- Validación de los textos `en-US` nuevos de Contacto y de la política (ADR-017, Felipe): sin constancia.
+- ~~Validación de los textos `en-US` nuevos de Contacto y de la política (ADR-017, Felipe).~~ Aprobados por Felipe el 26-12-2026, junto con los es-CL, al aprobar el plan de la fase 1.
 - Movimiento reducido en equipo real y CLS al rechazar una reserva en Contacto: no medidos.
 - AT-187, AT-188, AT-189 y AT-194 (abiertos, severidad baja).
 - BL-11: borrado mensual de la agenda (Felipe).

@@ -18,7 +18,7 @@ Reemplazar el panel de Calendly de Contacto por la agenda propia y retirar Calen
 - PageSpeed de Contacto contra su última medición.
 
 ## Criterios de aceptación
-- [x] Contacto agenda con la agenda propia en es y en. (Local: reserva «General» en es y en con confirmación y Meet, capturas de Felipe. Producción: reserva real correcta según Felipe, sin captura y sin indicar idioma; el agente comprobó las dos páginas y la disponibilidad de `general`.)
+- [x] Contacto agenda con la agenda propia en es y en. (Local: reserva «General» en es y en con confirmación y Meet, capturas de Felipe. Producción: reserva real en `/es/contacto/` (paso 8.2), correcta según Felipe, sin captura; el agente comprobó las dos páginas y la disponibilidad de `general`.)
 - [x] Ningún archivo del sitio menciona `calendly.com` (salvo bitácoras e historial). (El nombre solo queda en `scripts/verify-seo.mjs`, en el control que comprueba que no vuelva.)
 - [x] CSP sin entradas de Calendly en producción. (Igual a `public/_headers`, 27-12-2026.)
 - [x] Contacto sin regresión en PageSpeed. (Puntaje, LCP y CLS iguales; el peso sube unos 17 KB.)
