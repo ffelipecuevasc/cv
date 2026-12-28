@@ -1877,3 +1877,15 @@ Reglas del registro:
 - **`DESIGN.md`:** cambian 7.1, 7.17, 8, 11.12 y 11.14; los bloques están en la bitácora `2026-12-26_E240-I07.md` y los aplica Felipe.
 - **Origen:** E240-I07. **Estado:** Aceptada (26-12-2026).
 - **Nota (27-12-2026):** la política se publicó el 27-12-2026 con la versión `2026-12-27` (`cbf5478`), no con la `2026-12-26` que dice «Consecuencias». La decisión no cambia.
+
+## ADR-155 · Inicio orientado a la IA agéntica y hreflang genéricos `es` y `en` (sustituye en parte a ADR-047, ADR-095 y ADR-098)
+- **Contexto:** auditoría SEO de Inicio (28-12-2026). Felipe quiere posicionarse en LatAm y EE. UU., en es-CL y en-US, como instructor de desarrollo con agentes de IA, con foco en Java, Python, Claude y Gemini, sin dejar de tener un CV. El título, la descripción, el hero y el JSON-LD de Inicio no nombraban la IA agéntica, aunque el sitio ya la respalda (programa de Alun y Vela LATAM con Claude y Claude Code, cursos con Gemini y las certificaciones Claude Certified Developer – Foundations y – Professional). El sitio solo declaraba `hreflang` regionales (`es-CL`, `en-US`) y `x-default` → `/es/`, así que, según la guía de Google, un usuario en español fuera de Chile o en inglés fuera de EE. UU. no coincide con ninguna versión y cae en `x-default`.
+- **Decisión (de Felipe, 28-12-2026):**
+    - título de Inicio «Felipe Cuevas | Instructor de desarrollo con agentes de IA» / «Felipe Cuevas | Agentic AI Development Instructor», y descripción, rótulo del hero, primera frase y párrafo del perfil Instructor, `ogImageAlt` y `Person` con los textos de E210-I08;
+    - el rótulo del hero lleva el nombre («Felipe Cuevas · Ingeniero Informático»); la estructura del `<h1>` no cambia;
+    - todas las páginas indexables y el sitemap declaran además `hreflang="es"` → versión `/es/` y `hreflang="en"` → versión `/en/`; `lang`, `og:locale` y los códigos de `langCodes` siguen en `es-CL` y `en-US`;
+    - Inicio suma `ProfilePage` con `mainEntity` hacia `Person`; `Person` y `WebSite` usan una `url` fija (`/es/`) en las dos versiones.
+- **Sustituye en parte:** ADR-047 y ADR-095 en el conjunto de `hreflang` por página y en el sitemap (se suman `es` y `en`); ADR-098 en los enlaces del sitemap (cinco por URL en vez de tres). `x-default` → `/es/` (ADR-019 y ADR-098) sigue vigente. `DESIGN.md` 7.4, punto 1 (texto del rótulo).
+- **Consecuencias:** `verify:seo` controla el conjunto nuevo en todas las páginas y en el sitemap. Felipe aplica en `DESIGN.md` 7.4 el bloque de la bitácora (ADR-033). Las demás páginas revisan sus títulos y descripciones en el tramo siguiente de la auditoría, sin repetir el título de Inicio (para no competir con Capacitación ni Asesoría de IA).
+- **Origen:** E210-I08, decisión de Felipe, 28-12-2026. **Estado:** Aceptada (28-12-2026).
+- **Numeración:** esta iteración toma ADR-155 (último registrado: ADR-154, 26-12-2026). No reserva hallazgo; si necesita uno, toma el siguiente libre al ejecutarse (hoy AT-195; AT-180 y AT-181 siguen reservados para E220).

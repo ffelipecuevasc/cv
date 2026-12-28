@@ -1,5 +1,5 @@
 # E210-I08 · Inicio: SEO y posicionamiento como instructor de desarrollo con agentes de IA
-- **Estado:** [ ] Pendiente
+- **Estado:** [~] En curso (28-12-2026; Tramo A)
 - **Épica:** E210 · Mejora continua · **Tipo:** Mejora · **Prioridad:** P1 · **Tamaño:** M (textos de Inicio, JSON-LD, `Seo.astro`, sitemap y controles de `verify:seo`)
 - **Depende de:** E210-I07 (orden de la tabla) · **Hallazgos que cierra:** — · **ADR relacionados:** ADR-001, ADR-016, ADR-019, ADR-047, ADR-053, ADR-058, ADR-094, ADR-095, ADR-098, ADR-111; registra ADR-155
 - **Redactada:** 28-12-2026, sobre `main` en `249d8edcf497a9e6c0b2050e7c2c491caf124868`, a partir de la auditoría SEO de Inicio (primer tramo de la auditoría del sitio).
@@ -76,16 +76,16 @@ Que Inicio (`/es/` y `/en/`) posicione a Felipe, en es-CL y en-US, como **instru
 - Search Console, Bing Webmaster Tools y el ajuste de rastreadores de IA en Cloudflare: los hace Felipe, sin código.
 
 ## Tareas
-- [ ] **Registrar ADR-155** con el texto de abajo.
-- [ ] **Rama** `e210-i08-seo-inicio-agentes-ia` desde `main`, con autorización de Felipe.
-- [ ] **Textos aprobados** en `home.json`, `shared.json`, `instructor.json` y `person.json`.
+- [x] **Registrar ADR-155** con el texto de abajo.
+- [x] **Rama** `e210-i08-seo-inicio-agentes-ia` desde `main`, con autorización de Felipe.
+- [x] **Textos aprobados** en `home.json`, `shared.json`, `instructor.json` y `person.json`.
 - [ ] **hreflang genéricos** en `Seo.astro` y en el `serialize` de `astro.config.mjs`.
 - [ ] **JSON-LD:** `ProfilePage`, `url` fija y textos de `Person` (`structured-data.ts` y `HomeJsonLd.astro`).
 - [ ] **`verify:seo`:** función auxiliar de hreflang y controles nuevos; probar que fallan ante un caso roto.
 - [ ] **Medir el hero** en la matriz de ADR-016 y a 320, 360 y 390 px en móvil, `es`/`en`, claro y oscuro, en los tres perfiles.
 - [ ] **Validar el JSON-LD** de `/es/` y `/en/` (sintaxis con `verify:seo`; si Felipe quiere, en la prueba de resultados enriquecidos de Google después del merge).
 - [ ] **Medición:** PageSpeed de `/es/` y `/en/` en producción después del merge, con `scripts/psi.mjs`, contra la última medición (E210-I06, 22-12-2026).
-- [ ] **Bloque para `DESIGN.md` 7.4** en la bitácora.
+- [x] **Bloque para `DESIGN.md` 7.4** en la bitácora.
 
 ## Archivos previstos
 - `src/content/pages/home.json`, `src/content/hero/shared.json`, `src/content/hero/profiles/instructor.json`, `src/content/seo/person.json`.

@@ -10,20 +10,20 @@
   },
   "phrases": {
     "es": [
+      "Desarrollo con Agentes de IA",
       "Bootcamps de Programación",
       "Bootcamps de Talento Digital",
-      "Bootcamps de IA",
       "Bootcamps Full Stack"
     ],
     "en": [
+      "AI Agent Development",
       "Programming Bootcamps",
       "Talento Digital Bootcamps",
-      "AI Bootcamps",
       "Full Stack Bootcamps"
     ]
   },
   "paragraph": {
-    "es": "Instructor senior en cursos intensivos de **Talento Digital — SENCE**, iniciativa del Gobierno de Chile: desarrollo full stack en Java, Python y JavaScript, e Ingeniería de Datos con Machine Learning sobre AWS. También instructor senior de Java en **Alura Latam**, como Oracle Developer Professional.",
-    "en": "Senior instructor in intensive **Talento Digital — SENCE** courses, an initiative of the Government of Chile: full stack development in Java, Python and JavaScript, and Data Engineering with Machine Learning on AWS. Also senior Java instructor at **Alura Latam**, certified as an Oracle Developer Professional."
+    "es": "Instructor senior de desarrollo con agentes de IA: programas corporativos con **Claude y Claude Code**, cursos con Gemini y bootcamps de **Talento Digital — SENCE** (Gobierno de Chile) en Java, Python y JavaScript. También instructor senior de Java en **Alura Latam**, como Oracle Developer Professional.",
+    "en": "Senior instructor in software development with AI agents: corporate programs with **Claude and Claude Code**, courses with Gemini, and **Talento Digital — SENCE** bootcamps (Government of Chile) in Java, Python and JavaScript. Also senior Java instructor at **Alura Latam**, certified as an Oracle Developer Professional."
   }
 }

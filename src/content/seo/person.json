@@ -1,14 +1,31 @@
 {
   "jobTitle": {
-    "es": ["Instructor Senior", "Docente Universitario", "Ingeniero Informático"],
-    "en": ["Senior Instructor", "University Lecturer", "Computer Engineer"]
+    "es": [
+      "Instructor de desarrollo con agentes de IA",
+      "Instructor Senior",
+      "Docente Universitario",
+      "Ingeniero Informático"
+    ],
+    "en": [
+      "Agentic AI Development Instructor",
+      "Senior Instructor",
+      "University Lecturer",
+      "Computer Engineer"
+    ]
   },
   "description": {
-    "es": "Instructor senior en bootcamps de Talento Digital SENCE y Alura Latam, docente universitario e ingeniero informático. Más de 10 años formando profesionales en Java, Python y JavaScript.",
-    "en": "Senior instructor in Talento Digital SENCE and Alura Latam bootcamps, university lecturer and computer engineer. Over 10 years training professionals in Java, Python and JavaScript."
+    "es": "Instructor de desarrollo con agentes de IA (Claude, Claude Code y Gemini), instructor senior en bootcamps de Talento Digital SENCE y Alura Latam, docente universitario e ingeniero informático. Más de 10 años formando profesionales en Java, Python y JavaScript.",
+    "en": "Agentic AI development instructor (Claude, Claude Code and Gemini), senior instructor in Talento Digital SENCE and Alura Latam bootcamps, university lecturer and computer engineer. Over 10 years training professionals in Java, Python and JavaScript."
   },
   "knowsAbout": {
     "es": [
+      "Agentes de IA",
+      "Desarrollo agéntico",
+      "Claude",
+      "Claude Code",
+      "Google Gemini",
+      "Modelos de lenguaje (LLM)",
+      "Spec-Driven Development",
       "Java",
       "Spring Boot",
       "Python",
@@ -24,6 +41,13 @@
       "Educación Andragógica"
     ],
     "en": [
+      "AI Agents",
+      "Agentic Development",
+      "Claude",
+      "Claude Code",
+      "Google Gemini",
+      "Large Language Models (LLM)",
+      "Spec-Driven Development",
       "Java",
       "Spring Boot",
       "Python",

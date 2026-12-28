@@ -1,15 +1,15 @@
 {
   "route": "home",
   "title": {
-    "es": "Felipe Cuevas | Instructor Senior y Docente Universitario",
-    "en": "Felipe Cuevas | Senior Instructor and University Lecturer"
+    "es": "Felipe Cuevas | Instructor de desarrollo con agentes de IA",
+    "en": "Felipe Cuevas | Agentic AI Development Instructor"
   },
   "description": {
-    "es": "Instructor senior en bootcamps de Talento Digital SENCE y Alura Latam y docente universitario. Certificado por Oracle, AWS, Python Institute y Anthropic.",
-    "en": "Senior bootcamp instructor for Talento Digital SENCE and Alura Latam, and university lecturer. Certified by Oracle, AWS, Python Institute and Anthropic."
+    "es": "Instructor de desarrollo con agentes de IA (Claude, Claude Code y Gemini), Java y Python. Bootcamps SENCE y Alura Latam, y docente universitario en Chile.",
+    "en": "Instructor in software development with AI agents (Claude, Claude Code and Gemini), Java and Python. SENCE and Alura Latam bootcamps, university lecturer."
   },
   "ogImageAlt": {
-    "es": "Felipe Cuevas, ingeniero informático, con las insignias de sus certificaciones de Oracle, AWS, Python Institute y Anthropic",
-    "en": "Felipe Cuevas, computer engineer, with the badges of the Oracle, AWS, Python Institute and Anthropic certifications"
+    "es": "Felipe Cuevas, instructor de desarrollo con agentes de IA, con las insignias de sus certificaciones de Oracle, AWS, Python Institute y Anthropic",
+    "en": "Felipe Cuevas, agentic AI development instructor, with the badges of his Oracle, AWS, Python Institute and Anthropic certifications"
   }
 }
