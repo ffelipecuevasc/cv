@@ -1,11 +1,12 @@
 ---
 /*
- * Datos estructurados de la portada (E40-I03): Person y WebSite en el idioma de la página.
- * Los @id son compartidos entre /es/ y /en/; `inLanguage` sigue al idioma (AT-006).
+ * Datos estructurados de la portada (E40-I03, ADR-155): Person, WebSite y ProfilePage.
+ * Person y WebSite comparten @id y url entre /es/ y /en/; sus textos siguen al idioma (AT-006).
+ * ProfilePage es uno por idioma, con su url e `inLanguage`.
  */
 import { getEntry } from 'astro:content';
 import JsonLd from './JsonLd.astro';
-import { buildPerson, buildWebSite } from './structured-data';
+import { buildPerson, buildProfilePage, buildWebSite } from './structured-data';
 import { langFromLocale } from '../../i18n/lang';
 import { getRoute } from '../../i18n/routes';
 import portrait from '../../assets/felipe_cuevas.webp';
@@ -29,7 +30,9 @@ const person = buildPerson(context, {
   contactType: content.contactType[lang],
 });
 const website = buildWebSite(context);
+const profilePage = buildProfilePage(context);
 ---
 
 <JsonLd data={person} />
 <JsonLd data={website} />
+<JsonLd data={profilePage} />

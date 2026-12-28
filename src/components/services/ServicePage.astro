@@ -34,7 +34,6 @@ const og = {
 const jsonLd = buildServices(
   {
     site: Astro.site!,
-    homePath: getRoute('home', lang),
     contactPath: getRoute('contact', lang),
     pagePath: getRoute(data.route, lang),
     serviceType: data.name[lang],

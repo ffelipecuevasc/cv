@@ -2,6 +2,8 @@
 /*
  * Metadatos de SEO del <head> por idioma (E30-I01, ADR-001, ADR-019).
  * - canonical propio y hreflang recíprocos es-CL / en-US, con x-default a la versión /es/.
+ *   Las páginas indexables suman los genéricos `es` y `en`, para quien no coincide con la
+ *   región (ADR-155); las noindex no los llevan.
  * - Open Graph y Twitter por idioma, con og:locale y og:locale:alternate.
  * - ogImage es provisoria y opcional: sin ella no se emite imagen (las imágenes por
  *   idioma llegan en E170-I02).
@@ -45,7 +47,9 @@ const image = ogImage && { ...ogImage, src: abs(ogImage.src) };
 {noindex && <meta name="robots" content={follow ? 'noindex, follow' : 'noindex, nofollow'} />}
 <link rel="canonical" href={canonical} />
 <link rel="alternate" hreflang={langCodes.es} href={abs(paths.es)} />
+{!noindex && <link rel="alternate" hreflang="es" href={abs(paths.es)} />}
 <link rel="alternate" hreflang={langCodes.en} href={abs(paths.en)} />
+{!noindex && <link rel="alternate" hreflang="en" href={abs(paths.en)} />}
 <link rel="alternate" hreflang="x-default" href={abs(paths.es)} />
 
 <meta property="og:type" content="website" />

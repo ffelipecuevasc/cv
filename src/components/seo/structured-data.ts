@@ -1,7 +1,9 @@
 /*
  * Constructores de datos estructurados schema.org (E40-I03, AT-006, ADR-001, ADR-053).
  * - Person y WebSite con @id estables compartidos entre /es/ y /en/: son la misma entidad
- *   en las dos versiones. Se conservan los @id del sitio antiguo (`main:index.html`).
+ *   en las dos versiones. Se conservan los @id del sitio antiguo (`main:index.html`). Por eso
+ *   su `url` es fija, la de x-default (/es/): un @id no declara dos url distintas (ADR-155).
+ * - ProfilePage, en cambio, es uno por idioma (@id `<página>#perfil`) y apunta a las dos.
  * - `hasCredential` se genera desde src/data/certifications.ts: nunca se escribe a mano,
  *   así que coincide con la cifra del hero (ADR-053).
  * - `sameAs` y el correo salen de social-links.ts (ADR-044).
@@ -11,6 +13,7 @@
 import { certifications, type CertificationIssuer } from '../../data/certifications';
 import { socialLinks } from '../layout/social-links';
 import { langCodes, type Lang } from '../../i18n/lang';
+import { getRoute } from '../../i18n/routes';
 
 /** Emisor de cada credencial. Si se agrega un emisor a los datos, TypeScript exige sumarlo aquí. */
 export const issuerOrganizations: Record<CertificationIssuer, { name: string; url: string }> = {
@@ -53,6 +56,9 @@ export const entityIds = (site: URL) => ({
   website: absolute(site, '/#sitio'),
 });
 
+/** `url` de Person y WebSite en los dos idiomas: la portada de x-default (ADR-155). */
+const entityUrl = (site: URL) => absolute(site, getRoute('home', 'es'));
+
 /** Correo de contacto, tomado de las redes del sitio. */
 export const contactEmail = (): string => {
   const link = socialLinks.find((item) => item.icon === 'email');
@@ -75,7 +81,7 @@ export const buildCredentials = () =>
   }));
 
 export const buildPerson = (context: StructuredDataContext, content: PersonContent) => {
-  const { site, homePath, contactPath, image } = context;
+  const { site, contactPath, image } = context;
   const email = contactEmail();
   const languages = Object.values(langCodes);
   return {
@@ -83,7 +89,7 @@ export const buildPerson = (context: StructuredDataContext, content: PersonConte
     '@type': 'Person',
     '@id': entityIds(site).person,
     name: 'Felipe Cuevas',
-    url: absolute(site, homePath),
+    url: entityUrl(site),
     email,
     image,
     jobTitle: content.jobTitle,
@@ -107,29 +113,48 @@ export const buildPerson = (context: StructuredDataContext, content: PersonConte
 
 /**
  * Person de Educación (E50-I02): misma entidad que la portada (mismo @id), con las credenciales
- * derivadas de los datos. `url` es la portada del idioma, como en el Person de Inicio.
+ * derivadas de los datos. `url` es la misma que en el Person de Inicio (ADR-155).
  */
-export const buildEducationPerson = (site: URL, homePath: string) => ({
+export const buildEducationPerson = (site: URL) => ({
   '@context': 'https://schema.org',
   '@type': 'Person',
   '@id': entityIds(site).person,
   name: 'Felipe Cuevas',
-  url: absolute(site, homePath),
+  url: entityUrl(site),
   alumniOf: [university(inacap), university(iplacex), university('Universidad de Chile')],
   hasCredential: buildCredentials(),
 });
 
 export const buildWebSite = (context: StructuredDataContext) => {
-  const { lang, site, homePath } = context;
+  const { site } = context;
   const ids = entityIds(site);
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     '@id': ids.website,
-    url: absolute(site, homePath),
+    url: entityUrl(site),
     name: 'Felipe Cuevas',
-    inLanguage: langCodes[lang],
+    inLanguage: Object.values(langCodes),
     author: { '@id': ids.person },
+  };
+};
+
+/**
+ * ProfilePage de la portada del idioma (ADR-155). Sin `dateCreated` ni `dateModified` mientras
+ * no haya una fecha real (mismo criterio que `lastmod`, ADR-094).
+ */
+export const buildProfilePage = (context: StructuredDataContext) => {
+  const { lang, site, homePath } = context;
+  const ids = entityIds(site);
+  const page = absolute(site, homePath);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    '@id': `${page}#perfil`,
+    url: page,
+    inLanguage: langCodes[lang],
+    mainEntity: { '@id': ids.person },
+    isPartOf: { '@id': ids.website },
   };
 };
 
@@ -143,7 +168,6 @@ export interface ServiceContent {
 
 export interface ServicesContext {
   site: URL;
-  homePath: string;
   contactPath: string;
   /** Ruta de la página de servicio, con barra final. */
   pagePath: string;
@@ -158,7 +182,7 @@ export interface ServicesContext {
  * `availableLanguage` no es propiedad de `Service`: va en su canal (`availableChannel`).
  */
 export const buildServices = (context: ServicesContext, services: ServiceContent[]) => {
-  const { site, homePath, contactPath, pagePath, serviceType, country, region } = context;
+  const { site, contactPath, pagePath, serviceType, country, region } = context;
   const page = absolute(site, pagePath);
   return {
     '@context': 'https://schema.org',
@@ -173,7 +197,7 @@ export const buildServices = (context: ServicesContext, services: ServiceContent
         '@type': 'Person',
         '@id': entityIds(site).person,
         name: 'Felipe Cuevas',
-        url: absolute(site, homePath),
+        url: entityUrl(site),
       },
       areaServed: [
         { '@type': 'Country', name: country },

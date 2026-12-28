@@ -44,6 +44,30 @@ const check = (ok, message) => {
 };
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
+// ADR-155: `hreflang` de una página indexable, como [código, idioma de la URL de destino].
+const HREFLANG = [
+  ['es-CL', 'es'],
+  ['es', 'es'],
+  ['en-US', 'en'],
+  ['en', 'en'],
+  ['x-default', 'es'],
+];
+/**
+ * ¿Las alternativas (del `<head>` o del sitemap) son exactamente las esperadas para este par de
+ * URL? Las páginas noindex no llevan los genéricos `es` ni `en`.
+ */
+const sameHreflang = (links, urls, { indexable = true } = {}) => {
+  const pairs = (list) => list.map(([code, href]) => `${code} ${href}`).sort();
+  const expected = HREFLANG.filter(([code, lang]) => indexable || code !== lang).map(
+    ([code, lang]) => [code, urls[lang]],
+  );
+  const found = links
+    .filter((l) => l.rel === 'alternate' && l.hreflang)
+    .map((l) => [l.hreflang, l.href]);
+  return same(pairs(found), pairs(expected));
+};
+const HREFLANG_MESSAGE = 'hreflang es-CL, es, en-US, en y x-default (→ /es/), con barra final';
+
 const decode = (value) =>
   value
     .replace(/&amp;/g, '&')
@@ -102,13 +126,13 @@ for (const [lang, info] of Object.entries(LANGS)) {
   // --- Metadatos ---
   check(html.includes(`<html lang="${info.code}"`), `<html lang="${info.code}">`);
   check(
-    title.length > 0 && title.length <= 70,
-    `title presente y de hasta 70 caracteres (${title.length})`,
+    title.length > 0 && title.length <= 60,
+    `title de Inicio presente y de hasta 60 caracteres (${title.length})`,
   );
   const description = meta('description') ?? '';
   check(
-    description.length >= 50 && description.length <= 170,
-    `description de 50 a 170 caracteres (${description.length})`,
+    description.length >= 50 && description.length <= 160,
+    `description de Inicio de 50 a 160 caracteres (${description.length})`,
   );
   const icon = links.find((l) => l.rel === 'icon');
   check(
@@ -119,18 +143,7 @@ for (const [lang, info] of Object.entries(LANGS)) {
   );
   check(links.filter((l) => l.rel === 'canonical').length === 1, 'un solo canonical');
   check(links.find((l) => l.rel === 'canonical')?.href === canonical, `canonical = ${canonical}`);
-  const alternates = links.filter((l) => l.rel === 'alternate' && l.hreflang);
-  check(
-    same(
-      alternates.map((l) => [l.hreflang, l.href]).sort(),
-      [
-        ['en-US', `${SITE}/en/`],
-        ['es-CL', `${SITE}/es/`],
-        ['x-default', `${SITE}/es/`],
-      ].sort(),
-    ),
-    'hreflang es-CL, en-US y x-default (→ /es/) recíprocos y con barra final',
-  );
+  check(sameHreflang(links, { es: `${SITE}/es/`, en: `${SITE}/en/` }), HREFLANG_MESSAGE);
   check(meta('og:type') === 'website', 'og:type = website');
   check(meta('og:locale') === info.og, `og:locale = ${info.og}`);
   check(
@@ -172,11 +185,23 @@ for (const [lang, info] of Object.entries(LANGS)) {
   );
   check(meta('twitter:card') === 'summary_large_image', 'twitter:card = summary_large_image');
 
+  // --- Hero: frase del perfil Instructor (ADR-155) ---
+  const h1 = /<h1[\s\S]*?<\/h1>/.exec(html)?.[0] ?? '';
+  const phrase = { es: 'Desarrollo con Agentes de IA', en: 'AI Agent Development' }[lang];
+  check(
+    /<span class="sr-only"[^>]*>([^<]*)<\/span>/.exec(h1)?.[1] === phrase,
+    `el primer sr-only del <h1> (perfil Instructor) dice «${phrase}»`,
+  );
+  check(
+    /<span class="typewriter-text"[^>]*>([^<]*)<\/span>/.exec(h1)?.[1] === phrase,
+    `la máquina de escribir parte en «${phrase}» (lo que se ve sin JavaScript)`,
+  );
+
   // --- JSON-LD ---
   const blocks = [
     ...head.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g),
   ].map((m) => m[1]);
-  check(blocks.length === 2, `2 bloques JSON-LD (${blocks.length})`);
+  check(blocks.length === 3, `3 bloques JSON-LD (${blocks.length})`);
   const parsed = [];
   for (const block of blocks) {
     try {
@@ -187,12 +212,14 @@ for (const [lang, info] of Object.entries(LANGS)) {
   }
   const person = parsed.find((d) => d['@type'] === 'Person');
   const website = parsed.find((d) => d['@type'] === 'WebSite');
+  const profile = parsed.find((d) => d['@type'] === 'ProfilePage');
   check(Boolean(person) && Boolean(website), 'hay un Person y un WebSite');
+  check(Boolean(profile), 'hay un ProfilePage (ADR-155)');
   check(
     parsed.length > 0 && parsed.every((d) => d['@context'] === 'https://schema.org'),
     '@context = https://schema.org',
   );
-  pages[lang] = { person, website };
+  pages[lang] = { person, website, profile };
   if (!person || !website) continue;
 
   check(person['@id'] === `${SITE}/#felipe-cuevas`, 'Person @id estable');
@@ -200,7 +227,7 @@ for (const [lang, info] of Object.entries(LANGS)) {
     person.name === 'Felipe Cuevas' && !('alternateName' in person),
     'Person name «Felipe Cuevas», sin alternateName',
   );
-  check(person.url === canonical, 'Person url = portada del idioma');
+  check(person.url === `${SITE}/es/`, 'Person url = /es/ en los dos idiomas (ADR-155)');
   check(
     person.email === socialLinks.find((l) => l.icon === 'email').href.replace('mailto:', ''),
     'email desde social-links.ts',
@@ -218,11 +245,11 @@ for (const [lang, info] of Object.entries(LANGS)) {
     ),
     'sameAs desde social-links.ts',
   );
-  check(Array.isArray(person.jobTitle) && person.jobTitle.length === 3, 'jobTitle con 3 cargos');
+  check(Array.isArray(person.jobTitle) && person.jobTitle.length === 4, 'jobTitle con 4 cargos');
   check(person.description.length > 50, 'Person description');
   check(
-    Array.isArray(person.knowsAbout) && person.knowsAbout.length === 13,
-    'knowsAbout con 13 temas',
+    Array.isArray(person.knowsAbout) && person.knowsAbout.length === 20,
+    'knowsAbout con 20 temas',
   );
 
   const credentials = person.hasCredential ?? [];
@@ -269,9 +296,23 @@ for (const [lang, info] of Object.entries(LANGS)) {
   );
 
   check(website['@id'] === `${SITE}/#sitio`, 'WebSite @id estable');
-  check(website.url === canonical, 'WebSite url = portada del idioma');
-  check(website.inLanguage === info.code, `WebSite inLanguage = ${info.code}`);
+  check(website.url === `${SITE}/es/`, 'WebSite url = /es/ en los dos idiomas (ADR-155)');
+  check(same(website.inLanguage, ['es-CL', 'en-US']), 'WebSite inLanguage = ["es-CL", "en-US"]');
   check(website.author?.['@id'] === person['@id'], 'WebSite author → @id de Person');
+
+  // ProfilePage (ADR-155): uno por idioma, con Person como entidad principal.
+  check(profile?.['@id'] === `${canonical}#perfil`, 'ProfilePage @id = <página>#perfil');
+  check(profile?.url === canonical, 'ProfilePage url = la página');
+  check(profile?.inLanguage === info.code, `ProfilePage inLanguage = ${info.code}`);
+  check(
+    profile?.mainEntity?.['@id'] === `${SITE}/#felipe-cuevas`,
+    'ProfilePage mainEntity → @id de Person',
+  );
+  check(profile?.isPartOf?.['@id'] === `${SITE}/#sitio`, 'ProfilePage isPartOf → @id de WebSite');
+  check(
+    Boolean(profile) && !('dateCreated' in profile) && !('dateModified' in profile),
+    'ProfilePage sin dateCreated ni dateModified (sin fecha real, ADR-094)',
+  );
 
   const allUrls = urls(parsed);
   check(
@@ -290,7 +331,6 @@ const EDUCATION = { es: 'es/educacion', en: 'en/education' };
 const education = {};
 for (const [lang, info] of Object.entries(LANGS)) {
   const route = EDUCATION[lang];
-  const other = EDUCATION[info.other];
   console.log(`\n/${route}/ (${info.code})`);
   const html = read(`${route}/index.html`);
   const head = html.slice(html.indexOf('<head'), html.indexOf('</head>'));
@@ -309,18 +349,8 @@ for (const [lang, info] of Object.entries(LANGS)) {
   );
   check(links.find((l) => l.rel === 'canonical')?.href === canonical, `canonical = ${canonical}`);
   check(
-    same(
-      links
-        .filter((l) => l.rel === 'alternate' && l.hreflang)
-        .map((l) => [l.hreflang, l.href])
-        .sort(),
-      [
-        [LANGS[lang].code, canonical],
-        [LANGS[info.other].code, `${SITE}/${other}/`],
-        ['x-default', `${SITE}/${EDUCATION.es}/`],
-      ].sort(),
-    ),
-    'hreflang recíprocos con barra final y x-default → /es/',
+    sameHreflang(links, { es: `${SITE}/${EDUCATION.es}/`, en: `${SITE}/${EDUCATION.en}/` }),
+    HREFLANG_MESSAGE,
   );
   check(meta('og:url') === canonical && meta('og:locale') === info.og, 'og:url y og:locale');
   check(
@@ -477,6 +507,7 @@ for (const [lang, info] of Object.entries(LANGS)) {
   }
   check(ld.length === 1 && eduPerson?.['@type'] === 'Person', 'un bloque JSON-LD Person');
   check(eduPerson?.['@id'] === `${SITE}/#felipe-cuevas`, 'Person @id = el de la portada');
+  check(eduPerson?.url === `${SITE}/es/`, 'Person url = /es/, como en la portada (ADR-155)');
   check(
     certifications.every(
       (c, i) =>
@@ -513,7 +544,6 @@ const routeExists = (path) => existsSync(join(DIST, path, 'index.html'));
 const experience = {};
 for (const [lang, info] of Object.entries(LANGS)) {
   const route = EXPERIENCE[lang];
-  const other = EXPERIENCE[info.other];
   console.log(`\n/${route}/ (${info.code})`);
   const html = read(`${route}/index.html`);
   const head = html.slice(html.indexOf('<head'), html.indexOf('</head>'));
@@ -532,18 +562,8 @@ for (const [lang, info] of Object.entries(LANGS)) {
   );
   check(links.find((l) => l.rel === 'canonical')?.href === canonical, `canonical = ${canonical}`);
   check(
-    same(
-      links
-        .filter((l) => l.rel === 'alternate' && l.hreflang)
-        .map((l) => [l.hreflang, l.href])
-        .sort(),
-      [
-        [LANGS[lang].code, canonical],
-        [LANGS[info.other].code, `${SITE}/${other}/`],
-        ['x-default', `${SITE}/${EXPERIENCE.es}/`],
-      ].sort(),
-    ),
-    'hreflang recíprocos con barra final y x-default → /es/',
+    sameHreflang(links, { es: `${SITE}/${EXPERIENCE.es}/`, en: `${SITE}/${EXPERIENCE.en}/` }),
+    HREFLANG_MESSAGE,
   );
   check(meta('og:url') === canonical && meta('og:locale') === info.og, 'og:url y og:locale');
   check(
@@ -701,7 +721,6 @@ const DEVELOPER_TEXT = {
 const developer = {};
 for (const [lang, info] of Object.entries(LANGS)) {
   const route = DEVELOPER[lang];
-  const other = DEVELOPER[info.other];
   console.log(`\n/${route}/ (${info.code})`);
   if (!existsSync(join(DIST, route, 'index.html'))) {
     check(false, `existe dist/${route}/index.html`);
@@ -724,18 +743,8 @@ for (const [lang, info] of Object.entries(LANGS)) {
   );
   check(links.find((l) => l.rel === 'canonical')?.href === canonical, `canonical = ${canonical}`);
   check(
-    same(
-      links
-        .filter((l) => l.rel === 'alternate' && l.hreflang)
-        .map((l) => [l.hreflang, l.href])
-        .sort(),
-      [
-        [LANGS[lang].code, canonical],
-        [LANGS[info.other].code, `${SITE}/${other}/`],
-        ['x-default', `${SITE}/${DEVELOPER.es}/`],
-      ].sort(),
-    ),
-    'hreflang recíprocos con barra final y x-default → /es/',
+    sameHreflang(links, { es: `${SITE}/${DEVELOPER.es}/`, en: `${SITE}/${DEVELOPER.en}/` }),
+    HREFLANG_MESSAGE,
   );
   check(meta('og:url') === canonical && meta('og:locale') === info.og, 'og:url y og:locale');
   check(
@@ -880,7 +889,6 @@ const LINKEDIN_EXPERIENCE = 'https://www.linkedin.com/in/ffelipecuevasc/details/
 const lecturer = {};
 for (const [lang, info] of Object.entries(LANGS)) {
   const route = LECTURER[lang];
-  const other = LECTURER[info.other];
   console.log(`\n/${route}/ (${info.code})`);
   if (!existsSync(join(DIST, route, 'index.html'))) {
     check(false, `existe dist/${route}/index.html`);
@@ -903,18 +911,8 @@ for (const [lang, info] of Object.entries(LANGS)) {
   );
   check(links.find((l) => l.rel === 'canonical')?.href === canonical, `canonical = ${canonical}`);
   check(
-    same(
-      links
-        .filter((l) => l.rel === 'alternate' && l.hreflang)
-        .map((l) => [l.hreflang, l.href])
-        .sort(),
-      [
-        [LANGS[lang].code, canonical],
-        [LANGS[info.other].code, `${SITE}/${other}/`],
-        ['x-default', `${SITE}/${LECTURER.es}/`],
-      ].sort(),
-    ),
-    'hreflang recíprocos con barra final y x-default → /es/',
+    sameHreflang(links, { es: `${SITE}/${LECTURER.es}/`, en: `${SITE}/${LECTURER.en}/` }),
+    HREFLANG_MESSAGE,
   );
   check(meta('og:url') === canonical && meta('og:locale') === info.og, 'og:url y og:locale');
   check(
@@ -1116,7 +1114,6 @@ console.log('\nCertificado REUF');
 check(existsSync(join(DIST, REUF_CERTIFICATE)), `existe dist${REUF_CERTIFICATE} (AT-043)`);
 for (const [lang, info] of Object.entries(LANGS)) {
   const route = INSTRUCTOR[lang];
-  const other = INSTRUCTOR[info.other];
   console.log(`\n/${route}/ (${info.code})`);
   if (!existsSync(join(DIST, route, 'index.html'))) {
     check(false, `existe dist/${route}/index.html`);
@@ -1139,18 +1136,8 @@ for (const [lang, info] of Object.entries(LANGS)) {
   );
   check(links.find((l) => l.rel === 'canonical')?.href === canonical, `canonical = ${canonical}`);
   check(
-    same(
-      links
-        .filter((l) => l.rel === 'alternate' && l.hreflang)
-        .map((l) => [l.hreflang, l.href])
-        .sort(),
-      [
-        [LANGS[lang].code, canonical],
-        [LANGS[info.other].code, `${SITE}/${other}/`],
-        ['x-default', `${SITE}/${INSTRUCTOR.es}/`],
-      ].sort(),
-    ),
-    'hreflang recíprocos con barra final y x-default → /es/',
+    sameHreflang(links, { es: `${SITE}/${INSTRUCTOR.es}/`, en: `${SITE}/${INSTRUCTOR.en}/` }),
+    HREFLANG_MESSAGE,
   );
   check(meta('og:url') === canonical && meta('og:locale') === info.og, 'og:url y og:locale');
   check(
@@ -1429,7 +1416,6 @@ for (const cover of new Set(BOOTCAMPS.map((b) => b[3]))) {
 }
 for (const [lang, info] of Object.entries(LANGS)) {
   const route = TALENTO[lang];
-  const other = TALENTO[info.other];
   console.log(`\n/${route}/ (${info.code})`);
   if (!existsSync(join(DIST, route, 'index.html'))) {
     check(false, `existe dist/${route}/index.html`);
@@ -1453,18 +1439,8 @@ for (const [lang, info] of Object.entries(LANGS)) {
   );
   check(links.find((l) => l.rel === 'canonical')?.href === canonical, `canonical = ${canonical}`);
   check(
-    same(
-      links
-        .filter((l) => l.rel === 'alternate' && l.hreflang)
-        .map((l) => [l.hreflang, l.href])
-        .sort(),
-      [
-        [LANGS[lang].code, canonical],
-        [LANGS[info.other].code, `${SITE}/${other}/`],
-        ['x-default', `${SITE}/${TALENTO.es}/`],
-      ].sort(),
-    ),
-    'hreflang recíprocos con barra final y x-default → /es/',
+    sameHreflang(links, { es: `${SITE}/${TALENTO.es}/`, en: `${SITE}/${TALENTO.en}/` }),
+    HREFLANG_MESSAGE,
   );
   check(meta('og:url') === canonical && meta('og:locale') === info.og, 'og:url y og:locale');
   check(
@@ -1939,18 +1915,8 @@ for (const [lang, info] of Object.entries(LANGS)) {
   );
   check(links.find((l) => l.rel === 'canonical')?.href === canonical, `canonical = ${canonical}`);
   check(
-    same(
-      links
-        .filter((l) => l.rel === 'alternate' && l.hreflang)
-        .map((l) => [l.hreflang, l.href])
-        .sort(),
-      [
-        [LANGS[lang].code, canonical],
-        [LANGS[info.other].code, `${SITE}/${other}/`],
-        ['x-default', `${SITE}/${FORUM.es}/`],
-      ].sort(),
-    ),
-    'hreflang recíprocos con barra final y x-default → /es/',
+    sameHreflang(links, { es: `${SITE}/${FORUM.es}/`, en: `${SITE}/${FORUM.en}/` }),
+    HREFLANG_MESSAGE,
   );
   check(meta('og:url') === canonical && meta('og:locale') === info.og, 'og:url y og:locale');
   check(
@@ -2184,18 +2150,8 @@ for (const [lang, info] of Object.entries(LANGS)) {
   );
   check(links.find((l) => l.rel === 'canonical')?.href === canonical, `canonical = ${canonical}`);
   check(
-    same(
-      links
-        .filter((l) => l.rel === 'alternate' && l.hreflang)
-        .map((l) => [l.hreflang, l.href])
-        .sort(),
-      [
-        [LANGS[lang].code, canonical],
-        [LANGS[info.other].code, `${SITE}/${other}/`],
-        ['x-default', `${SITE}/${RESOURCES.es}/`],
-      ].sort(),
-    ),
-    'hreflang recíprocos con barra final y x-default → /es/',
+    sameHreflang(links, { es: `${SITE}/${RESOURCES.es}/`, en: `${SITE}/${RESOURCES.en}/` }),
+    HREFLANG_MESSAGE,
   );
   check(meta('og:url') === canonical && meta('og:locale') === info.og, 'og:url y og:locale');
   check(
@@ -2471,18 +2427,11 @@ for (const [lang, info] of Object.entries(LANGS)) {
   check((meta('description') ?? '').length >= 70, 'meta description propia (70 caracteres o más)');
   check(links.find((l) => l.rel === 'canonical')?.href === canonical, `canonical = ${canonical}`);
   check(
-    same(
-      links
-        .filter((l) => l.rel === 'alternate' && l.hreflang)
-        .map((l) => [l.hreflang, l.href])
-        .sort(),
-      [
-        [info.code, canonical],
-        [LANGS[info.other].code, `${SITE}${other}`],
-        ['x-default', `${SITE}${ARTICLE_PAGES[ARTICLE.id].es}`],
-      ].sort(),
-    ),
-    'hreflang recíprocos con barra final y x-default → /es/ (ADR-098)',
+    sameHreflang(links, {
+      es: `${SITE}${ARTICLE_PAGES[ARTICLE.id].es}`,
+      en: `${SITE}${ARTICLE_PAGES[ARTICLE.id].en}`,
+    }),
+    HREFLANG_MESSAGE,
   );
   check(
     meta('og:url') === canonical && meta('og:locale') === info.og,
@@ -2725,18 +2674,8 @@ for (const [lang, info] of Object.entries(LANGS)) {
   check(html.includes(`<html lang="${info.code}"`), `<html lang="${info.code}">`);
   check(links.find((l) => l.rel === 'canonical')?.href === canonical, `canonical = ${canonical}`);
   check(
-    same(
-      links
-        .filter((l) => l.rel === 'alternate' && l.hreflang)
-        .map((l) => [l.hreflang, l.href])
-        .sort(),
-      [
-        [LANGS[lang].code, canonical],
-        [LANGS[info.other].code, `${SITE}/${other}/`],
-        ['x-default', `${SITE}/${ROUTE_PAGE.es}/`],
-      ].sort(),
-    ),
-    'hreflang recíprocos con barra final y x-default → /es/',
+    sameHreflang(links, { es: `${SITE}/${ROUTE_PAGE.es}/`, en: `${SITE}/${ROUTE_PAGE.en}/` }),
+    HREFLANG_MESSAGE,
   );
   const body = html.slice(html.indexOf('<body'));
   const mainHtml = body.slice(body.indexOf('<main'), body.indexOf('</main>'));
@@ -2931,18 +2870,11 @@ for (const [lang, info] of Object.entries(LANGS)) {
   );
   check(links.find((l) => l.rel === 'canonical')?.href === canonical, `canonical = ${canonical}`);
   check(
-    same(
-      links
-        .filter((l) => l.rel === 'alternate' && l.hreflang)
-        .map((l) => [l.hreflang, l.href])
-        .sort(),
-      [
-        [LANGS[lang].code, canonical],
-        [LANGS[info.other].code, `${SITE}/${other}/`],
-        ['x-default', `${SITE}/${CONTACT_ROUTES.es}/`],
-      ].sort(),
-    ),
-    'hreflang recíprocos con barra final y x-default → /es/',
+    sameHreflang(links, {
+      es: `${SITE}/${CONTACT_ROUTES.es}/`,
+      en: `${SITE}/${CONTACT_ROUTES.en}/`,
+    }),
+    HREFLANG_MESSAGE,
   );
   check(meta('og:url') === canonical && meta('og:locale') === info.og, 'og:url y og:locale');
   check(
@@ -3177,6 +3109,14 @@ for (const [lang, path] of Object.entries({ es: '/es/agradecimiento/', en: '/en/
     routesSource.includes(`thankYou: { es: '/es/agradecimiento/', en: '/en/thank-you/' }`),
     `thankYou.${lang} = ${path} en el mapa de rutas`,
   );
+  check(
+    sameHreflang(
+      tags(read(`${path.slice(1)}index.html`), 'link'),
+      { es: `${SITE}/es/agradecimiento/`, en: `${SITE}/en/thank-you/` },
+      { indexable: false },
+    ),
+    `noindex: ${path} con es-CL, en-US y x-default, sin es ni en`,
+  );
   const formHtml = read(`${CONTACT_ROUTES[lang]}/index.html`);
   check(
     attrs(/<form[^>]*data-contact-form[^>]*>/.exec(formHtml)?.[0] ?? '')['data-thank-you'] === path,
@@ -3277,18 +3217,11 @@ for (const [lang, info] of Object.entries(LANGS)) {
   );
   check(links.find((l) => l.rel === 'canonical')?.href === canonical, `canonical = ${canonical}`);
   check(
-    same(
-      links
-        .filter((l) => l.rel === 'alternate' && l.hreflang)
-        .map((l) => [l.hreflang, l.href])
-        .sort(),
-      [
-        [LANGS[lang].code, canonical],
-        [LANGS[info.other].code, `${SITE}/${other}/`],
-        ['x-default', `${SITE}/${PRIVACY_ROUTES.es}/`],
-      ].sort(),
-    ),
-    'hreflang recíprocos con barra final y x-default → /es/',
+    sameHreflang(links, {
+      es: `${SITE}/${PRIVACY_ROUTES.es}/`,
+      en: `${SITE}/${PRIVACY_ROUTES.en}/`,
+    }),
+    HREFLANG_MESSAGE,
   );
   check(meta('og:url') === canonical && meta('og:locale') === info.og, 'og:url y og:locale');
   check(
@@ -3691,18 +3624,8 @@ console.log('\n404 (raíz, /es/ y /en/)');
       `canonical = ${canonical404[name]}`,
     );
     check(
-      same(
-        links
-          .filter((l) => l.rel === 'alternate' && l.hreflang)
-          .map((l) => [l.hreflang, l.href])
-          .sort(),
-        [
-          ['es-CL', `${SITE}/es/404/`],
-          ['en-US', `${SITE}/en/404/`],
-          ['x-default', `${SITE}/es/404/`],
-        ].sort(),
-      ),
-      'hreflang recíprocos hacia /es/404/ y /en/404/ y x-default → /es/',
+      sameHreflang(links, { es: `${SITE}/es/404/`, en: `${SITE}/en/404/` }, { indexable: false }),
+      'noindex: hreflang es-CL, en-US y x-default hacia /es/404/ y /en/404/, sin es ni en',
     );
     check(
       meta('og:url') === canonical404[name] && meta('og:locale') === info.og,
@@ -3784,6 +3707,9 @@ if (es?.person && en?.person) {
     es.person['@id'] === en.person['@id'] && es.website['@id'] === en.website['@id'],
     '@id compartidos entre /es/ y /en/',
   );
+  check(es.person.url === en.person.url, 'Person url igual en /es/ y /en/');
+  check(es.website.url === en.website.url, 'WebSite url igual en /es/ y /en/');
+  check(es.profile?.['@id'] !== en.profile?.['@id'], 'ProfilePage con @id distinto en /es/ y /en/');
   check(es.person.description !== en.person.description, 'Person description distinta por idioma');
   check(!same(es.person.jobTitle, en.person.jobTitle), 'jobTitle distinto por idioma');
   check(
@@ -3842,7 +3768,7 @@ check(
 
 // --- Sitemap, robots.txt y canónicas (E180-I02, ADR-094) ---
 // El sitemap debe listar exactamente las páginas indexables del `dist/` (las que no llevan `noindex`),
-// sin la raíz `/` (E180-I03), con alternativas es-CL / en-US recíprocas que coincidan con los
+// sin la raíz `/` (E180-I03), con las alternativas de ADR-155 recíprocas que coincidan con los
 // `hreflang` de cada página y con la canónica propia.
 console.log('\nSitemap, robots.txt y canónicas');
 {
@@ -3921,11 +3847,11 @@ console.log('\nSitemap, robots.txt y canónicas');
     !/<lastmod>|<changefreq>|<priority>/.test(sitemap),
     'sitemap sin lastmod, changefreq ni priority (opcionales y sin fecha real, ADR-094)',
   );
-  // E180-I03, ADR-098: cada URL lleva es-CL, en-US y x-default (22 × 3 = 66 enlaces).
+  // ADR-098 y ADR-155: cada URL lleva las cinco alternativas (32 × 5 = 160 enlaces).
   const totalLinks = entries.reduce((sum, e) => sum + e.alternates.length, 0);
   check(
-    totalLinks === entries.length * 3,
-    `el sitemap tiene 3 alternativas por URL (es-CL, en-US y x-default): ${totalLinks} enlaces en ${entries.length} URL`,
+    totalLinks === entries.length * HREFLANG.length,
+    `el sitemap tiene ${HREFLANG.length} alternativas por URL: ${totalLinks} enlaces en ${entries.length} URL`,
   );
   check(
     same([...locs].sort(), indexable.map(([path]) => `${SITE}${path}`).sort()),
@@ -3944,9 +3870,10 @@ console.log('\nSitemap, robots.txt y canónicas');
     check(page.canonical === entry.loc, `${path}: canonical = URL del sitemap`);
     const pairs = (list) => list.map((a) => `${a.hreflang}=${a.href}`).sort();
     const hreflangs = entry.alternates.map((a) => a.hreflang).sort();
+    const hrefOf = (code) => entry.alternates.find((a) => a.hreflang === code)?.href;
     check(
-      same(hreflangs, ['en-US', 'es-CL', 'x-default']),
-      `${path}: alternativas es-CL, en-US y x-default (${hreflangs.join(', ')})`,
+      sameHreflang(entry.alternates, { es: hrefOf('es-CL'), en: hrefOf('en-US') }),
+      `${path}: alternativas es-CL, es, en-US, en y x-default (${hreflangs.join(', ')})`,
     );
     // ADR-019, ADR-098: x-default apunta a la versión /es/ de la misma página (la misma URL que es-CL).
     const esAlt = entry.alternates.find((a) => a.hreflang === 'es-CL')?.href;
@@ -4262,20 +4189,7 @@ if (!existsSync(headersPath)) {
 
       check(html.includes(`<html lang="${info.code}"`), `<html lang="${info.code}">`);
       check(links.find((l) => l.rel === 'canonical')?.href === SITE + path, 'canonical propio');
-      check(
-        same(
-          links
-            .filter((l) => l.hreflang && l.rel === 'alternate')
-            .map((l) => [l.hreflang, l.href])
-            .sort(),
-          [
-            ['en-US', SITE + paths.en],
-            ['es-CL', SITE + paths.es],
-            ['x-default', SITE + paths.es],
-          ],
-        ),
-        'hreflang es-CL, en-US y x-default',
-      );
+      check(sameHreflang(links, { es: SITE + paths.es, en: SITE + paths.en }), HREFLANG_MESSAGE);
       check(
         decode(/<title>([^<]*)<\/title>/.exec(head)?.[1] ?? '') === seo?.title[lang],
         'title de los datos',
@@ -4598,6 +4512,7 @@ if (!existsSync(headersPath)) {
         graph.every(
           (n) =>
             n.provider?.['@id'] === `${SITE}/#felipe-cuevas` &&
+            n.provider?.url === `${SITE}/es/` &&
             n.serviceType === data.name[lang] &&
             same(
               n.areaServed?.map((a) => a.name),

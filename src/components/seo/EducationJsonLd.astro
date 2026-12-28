@@ -5,11 +5,8 @@
  */
 import JsonLd from './JsonLd.astro';
 import { buildEducationPerson } from './structured-data';
-import { langFromLocale } from '../../i18n/lang';
-import { getRoute } from '../../i18n/routes';
 
-const lang = langFromLocale(Astro.currentLocale);
-const person = buildEducationPerson(Astro.site as URL, getRoute('home', lang));
+const person = buildEducationPerson(Astro.site as URL);
 ---
 
 <JsonLd data={person} />
