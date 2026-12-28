@@ -1600,3 +1600,5 @@ Severidades: Crítica · Alta · Media · Baja. Estados: Abierto · Resuelto (co
 - **Acción propuesta:** tras varias reservas reales, revisar la CPU por invocación en los registros o métricas del Worker (qué vista la separa: no verificado) y, si reservar pasa de 10 ms de forma repetida, decidir.
 
 > **Estado de la numeración (26-12-2026, E240-I06):** AT-194 queda registrado arriba. AT-180 y AT-181 siguen reservados para E220. El siguiente libre es **AT-195**.
+
+> **Estado de la numeración (28-12-2026, cierre de E210-I08):** E210-I08 no abrió ni cerró hallazgos. AT-180 y AT-181 siguen reservados para E220. El siguiente libre sigue siendo **AT-195**.

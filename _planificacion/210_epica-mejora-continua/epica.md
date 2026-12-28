@@ -1,5 +1,5 @@
 # E210 · Mejora continua
-- **Prioridad de la épica:** P1 · **Estado:** [~] En curso · **Tipo:** épica permanente (nunca se cierra; ADR-128, aceptada el 08-12-2026 en E210-I00)
+- **Prioridad de la épica:** P1 · **Estado:** [ ] Pendiente · **Tipo:** épica permanente (nunca se cierra; ADR-128, aceptada el 08-12-2026 en E210-I00)
 - **Creada:** 07-12-2026, a pedido de Felipe, sobre `main` en `b77a4fb` (cierre de E200 y limpieza de ADR-127).
 
 > Estados posibles: [ ] Pendiente · [~] En curso · [x] Terminada · [!] Bloqueada
@@ -52,7 +52,7 @@ E200 terminada (26-11-2026) y la limpieza de ADR-127 (`b77a4fb`, en `main`).
 | [E210-I05](E210-I05-instructor-logos-relatoria.md) | Instructor: logos de los bootcamps, experiencia destacada de Alun y relatorías nuevas (ADR-133) | Mejora | P1 | M | E210-I04 | [x] Terminada (10-12-2026; mergeada con su ajuste posterior en `b57fb8e`; abre AT-176; PageSpeed de Instructor pendiente) |
 | [E210-I06](E210-I06-cifras-barras-brillo.md) | Inicio: conteo de las cifras del Resumen con barras doradas y brillo, en JavaScript puro (ADR-134) | Mejora | P1 | S | E210-I05 | [x] Terminada (22-12-2026; mergeada en `8cd0b68`; abre y resuelve AT-178; PageSpeed de Inicio hecho: 100 en móvil y escritorio, sin regresión) |
 | [E210-I07](E210-I07-certificaciones-marco-unico.md) | Educación: franjas de certificaciones dentro de un marco único y Claude Certified Developer – Professional (ADR-135) | Mejora | P1 | M | E210-I05 | [x] Terminada (22-12-2026; revisada y aprobada por Felipe; mergeada en `c1b540a`; PageSpeed de Educación: 100 en móvil y escritorio, sin regresión; pendientes: lector de pantalla real, Safari y Firefox) |
-| [E210-I08](E210-I08-seo-inicio-agentes-ia.md) | Inicio: SEO y posicionamiento como instructor de desarrollo con agentes de IA, con hreflang genéricos `es` y `en` (ADR-155) | Mejora | P1 | M | E210-I07 | [~] En curso (28-12-2026; Tramos A y B hechos; faltan merge y PageSpeed) |
+| [E210-I08](E210-I08-seo-inicio-agentes-ia.md) | Inicio: SEO y posicionamiento como instructor de desarrollo con agentes de IA, con hreflang genéricos `es` y `en` (ADR-155) | Mejora | P1 | M | E210-I07 | [x] Terminada (28-12-2026; `main` en `3b79e96`; PageSpeed de Inicio: 100 en móvil y escritorio, CLS 0, sin regresión; pendientes en `registro-log.md`) |
 
 Orden de ejecución: el de la tabla. E210-I02 va después de E210-I01 para que la página nueva nazca con la utilidad de animación ya definida y no haya que volver sobre ella. E210-I03 va después de E210-I02 (redactada el 08-12-2026): la CSP y la política de privacidad nueva salen en el mismo merge. E210-I06 (redactada el 21-12-2026) suma el conteo de las cifras de Inicio sobre la aparición al hacer scroll de E210-I01, que no cambia. E210-I07 (redactada el 22-12-2026) toca solo Educación y no depende de E210-I06: puede ejecutarse antes o después sin cambiar la numeración reservada. E210-I08 (redactada el 28-12-2026) toca Inicio y, por los hreflang, el `<head>` y el sitemap de todas las páginas; va después de E210-I07.
 

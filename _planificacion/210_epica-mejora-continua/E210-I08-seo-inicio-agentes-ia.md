@@ -1,5 +1,5 @@
 # E210-I08 · Inicio: SEO y posicionamiento como instructor de desarrollo con agentes de IA
-- **Estado:** [~] En curso (28-12-2026; Tramos A y B hechos; faltan el merge y el PageSpeed en producción)
+- **Estado:** [x] Terminada (28-12-2026; en `main`, `3b79e96`; PageSpeed de Inicio sin regresión; quedan abiertos dos criterios, con su motivo)
 - **Épica:** E210 · Mejora continua · **Tipo:** Mejora · **Prioridad:** P1 · **Tamaño:** M (textos de Inicio, JSON-LD, `Seo.astro`, sitemap y controles de `verify:seo`)
 - **Depende de:** E210-I07 (orden de la tabla) · **Hallazgos que cierra:** — · **ADR relacionados:** ADR-001, ADR-016, ADR-019, ADR-047, ADR-053, ADR-058, ADR-094, ADR-095, ADR-098, ADR-111; registra ADR-155
 - **Redactada:** 28-12-2026, sobre `main` en `249d8edcf497a9e6c0b2050e7c2c491caf124868`, a partir de la auditoría SEO de Inicio (primer tramo de la auditoría del sitio).
@@ -84,7 +84,7 @@ Que Inicio (`/es/` y `/en/`) posicione a Felipe, en es-CL y en-US, como **instru
 - [x] **`verify:seo`:** función auxiliar de hreflang y controles nuevos; probar que fallan ante un caso roto.
 - [x] **Medir el hero** en la matriz de ADR-016 y a 320, 360 y 390 px en móvil, `es`/`en`, claro y oscuro, en los tres perfiles.
 - [x] **Validar el JSON-LD** de `/es/` y `/en/` (sintaxis con `verify:seo`; si Felipe quiere, en la prueba de resultados enriquecidos de Google después del merge).
-- [ ] **Medición:** PageSpeed de `/es/` y `/en/` en producción después del merge, con `scripts/psi.mjs`, contra la última medición (E210-I06, 22-12-2026).
+- [x] **Medición:** PageSpeed de `/es/` y `/en/` en producción después del merge, con `scripts/psi.mjs`, contra la última medición (E210-I06, 22-12-2026).
 - [x] **Bloque para `DESIGN.md` 7.4** en la bitácora.
 
 ## Archivos previstos
@@ -96,15 +96,15 @@ Que Inicio (`/es/` y `/en/`) posicione a Felipe, en es-CL y en-US, como **instru
 - No cambian `public/_headers`, `public/_redirects` ni `wrangler.jsonc`: el JSON-LD es un script de datos y el script en línea del hero no cambia, así que los hashes de la CSP siguen iguales (si `verify:seo` dice otra cosa, el `_headers` nuevo lo pega Felipe, ADR-092).
 
 ## Criterios de aceptación (verificables)
-- [ ] `/es/` y `/en/` sirven el título, la descripción y el texto alternativo de la imagen OG aprobados, también en `og:` y `twitter:`.
-- [ ] El `<h1>` de las dos versiones trae «Desarrollo con Agentes de IA» / «AI Agent Development» en el `sr-only` y como frase inicial de la máquina de escribir; sin JavaScript se ve esa frase.
-- [ ] El rótulo muestra el nombre en las dos versiones; el hero cabe en la matriz de ADR-016 en los 48 casos; CLS 0 al cambiar de perfil y durante la máquina de escribir.
-- [ ] Todas las páginas indexables y el sitemap llevan `es-CL`, `es`, `en-US`, `en` y `x-default`, recíprocos y con barra final; `verify:seo` lo controla.
-- [ ] Inicio trae `ProfilePage`, `Person` y `WebSite` válidos; `url` de `Person` y `WebSite` igual en `/es/` y `/en/`; `hasCredential` sigue derivado de los datos (ADR-053).
-- [ ] Ningún texto nuevo afirma algo que no esté en el contenido del sitio (sección «Respaldo»).
-- [ ] PageSpeed de `/es/` y `/en/` en producción sin regresión frente a E210-I06 (100 en móvil y escritorio, CLS 0, TBT 0 ms).
-- [ ] `pnpm build`, `pnpm check`, `pnpm lint`, `pnpm format:check`, `pnpm verify`, `pnpm check:i18n`, `pnpm verify:seo` y `pnpm check:redirects` sin errores.
-- [ ] Cumple la Definition of Done global.
+- [x] `/es/` y `/en/` sirven el título, la descripción y el texto alternativo de la imagen OG aprobados, también en `og:` y `twitter:`. _(Comprobado en producción el 28-12-2026 contra `home.json`.)_
+- [x] El `<h1>` de las dos versiones trae «Desarrollo con Agentes de IA» / «AI Agent Development» en el `sr-only` y como frase inicial de la máquina de escribir; sin JavaScript se ve esa frase. _(Producción: 28-12-2026; sin JavaScript: medido en local en el Tramo B.)_
+- [x] El rótulo muestra el nombre en las dos versiones; el hero cabe en la matriz de ADR-016 en los 48 casos; CLS 0 al cambiar de perfil y durante la máquina de escribir. _(Medido en local en el Tramo B.)_
+- [x] Todas las páginas indexables y el sitemap llevan `es-CL`, `es`, `en-US`, `en` y `x-default`, recíprocos y con barra final; `verify:seo` lo controla. _(Además, en producción: 32 URL con las 5 alternativas iguales a las del sitemap.)_
+- [x] Inicio trae `ProfilePage`, `Person` y `WebSite` válidos; `url` de `Person` y `WebSite` igual en `/es/` y `/en/`; `hasCredential` sigue derivado de los datos (ADR-053). _(«Válidos» = sintaxis y estructura; la prueba de resultados enriquecidos de Google queda pendiente.)_
+- [ ] Ningún texto nuevo afirma algo que no esté en el contenido del sitio (sección «Respaldo»). _(Abierto: el plural «programas corporativos» / «corporate programs» lo dijo Felipe y no está verificado en el sitio. Además, la sección «Respaldo» atribuye a `talento-digital/page.json` consumo por API, agentes y RAG, y la revisión previa no lo encontró ahí; ningún texto publicado depende de eso.)_
+- [x] PageSpeed de `/es/` y `/en/` en producción sin regresión frente a E210-I06 (100 en móvil y escritorio, CLS 0, TBT 0 ms).
+- [x] `pnpm build`, `pnpm check`, `pnpm lint`, `pnpm format:check`, `pnpm verify`, `pnpm check:i18n`, `pnpm verify:seo` y `pnpm check:redirects` sin errores.
+- [ ] Cumple la Definition of Done global. _(Abierto: la accesibilidad solo tiene la medición automática (PageSpeed, 100); teclado y foco no se revisaron a mano en I08, y lector de pantalla, Safari y Firefox no se probaron.)_
 
 ## Verificación
 - Comandos de arriba.
@@ -138,7 +138,7 @@ Reemplazar el punto 1 de «Columna de texto, en orden»:
 - **Numeración:** esta iteración toma ADR-155 (último registrado: ADR-154, 26-12-2026). No reserva hallazgo; si necesita uno, toma el siguiente libre al ejecutarse (hoy AT-195; AT-180 y AT-181 siguen reservados para E220).
 
 ## Cierre obligatorio
-- [ ] Actualizar estado en este archivo, en `epica.md`, en `_planificacion/README.md` y en `00_producto/registro-log.md`
-- [ ] Registrar hallazgos nuevos en `auditoria-tecnica.md` y decisiones nuevas en `decisiones.md`
-- [ ] Escribir la bitácora en `99_bitacora/`
-- [ ] Sugerir mensaje de commit (máx. 200 caracteres)
+- [x] Actualizar estado en este archivo, en `epica.md`, en `_planificacion/README.md` y en `00_producto/registro-log.md`
+- [x] Registrar hallazgos nuevos en `auditoria-tecnica.md` y decisiones nuevas en `decisiones.md`
+- [x] Escribir la bitácora en `99_bitacora/`
+- [x] Sugerir mensaje de commit (máx. 200 caracteres)

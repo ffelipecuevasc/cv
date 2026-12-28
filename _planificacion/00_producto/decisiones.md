@@ -409,6 +409,7 @@ Reglas del registro:
   - `canonical`, `hreflang` (es-CL, en-US, x-default → versión `/es/`, ADR-019) y `og:url` se escriben siempre con barra final.
 - **Consecuencias:** los enlaces internos se escriben con barra final; en desarrollo, una ruta sin barra da 404. El mapa de rutas de E30-I02 y las 301 de E180-I01 usan la misma forma.
 - **Origen:** E30-I01, 29-10-2026. **Estado:** Aceptada (validada el 29-10-2026).
+- **Sustituida en parte por ADR-155** (28-12-2026): el conjunto de `hreflang` por página (se suman `es` y `en`).
 
 ## ADR-048 · Diccionario de interfaz, mapa de rutas y colecciones bilingües
 - **Contexto:** E30-I02. ADR-001 exige paridad es-CL / en-US; ADR-020 deja el cierre del mapa de slugs para esta iteración; AT-026 pide un modelo de contenido con validación de paridad.
@@ -1048,6 +1049,7 @@ Reglas del registro:
   6. **`verify:seo`** lee el índice y cada sitemap que enumera, y mantiene todos los controles de ADR-094 (1149 de 1149).
 - **Consecuencias:** la URL `/sitemap.xml` del sitio antiguo deja de existir (AT-132). `x-default` y `/` siguen siendo de E180-I03 (AT-130). Si una versión futura de la integración cambia el formato, `verify:seo` falla. Mantiene ADR-019, ADR-035 y ADR-087 sin editarlos.
 - **Origen:** decisión de Felipe el 14-11-2026 (E180-I02b). **Estado:** Aceptada. Sustituye a ADR-094. Sustituida por ADR-096 en lo de la versión y la excepción (14-11-2026) y por ADR-098 en lo de `x-default` (15-11-2026).
+- **Sustituida en parte por ADR-155** (28-12-2026): el conjunto de `hreflang` del sitemap (se suman `es` y `en`).
 ## ADR-096 · `@astrojs/sitemap` 3.7.5 sin excepción de antigüedad (sustituye a ADR-095 en lo de la versión y la excepción)
 - **Contexto:** E180-I02c. ADR-095 (punto 5) aceptó que pnpm agregara `minimumReleaseAgeExclude` para la 3.7.5, publicada el 13-11-2026 y con menos de un día al instalarla. Felipe decidió el 14-11-2026 (dicho por el desarrollador) cumplir el filtro de antigüedad sin excepción.
 - **Verificado el 15-11-2026:**
@@ -1081,6 +1083,7 @@ Reglas del registro:
   5. **`/` sigue fuera del sitemap** (es un 301).
 - **Consecuencias:** `check:redirects` exige hoy 25 reglas; agregar o quitar una exige actualizarlo. El resto de ADR-093 y de ADR-095 sigue vigente. No hay dependencias nuevas.
 - **Origen:** decisión de Felipe el 15-11-2026 (E180-I03). **Estado:** Aceptada. Sustituye a ADR-093 en lo de `/` y a ADR-095 en lo de `x-default`.
+- **Sustituida en parte por ADR-155** (28-12-2026): los enlaces del sitemap son cinco por URL en vez de tres; `x-default` → `/es/` sigue vigente.
 ## ADR-099 · Cutover con la política de privacidad vigente; la validación del especialista pasa a BL-08 (sustituye una precondición de ADR-035)
 - **Contexto:** E190-I01, AT-105 y BL-08. ADR-035 exige que el texto de la política lo valide un especialista externo antes del cutover. La política vigente es el borrador de E155-I01 (ADR-087): describe solo hechos del sitio y no trae conservación, base legal, domicilio ni derechos de los titulares. El formulario ya exige el checkbox y envía fecha, hora y versión de la política (ADR-035, ADR-084). Estado de la Ley 21.719 según Felipe el 15-11-2026 (dicho por el desarrollador, **no verificado en fuente oficial**; ver bitácora de E190-I01): el Senado aprobó el 28-10-2026 postergar la vigencia al 15-10-2027 y la Comisión de Constitución de la Cámara lo aprobó en general el 05-11-2026 y lo remitió a Hacienda; mientras no se publique como ley rige el 01-12-2026.
 - **Decisión (de Felipe, dicha por el desarrollador, 15-11-2026):**
@@ -1888,4 +1891,5 @@ Reglas del registro:
 - **Sustituye en parte:** ADR-047 y ADR-095 en el conjunto de `hreflang` por página y en el sitemap (se suman `es` y `en`); ADR-098 en los enlaces del sitemap (cinco por URL en vez de tres). `x-default` → `/es/` (ADR-019 y ADR-098) sigue vigente. `DESIGN.md` 7.4, punto 1 (texto del rótulo).
 - **Consecuencias:** `verify:seo` controla el conjunto nuevo en todas las páginas y en el sitemap. Felipe aplica en `DESIGN.md` 7.4 el bloque de la bitácora (ADR-033). Las demás páginas revisan sus títulos y descripciones en el tramo siguiente de la auditoría, sin repetir el título de Inicio (para no competir con Capacitación ni Asesoría de IA).
 - **Origen:** E210-I08, decisión de Felipe, 28-12-2026. **Estado:** Aceptada (28-12-2026).
+- **Cierre (28-12-2026):** implementada completa y en `main` (`3b79e96`): textos de Inicio, `hreflang` `es` y `en` en las 32 páginas indexables y en el sitemap (160 enlaces), `ProfilePage`, `url` fija `/es/` en `Person` y `WebSite`, `WebSite.inLanguage` con los dos idiomas y controles de `verify:seo` (2.241 de 2.241). `DESIGN.md` 7.4 aplicado por Felipe (`480cb54`). Las páginas `noindex` (404 y agradecimiento) conservan `es-CL`, `en-US` y `x-default`. Quedan sustituidos en parte ADR-047, ADR-095 y ADR-098; el resto de cada uno sigue vigente.
 - **Numeración:** esta iteración toma ADR-155 (último registrado: ADR-154, 26-12-2026). No reserva hallazgo; si necesita uno, toma el siguiente libre al ejecutarse (hoy AT-195; AT-180 y AT-181 siguen reservados para E220).
