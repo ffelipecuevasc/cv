@@ -181,11 +181,12 @@ const personSeo = defineCollection({
 });
 
 /*
- * Formación académica y diplomados de Educación (E50-I01, ADR-060). Un archivo por formación
- * en src/content/education/entries/ y los textos de la página en page.json.
- * - `order` fija el orden de lectura (peso `major`, luego `standard` y `minor`, y dentro de cada
- *   peso el más reciente primero): la página no tiene filtros ni conmutador de orden.
- * - `weight` decide el tamaño de la tarjeta en el mosaico; `category`, su ícono y su rótulo.
+ * Formación académica y diplomados de Educación (E50-I01, ADR-060 y ADR-156). Un archivo por
+ * formación en src/content/education/entries/ y los textos de la página en page.json.
+ * - `order` fija el orden de lectura: la página no tiene filtros ni conmutador de orden.
+ * - `weight` decide el nivel (`major`, destacada; `standard`, segundo nivel; `minor`, distinción);
+ *   `category`, su ícono y su rótulo.
+ * - `parent` anida la entrada dentro de otra (el técnico y las distinciones, en Ingeniería).
  * - Instituciones y años son nombres propios y cifras: no se traducen (ADR-025). Todo lo demás
  *   lleva `localized()`. Los textos `en` los redacta el agente y Felipe los valida (ADR-017).
  */
@@ -196,6 +197,8 @@ const educationEntries = defineCollection({
       order: z.number().int().positive(),
       weight: z.enum(['major', 'standard', 'minor']),
       category: z.enum(['university', 'diploma', 'technical', 'recognition']),
+      /** Id de la entrada madre: el nombre de su archivo, sin `.json`. */
+      parent: z.string().trim().min(1).optional(),
       title: localized(),
       institution: z.string().trim().min(1),
       startYear: z.number().int().optional(),
@@ -221,6 +224,12 @@ const educationPage = defineCollection({
       title: localized(),
       /** Nombre accesible de la lista de formaciones y distinciones. */
       listLabel: localized(),
+      /** Rótulo de las distinciones dentro de la tarjeta destacada (ADR-156). */
+      honorsLabel: localized(),
+      /** Marca de la formación de término más reciente (ADR-156). */
+      latestLabel: localized(),
+      /** Rótulo del panel de diplomados de una misma institución (ADR-156). */
+      groupLabel: localized(),
     }),
     /** Rótulo de cada categoría, en la tarjeta. */
     categories: z.object({

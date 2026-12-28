@@ -15,16 +15,8 @@
     "en": "Professional training in computer engineering, specializing in software development, systems architecture and database administration."
   },
   "achievements": {
-    "es": [
-      "Titulado con Honores — Mejor Ingeniero",
-      "Tesis: Sistema de Rastreo GPS de Flota",
-      "Alumno Tutor Académico"
-    ],
-    "en": [
-      "Graduated with Honors — Best Engineer",
-      "Thesis: Fleet GPS Tracking System",
-      "Academic Peer Tutor"
-    ]
+    "es": ["Tesis: Sistema de Rastreo GPS de Flota"],
+    "en": ["Thesis: Fleet GPS Tracking System"]
   },
   "tags": {
     "es": ["Desarrollo de Software", "Bases de Datos", "Arquitectura de Sistemas"],

@@ -573,6 +573,7 @@ Reglas del registro:
   - `pnpm verify:seo` comprueba ahora las dos páginas de Educación: metadatos, `hreflang` recíprocos, un solo `<h1>` y `<main>`, encabezados sin saltos, 9 tarjetas, ausencia de controles y de scripts, y mismo mosaico en ambos idiomas.
 - **Consecuencias:** `DESIGN.md` 11.4 debe reflejar el patrón (bloque en la bitácora de E50-I01; Felipe lo edita, ADR-033). E50-I02 agrega las franjas de certificaciones debajo de la formación. Los textos `en-US` los valida Felipe (ADR-017). El bloque «Instructor REUF» y el cierre con CV del sitio antiguo quedan en AT-076.
 - **Origen:** decisiones de Felipe el 31-10-2026 (E50-I01). **Estado:** Aceptada.
+- **Sustituida en parte por ADR-156** (28-12-2026): las distinciones como tarjetas chicas, el orden y el ancho del mosaico y el control de «9 tarjetas» de `verify:seo`.
 
 ## ADR-061 · Educación: certificaciones por categoría, detalle en diálogo y bloque REUF
 - **Contexto:** E50-I02. ADR-036 dejó la clasificación por validar (BL-07); AT-067 pedía decidir sobre vencimientos y AT-076, sobre el bloque «Instructor REUF» y el cierre del sitio antiguo.
@@ -1893,3 +1894,15 @@ Reglas del registro:
 - **Origen:** E210-I08, decisión de Felipe, 28-12-2026. **Estado:** Aceptada (28-12-2026).
 - **Cierre (28-12-2026):** implementada completa y en `main` (`3b79e96`): textos de Inicio, `hreflang` `es` y `en` en las 32 páginas indexables y en el sitemap (160 enlaces), `ProfilePage`, `url` fija `/es/` en `Person` y `WebSite`, `WebSite.inLanguage` con los dos idiomas y controles de `verify:seo` (2.241 de 2.241). `DESIGN.md` 7.4 aplicado por Felipe (`480cb54`). Las páginas `noindex` (404 y agradecimiento) conservan `es-CL`, `en-US` y `x-default`. Quedan sustituidos en parte ADR-047, ADR-095 y ADR-098; el resto de cada uno sigue vigente.
 - **Numeración:** esta iteración toma ADR-155 (último registrado: ADR-154, 26-12-2026). No reserva hallazgo; si necesita uno, toma el siguiente libre al ejecutarse (hoy AT-195; AT-180 y AT-181 siguen reservados para E220).
+
+## ADR-156 · Educación: formación académica en dos niveles, destacadas y panel por institución (sustituye en parte a ADR-060)
+- **Contexto:** revisión de diseño de Educación (28-12-2026). En «Formación Académica» las 9 tarjetas tenían la misma forma y no se distinguía qué pesaba más; las 3 distinciones repetían logros de las tarjetas de Ingeniería y del Técnico.
+- **Decisión (de Felipe, 28-12-2026, alternativa «Destacadas y panel» de la vista previa):**
+    - primer nivel: las formaciones `major` (Ingeniería y el diplomado de la Universidad de Chile) como tarjetas destacadas, 7 + 5 columnas desde 1.024 px; la de término más reciente lleva la marca «Más reciente» / «Most recent», calculada desde los datos;
+    - las entradas con `parent` se dibujan dentro de su entrada madre: el Técnico como bloque anidado y las 3 distinciones como sellos con medalla (relleno `--star-fill`) y borde izquierdo `gold`;
+    - segundo nivel: las formaciones `standard` sin `parent`, agrupadas por institución en un panel plano (contorno `border-strong`, sin sombra, sin línea degradada y sin elevación), en filas;
+    - los logros repetidos con las distinciones salen de los datos;
+    - sin JavaScript ni controles, como en ADR-060.
+- **Sustituye en parte:** ADR-060 en «las distinciones (3) son tarjetas chicas, al final del mismo mosaico», en el orden y el ancho del mosaico (Ingeniería a todo el ancho; estándar 2 o 3 por fila) y en el control de «9 tarjetas» de `verify:seo`. Siguen vigentes: sin conmutador ni filtros, un ícono por categoría, el nombre del diploma de la Universidad de Chile y los datos en `src/content/education/entries/`. `DESIGN.md` 11.2 (fila «Mosaico por peso») y 11.4 (bloque «Formación académica y diplomados»).
+- **Consecuencias:** `verify:seo` controla 2 destacadas, 1 panel, 3 sellos, 6 `<h3>` y una sola marca de «Más reciente». `--star-fill` se usa también en la medalla de los sellos (mismo valor que las estrellas, sin variable nueva). Felipe aplica en `DESIGN.md` 11.2 y 11.4 los bloques de la bitácora (ADR-033). El mapa de animaciones de `DESIGN.md` 8 no cambia.
+- **Origen:** E210-I09, decisión de Felipe, 28-12-2026. **Estado:** Aceptada (28-12-2026).

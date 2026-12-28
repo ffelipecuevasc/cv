@@ -2,6 +2,7 @@
   "order": 7,
   "weight": "minor",
   "category": "recognition",
+  "parent": "01-ingenieria-informatica",
   "title": {
     "es": "Mejor Ingeniero en Informática",
     "en": "Best Computer Engineer"

@@ -2,6 +2,7 @@
   "order": 8,
   "weight": "minor",
   "category": "recognition",
+  "parent": "01-ingenieria-informatica",
   "title": {
     "es": "Mejor Técnico Analista Programador",
     "en": "Best Programmer Analyst Technician"

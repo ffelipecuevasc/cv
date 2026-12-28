@@ -25,6 +25,18 @@
     "listLabel": {
       "es": "Formación académica y distinciones",
       "en": "Academic background and distinctions"
+    },
+    "honorsLabel": {
+      "es": "Distinciones",
+      "en": "Distinctions"
+    },
+    "latestLabel": {
+      "es": "Más reciente",
+      "en": "Most recent"
+    },
+    "groupLabel": {
+      "es": "Diplomados en educación",
+      "en": "Education diplomas"
     }
   },
   "categories": {

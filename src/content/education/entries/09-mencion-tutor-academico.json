@@ -2,6 +2,7 @@
   "order": 9,
   "weight": "minor",
   "category": "recognition",
+  "parent": "01-ingenieria-informatica",
   "title": {
     "es": "Alumno Tutor Académico",
     "en": "Academic Peer Tutor"
