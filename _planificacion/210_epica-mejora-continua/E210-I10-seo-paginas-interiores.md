@@ -1,5 +1,5 @@
 # E210-I10 · SEO de las páginas interiores: Instructor orientado a la IA, enlaces internos y metadatos
-- **Estado:** [~] En curso (rama `e210-i10-seo-paginas-interiores`; Tramo A hecho el 28-12-2026, falta el Tramo B)
+- **Estado:** [~] En curso (rama `e210-i10-seo-paginas-interiores`; Tramos A y B hechos el 28-12-2026; falta el merge y el PageSpeed)
 - **Épica:** E210 · Mejora continua · **Tipo:** Mejora · **Prioridad:** P1 · **Tamaño:** M (textos de 7 páginas, un analizador de enlaces en el texto, JSON-LD y controles de `verify:seo`)
 - **Depende de:** E210-I09 (orden de la tabla; no comparten archivos de código) · **Hallazgos que cierra:** — · **ADR relacionados:** ADR-017, ADR-020, ADR-053, ADR-072, ADR-130, ADR-132, ADR-136, ADR-137, ADR-155, ADR-157 (registrado en el Tramo A)
 - **Redactada:** 28-12-2026, sobre `main` en `4f30a1469d4cd23ec57e17f57e1e0e4050b08f13` (base real de la rama: `b09b51c`, que sobre `4f30a14` solo cambia documentos), a partir del tramo 2 de la auditoría SEO (las 15 páginas indexables que no son Inicio, en `es-CL` y `en-US`).
@@ -68,14 +68,14 @@ Llevar a las páginas interiores el posicionamiento de E210-I08 (instructor de d
 - Search Console, Bing Webmaster Tools y Cloudflare (pasos de Felipe, sin código).
 
 ## Tareas
-- [ ] **Rama** `e210-i10-seo-paginas-interiores` desde `main`, con autorización de Felipe, después del merge de E210-I09.
-- [ ] **Textos aprobados** de Instructor y descripciones acortadas.
-- [ ] **Analizador de enlaces** en `hero-text.ts` y su uso en los componentes que pintan los textos del punto 3.
-- [ ] **Enlaces** del punto 3 en es y en.
-- [ ] **JSON-LD:** `BreadcrumbList` en servicios, `image` y `dateModified` del TechArticle, `inLanguage` de la ruta.
-- [ ] **Título de la ruta** con la marca.
-- [ ] **`verify:seo`:** controles nuevos; probar que fallan ante un caso roto.
-- [ ] **Revisión visual** en local de Instructor (cabecera con la bajada nueva, que es más larga), Talento Digital, Desarrollador y el artículo: es y en, claro y oscuro, 360, 768, 1.366 y 1.920 px; foco visible y contraste de los enlaces nuevos (4,5:1 sobre su fondo, `DESIGN.md` 4.4).
+- [x] **Rama** `e210-i10-seo-paginas-interiores` desde `main`, con autorización de Felipe, después del merge de E210-I09.
+- [x] **Textos aprobados** de Instructor y descripciones acortadas.
+- [x] **Analizador de enlaces** en `hero-text.ts` y su uso en los componentes que pintan los textos del punto 3.
+- [x] **Enlaces** del punto 3 en es y en.
+- [x] **JSON-LD:** `BreadcrumbList` en servicios, `image` y `dateModified` del TechArticle, `inLanguage` de la ruta.
+- [x] **Título de la ruta** con la marca.
+- [x] **`verify:seo`:** controles nuevos; probar que fallan ante un caso roto.
+- [x] **Revisión visual** en local de Instructor (cabecera con la bajada nueva, que es más larga), Talento Digital, Desarrollador y el artículo: es y en, claro y oscuro, 360, 768, 1.366 y 1.920 px; foco visible y contraste de los enlaces nuevos (4,5:1 sobre su fondo, `DESIGN.md` 4.4).
 - [ ] **Medición:** PageSpeed de Instructor y del artículo en producción después del merge, con `scripts/psi.mjs` (Instructor tenía su PageSpeed pendiente desde E210-I05).
 
 ## Archivos previstos
@@ -87,15 +87,15 @@ Llevar a las páginas interiores el posicionamiento de E210-I08 (instructor de d
 - `DESIGN.md` suma el enlace dentro de texto (lo aplica Felipe). No cambian `AGENTS.md`, `.claude/`, `public/_headers`, `public/_redirects` ni `wrangler.jsonc`.
 
 ## Criterios de aceptación (verificables)
-- [ ] Instructor sirve el título, la descripción y la bajada aprobados en es y en (también en `og:` y `twitter:`); el `<h1>` no cambia.
-- [ ] Las 15 páginas indexables que no son Inicio tienen descripción de 155 caracteres o menos, en los dos idiomas.
-- [ ] Los enlaces del punto 3 existen en `<main>`, llevan a la página del mismo idioma y `pnpm verify` no encuentra enlaces rotos.
-- [ ] Ninguna marca `[…](@…)` queda visible en el HTML; una clave de ruta inexistente rompe el build.
-- [ ] `BreadcrumbList` válido en las tres páginas de servicio; TechArticle con `image` y `dateModified`; ruta con `inLanguage` `es-CL` en los dos idiomas y título con la marca.
-- [ ] Ningún texto nuevo afirma algo que no esté ya en el sitio.
-- [ ] Contraste de los enlaces nuevos de 4,5:1 o más en claro y oscuro; foco visible.
+- [x] Instructor sirve el título, la descripción y la bajada aprobados en es y en (también en `og:` y `twitter:`); el `<h1>` no cambia.
+- [x] Las 15 páginas indexables que no son Inicio tienen descripción de 155 caracteres o menos, en los dos idiomas.
+- [x] Los enlaces del punto 3 existen en `<main>`, llevan a la página del mismo idioma y `pnpm verify` no encuentra enlaces rotos.
+- [x] Ninguna marca `[…](@…)` queda visible en el HTML; una clave de ruta inexistente rompe el build.
+- [x] `BreadcrumbList` válido en las tres páginas de servicio; TechArticle con `image` y `dateModified`; ruta con `inLanguage` `es-CL` en los dos idiomas y título con la marca.
+- [x] Ningún texto nuevo afirma algo que no esté ya en el sitio.
+- [x] Contraste de los enlaces nuevos de 4,5:1 o más en claro y oscuro; foco visible.
 - [ ] PageSpeed de Instructor y del artículo sin regresión (Instructor queda con su primera medición como línea base).
-- [ ] `pnpm build`, `pnpm check`, `pnpm lint`, `pnpm format:check`, `pnpm verify`, `pnpm check:i18n`, `pnpm verify:seo` y `pnpm check:redirects` sin errores.
+- [x] `pnpm build`, `pnpm check`, `pnpm lint`, `pnpm format:check`, `pnpm verify`, `pnpm check:i18n`, `pnpm verify:seo` y `pnpm check:redirects` sin errores.
 - [ ] Cumple la Definition of Done global.
 
 ## Verificación
@@ -115,10 +115,10 @@ Llevar a las páginas interiores el posicionamiento de E210-I08 (instructor de d
 - **Marcas anidadas:** la frase de Desarrollador ya está en negrita, así que el analizador debe leer `**[texto](@clave)**`.
 - **Control de marcas sueltas:** debe mirar el texto visible; un `[` suelto en todo el HTML también aparece en CSS, scripts y JSON-LD.
 - **PageSpeed de Instructor:** ya hay medición en producción del 10-12-2026 (AT-177: 100 en rendimiento, accesibilidad y recomendaciones, móvil y escritorio; sin LCP, CLS ni TBT anotados). La medición de esta iteración se compara con esa.
-- **Por confirmar (Felipe):** `dateModified` del punto 5 y el estilo de las 2 entradas internas de la lista del artículo (bitácora).
+- **Confirmado por Felipe (28-12-2026):** `dateModified` queda en `2026-12-09` y las 2 entradas internas de la lista del artículo se ven como sus vecinas, sin ícono.
 
 ## Cierre obligatorio
-- [ ] Actualizar estado en este archivo, en `epica.md`, en `_planificacion/README.md` y en `00_producto/registro-log.md`
-- [ ] Registrar hallazgos nuevos en `auditoria-tecnica.md` y decisiones nuevas en `decisiones.md`
-- [ ] Escribir la bitácora en `99_bitacora/`
-- [ ] Sugerir mensaje de commit (máx. 200 caracteres)
+- [x] Actualizar estado en este archivo, en `epica.md`, en `_planificacion/README.md` y en `00_producto/registro-log.md`
+- [x] Registrar hallazgos nuevos en `auditoria-tecnica.md` y decisiones nuevas en `decisiones.md`
+- [x] Escribir la bitácora en `99_bitacora/`
+- [x] Sugerir mensaje de commit (máx. 200 caracteres)

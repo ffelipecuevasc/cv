@@ -3,6 +3,7 @@
     "id": "especs",
     "theme": "inteligencia-artificial",
     "datePublished": "2026-12-08",
+    "dateModified": "2026-12-09",
     "title": {
       "es": "SKILL especs: primero el plan, después el código",
       "en": "especs SKILL: plan first, code second"
@@ -708,8 +709,8 @@
           {
             "type": "p",
             "text": {
-              "es": "especs la creó Felipe Cuevas y se publica con licencia MIT: puedes usarla, modificarla y compartirla manteniendo el aviso de copyright.",
-              "en": "especs was created by Felipe Cuevas and is published under the MIT license: you can use, modify and share it as long as you keep the copyright notice."
+              "es": "especs la creó [Felipe Cuevas](@home) y se publica con licencia MIT: puedes usarla, modificarla y compartirla manteniendo el aviso de copyright.",
+              "en": "especs was created by [Felipe Cuevas](@home) and is published under the MIT license: you can use, modify and share it as long as you keep the copyright notice."
             }
           },
           {
@@ -734,6 +735,20 @@
                 "label": {
                   "es": "Versión v1.0.0 en Releases",
                   "en": "Version v1.0.0 on Releases"
+                }
+              },
+              {
+                "route": "path:desarrollo-web-ia",
+                "label": {
+                  "es": "Ruta Desarrollo Web & IA",
+                  "en": "Web Development & AI learning path"
+                }
+              },
+              {
+                "route": "servicesTraining",
+                "label": {
+                  "es": "Capacitación en desarrollo e IA",
+                  "en": "Software and AI training"
                 }
               }
             ]

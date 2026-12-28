@@ -16,7 +16,7 @@ import Container from '../ui/Container.astro';
 import Icon from '../ui/Icon.astro';
 import SectionHeader from '../ui/SectionHeader.astro';
 import Tag from '../ui/Tag.astro';
-import { parseEmphasis } from '../home/hero-text';
+import { parseEmphasis, parseRichText } from '../home/hero-text';
 import { langFromLocale } from '../../i18n/lang';
 import { getInstructorPage } from './instructor-data';
 import { institutionLogoUrl } from './logos';
@@ -70,9 +70,16 @@ const { featured } = teaching;
               </span>
             </p>
             <p class="text featured-text">
-              {parseEmphasis(featured.text[lang]).map((part) =>
-                part.strong ? <strong>{part.text}</strong> : part.text,
-              )}
+              {parseRichText(featured.text[lang], lang).map((part) => {
+                const content = part.href ? (
+                  <a class="text-link" href={part.href}>
+                    {part.text}
+                  </a>
+                ) : (
+                  part.text
+                );
+                return part.strong ? <strong>{content}</strong> : content;
+              })}
             </p>
             <dl class="facts">
               {featured.facts.map((fact) => (

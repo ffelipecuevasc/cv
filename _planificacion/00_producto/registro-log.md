@@ -199,7 +199,7 @@ Orden de ejecución (ADR-090): I01, I05, I02, I03, I04. Los IDs no se renumeran.
 | P1 | E210-I07 | Educación: franjas de certificaciones dentro de un marco único y Claude Certified Developer – Professional (ADR-135) | M | E210-I05 | [x] Terminada (22-12-2026; rama `e210-i07-certificaciones-marco-unico`, mergeada en `c1b540a`; revisada y aprobada por Felipe; PageSpeed de Educación hecho, sin regresión; pendientes abajo) |
 | P1 | E210-I08 | Inicio: SEO y posicionamiento como instructor de desarrollo con agentes de IA, con hreflang genéricos `es` y `en` (ADR-155) | M | E210-I07 | [x] Terminada (28-12-2026; rama `e210-i08-seo-inicio-agentes-ia`, en `main`, `3b79e96`; ADR-155; `verify:seo` 2.241 de 2.241; PageSpeed de Inicio hecho, sin regresión; pendientes abajo) |
 | P1 | E210-I09 | Educación: jerarquía de la Formación Académica en dos niveles, destacadas y panel (ADR-156) | M | E210-I08 | [x] Terminada (28-12-2026; rama `e210-i09-educacion-formacion-jerarquia`, en `main`, `4f30a14`; ADR-156; `verify:seo` 2.251 de 2.251; PageSpeed sin regresión; sin AT nuevo) |
-| P1 | E210-I10 | SEO de las páginas interiores: Instructor orientado a la IA, enlaces internos y metadatos (ADR-157) | M | E210-I09 | [~] En curso (rama `e210-i10-seo-paginas-interiores`; Tramo A el 28-12-2026) |
+| P1 | E210-I10 | SEO de las páginas interiores: Instructor orientado a la IA, enlaces internos y metadatos (ADR-157) | M | E210-I09 | [~] En curso (rama `e210-i10-seo-paginas-interiores`; Tramos A y B el 28-12-2026; falta merge y PageSpeed) |
 
 **E210-I09 terminada (28-12-2026):** la Formación Académica de Educación queda en dos niveles: Ingeniería y el diplomado de la Universidad de Chile como destacadas (el Técnico y las 3 distinciones dentro de Ingeniería) y los 3 diplomados de IPLACEX en un panel plano (ADR-156). `verify:seo` 2.251 de 2.251; contrastes sobre su mínimo; CLS 0 en 16 combinaciones en local. No abrió ni cerró AT. Publicada en `main`, `4f30a14`.
 
@@ -233,6 +233,13 @@ Sin regresión frente a E210-I07 (22-12-2026). El aviso `label-content-name-mism
 | `/en/` | Escritorio | 100 | 100 | 100 | 0,38 s | 0 | 0 ms |
 
 Sin regresión frente a E210-I06 (22-12-2026: LCP 1,07 y 1,05 s en móvil y 0,38 y 0,40 s en escritorio; CLS 0 en móvil y 0,0004 en escritorio; TBT 0 ms). Sigue el aviso `label-content-name-mismatch` del logotipo (AT-111), que no resta puntaje. El script no mide SEO.
+
+**Pendientes abiertos de E210-I10 (28-12-2026):**
+- Merge de `e210-i10-seo-paginas-interiores` a `main` (Felipe).
+- PageSpeed de Instructor y del artículo en producción tras el merge, con `scripts/psi.mjs` (Instructor se compara con AT-177, del 10-12-2026).
+- Probar el `BreadcrumbList` y el `TechArticle` en la prueba de resultados enriquecidos de Google (no verificado).
+- Lector de pantalla real, Safari, Firefox y un teléfono real (no verificado).
+- Backlog: `pnpm lint` revisa `.playwright-mcp/`, que git ignora; un script guardado ahí rompe el lint.
 
 **Pendientes abiertos de E210-I08 (28-12-2026):**
 - Probar `ProfilePage` en la prueba de resultados enriquecidos de Google (no verificado).

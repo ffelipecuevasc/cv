@@ -1126,6 +1126,10 @@ const decorativeImg = (img, size) =>
   new RegExp(`\\sheight="${size}"`).test(img) &&
   /\sloading="lazy"/.test(img);
 const instructor = {};
+const INSTRUCTOR_EQUIVALENT = {
+  '/es/talento-digital/': '/en/talento-digital/',
+  '/es/servicios/capacitacion/': '/en/services/training/',
+};
 console.log('\nCertificado REUF');
 check(existsSync(join(DIST, REUF_CERTIFICATE)), `existe dist${REUF_CERTIFICATE} (AT-043)`);
 for (const [lang, info] of Object.entries(LANGS)) {
@@ -1364,7 +1368,10 @@ for (const [lang, info] of Object.entries(LANGS)) {
     institutions,
     dates: dates.length,
     plans: planItems.map((p) => /featured/.test(p)),
-    hrefs: [...mainHtml.matchAll(/href="([^"]+)"/g)].map((m) => m[1]),
+    // Los enlaces internos de /es/ se comparan con su equivalente en /en/ (E210-I10).
+    hrefs: [...mainHtml.matchAll(/href="([^"]+)"/g)].map((m) =>
+      lang === 'es' ? (INSTRUCTOR_EQUIVALENT[m[1]] ?? m[1]) : m[1],
+    ),
   };
 }
 check(
@@ -2809,8 +2816,8 @@ for (const [lang, info] of Object.entries(LANGS)) {
     'Course: name, description, teaches y coursePrerequisites',
   );
   check(
-    course.inLanguage === 'es' && course.isAccessibleForFree === true,
-    'Course: inLanguage es (materiales en español) y gratuito',
+    course.inLanguage === 'es-CL' && course.isAccessibleForFree === true,
+    'Course: inLanguage es-CL en los dos idiomas (materiales en español, ADR-157) y gratuito',
   );
   const personId = `${SITE}/#felipe-cuevas`;
   check(
@@ -4722,6 +4729,251 @@ if (!existsSync(headersPath)) {
     `toda animación con el scroll está dentro de no-preference y @supports (${violations.length} fuera)`,
   );
   for (const v of violations.slice(0, 10)) console.log(`  fuera de la guarda: ${v}`);
+}
+
+// --- SEO de las páginas interiores (E210-I10): Instructor, descripciones, enlaces en el texto
+// (DESIGN.md 7.18) y JSON-LD. Los valores esperados se escriben aquí, aparte de los datos. ---
+console.log('\nSEO de las páginas interiores (E210-I10)');
+{
+  const pageHtml = (route) =>
+    existsSync(join(DIST, route, 'index.html')) ? read(`${route}/index.html`) : '';
+  const headOf = (html) => html.slice(html.indexOf('<head'), html.indexOf('</head>'));
+  const metaOf = (html, key) =>
+    tags(headOf(html), 'meta').find((m) => m.name === key || m.property === key)?.content ?? '';
+  const titleOf = (html) => decode(/<title>([^<]*)<\/title>/.exec(html)?.[1] ?? '');
+  const mainOf = (html) => html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+  const plain = (fragment) =>
+    decode(fragment.replace(/<[^>]+>/g, ''))
+      .replace(/\s+/g, ' ')
+      .trim();
+  const jsonLd = (html, type) =>
+    [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .map((m) => JSON.parse(m[1]))
+      .filter((d) => d['@type'] === type);
+
+  // Instructor: textos aprobados.
+  const INSTRUCTOR_SEO = {
+    es: {
+      title: 'Instructor de programación e IA | Felipe Cuevas',
+      description:
+        'Instructor REUF de SENCE: bootcamps de Talento Digital en Java, Python, Datos e IA, cursos en Alura Latam y un programa corporativo con Claude Code.',
+      lead: 'Acá reúno los bootcamps, cursos y relatorías de programación e IA que he dictado: desde mi registro en el REUF de SENCE y los bootcamps de Talento Digital hasta un programa corporativo con Claude y Claude Code.',
+    },
+    en: {
+      title: 'Programming and AI Instructor | Felipe Cuevas',
+      description:
+        'SENCE REUF instructor: Talento Digital bootcamps in Java, Python, Data and AI, Alura Latam courses and a corporate program on Claude Code.',
+      lead: 'Here I gather the programming and AI bootcamps, courses and trainings I have taught: from my registration in the SENCE REUF and the Talento Digital bootcamps to a corporate program on Claude and Claude Code.',
+    },
+  };
+  for (const [lang, expected] of Object.entries(INSTRUCTOR_SEO)) {
+    const html = pageHtml(INSTRUCTOR[lang]);
+    check(
+      [titleOf(html), metaOf(html, 'og:title'), metaOf(html, 'twitter:title')].every(
+        (t) => t === expected.title,
+      ),
+      `${INSTRUCTOR[lang]}: title, og:title y twitter:title aprobados`,
+    );
+    check(
+      metaOf(html, 'description') === expected.description,
+      `${INSTRUCTOR[lang]}: description aprobada`,
+    );
+    check(
+      plain(/<p[^>]*data-lead[^>]*>([\s\S]*?)<\/p>/.exec(mainOf(html))?.[1] ?? '') ===
+        expected.lead,
+      `${INSTRUCTOR[lang]}: bajada aprobada`,
+    );
+  }
+
+  // Descripciones de las páginas indexables que no son Inicio: 155 caracteres o menos.
+  const inner = [...read('sitemap-0.xml').matchAll(/<loc>([^<]*)<\/loc>/g)]
+    .map((m) => new URL(m[1]).pathname)
+    .filter((path) => !Object.values(LANGS).some((info) => info.path === path));
+  check(inner.length === 30, `30 páginas indexables que no son Inicio (${inner.length})`);
+  for (const path of inner) {
+    const length = [...metaOf(pageHtml(path.slice(1)), 'description')].length;
+    check(
+      length > 0 && length <= 155,
+      `${path}: description de 155 caracteres o menos (${length})`,
+    );
+  }
+
+  // Enlaces dentro del texto (7.18): misma pestaña, sin ícono y en la página del mismo idioma.
+  const INLINE_LINKS = [
+    {
+      page: INSTRUCTOR,
+      links: {
+        es: [
+          ['/es/talento-digital/', 'Talento Digital', false],
+          ['/es/servicios/capacitacion/', 'programa corporativo', false],
+        ],
+        en: [
+          ['/en/talento-digital/', 'Talento Digital', false],
+          ['/en/services/training/', 'corporate program', false],
+        ],
+      },
+    },
+    {
+      page: TALENTO,
+      links: {
+        es: [['/es/instructor/#titular', 'instructor titular', true]],
+        en: [['/en/instructor/#titular', 'lead instructor', true]],
+      },
+    },
+    {
+      page: DEVELOPER,
+      links: {
+        es: [['/es/talento-digital/', 'Talento Digital para Chile', true]],
+        en: [['/en/talento-digital/', 'Talento Digital para Chile', true]],
+      },
+    },
+    {
+      page: ARTICLE_PAGES[ARTICLE.id],
+      links: {
+        es: [['/es/', 'Felipe Cuevas', false]],
+        en: [['/en/', 'Felipe Cuevas', false]],
+      },
+    },
+  ];
+  for (const { page, links } of INLINE_LINKS) {
+    for (const [lang, expected] of Object.entries(links)) {
+      const route = page[lang].replace(/^\/|\/$/g, '');
+      const main = mainOf(pageHtml(route));
+      const found = [...main.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)]
+        .map((m) => ({ ...attrs(m[1]), inner: m[2], at: m.index }))
+        .filter((a) => a.class === 'text-link');
+      check(
+        found.length === expected.length,
+        `${route}: ${expected.length} enlace(s) dentro del texto (${found.length})`,
+      );
+      for (const [href, label, strong] of expected) {
+        const link = found.find((a) => a.href === href && plain(a.inner) === label);
+        const before = main.slice(0, link?.at ?? 0);
+        const bold =
+          before.lastIndexOf('<strong') > before.lastIndexOf('</strong>') && Boolean(link);
+        check(
+          Boolean(link) && !link.target && !/<svg/.test(link.inner) && bold === strong,
+          `${route}: «${label}» → ${href}, sin target ni ícono${strong ? ', dentro del énfasis' : ''}`,
+        );
+      }
+    }
+  }
+  for (const route of Object.values(INSTRUCTOR)) {
+    check(/\sid="titular"/.test(pageHtml(route)), `${route}: existe el ancla #titular`);
+  }
+
+  // Entradas internas de «Licencia y enlaces»: al final, sin ícono, aviso ni target.
+  const INTERNAL_ENTRIES = {
+    es: [
+      ['/es/recursos/rutas/desarrollo-web-ia/', 'Ruta Desarrollo Web & IA'],
+      ['/es/servicios/capacitacion/', 'Capacitación en desarrollo e IA'],
+    ],
+    en: [
+      ['/en/resources/paths/desarrollo-web-ia/', 'Web Development & AI learning path'],
+      ['/en/services/training/', 'Software and AI training'],
+    ],
+  };
+  for (const [lang, expected] of Object.entries(INTERNAL_ENTRIES)) {
+    const route = ARTICLE_PAGES[ARTICLE.id][lang].replace(/^\/|\/$/g, '');
+    const list = /<ul class="links"[^>]*>([\s\S]*?)<\/ul>/.exec(pageHtml(route))?.[1] ?? '';
+    const items = [...list.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map((m) => m[1]);
+    const last = items.slice(-expected.length);
+    check(
+      items.length === 5 &&
+        expected.every(([href, label], i) => {
+          const link = /^\s*<a\b([^>]*)>([^<]*)<\/a>\s*$/.exec(last[i] ?? '');
+          const a = attrs(link?.[1] ?? '');
+          return (
+            a.class === 'internal-link' &&
+            a.href === href &&
+            !a.target &&
+            decode(link[2]).trim() === label
+          );
+        }),
+      `${route}: 2 entradas internas al final de la lista, sin ícono, aviso ni target`,
+    );
+  }
+
+  // Ninguna marca de enlace queda a la vista: «[» se busca solo en el texto visible.
+  const walk = (dir) =>
+    readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
+      entry.isDirectory()
+        ? walk(join(dir, entry.name))
+        : entry.name.endsWith('.html')
+          ? [join(dir, entry.name)]
+          : [],
+    );
+  const raw = [];
+  const brackets = [];
+  for (const file of walk(DIST)) {
+    const html = readFileSync(file, 'utf8');
+    const name = file.slice(DIST.length).replaceAll('\\', '/');
+    if (html.includes('](@')) raw.push(name);
+    const visible = html
+      .replace(/<!--[\s\S]*?-->/g, '')
+      .replace(/<(script|style)\b[\s\S]*?<\/\1>/g, '')
+      .replace(/<(?:[^>"']|"[^"]*"|'[^']*')*>/g, ' ');
+    if (visible.includes('[')) brackets.push(name);
+  }
+  check(raw.length === 0, `ninguna marca «](@» en el HTML del build (${raw.join(', ')})`);
+  check(brackets.length === 0, `ningún «[» en el texto visible (${brackets.join(', ')})`);
+
+  // BreadcrumbList en las 3 páginas de servicio: Inicio y la página actual.
+  const SERVICE_ROUTES = {
+    es: ['desarrollo-software', 'asesoria-ia', 'capacitacion'].map((s) => `es/servicios/${s}`),
+    en: ['software-development', 'ai-consulting', 'training'].map((s) => `en/services/${s}`),
+  };
+  const HOME_NAME = { es: 'Inicio', en: 'Home' };
+  for (const [lang, routes] of Object.entries(SERVICE_ROUTES)) {
+    for (const route of routes) {
+      const html = pageHtml(route);
+      const crumbs = /<ol class="crumbs"[^>]*>([\s\S]*?)<\/ol>/.exec(mainOf(html))?.[1] ?? '';
+      const current = plain([...crumbs.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].at(-1)?.[1] ?? '');
+      const lists = jsonLd(html, 'BreadcrumbList');
+      const step = (position, name, path) => ({
+        '@type': 'ListItem',
+        position,
+        name,
+        item: `${SITE}${path}`,
+      });
+      check(
+        lists.length === 1 &&
+          current !== '' &&
+          same(lists[0].itemListElement, [
+            step(1, HOME_NAME[lang], LANGS[lang].path),
+            step(2, current, `/${route}/`),
+          ]),
+        `${route}: BreadcrumbList con Inicio y «${current}»`,
+      );
+    }
+  }
+
+  // TechArticle: imagen de og:image y fecha de modificación. Ruta: título con la marca.
+  for (const [lang, path] of Object.entries(ARTICLE_PAGES[ARTICLE.id])) {
+    const html = pageHtml(path.replace(/^\/|\/$/g, ''));
+    const ta = jsonLd(html, 'TechArticle')[0] ?? {};
+    check(
+      Boolean(ta.image?.startsWith(`${SITE}/`)) &&
+        ta.image === metaOf(html, 'og:image') &&
+        existsSync(join(DIST, new URL(ta.image).pathname)),
+      `TechArticle (${lang}): image absoluta, la misma de og:image`,
+    );
+    check(
+      ta.datePublished === '2026-12-08' && ta.dateModified === '2026-12-09',
+      `TechArticle (${lang}): datePublished 2026-12-08 y dateModified 2026-12-09`,
+    );
+  }
+  const ROUTE_TITLES = {
+    es: 'Desarrollo Web & IA · Ruta de aprendizaje | Felipe Cuevas',
+    en: 'Web Development & AI · Learning path | Felipe Cuevas',
+  };
+  for (const [lang, expected] of Object.entries(ROUTE_TITLES)) {
+    const html = pageHtml(ROUTE_PAGE[lang]);
+    check(
+      titleOf(html) === expected && metaOf(html, 'og:title') === expected,
+      `${ROUTE_PAGE[lang]}: title y og:title con la marca (${titleOf(html)})`,
+    );
+  }
 }
 
 console.log(`\n${checks - failures} de ${checks} comprobaciones correctas`);

@@ -18,6 +18,7 @@ import Icon from '../ui/Icon.astro';
 import type { IconName } from '../ui/icons';
 import CodeBlock from './CodeBlock.astro';
 import RichText from './RichText.astro';
+import { internalHref } from '../home/hero-text';
 import { langFromLocale } from '../../i18n/lang';
 import { downloadName, getResourcesPage, type Article } from './resources-data';
 
@@ -270,9 +271,15 @@ const targetCss = article.sections
                 <ul class="links">
                   {block.items.map((link) => (
                     <li>
-                      <ExternalLink href={link.href} {lang}>
-                        {link.label[lang]}
-                      </ExternalLink>
+                      {'route' in link ? (
+                        <a class="internal-link" href={internalHref(link.route, lang)}>
+                          {link.label[lang]}
+                        </a>
+                      ) : (
+                        <ExternalLink href={link.href} {lang}>
+                          {link.label[lang]}
+                        </ExternalLink>
+                      )}
                     </li>
                   ))}
                 </ul>
@@ -771,6 +778,18 @@ const targetCss = article.sections
   }
   .links :global(a) {
     min-height: 44px;
+  }
+  /* Entradas internas (E210-I10): como sus vecinas externas (ExternalLink), sin ícono. */
+  .links .internal-link {
+    display: inline-flex;
+    align-items: center;
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color var(--duration-base) ease;
+  }
+  .links .internal-link:hover {
+    color: var(--color-heading);
   }
   @media (min-width: 40rem) {
     .index ol {

@@ -2,16 +2,31 @@
 /*
  * Texto de un artículo (E210-I02, ADR-130): lo que va entre comillas invertidas se muestra como
  * `<code>` en línea. Astro escapa el texto, así que los datos no pueden inyectar HTML.
+ * E210-I10 (DESIGN.md 7.18): `[texto](@clave)` es un enlace a una página del mismo idioma.
  */
 import { splitCode } from './resources-data';
+import { splitLinks } from '../home/hero-text';
+import { langFromLocale } from '../../i18n/lang';
 
 interface Props {
   text: string;
 }
-const parts = splitCode(Astro.props.text);
+const lang = langFromLocale(Astro.currentLocale);
+const parts = splitLinks(Astro.props.text, lang).flatMap(({ text, href }) =>
+  href ? [{ part: text, code: false, href }] : splitCode(text).map((p) => ({ ...p, href: '' })),
+);
 ---
 
-{parts.map(({ part, code }) => (code ? <code class="inline-code">{part}</code> : part))}
+{parts.map(({ part, code, href }) => {
+  if (href) {
+    return (
+      <a class="text-link" href={href}>
+        {part}
+      </a>
+    );
+  }
+  return code ? <code class="inline-code">{part}</code> : part;
+})}
 
 <style>
   .inline-code {

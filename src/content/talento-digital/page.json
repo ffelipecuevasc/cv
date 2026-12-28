@@ -44,8 +44,8 @@
       "en": "Bootcamps Delivered"
     },
     "lead": {
-      "es": "He sido **instructor titular** en los siguientes bootcamps.",
-      "en": "I have been the **lead instructor** in the following bootcamps."
+      "es": "He sido **[instructor titular](@instructor#titular)** en los siguientes bootcamps.",
+      "en": "I have been the **[lead instructor](@instructor#titular)** in the following bootcamps."
     },
     "achievementsTitle": {
       "es": "Logros",

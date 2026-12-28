@@ -3,7 +3,8 @@
  * Datos estructurados de una ruta de aprendizaje (E130-I02, ADR-082): un `Course` con el mismo
  * esquema que main usaba para sus rutas (proveedor e instructor = Person de la portada por @id,
  * CourseInstance en línea de 8 horas). Desde E200-I14 (ADR-122) va en la página de su ruta, no en
- * Recursos. `inLanguage` es «es» en ambas versiones porque los materiales están en español (AT-034).
+ * Recursos. `inLanguage` es «es-CL» en ambas versiones porque los materiales están en español
+ * (AT-034, ADR-157).
  */
 import JsonLd from './JsonLd.astro';
 import { entityIds } from './structured-data';
@@ -28,7 +29,7 @@ const course = {
   name: route.title[lang],
   description: route.summary[lang],
   url: page.href,
-  inLanguage: 'es',
+  inLanguage: 'es-CL',
   teaches: route.facts[0].text[lang],
   coursePrerequisites: route.facts[1].text[lang],
   isAccessibleForFree: true,

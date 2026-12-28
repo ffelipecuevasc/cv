@@ -215,3 +215,25 @@ export const buildServices = (context: ServicesContext, services: ServiceContent
 /** Serializa para un <script type="application/ld+json">: `<` escapado para no cerrar la etiqueta. */
 export const serializeJsonLd = (data: object): string =>
   JSON.stringify(data).replace(/</g, '\\u003c');
+
+export interface BreadcrumbItem {
+  /** Nombre en el idioma de la página. */
+  name: string;
+  /** Ruta de la página, con barra final. */
+  path: string;
+}
+
+/**
+ * BreadcrumbList de las páginas de servicio (E210-I10): Inicio y la página actual. «Servicios»
+ * no va porque no tiene página y Google exige URL en los elementos intermedios.
+ */
+export const buildBreadcrumbs = (site: URL, items: BreadcrumbItem[]) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((item, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: item.name,
+    item: absolute(site, item.path),
+  })),
+});

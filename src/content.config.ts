@@ -965,7 +965,15 @@ const articleBlock = z.discriminatedUnion('type', [
   }),
   z.object({
     type: z.literal('links'),
-    items: z.array(z.object({ href: z.url().startsWith('https://'), label: localized() })).min(1),
+    // Externo (`href`) o interno (`route`: clave del mapa de rutas, resuelta al construir).
+    items: z
+      .array(
+        z.union([
+          z.strictObject({ href: z.url().startsWith('https://'), label: localized() }),
+          z.strictObject({ route: z.string().min(1), label: localized() }),
+        ]),
+      )
+      .min(1),
   }),
 ]);
 
@@ -975,6 +983,8 @@ const articles = defineCollection({
     /** Temática de «Más recursos» del artículo; su nombre es el rótulo de la cabecera. */
     theme: z.string().regex(/^[a-z-]+$/),
     datePublished: z.iso.date(),
+    /** Último cambio de contenido, para el `dateModified` del JSON-LD (E210-I10). */
+    dateModified: z.iso.date(),
     /** <h1> y `headline` del JSON-LD (ADR-132). */
     title: localized(),
     /** Tipo de recurso que sigue a la temática en el rótulo de la cabecera (ADR-132). */

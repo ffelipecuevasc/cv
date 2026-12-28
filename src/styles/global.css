@@ -359,6 +359,18 @@
  * 4.5 Texturas. Son decorativas: se aplican a capas con aria-hidden.
  * texture-dots y texture-halo van en una capa absoluta detrás del hero.
  */
+/* Enlace dentro de texto (DESIGN.md 7.18, E210-I10). El foco es el general (7.3). */
+@utility text-link {
+  color: var(--color-text);
+  font-weight: 600;
+  text-decoration-line: underline;
+  text-underline-offset: 3px;
+  transition: color var(--duration-base) ease;
+  &:hover {
+    color: var(--color-heading);
+  }
+}
+
 @utility texture-dots {
   background-image:
     radial-gradient(circle, var(--dots-gold) 1.2px, transparent 1.2px),
