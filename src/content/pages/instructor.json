@@ -1,12 +1,12 @@
 {
   "route": "instructor",
   "title": {
-    "es": "Instructor REUF de SENCE | Felipe Cuevas",
-    "en": "SENCE REUF Instructor | Felipe Cuevas"
+    "es": "Instructor de programación e IA | Felipe Cuevas",
+    "en": "Programming and AI Instructor | Felipe Cuevas"
   },
   "description": {
-    "es": "Instructor REUF de SENCE: bootcamps de Talento Digital en Java, Python, Datos e IA, cursos para Alura Latam y Skillnest, y relatorías para OTEC.",
-    "en": "SENCE REUF instructor: Talento Digital bootcamps in Java, Python, Data and AI, courses for Alura Latam and Skillnest, and training for OTEC providers."
+    "es": "Instructor REUF de SENCE: bootcamps de Talento Digital en Java, Python, Datos e IA, cursos en Alura Latam y un programa corporativo con Claude Code.",
+    "en": "SENCE REUF instructor: Talento Digital bootcamps in Java, Python, Data and AI, Alura Latam courses and a corporate program on Claude Code."
   },
   "ogImageAlt": {
     "es": "Felipe Cuevas, ingeniero informático, con las insignias de sus certificaciones de Oracle, AWS, Python Institute y Anthropic",

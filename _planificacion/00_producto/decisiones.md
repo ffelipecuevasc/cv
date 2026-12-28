@@ -887,6 +887,7 @@ Reglas del registro:
   - Se usa `coursePrerequisites` (la propiedad de schema.org); `main` escribía `coursePrerequisite`, que no existe.
 - **Consecuencias:** `verify:seo` valida la estructura del bloque (743 controles en total). El validador de schema.org y la prueba de resultados enriquecidos de Google los pasa Felipe.
 - **Origen:** E130-I02, 03-11-2026. **Estado:** Aceptada.
+- **Sustituida en parte por ADR-157** (28-12-2026): el valor de `inLanguage` del `Course`.
 
 ## ADR-083 · Contacto: composición A, constante de la política y carga diferida de terceros
 - **Contexto:** E140-I01. ADR-036 pide validar la composición al inicio de la épica; ADR-035 dejaba la constante de versión de la política en E140-I02, pero el formulario de I01 ya debe enviarla. Se propusieron 3 composiciones con patrones de `DESIGN.md` 11.2: **A**, banda con los canales y formulario + Calendly en dos columnas; **B**, ficha pegajosa con los canales y Calendly en banda aparte; **C**, línea de tiempo de tres pasos.
@@ -1908,3 +1909,10 @@ Reglas del registro:
 - **Origen:** E210-I09, decisión de Felipe, 28-12-2026. **Estado:** Aceptada (28-12-2026).
 - **Precisiones (28-12-2026, decisiones de Felipe en el Tramo B):** la marca «Más reciente» se calcula sobre todas las formaciones sin `parent`, no solo las `major` (si le toca a una del panel, se ve en su fila); el rótulo «Diplomados en educación» y los textos `en-US` quedan aprobados; la frase «Titulado con Honores» sale del sitio y no se repone.
 - **Cierre (28-12-2026):** implementada y en `main` (`4f30a14`). Felipe aplicó `DESIGN.md` 11.2 y 11.4 y también ajustó el mapa de animaciones de la sección 8 (`406d723`), aunque «Consecuencias» decía que no cambiaba: en Educación solo anima el panel de segundo nivel. `verify:seo` 2.251 de 2.251 y PageSpeed de Educación sin regresión.
+
+## ADR-157 · Ruta de aprendizaje: `Course.inLanguage` en `es-CL` (sustituye en parte a ADR-082)
+- **Contexto:** auditoría SEO de las páginas interiores (28-12-2026). El `Course` de la ruta declara `inLanguage: "es"` (ADR-082), y el resto del JSON-LD del sitio usa `es-CL` y `en-US`.
+- **Decisión (de Felipe, 28-12-2026):** `inLanguage: "es-CL"` en `/es/` y en `/en/`. No se usa `en-US` en la versión en inglés porque los materiales de la ruta están en español (AT-034).
+- **Sustituye en parte:** ADR-082 en el valor de `inLanguage`. El resto de ADR-082 no cambia por esta decisión.
+- **Consecuencias:** se implementa en el Tramo B de E210-I10 (`ResourcesJsonLd.astro` y el control de `verify:seo`).
+- **Origen:** E210-I10, decisión de Felipe, 28-12-2026. **Estado:** Aceptada (28-12-2026).
