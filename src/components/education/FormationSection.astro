@@ -1,16 +1,20 @@
 ---
 /*
- * Formación académica y diplomados de Educación (E50-I01, DESIGN.md 11.4, ADR-060):
- * un mosaico de tarjetas con orden fijo por peso (`major`, `standard`, `minor`; dentro de cada
- * peso, el más reciente primero), sin conmutador, filtros ni JavaScript. Dentro de <main>.
- * - Los datos salen de src/content/education/entries/ con paridad es / en (AT-026).
- * - Una columna bajo 768 px; 12 columnas desde 768 px. Las tarjetas que sobran de una fila
- *   completa se reparten al comienzo de cada peso, para que ninguna fila quede coja.
+ * Formación académica y diplomados de Educación (E50-I01; dos niveles desde E210-I09, ADR-156,
+ * DESIGN.md 11.4), sin conmutador, filtros ni JavaScript. Dentro de <main>.
+ * - Primer nivel: las formaciones `major` como tarjetas destacadas, 7 + 5 columnas desde 1.024 px.
+ *   Las entradas con `parent` se dibujan dentro de su destacada: las distinciones como sellos y
+ *   las demás (el Técnico) como bloque anidado.
+ * - Segundo nivel: las formaciones `standard` sin `parent`, en un panel plano por institución.
+ * - «Más reciente»: la formación sin `parent` con el año de término más alto, de cualquier nivel.
+ * - Aparición al hacer scroll (ADR-129): solo en los paneles, nunca en las destacadas.
+ * Los datos salen de src/content/education/entries/ con paridad es / en (AT-026).
  */
 import { getCollection, getEntry } from 'astro:content';
 import Container from '../ui/Container.astro';
 import SectionHeader from '../ui/SectionHeader.astro';
 import FormationCard, { type FormationItem } from './FormationCard.astro';
+import FormationGroup from './FormationGroup.astro';
 import { langFromLocale } from '../../i18n/lang';
 
 const lang = langFromLocale(Astro.currentLocale);
@@ -21,7 +25,8 @@ const entries = (await getCollection('educationEntries')).sort(
   (a, b) => a.data.order - b.data.order,
 );
 
-const items: FormationItem[] = entries.map(({ data }) => ({
+const items: FormationItem[] = entries.map(({ id, data }) => ({
+  id,
   weight: data.weight,
   category: data.category,
   categoryLabel: page.categories[data.category][lang],
@@ -37,27 +42,38 @@ const items: FormationItem[] = entries.map(({ data }) => ({
   description: data.description?.[lang],
   achievements: data.achievements?.[lang] ?? [],
   tags: data.tags?.[lang] ?? [],
+  parent: data.parent,
 }));
 
-/**
- * Columnas (de 12) de cada tarjeta de un grupo con `perRow` por fila: las que sobran de una
- * fila completa van primero y se reparten el ancho de la fila (5 de 3 por fila → 6, 6, 4, 4, 4).
- */
-const spreadSpans = (count: number, perRow: number): number[] => {
-  const remainder = count % perRow;
-  return Array.from({ length: count }, (_, index) =>
-    index < remainder ? 12 / remainder : 12 / perRow,
-  );
-};
+const topLevel = items.filter((item) => !item.parent);
+const major = topLevel.filter((item) => item.weight === 'major');
+const standard = topLevel.filter((item) => item.weight === 'standard');
+const minor = topLevel.filter((item) => item.weight === 'minor');
 
-const perRow = { major: [1, 1], standard: [2, 3], minor: [2, 3] } as const;
-const cells = (['major', 'standard', 'minor'] as const).flatMap((weight) => {
-  const group = items.filter((item) => item.weight === weight);
-  const [md, lg] = perRow[weight];
-  const mdSpans = spreadSpans(group.length, md);
-  const lgSpans = spreadSpans(group.length, lg);
-  return group.map((item, index) => ({ item, md: mdSpans[index], lg: lgSpans[index] }));
+// Una entrada cuyo `parent` no sea una destacada no se dibujaría: se detiene el build.
+const orphan = items.find((item) => item.parent && !major.some((m) => m.id === item.parent));
+if (orphan) {
+  throw new Error(`Educación: el \`parent\` de «${orphan.id}» no es una formación destacada`);
+}
+
+// En un empate de año, la marca queda en la primera según `order`.
+const latest = [...major, ...standard].reduce((best, item) =>
+  item.year > best.year ? item : best,
+);
+
+const featured = major.map((item) => {
+  const children = items.filter((child) => child.parent === item.id);
+  return {
+    item,
+    nested: children.filter((child) => child.category !== 'recognition'),
+    honors: children.filter((child) => child.category === 'recognition'),
+  };
 });
+
+const groups = [...new Set(standard.map((item) => item.institution))].map((institution) => ({
+  institution,
+  items: standard.filter((item) => item.institution === institution),
+}));
 ---
 
 <section class="formation" aria-labelledby="education-formation-title">
@@ -68,8 +84,31 @@ const cells = (['major', 'standard', 'minor'] as const).flatMap((weight) => {
       id="education-formation-title"
     />
     <ul class="grid" aria-label={page.formation.listLabel[lang]}>
-      {cells.map(({ item, md, lg }, index) => (
-        <li class:list={[`cell md-${md} lg-${lg}`, { 'scroll-reveal': index > 0 }]}>
+      {featured.map(({ item, nested, honors }, index) => (
+        <li class:list={['cell', index === 0 ? 'lead' : 'side']} data-formation="featured">
+          <FormationCard
+            item={item}
+            latestLabel={item.id === latest.id ? page.formation.latestLabel[lang] : undefined}
+            nested={nested}
+            honors={honors}
+            honorsLabel={page.formation.honorsLabel[lang]}
+          />
+        </li>
+      ))}
+      {groups.map((group, index) => (
+        <li class="cell wide scroll-reveal" data-formation="group">
+          <FormationGroup
+            id={`education-group-${index + 1}`}
+            label={page.formation.groupLabel[lang]}
+            institution={group.institution}
+            items={group.items}
+            latestId={latest.id}
+            latestLabel={page.formation.latestLabel[lang]}
+          />
+        </li>
+      ))}
+      {minor.map((item) => (
+        <li class="cell third" data-formation="minor">
           <FormationCard item={item} />
         </li>
       ))}
@@ -99,28 +138,23 @@ const cells = (['major', 'standard', 'minor'] as const).flatMap((weight) => {
     .formation {
       padding-block: 96px;
     }
-    .grid {
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-    }
-    .md-6 {
-      grid-column: span 6;
-    }
-    .md-12 {
-      grid-column: span 12;
-    }
   }
   @media (min-width: 64rem) {
     .grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
       gap: 32px;
     }
-    .lg-4 {
-      grid-column: span 4;
+    .lead {
+      grid-column: span 7;
     }
-    .lg-6 {
-      grid-column: span 6;
+    .side {
+      grid-column: span 5;
     }
-    .lg-12 {
+    .wide {
       grid-column: span 12;
+    }
+    .third {
+      grid-column: span 4;
     }
   }
 </style>

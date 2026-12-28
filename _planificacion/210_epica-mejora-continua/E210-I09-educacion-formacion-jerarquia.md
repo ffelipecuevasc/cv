@@ -1,5 +1,5 @@
 # E210-I09 · Educación: jerarquía de la Formación Académica en dos niveles (destacadas y panel)
-- **Estado:** [~] En curso (desde el 28-12-2026; redactada el mismo día; alternativa elegida por Felipe; ADR-156 registrado; Tramo A hecho, falta el Tramo B)
+- **Estado:** [~] En curso (desde el 28-12-2026; redactada el mismo día; alternativa elegida por Felipe; ADR-156 registrado; Tramos A y B hechos; faltan la revisión de Felipe, el merge y PageSpeed)
 - **Épica:** E210 · Mejora continua · **Tipo:** Mejora · **Prioridad:** P1 · **Tamaño:** M (componentes y datos de la formación, textos de `page.json`, esquema de contenido y controles de `verify:seo`; una sola página)
 - **Depende de:** E210-I08 (orden de la tabla). Toca solo Educación: no choca con el `<head>` ni el sitemap de E210-I08 · **Hallazgos que cierra:** — · **ADR relacionados:** ADR-005, ADR-015, ADR-017, ADR-025, ADR-033, ADR-036, ADR-043, ADR-046, ADR-053, ADR-060, ADR-109, ADR-129, ADR-135; registra ADR-156
 - **Rama sugerida:** `e210-i09-educacion-formacion-jerarquia`, creada desde `main` con autorización de Felipe; nunca se trabaja en `main`.
@@ -77,16 +77,16 @@ Elegida «Destacadas y panel» entre tres alternativas de la vista previa del 28
 - Dependencias nuevas.
 
 ## Tareas
-- [ ] **Registrar ADR-156** con el texto de abajo.
-- [ ] **Rama** `e210-i09-educacion-formacion-jerarquia` desde `main`, con autorización de Felipe.
-- [ ] **Datos y esquema:** `parent`, `weight` de U. de Chile, logros sin repetir y las 3 claves nuevas de `page.json` (es/en).
-- [ ] **Componentes:** destacadas, sellos de distinción, técnico anidado y panel por institución, según la especificación. Comentarios de cabecera al día (ADR-156).
-- [ ] **Controles en `verify:seo`** (reemplazan el de «9 tarjetas»): 2 celdas `data-formation="featured"`, 1 `data-formation="group"`, ninguna `data-formation="minor"`, 3 `data-honor` dentro de la formación, 6 `<h3>` en la formación y una sola marca «Más reciente» / «Most recent», en `/es/` y `/en/`; se mantiene «sin controles ni scripts». Probar que cada control falla ante un caso roto.
-- [ ] **Revisión visual** con el protocolo de la épica (360, 768, 1.366 y 1.920 px; claro y oscuro; `es` y `en`; reposo, hover, foco con teclado, movimiento reducido y sin JavaScript), con **capturas antes y después** en `.playwright-mcp/` (no se versionan). Atención a: la altura desigual de las dos destacadas en la fila de 7 + 5 (el estado queda al pie de la tarjeta de U. de Chile); los títulos largos en inglés del panel en 3 columnas; la fila de sellos a 640–1.023 px.
-- [ ] **Contraste:** `text-soft` del periodo de los sellos sobre `bg-alt` dentro de `surface`, en claro y oscuro (tabla 4.4); ícono de medalla ≥ 3:1.
-- [ ] **Primera pantalla:** el panel cumple ADR-129 en la matriz.
+- [x] **Registrar ADR-156** con el texto de abajo.
+- [x] **Rama** `e210-i09-educacion-formacion-jerarquia` desde `main`, con autorización de Felipe.
+- [x] **Datos y esquema:** `parent`, `weight` de U. de Chile, logros sin repetir y las 3 claves nuevas de `page.json` (es/en). _(`486fc46`.)_
+- [x] **Componentes:** destacadas, sellos de distinción, técnico anidado y panel por institución, según la especificación. Comentarios de cabecera al día (ADR-156).
+- [x] **Controles en `verify:seo`** (reemplazan el de «9 tarjetas»): 2 celdas `data-formation="featured"`, 1 `data-formation="group"`, ninguna `data-formation="minor"`, 3 `data-honor` dentro de la formación, 6 `<h3>` en la formación y una sola marca «Más reciente» / «Most recent», en `/es/` y `/en/`; se mantiene «sin controles ni scripts». Probar que cada control falla ante un caso roto. _(2.251 de 2.251; 8 casos rotos, cada uno falla solo en su control.)_
+- [x] **Revisión visual** con el protocolo de la épica (360, 768, 1.366 y 1.920 px; claro y oscuro; `es` y `en`; reposo, hover, foco con teclado, movimiento reducido y sin JavaScript), con **capturas antes y después** en `.playwright-mcp/` (no se versionan). Atención a: la altura desigual de las dos destacadas en la fila de 7 + 5 (el estado queda al pie de la tarjeta de U. de Chile); los títulos largos en inglés del panel en 3 columnas; la fila de sellos a 640–1.023 px. _(Hecha por el agente; falta la de Felipe. La sección no tiene elementos enfocables.)_
+- [x] **Contraste:** `text-soft` del periodo de los sellos sobre `bg-alt` dentro de `surface`, en claro y oscuro (tabla 4.4); ícono de medalla ≥ 3:1. _(Periodo 4,89 y 6,28; medalla 5,91 y 11,75.)_
+- [x] **Primera pantalla:** el panel cumple ADR-129 en la matriz. _(Holgura mínima 574 px, `en` a 1.920 × 950.)_
 - [ ] **Medición:** PageSpeed Insights de `/es/educacion/` y `/en/education/` en producción después del merge, con `scripts/psi.mjs`, contra E210-I07 (22-12-2026: 100 en móvil y escritorio, LCP 1,05 s y 0,28–0,30 s, CLS 0).
-- [ ] **Bloques para `DESIGN.md`** 11.2 y 11.4 en la bitácora.
+- [x] **Bloques para `DESIGN.md`** 11.2 y 11.4 en la bitácora. _(Aplicados por Felipe en `406d723`.)_
 
 ## Archivos previstos
 - `src/components/education/FormationSection.astro`, `src/components/education/FormationCard.astro`, `src/components/education/FormationGroup.astro` (nuevo).
@@ -96,14 +96,14 @@ Elegida «Destacadas y panel» entre tres alternativas de la vista previa del 28
 - No cambian `public/_headers`, `public/_redirects` ni `wrangler.jsonc`: la sección no tiene scripts.
 
 ## Criterios de aceptación (verificables)
-- [ ] En `/es/educacion/` y `/en/education/`, la formación muestra 2 destacadas (7 + 5 desde 1.024 px) y 1 panel de IPLACEX; el técnico y las 3 distinciones están dentro de la tarjeta de Ingeniería.
-- [ ] Ningún dato se pierde: las 9 entradas siguen visibles (6 formaciones y 3 distinciones), con sus etiquetas, salvo los 3 logros repetidos que se retiran a propósito.
-- [ ] La marca «Más reciente» sale de los datos y aparece una vez.
-- [ ] Encabezados sin saltos; sin controles ni scripts en la formación; contenido completo sin JavaScript.
-- [ ] Paridad visual en claro y oscuro y sin desbordes en inglés, de 360 a 1.920 px.
-- [ ] El panel no se anima en la primera pantalla (ADR-129) y con movimiento reducido nada se anima.
+- [x] En `/es/educacion/` y `/en/education/`, la formación muestra 2 destacadas (7 + 5 desde 1.024 px) y 1 panel de IPLACEX; el técnico y las 3 distinciones están dentro de la tarjeta de Ingeniería. _(A 1.366: 687 y 481 px de ancho; panel de 1.200 px.)_
+- [x] Ningún dato se pierde: las 9 entradas siguen visibles (6 formaciones y 3 distinciones), con sus etiquetas, salvo los 3 logros repetidos que se retiran a propósito. _(39 de 39 textos de las entradas en el HTML, en `es` y en `en`; los sellos muestran título y periodo.)_
+- [x] La marca «Más reciente» sale de los datos y aparece una vez. _(Se probó con un año cambiado y revertido: pasa a la fila del panel.)_
+- [x] Encabezados sin saltos; sin controles ni scripts en la formación; contenido completo sin JavaScript. _(6 `<h3>`, 3 sellos y la marca con JavaScript desactivado.)_
+- [x] Paridad visual en claro y oscuro y sin desbordes en inglés, de 360 a 1.920 px. _(Sin desborde de 320 a 1.920 px.)_
+- [x] El panel no se anima en la primera pantalla (ADR-129) y con movimiento reducido nada se anima.
 - [ ] PageSpeed de Educación sin regresión frente a E210-I07.
-- [ ] `pnpm build`, `pnpm check`, `pnpm lint`, `pnpm format:check`, `pnpm verify`, `pnpm check:i18n`, `pnpm verify:seo` y `pnpm check:redirects` sin errores. _(Con el prototipo de los insumos, el 28-12-2026: todos pasan; `verify:seo` 2.251 de 2.251.)_
+- [x] `pnpm build`, `pnpm check`, `pnpm lint`, `pnpm format:check`, `pnpm verify`, `pnpm check:i18n`, `pnpm verify:seo` y `pnpm check:redirects` sin errores. _(28-12-2026, con el código del Tramo B; `verify:seo` 2.251 de 2.251.)_
 - [ ] Cumple la Definition of Done global.
 
 ## Verificación

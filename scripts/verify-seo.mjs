@@ -328,6 +328,10 @@ for (const [lang, info] of Object.entries(LANGS)) {
 
 // --- Educación (E50-I01): metadatos, estructura y paridad de la formación ---
 const EDUCATION = { es: 'es/educacion', en: 'en/education' };
+// La marca «Más reciente» se lee de los textos de la página (E210-I09).
+const LATEST_LABEL = JSON.parse(
+  readFileSync(new URL('../src/content/education/page.json', import.meta.url), 'utf8'),
+).formation.latestLabel;
 const education = {};
 for (const [lang, info] of Object.entries(LANGS)) {
   const route = EDUCATION[lang];
@@ -381,9 +385,21 @@ for (const [lang, info] of Object.entries(LANGS)) {
     levels.every((level, i) => i === 0 || level - levels[i - 1] <= 1),
     `encabezados sin saltos (${levels.join(',')})`,
   );
+  // Formación en dos niveles (E210-I09, ADR-156): destacadas, panel y distinciones dentro.
+  const formationSection =
+    /<section[^>]*aria-labelledby="education-formation-title"[\s\S]*?<\/section>/.exec(
+      mainHtml,
+    )?.[0] ?? '';
+  const inFormation = (re) => (formationSection.match(re) ?? []).length;
+  check(inFormation(/data-formation="featured"/g) === 2, 'formación: 2 tarjetas destacadas');
+  check(inFormation(/data-formation="group"/g) === 1, 'formación: 1 panel por institución');
+  check(inFormation(/data-formation="minor"/g) === 0, 'formación: sin distinciones sueltas');
+  check(inFormation(/data-honor[\s>=]/g) === 3, 'formación: 3 distinciones como sellos');
+  check(inFormation(/<h3[\s>]/g) === 6, 'formación: 6 <h3>, uno por formación');
   check(
-    (mainHtml.match(/class="cell /g) ?? []).length === 9,
-    'la formación tiene 9 tarjetas (6 formaciones y 3 distinciones)',
+    inFormation(/data-latest[\s>=]/g) === 1 &&
+      formationSection.split(LATEST_LABEL[lang]).length === 2,
+    `formación: una sola marca «${LATEST_LABEL[lang]}»`,
   );
   const formation = mainHtml.slice(0, mainHtml.indexOf('data-certs'));
   check(
