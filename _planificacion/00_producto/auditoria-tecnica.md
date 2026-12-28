@@ -1602,3 +1602,5 @@ Severidades: Crítica · Alta · Media · Baja. Estados: Abierto · Resuelto (co
 > **Estado de la numeración (26-12-2026, E240-I06):** AT-194 queda registrado arriba. AT-180 y AT-181 siguen reservados para E220. El siguiente libre es **AT-195**.
 
 > **Estado de la numeración (28-12-2026, cierre de E210-I08):** E210-I08 no abrió ni cerró hallazgos. AT-180 y AT-181 siguen reservados para E220. El siguiente libre sigue siendo **AT-195**.
+
+> **Estado de la numeración (28-12-2026, cierre de E210-I09):** E210-I09 no abrió ni cerró hallazgos. AT-180 y AT-181 siguen reservados para E220. El siguiente libre sigue siendo **AT-195**.

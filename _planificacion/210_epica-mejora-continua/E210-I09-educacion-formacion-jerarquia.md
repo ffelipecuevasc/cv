@@ -1,10 +1,10 @@
 # E210-I09 · Educación: jerarquía de la Formación Académica en dos niveles (destacadas y panel)
-- **Estado:** [~] En curso (desde el 28-12-2026; redactada el mismo día; alternativa elegida por Felipe; ADR-156 registrado; Tramos A y B hechos; faltan la revisión de Felipe, el merge y PageSpeed)
+- **Estado:** [x] Terminada (28-12-2026; `main` en `4f30a14`; ADR-156; revisada por Felipe; PageSpeed de Educación sin regresión)
 - **Épica:** E210 · Mejora continua · **Tipo:** Mejora · **Prioridad:** P1 · **Tamaño:** M (componentes y datos de la formación, textos de `page.json`, esquema de contenido y controles de `verify:seo`; una sola página)
 - **Depende de:** E210-I08 (orden de la tabla). Toca solo Educación: no choca con el `<head>` ni el sitemap de E210-I08 · **Hallazgos que cierra:** — · **ADR relacionados:** ADR-005, ADR-015, ADR-017, ADR-025, ADR-033, ADR-036, ADR-043, ADR-046, ADR-053, ADR-060, ADR-109, ADR-129, ADR-135; registra ADR-156
 - **Rama sugerida:** `e210-i09-educacion-formacion-jerarquia`, creada desde `main` con autorización de Felipe; nunca se trabaja en `main`.
 - **Redactada por:** Claude (chat del proyecto), a pedido de Felipe, 28-12-2026, sobre `main` en `4df83a44546ab65e0551b303a013c9d5cca2ca30` (verificado en el repositorio).
-- **Insumos:** `E210-I09-insumos/propuesta-destacadas-y-panel.patch`: prototipo de referencia que se compiló para la vista previa, ya con los controles de `verify:seo`. Se aplica con `git apply` sobre `4df83a4` sin conflictos. Es una referencia: el agente lo revisa, lo corrige donde la revisión visual lo pida y es responsable del resultado.
+- **Insumos:** `E210-I09-insumos/propuesta-destacadas-y-panel.patch`: prototipo de referencia que se compiló para la vista previa, ya con los controles de `verify:seo`. Se aplica con `git apply` sobre `4df83a4` sin conflictos. Es una referencia: el agente lo revisa, lo corrige donde la revisión visual lo pida y es responsable del resultado. _(Cierre, 28-12-2026: no se versionó y ya no está en el árbol de trabajo.)_
 
 > Estados posibles: [ ] Pendiente · [~] En curso · [x] Terminada · [!] Bloqueada
 
@@ -82,10 +82,10 @@ Elegida «Destacadas y panel» entre tres alternativas de la vista previa del 28
 - [x] **Datos y esquema:** `parent`, `weight` de U. de Chile, logros sin repetir y las 3 claves nuevas de `page.json` (es/en). _(`486fc46`.)_
 - [x] **Componentes:** destacadas, sellos de distinción, técnico anidado y panel por institución, según la especificación. Comentarios de cabecera al día (ADR-156).
 - [x] **Controles en `verify:seo`** (reemplazan el de «9 tarjetas»): 2 celdas `data-formation="featured"`, 1 `data-formation="group"`, ninguna `data-formation="minor"`, 3 `data-honor` dentro de la formación, 6 `<h3>` en la formación y una sola marca «Más reciente» / «Most recent», en `/es/` y `/en/`; se mantiene «sin controles ni scripts». Probar que cada control falla ante un caso roto. _(2.251 de 2.251; 8 casos rotos, cada uno falla solo en su control.)_
-- [x] **Revisión visual** con el protocolo de la épica (360, 768, 1.366 y 1.920 px; claro y oscuro; `es` y `en`; reposo, hover, foco con teclado, movimiento reducido y sin JavaScript), con **capturas antes y después** en `.playwright-mcp/` (no se versionan). Atención a: la altura desigual de las dos destacadas en la fila de 7 + 5 (el estado queda al pie de la tarjeta de U. de Chile); los títulos largos en inglés del panel en 3 columnas; la fila de sellos a 640–1.023 px. _(Hecha por el agente; falta la de Felipe. La sección no tiene elementos enfocables.)_
+- [x] **Revisión visual** con el protocolo de la épica (360, 768, 1.366 y 1.920 px; claro y oscuro; `es` y `en`; reposo, hover, foco con teclado, movimiento reducido y sin JavaScript), con **capturas antes y después** en `.playwright-mcp/` (no se versionan). Atención a: la altura desigual de las dos destacadas en la fila de 7 + 5 (el estado queda al pie de la tarjeta de U. de Chile); los títulos largos en inglés del panel en 3 columnas; la fila de sellos a 640–1.023 px. _(Hecha por el agente y revisada por Felipe el 28-12-2026, con tres observaciones aceptadas sin cambios. La sección no tiene elementos enfocables.)_
 - [x] **Contraste:** `text-soft` del periodo de los sellos sobre `bg-alt` dentro de `surface`, en claro y oscuro (tabla 4.4); ícono de medalla ≥ 3:1. _(Periodo 4,89 y 6,28; medalla 5,91 y 11,75.)_
 - [x] **Primera pantalla:** el panel cumple ADR-129 en la matriz. _(Holgura mínima 574 px, `en` a 1.920 × 950.)_
-- [ ] **Medición:** PageSpeed Insights de `/es/educacion/` y `/en/education/` en producción después del merge, con `scripts/psi.mjs`, contra E210-I07 (22-12-2026: 100 en móvil y escritorio, LCP 1,05 s y 0,28–0,30 s, CLS 0).
+- [x] **Medición:** PageSpeed Insights de `/es/educacion/` y `/en/education/` en producción después del merge, con `scripts/psi.mjs`, contra E210-I07 (22-12-2026: 100 en móvil y escritorio, LCP 1,05 s y 0,28–0,30 s, CLS 0). _(Hecha el 28-12-2026; cifras en la bitácora, «Cierre».)_
 - [x] **Bloques para `DESIGN.md`** 11.2 y 11.4 en la bitácora. _(Aplicados por Felipe en `406d723`.)_
 
 ## Archivos previstos
@@ -102,9 +102,9 @@ Elegida «Destacadas y panel» entre tres alternativas de la vista previa del 28
 - [x] Encabezados sin saltos; sin controles ni scripts en la formación; contenido completo sin JavaScript. _(6 `<h3>`, 3 sellos y la marca con JavaScript desactivado.)_
 - [x] Paridad visual en claro y oscuro y sin desbordes en inglés, de 360 a 1.920 px. _(Sin desborde de 320 a 1.920 px.)_
 - [x] El panel no se anima en la primera pantalla (ADR-129) y con movimiento reducido nada se anima.
-- [ ] PageSpeed de Educación sin regresión frente a E210-I07.
+- [x] PageSpeed de Educación sin regresión frente a E210-I07. _(28-12-2026, producción: 100 en las 4 categorías en las 4 mediciones; LCP 1,05 s en móvil y 0,28 s en escritorio; CLS 0; TBT 0 ms.)_
 - [x] `pnpm build`, `pnpm check`, `pnpm lint`, `pnpm format:check`, `pnpm verify`, `pnpm check:i18n`, `pnpm verify:seo` y `pnpm check:redirects` sin errores. _(28-12-2026, con el código del Tramo B; `verify:seo` 2.251 de 2.251.)_
-- [ ] Cumple la Definition of Done global.
+- [x] Cumple la Definition of Done global. _(Verificaciones sin errores; 6 `<h3>` y listas con nombre; contrastes sobre su mínimo y sin elementos enfocables en la sección; paridad es/en; Core Web Vitals sin regresión; sin dependencias nuevas; Tramos A y B en la rama de la iteración y este cierre en `main` con autorización de Felipe. El lector de pantalla real sigue pendiente.)_
 
 ## Verificación
 - Comandos de arriba.
@@ -149,7 +149,7 @@ Reemplazar las líneas 1 y 2 del bloque (desde «- Patrón **mosaico por peso**�
 - **Numeración:** esta iteración toma **ADR-156** (último registrado: ADR-155, E210-I08; ADR-144 a ADR-150 siguen reservados para E220). No reserva hallazgo; si necesita uno, toma el siguiente libre al ejecutarse (hoy **AT-195**; AT-180 y AT-181 siguen reservados para E220).
 
 ## Cierre obligatorio
-- [ ] Actualizar estado en este archivo, en `epica.md`, en `_planificacion/README.md` y en `00_producto/registro-log.md`
-- [ ] Registrar hallazgos nuevos en `auditoria-tecnica.md` y decisiones nuevas en `decisiones.md`
-- [ ] Escribir la bitácora en `99_bitacora/`
-- [ ] Sugerir mensaje de commit (máx. 200 caracteres)
+- [x] Actualizar estado en este archivo, en `epica.md`, en `_planificacion/README.md` y en `00_producto/registro-log.md`
+- [x] Registrar hallazgos nuevos en `auditoria-tecnica.md` y decisiones nuevas en `decisiones.md`
+- [x] Escribir la bitácora en `99_bitacora/`
+- [x] Sugerir mensaje de commit (máx. 200 caracteres)
