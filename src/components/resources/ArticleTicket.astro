@@ -1,0 +1,179 @@
+---
+/*
+ * Pase de examen ilustrativo de la cabecera del artículo (E210-I12, ADR-159; DESIGN.md 7.19): la
+ * figura de un artículo sin terminal. Cuerpo y talón separados por una perforación con muescas
+ * (máscara radial). No imita ningún documento real: sin logos ni códigos, y su pie lo declara
+ * ilustración. Queda en la primera pantalla: no anima (DESIGN.md 8).
+ */
+import Icon from '../ui/Icon.astro';
+import { langFromLocale } from '../../i18n/lang';
+import type { Article } from './resources-data';
+
+interface Props {
+  ticket: NonNullable<Article['ticket']>;
+}
+
+const lang = langFromLocale(Astro.currentLocale);
+const { ticket } = Astro.props;
+---
+
+<figure class="ticket" data-article-ticket>
+  <div class="pass">
+    <div class="main">
+      <p class="kind">{ticket.kind[lang]}</p>
+      <p class="name">{ticket.name[lang]}</p>
+      <dl>
+        {ticket.facts.map((f) => (
+          <div>
+            <dt>{f.label[lang]}</dt>
+            <dd>{f.value[lang]}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+    <div class="stub" aria-hidden="true">
+      <Icon name="verified" size={28} />
+      <span class="stub-big">{ticket.stub.value}</span>
+      <span class="stub-small">{ticket.stub.label[lang]}</span>
+    </div>
+  </div>
+  <figcaption>{ticket.caption[lang]}</figcaption>
+</figure>
+
+<style>
+  .ticket {
+    margin: 0;
+    min-width: 0;
+    --notch: 14px;
+  }
+  .pass {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 8.5rem;
+    filter: drop-shadow(0 14px 22px color-mix(in srgb, var(--color-orient-950) 14%, transparent));
+  }
+  :global(.dark) .pass {
+    filter: drop-shadow(0 14px 22px color-mix(in srgb, var(--color-black) 45%, transparent));
+  }
+  .main,
+  .stub {
+    position: relative;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+  }
+  /* Muescas de la perforación: círculos recortados con máscara en los dos bordes del corte. */
+  .main {
+    padding: 24px 24px 22px;
+    border-right: 0;
+    border-top: 2px solid var(--color-gold);
+    -webkit-mask:
+      radial-gradient(circle at 100% 0, transparent var(--notch), #000 calc(var(--notch) + 0.5px))
+        top / 100% 51% no-repeat,
+      radial-gradient(
+          circle at 100% 100%,
+          transparent var(--notch),
+          #000 calc(var(--notch) + 0.5px)
+        )
+        bottom / 100% 51% no-repeat;
+    mask:
+      radial-gradient(circle at 100% 0, transparent var(--notch), #000 calc(var(--notch) + 0.5px))
+        top / 100% 51% no-repeat,
+      radial-gradient(
+          circle at 100% 100%,
+          transparent var(--notch),
+          #000 calc(var(--notch) + 0.5px)
+        )
+        bottom / 100% 51% no-repeat;
+  }
+  .stub {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 20px 12px;
+    border-left: 2px dashed var(--color-border-strong);
+    border-top: 2px solid var(--color-gold);
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-gold) 18%, var(--color-surface)),
+      var(--color-surface)
+    );
+    color: var(--color-icon);
+    -webkit-mask:
+      radial-gradient(circle at 0 0, transparent var(--notch), #000 calc(var(--notch) + 0.5px))
+        top / 100% 51% no-repeat,
+      radial-gradient(circle at 0 100%, transparent var(--notch), #000 calc(var(--notch) + 0.5px))
+        bottom / 100% 51% no-repeat;
+    mask:
+      radial-gradient(circle at 0 0, transparent var(--notch), #000 calc(var(--notch) + 0.5px))
+        top / 100% 51% no-repeat,
+      radial-gradient(circle at 0 100%, transparent var(--notch), #000 calc(var(--notch) + 0.5px))
+        bottom / 100% 51% no-repeat;
+  }
+  .stub-big {
+    color: var(--color-heading);
+    font-family: var(--font-display);
+    font-size: 2.25rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+  .stub-small {
+    color: var(--color-text-soft);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-align: center;
+    text-transform: uppercase;
+  }
+  .kind {
+    margin: 0;
+    color: var(--color-kicker);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .name {
+    margin: 8px 0 0;
+    color: var(--color-heading);
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 20px;
+    margin: 20px 0 0;
+    padding-top: 16px;
+    border-top: 1px dashed var(--color-border-strong);
+  }
+  dt {
+    color: var(--color-text-soft);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  dd {
+    margin: 4px 0 0;
+    color: var(--color-text);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  figcaption {
+    margin-top: 12px;
+    color: var(--color-text-soft);
+    font-size: 13px;
+  }
+  @media (max-width: 30rem) {
+    .pass {
+      grid-template-columns: minmax(0, 1fr) 6.5rem;
+    }
+    dl {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

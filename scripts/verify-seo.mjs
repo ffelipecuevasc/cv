@@ -2128,11 +2128,16 @@ const THEMES = [
   ['python', [2, 4, 5, 6, 7]],
   ['java', [8]],
   // E210-I02 (ADR-130): Inteligencia Artificial, con el artículo especs como primer recurso.
-  ['inteligencia-artificial', [34]],
+  // E210-I12 (ADR-159): suma el artículo de Pearson VUE (35).
+  ['inteligencia-artificial', [34, 35]],
 ];
 // Artículos de la bóveda (ADR-130): su tarjeta enlaza a la página del idioma, en la misma pestaña.
 const ARTICLE_PAGES = {
   especs: { es: '/es/recursos/articulos/especs/', en: '/en/resources/articles/especs/' },
+  'claude-pearson-vue': {
+    es: '/es/recursos/articulos/claude-pearson-vue/',
+    en: '/en/resources/articles/claude-pearson-vue/',
+  },
 };
 const ARTICLE_TEXT = {
   es: { action: 'Leer', chip: 'Artículo' },
@@ -2290,7 +2295,7 @@ for (const [lang, info] of Object.entries(LANGS)) {
       themeItems,
       THEMES.map(([, ids]) => ids),
     ),
-    'recursos 1 al 8 y 34 en su temática (el 8 solo en Java y el 34 en Inteligencia Artificial)',
+    'recursos 1 al 8, 34 y 35 en su temática (el 8 solo en Java; 34 y 35 en Inteligencia Artificial)',
   );
   check(
     (themesHtml.match(/<h3[\s>]/g) ?? []).length === THEMES.length &&
@@ -2682,6 +2687,148 @@ for (const [lang, info] of Object.entries(LANGS)) {
 check(
   same(articleInfo.es?.levels, articleInfo.en?.levels),
   'artículo: misma estructura de encabezados en /es/ y /en/',
+);
+
+// E210-I12 (ADR-159): artículo «Tu primer examen con Pearson VUE», sin descarga ni terminal, con el
+// pase de examen ilustrativo (DESIGN.md 7.19), la banda de fases con curvas en abanico (4.5) y la
+// lista de verificación del cuerpo (11.11).
+const PEARSON = {
+  id: 'claude-pearson-vue',
+  sections: [
+    'mitos',
+    'certificaciones',
+    'registro',
+    'equipo',
+    'dia-del-examen',
+    'resultado',
+    'mi-experiencia',
+    'preguntas',
+    'enlaces',
+  ],
+  text: {
+    es: {
+      h1: 'Tu primer examen con Pearson VUE',
+      title: 'Cómo rendir una certificación Claude en Pearson VUE | Felipe Cuevas',
+      caption: 'Ilustración: no es un documento de Pearson VUE.',
+    },
+    en: {
+      h1: 'Your first Pearson VUE exam',
+      title: 'Taking a Claude certification exam with Pearson VUE | Felipe Cuevas',
+      caption: 'Illustration: not a Pearson VUE document.',
+    },
+  },
+};
+const pearsonInfo = {};
+const plainText = (s) =>
+  decode(s.replace(/<[^>]+>/g, ' '))
+    .replace(/\s+/g, ' ')
+    .trim();
+for (const [lang, info] of Object.entries(LANGS)) {
+  const own = ARTICLE_PAGES[PEARSON.id][lang];
+  const text = PEARSON.text[lang];
+  console.log(`\n${own} (${info.code})`);
+  if (!existsSync(join(DIST, own, 'index.html'))) {
+    check(false, `existe dist${own}index.html`);
+    continue;
+  }
+  const html = read(`${own.slice(1)}index.html`);
+  const head = html.slice(html.indexOf('<head'), html.indexOf('</head>'));
+  const links = tags(head, 'link');
+  const metas = tags(head, 'meta');
+  const meta = (key) => metas.find((m) => m.property === key || m.name === key)?.content;
+  const canonical = `${SITE}${own}`;
+  const mainHtml = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+  check(html.includes(`<html lang="${info.code}"`), `<html lang="${info.code}">`);
+  check(
+    decode(/<title>([^<]*)<\/title>/.exec(head)?.[1] ?? '') === text.title,
+    `<title> = «${text.title}»`,
+  );
+  const description = decode(meta('description') ?? '');
+  check(
+    description.length >= 70 && description.length <= 155,
+    `meta description de 70 a 155 caracteres (${description.length})`,
+  );
+  check(links.find((l) => l.rel === 'canonical')?.href === canonical, `canonical = ${canonical}`);
+  check(
+    sameHreflang(links, {
+      es: `${SITE}${ARTICLE_PAGES[PEARSON.id].es}`,
+      en: `${SITE}${ARTICLE_PAGES[PEARSON.id].en}`,
+    }),
+    HREFLANG_MESSAGE,
+  );
+  const h1 = [...mainHtml.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/g)].map((m) => plainText(m[1]));
+  check(h1.length === 1 && h1[0] === text.h1, `un solo <h1> = «${text.h1}»`);
+  const header =
+    /<div class="article-header[^"]*"[^>]*>([\s\S]*?)<section/.exec(mainHtml)?.[1] ?? '';
+  check(
+    !/\sdownload[=\s>]/.test(header) && !/data-article-terminal/.test(header),
+    'cabecera sin descarga ni terminal (ADR-159)',
+  );
+  const ticket =
+    /<figure class="ticket[^"]*"[^>]*data-article-ticket[^>]*>([\s\S]*?)<\/figure>/.exec(
+      header,
+    )?.[1];
+  check(
+    Boolean(ticket) &&
+      plainText(/<figcaption[^>]*>([\s\S]*?)<\/figcaption>/.exec(ticket ?? '')?.[1] ?? '') ===
+        text.caption &&
+      (ticket?.match(/<dt[\s>]/g) ?? []).length === 4 &&
+      /class="stub[^"]*"[^>]*aria-hidden="true"/.test(ticket ?? ''),
+    'pase ilustrativo: 4 datos, talón decorativo y pie que lo declara ilustración (7.19)',
+  );
+  const phases =
+    /<section[^>]*data-article-phases[^>]*>([\s\S]*?)<\/section>/.exec(mainHtml)?.[1] ?? '';
+  const phaseLinks = [...phases.matchAll(/<a href="#([a-z0-9-]+)"/g)].map((m) => m[1]);
+  check(
+    (phases.match(/<li class="phase/g) ?? []).length === 3 &&
+      /shape-fan/.test(phases) &&
+      /class="contour-lines[^"]*"[^>]*aria-hidden="true"/.test(phases) &&
+      !/texture-band"/.test(phases) &&
+      phaseLinks.length > 0 &&
+      phaseLinks.every((id) => PEARSON.sections.includes(id)),
+    'banda de fases: 3 columnas, curvas en abanico decorativas y enlaces a secciones del artículo',
+  );
+  const sections = [
+    ...mainHtml.matchAll(/<section[^>]*id="([a-z0-9-]+)"[^>]*data-article-section/g),
+  ].map((m) => m[1]);
+  check(same(sections, PEARSON.sections), `9 secciones en orden: ${PEARSON.sections.join(', ')}`);
+  check(
+    /class="article-document[^"]*after-band/.test(mainHtml),
+    'el documento abre con el relleno de sección tras la banda (DESIGN.md 6)',
+  );
+  const checklist =
+    /data-article-checklist[^>]*>([\s\S]*?)<\/div>\s*<\/section>/.exec(mainHtml)?.[1] ?? '';
+  check(
+    (checklist.match(/<input type="checkbox"/g) ?? []).length >= 2 &&
+      (checklist.match(/<label/g) ?? []).length ===
+        (checklist.match(/<input type="checkbox"/g) ?? []).length &&
+      /class="stamp[^"]*"[^>]*aria-live="polite"/.test(checklist),
+    'lista de verificación: una etiqueta por casilla y sello con aria-live',
+  );
+  const ld = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+    .flatMap((m) => {
+      const data = JSON.parse(m[1]);
+      return Array.isArray(data) ? data : [data];
+    })
+    .find((d) => d['@type'] === 'TechArticle');
+  check(
+    Boolean(ld) &&
+      ld.headline === text.h1 &&
+      ld.inLanguage === info.code &&
+      !('about' in ld) &&
+      Boolean(ld.image) &&
+      Boolean(ld.dateModified),
+    'TechArticle con headline = <h1>, idioma, image y dateModified, sin SoftwareSourceCode (ADR-159)',
+  );
+  check(
+    !/<script(?![^>]*type="application\/ld\+json")[^>]*>[^<]+<\/script>/.test(mainHtml),
+    'sin scripts propios en el <main>',
+  );
+  pearsonInfo[lang] = [...mainHtml.matchAll(/<(h[1-4])[\s>]/g)].map((m) => m[1]).join(',');
+}
+check(
+  Boolean(pearsonInfo.es) && pearsonInfo.es === pearsonInfo.en,
+  'artículo de Pearson VUE: misma estructura de encabezados en /es/ y /en/',
 );
 
 const routePages = {};
@@ -3860,8 +4007,8 @@ console.log('\nSitemap, robots.txt y canónicas');
   }));
   const locs = entries.map((e) => e.loc);
   check(
-    entries.length === 32,
-    `el sitemap lista 32 URL (11 páginas, 3 de servicio, 1 ruta de aprendizaje y 1 artículo × 2 idiomas, ADR-122, ADR-130 y ADR-136); hay ${entries.length}`,
+    entries.length === 34,
+    `el sitemap lista 34 URL (11 páginas, 3 de servicio, 1 ruta de aprendizaje y 2 artículos × 2 idiomas, ADR-122, ADR-130, ADR-136 y ADR-159); hay ${entries.length}`,
   );
   check(new Set(locs).size === locs.length, 'sin URL repetidas en el sitemap');
   check(
@@ -4792,7 +4939,7 @@ console.log('\nSEO de las páginas interiores (E210-I10)');
   const inner = [...read('sitemap-0.xml').matchAll(/<loc>([^<]*)<\/loc>/g)]
     .map((m) => new URL(m[1]).pathname)
     .filter((path) => !Object.values(LANGS).some((info) => info.path === path));
-  check(inner.length === 30, `30 páginas indexables que no son Inicio (${inner.length})`);
+  check(inner.length === 32, `32 páginas indexables que no son Inicio (${inner.length})`);
   for (const path of inner) {
     const length = [...metaOf(pageHtml(path.slice(1)), 'description')].length;
     check(

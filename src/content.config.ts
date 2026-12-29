@@ -959,6 +959,13 @@ const articleBlock = z.discriminatedUnion('type', [
       .array(z.object({ title: localized(), text: localized(), quote: localized().optional() }))
       .min(2),
   }),
+  /* Lista de verificación con casillas nativas y sello al completarla (E210-I12, ADR-159). */
+  z.object({
+    type: z.literal('checklist'),
+    title: localized(),
+    done: localized(),
+    items: z.array(localized()).min(2),
+  }),
   z.object({
     type: z.literal('faq'),
     items: z.array(z.object({ q: localized(), a: localized() })).min(1),
@@ -979,59 +986,115 @@ const articleBlock = z.discriminatedUnion('type', [
 
 const articles = defineCollection({
   loader: file('./src/content/resources/articles.json'),
-  schema: z.object({
-    /** Temática de «Más recursos» del artículo; su nombre es el rótulo de la cabecera. */
-    theme: z.string().regex(/^[a-z-]+$/),
-    datePublished: z.iso.date(),
-    /** Último cambio de contenido, para el `dateModified` del JSON-LD (E210-I10). */
-    dateModified: z.iso.date(),
-    /** <h1> y `headline` del JSON-LD (ADR-132). */
-    title: localized(),
-    /** Tipo de recurso que sigue a la temática en el rótulo de la cabecera (ADR-132). */
-    kind: localized(),
-    /** Título corto para <title> y Open Graph. */
-    seoTitle: localized(),
-    /** Textos visibles de los botones de la cabecera (ADR-132). */
-    actions: z.object({ download: localized(), repository: localized() }),
-    /** Terminal ilustrativa de la cabecera (DESIGN.md 7.15): solo lo que el artículo afirma. */
-    terminal: z.object({
-      session: localized(),
-      label: localized(),
-      caption: localized(),
-      lines: z
+  schema: z
+    .object({
+      /** Temática de «Más recursos» del artículo; su nombre es el rótulo de la cabecera. */
+      theme: z.string().regex(/^[a-z-]+$/),
+      datePublished: z.iso.date(),
+      /** Último cambio de contenido, para el `dateModified` del JSON-LD (E210-I10). */
+      dateModified: z.iso.date(),
+      /** <h1> y `headline` del JSON-LD (ADR-132). */
+      title: localized(),
+      /** Tipo de recurso que sigue a la temática en el rótulo de la cabecera (ADR-132). */
+      kind: localized(),
+      /** Título corto para <title> y Open Graph. */
+      seoTitle: localized(),
+      /** Textos visibles de los botones de la cabecera (ADR-132). */
+      actions: z.object({ download: localized(), repository: localized() }).optional(),
+      /** Terminal ilustrativa de la cabecera (DESIGN.md 7.15): solo lo que el artículo afirma. */
+      terminal: z
+        .object({
+          session: localized(),
+          label: localized(),
+          caption: localized(),
+          lines: z
+            .array(
+              z.object({
+                kind: z.enum(['prompt', 'text', 'muted', 'ok']),
+                text: localized(),
+              }),
+            )
+            .min(1),
+        })
+        .optional(),
+
+      /**
+       * Pase de examen ilustrativo de la cabecera (E210-I12, ADR-159; DESIGN.md 7.19): la figura de un
+       * artículo sin terminal. Solo datos de fuentes oficiales; su pie lo declara ilustración.
+       */
+      ticket: z
+        .object({
+          kind: localized(),
+          name: localized(),
+          facts: z.array(z.object({ label: localized(), value: localized() })).length(4),
+          stub: z.object({ value: z.string().min(1), label: localized() }),
+          caption: localized(),
+        })
+        .optional(),
+      /** Banda «antes, durante y después» bajo la cabecera (E210-I12, ADR-159; DESIGN.md 11.11). */
+      phases: z
+        .object({
+          title: localized(),
+          items: z
+            .array(
+              z.object({
+                icon: z.string(),
+                label: localized(),
+                title: localized(),
+                links: z
+                  .array(z.object({ section: z.string().regex(ARTICLE_ID), text: localized() }))
+                  .min(1),
+              }),
+            )
+            .length(3),
+        })
+        .optional(),
+      lead: localized(),
+      description: localized(),
+      ogAlt: localized(),
+      facts: z
+        .array(z.object({ icon: z.string(), label: localized(), text: localized() }))
+        .length(3),
+      /** Versión que describe el artículo; en /en/ avisa además que la SKILL trabaja en español. */
+      note: localized(),
+      /** Lo que el artículo describe: repositorio, versión publicada, commit revisado y descarga. */
+      source: z
+        .object({
+          repository: z.url().startsWith('https://'),
+          version: z.string().min(1),
+          commit: z.string().regex(/^[0-9a-f]{7,40}$/),
+          download: z.url().startsWith('https://').optional(),
+          /** Peso del zip en bytes, medido en Releases (ADR-132); se muestra en KB. */
+          downloadSize: z.number().int().positive().optional(),
+        })
+        .optional(),
+      sections: z
         .array(
           z.object({
-            kind: z.enum(['prompt', 'text', 'muted', 'ok']),
-            text: localized(),
+            id: z.string().regex(ARTICLE_ID),
+            title: localized(),
+            blocks: z.array(articleBlock).min(1),
           }),
         )
         .min(1),
-    }),
-    lead: localized(),
-    description: localized(),
-    ogAlt: localized(),
-    facts: z.array(z.object({ icon: z.string(), label: localized(), text: localized() })).length(3),
-    /** Versión que describe el artículo; en /en/ avisa además que la SKILL trabaja en español. */
-    note: localized(),
-    /** Lo que el artículo describe: repositorio, versión publicada, commit revisado y descarga. */
-    source: z.object({
-      repository: z.url().startsWith('https://'),
-      version: z.string().min(1),
-      commit: z.string().regex(/^[0-9a-f]{7,40}$/),
-      download: z.url().startsWith('https://').optional(),
-      /** Peso del zip en bytes, medido en Releases (ADR-132); se muestra en KB. */
-      downloadSize: z.number().int().positive().optional(),
-    }),
-    sections: z
-      .array(
-        z.object({
-          id: z.string().regex(ARTICLE_ID),
-          title: localized(),
-          blocks: z.array(articleBlock).min(1),
-        }),
-      )
-      .min(1),
-  }),
+    })
+    // E210-I12 (ADR-159): una sola figura en la cabecera, y botones solo con algo que descargar.
+    .refine(
+      (a) => (a.terminal === undefined) !== (a.ticket === undefined),
+      'Lleva «terminal» o «ticket», exactamente uno',
+    )
+    .refine(
+      (a) => (a.actions === undefined) === (a.source === undefined),
+      '«actions» y «source» van juntos',
+    )
+    .refine(
+      (a) =>
+        !a.phases ||
+        a.phases.items.every((p) =>
+          p.links.every((l) => a.sections.some((s) => s.id === l.section)),
+        ),
+      'Cada enlace de «phases» apunta a una sección del artículo',
+    ),
 });
 
 const resourcesPage = defineCollection({

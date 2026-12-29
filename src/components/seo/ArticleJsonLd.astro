@@ -35,14 +35,17 @@ const techArticle = {
   datePublished: article.datePublished,
   dateModified: article.dateModified,
   author: { '@id': entityIds(site).person },
-  about: {
-    '@type': 'SoftwareSourceCode',
-    name: article.id,
-    codeRepository: article.source.repository,
-    version: article.source.version,
-    license: 'https://opensource.org/licenses/MIT',
-    author: { '@id': entityIds(site).person },
-  },
+  // E210-I12 (ADR-159): solo un artículo que describe código lleva `about` = SoftwareSourceCode.
+  ...(article.source && {
+    about: {
+      '@type': 'SoftwareSourceCode',
+      name: article.id,
+      codeRepository: article.source.repository,
+      version: article.source.version,
+      license: 'https://opensource.org/licenses/MIT',
+      author: { '@id': entityIds(site).person },
+    },
+  }),
 };
 ---
 

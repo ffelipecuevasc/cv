@@ -13,7 +13,7 @@ import { langFromLocale } from '../../i18n/lang';
 import type { Article } from './resources-data';
 
 interface Props {
-  terminal: Article['terminal'];
+  terminal: NonNullable<Article['terminal']>;
 }
 
 const lang = langFromLocale(Astro.currentLocale);

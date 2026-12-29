@@ -693,5 +693,25 @@
       "en": "What it is, how it works, its three levels and how to install it in Claude and Claude Code."
     },
     "article": "especs"
+  },
+  {
+    "id": "35",
+    "kind": "article",
+    "format": "article",
+    "difficulty": "basic",
+    "theme": "inteligencia-artificial",
+    "technology": {
+      "es": "Claude",
+      "en": "Claude"
+    },
+    "title": {
+      "es": "Tu primer examen con Pearson VUE: certificaciones Claude",
+      "en": "Your first Pearson VUE exam: Claude certifications"
+    },
+    "description": {
+      "es": "Registro, equipo, check-in con fotos y recorrido de la sala, reglas y resultado.",
+      "en": "Registration, your setup, check-in photos and room scan, rules and your score."
+    },
+    "article": "claude-pearson-vue"
   }
 ]

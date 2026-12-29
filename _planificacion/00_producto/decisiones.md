@@ -1923,3 +1923,10 @@ Reglas del registro:
 - **Sustituye en parte:** ADR-132 y `DESIGN.md` 11.11, solo en la frase «El `<title>` no cambia». El resto de ADR-132 sigue vigente, incluido que el `headline` del `TechArticle` toma el `<h1>`.
 - **Consecuencias:** `seoTitle` pasa a «especs: Skill de Claude para planificar tu desarrollo | Felipe Cuevas» / «especs: a Claude Skill to plan your project | Felipe Cuevas», y `verify:seo` controla esos textos. No cambia el código: `ArticlePage.astro` ya toma el título de `seoTitle`. Felipe aplica en `DESIGN.md` 11.11 el bloque de la bitácora (ADR-033).
 - **Origen:** E210-I11, decisión de Felipe, 29-12-2026. **Estado:** Aceptada (29-12-2026).
+
+## ADR-159 · Artículos de la bóveda sin descarga: pase de examen, banda de fases y lista de verificación (sustituye en parte a ADR-130 y ADR-132)
+- **Contexto:** E210-I12. La plantilla de artículo (ADR-130, ADR-132) exige botón de descarga, repositorio y terminal ilustrativa, que solo tienen sentido para una SKILL. El primer artículo de la cola de Recursos, «Tu primer examen con Pearson VUE», es una guía sin nada que descargar.
+- **Decisión (de Felipe, 29-12-2026):** `actions` y `source` pasan a ser opcionales y van juntos; la cabecera lleva `terminal` o `ticket`, exactamente uno. Un artículo puede llevar una banda de fases (`phases`) con curvas de nivel en abanico y el bloque `checklist`. Sin `source`, el `TechArticle` no lleva `about`. Diseño «Pase de examen», elegido entre 3 opciones con vista previa compilada; la banda usa curvas de nivel (no la retícula) y el documento abre con el relleno de sección tras ella.
+- **Sustituye en parte:** ADR-130 y ADR-132, solo en que la descarga, el repositorio y la terminal son obligatorios. El artículo de especs no cambia.
+- **Consecuencias:** componentes nuevos `ArticleTicket` y `ArticlePhases`; forma `fan` en `ContourLines`; `verify:seo` controla el artículo nuevo, el sitemap de 34 URL y 32 páginas indexables que no son Inicio. Felipe aplica en `DESIGN.md` los bloques de 4.5, 7.1, 7.19, 8 y 11.11 (ADR-033).
+- **Origen:** E210-I12, decisión de Felipe, 29-12-2026. **Estado:** Aceptada (29-12-2026).

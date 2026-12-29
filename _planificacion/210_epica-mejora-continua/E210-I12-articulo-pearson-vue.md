@@ -1,5 +1,5 @@
 # E210-I12 · Artículo «Tu primer examen con Pearson VUE» y plantilla de artículo sin descarga
-- **Estado:** [ ] Pendiente
+- **Estado:** [~] En curso (rama `e210-i12-articulo-pearson-vue`, creada desde `main` en `ed8219b` el 29-12-2026). Implementada y verificada en local; faltan la revisión de Felipe (inglés y hechos), merge, PageSpeed y cierre
 - **Épica:** E210 · Mejora continua · **Tipo:** Contenido + diseño · **Prioridad:** P1 · **Tamaño:** M (artículo bilingüe nuevo, plantilla de artículo generalizada, 2 componentes y controles de `verify:seo`)
 - **Depende de:** E210-I11 · **Hallazgos que cierra:** — (avanza BL-09, artículos en la bóveda) · **ADR relacionados:** ADR-017, ADR-113, ADR-122, ADR-129, ADR-130, ADR-132, ADR-158 y ADR-159 (nueva)
 - **Redactada:** 29-12-2026, sobre `main` en `f1aea0b` (E210-I11 cerrada), con el esquema, el diseño y el texto aprobados por Felipe en el canal el 29-12-2026. Primer artículo de la cola de `epica.md` (tema T6 del mapa de palabras clave).
@@ -30,13 +30,13 @@ Publicar en Recursos › Inteligencia Artificial el artículo «Tu primer examen
 - Guardar el estado de la lista de verificación.
 
 ## Tareas
-- [ ] **Rama** `e210-i12-articulo-pearson-vue` desde `main`, con autorización de Felipe.
-- [ ] **Código y contenido:** aplicar `E210-I12-insumos/E210-I12-propuesta-sobre-f1aea0b.patch` (`git apply`). Trae `src/content.config.ts`, los componentes de artículo, `ArticleTicket.astro`, `ArticlePhases.astro`, la forma `fan` de `ContourLines`, `ArticleJsonLd`, `articles.json`, `items.json` y `scripts/verify-seo.mjs`. El parche se borra de `E210-I12-insumos/` una vez aplicado.
+- [x] **Rama** `e210-i12-articulo-pearson-vue` desde `main`, con autorización de Felipe (29-12-2026, sobre `ed8219b`).
+- [x] **Código y contenido:** aplicar `E210-I12-insumos/E210-I12-propuesta-sobre-f1aea0b.patch` (`git apply`). Trae `src/content.config.ts`, los componentes de artículo, `ArticleTicket.astro`, `ArticlePhases.astro`, la forma `fan` de `ContourLines`, `ArticleJsonLd`, `articles.json`, `items.json` y `scripts/verify-seo.mjs`. El parche se borra de `E210-I12-insumos/` una vez aplicado. Hecho el 29-12-2026; además se corrigió el sello, que se leía antes de marcar las casillas.
 - [ ] **Revisión del texto en inglés** con Felipe (ADR-017). La etiqueta de Pearson para «Otras credenciales» en inglés no se conoce: el texto dice «the other credentials option».
-- [ ] **Revisión visual** en local de `/es/recursos/articulos/claude-pearson-vue/` y `/en/resources/articles/claude-pearson-vue/`, claro y oscuro, a 360, 768, 1.024, 1.366 y 1.920 px: pase sin desbordes (talón y muescas), banda con las curvas solo en el relleno y los márgenes, lista y sello, y especs sin cambios visibles.
-- [ ] **Contraste de las curvas:** medir en el peor píxel (4.5) donde el abanico queda más cerca del texto de la banda, en claro y oscuro; ninguna curva debe cruzar texto, íconos ni enlaces de 360 a 1.920 px.
-- [ ] **Controles nuevos de `verify:seo`:** cada uno debe fallar ante su caso roto en una copia del build.
-- [ ] **Teclado:** las casillas se marcan con Espacio y el foco se ve en la caja.
+- [x] **Revisión visual** en local de `/es/recursos/articulos/claude-pearson-vue/` y `/en/resources/articles/claude-pearson-vue/`, claro y oscuro, a 360, 768, 1.024, 1.366 y 1.920 px: pase sin desbordes (talón y muescas), banda con las curvas solo en el relleno y los márgenes, lista y sello, y especs sin cambios visibles. Hecha el 29-12-2026 (bitácora).
+- [x] **Contraste de las curvas:** medir en el peor píxel (4.5) donde el abanico queda más cerca del texto de la banda, en claro y oscuro; ninguna curva debe cruzar texto, íconos ni enlaces de 360 a 1.920 px. Enlace 4,62:1 en claro y 6,65:1 en oscuro; curvas a 31,5 px o más del texto en 46 anchos.
+- [x] **Controles nuevos de `verify:seo`:** cada uno debe fallar ante su caso roto en una copia del build. 69 roturas, 69 detectadas.
+- [x] **Teclado:** las casillas se marcan con Espacio y el foco se ve en la caja.
 - [ ] **Verificación** con los comandos de abajo y PageSpeed del artículo nuevo en producción (línea base propia).
 
 ## Archivos previstos
@@ -46,11 +46,11 @@ Publicar en Recursos › Inteligencia Artificial el artículo «Tu primer examen
 - No cambian `AGENTS.md`, `.claude/`, `public/_headers`, `public/_redirects` ni `wrangler.jsonc`. En `DESIGN.md`, Felipe aplica los bloques del `LEEME.md` de la entrega (4.5, 7.1, 7.19, 8 y 11.11); el agente no lo edita.
 
 ## Criterios de aceptación (verificables)
-- [ ] Las dos páginas nuevas existen, son indexables y están en el sitemap (34 URL). Evidencia: `verify:seo`.
-- [ ] El artículo de especs se ve y valida igual que antes. Evidencia: sus controles de `verify:seo` sin cambios.
+- [x] Las dos páginas nuevas existen, son indexables y están en el sitemap (34 URL). Evidencia: `verify:seo`. Cumplido (2.399 de 2.399).
+- [x] El artículo de especs se ve y valida igual que antes. Evidencia: sus controles de `verify:seo` sin cambios. Cumplido; `<main>` idéntico al de producción.
 - [ ] Ninguna afirmación del artículo sale de algo distinto de las páginas oficiales de Anthropic y Pearson VUE (leídas el 29-12-2026) o de lo que contó Felipe; nada del contenido de los exámenes. Evidencia: revisión de Felipe.
-- [ ] Las curvas en abanico no cruzan texto en ningún ancho, y el texto de la banda cumple 4,5:1 en el peor píxel. Evidencia: medición anotada en la bitácora.
-- [ ] `pnpm build`, `pnpm check`, `pnpm lint`, `pnpm format:check`, `pnpm verify`, `pnpm check:i18n`, `pnpm verify:seo`, `pnpm check:redirects` y `pnpm test` sin errores.
+- [x] Las curvas en abanico no cruzan texto en ningún ancho, y el texto de la banda cumple 4,5:1 en el peor píxel. Evidencia: medición anotada en la bitácora. Cumplido (bitácora 2026-12-29).
+- [x] `pnpm build`, `pnpm check`, `pnpm lint`, `pnpm format:check`, `pnpm verify`, `pnpm check:i18n`, `pnpm verify:seo`, `pnpm check:redirects` y `pnpm test` sin errores. Cumplido el 29-12-2026 con Node 24.16.0.
 - [ ] Cumple la Definition of Done global.
 
 ## Verificación
@@ -64,6 +64,6 @@ Publicar en Recursos › Inteligencia Artificial el artículo «Tu primer examen
 
 ## Cierre obligatorio
 - [ ] Actualizar estado en este archivo, en `epica.md`, en `_planificacion/README.md` y en `00_producto/registro-log.md`
-- [ ] Registrar decisiones nuevas en `decisiones.md` (ADR-159) y hallazgos nuevos en `auditoria-tecnica.md`
-- [ ] Escribir la bitácora en `99_bitacora/`
-- [ ] Sugerir mensaje de commit (máx. 200 caracteres)
+- [x] Registrar decisiones nuevas en `decisiones.md` (ADR-159) y hallazgos nuevos en `auditoria-tecnica.md` ADR-159 registrada; sin hallazgos nuevos.
+- [x] Escribir la bitácora en `99_bitacora/`
+- [x] Sugerir mensaje de commit (máx. 200 caracteres)

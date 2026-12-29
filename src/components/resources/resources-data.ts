@@ -95,6 +95,8 @@ export type Article = CollectionEntry<'articles'>['data'] & { id: string };
  * con el texto visible y suma versión y peso en KB (de los bytes medidos en Releases).
  */
 export function downloadName(article: Article, lang: 'es' | 'en'): string {
+  if (!article.source || !article.actions)
+    throw new Error(`El artículo ${article.id} no tiene descarga`);
   const { version, downloadSize } = article.source;
   const size = downloadSize ? `, ${Math.round(downloadSize / 1024)} KB` : '';
   return `${article.actions.download[lang]} (${version}${size})`;

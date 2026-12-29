@@ -1,0 +1,169 @@
+---
+/*
+ * Banda «antes, durante y después» de un artículo (E210-I12, ADR-159; DESIGN.md 11.11): bajo la
+ * cabecera, fondo `band` con curvas de nivel en abanico (4.5) que solo se ven en el relleno y en
+ * los márgenes del contenedor. Tres columnas desde 768 px con ícono, rótulo, frase y enlaces a las
+ * secciones del artículo. Aparición al hacer scroll en cada columna (ADR-129).
+ */
+import Container from '../ui/Container.astro';
+import ContourLines from '../ui/ContourLines.astro';
+import Icon from '../ui/Icon.astro';
+import type { IconName } from '../ui/icons';
+import { langFromLocale } from '../../i18n/lang';
+import type { Article } from './resources-data';
+
+interface Props {
+  phases: NonNullable<Article['phases']>;
+}
+
+const lang = langFromLocale(Astro.currentLocale);
+const { phases } = Astro.props;
+---
+
+<section
+  class="band texture-band-contour"
+  id="fases"
+  aria-labelledby="fases-title"
+  data-article-phases
+>
+  <ContourLines
+    pieces={[
+      { corner: 'top-left', shape: 'fan' },
+      { corner: 'bottom-right', shape: 'fan' },
+    ]}
+    mask="none"
+  />
+  <Container>
+    <h2 id="fases-title" class="sr-only">
+      {phases.title[lang]}
+    </h2>
+    <ol class="phases">
+      {phases.items.map((p, i) => (
+        <li class="phase scroll-reveal">
+          <span class="icon" aria-hidden="true">
+            <Icon name={p.icon as IconName} size={24} />
+          </span>
+          <p class="label">
+            <span aria-hidden="true">{String(i + 1).padStart(2, '0')} · </span>
+            {p.label[lang]}
+          </p>
+          <p class="title">{p.title[lang]}</p>
+          <ul>
+            {p.links.map((link) => (
+              <li>
+                <a href={`#${link.section}`}>{link.text[lang]}</a>
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ol>
+  </Container>
+</section>
+
+<style>
+  /* Banda (DESIGN.md 6): 56 px bajo 768 px y 64 px desde 768 px. */
+  .band {
+    padding-block: 56px;
+  }
+  /* Abanico (4.5): las curvas solo se ven en el relleno de la banda y en los márgenes libres del
+     contenedor, nunca bajo las tarjetas (unión de cuatro franjas). */
+  :global(#fases .contour-lines) {
+    --fan-pad: 56px;
+    --fan-gutter: 16px;
+    mask-image:
+      linear-gradient(
+        to bottom,
+        black calc(var(--fan-pad) - 28px),
+        transparent calc(var(--fan-pad) - 6px)
+      ),
+      linear-gradient(
+        to top,
+        black calc(var(--fan-pad) - 28px),
+        transparent calc(var(--fan-pad) - 6px)
+      ),
+      linear-gradient(
+        to right,
+        black calc(var(--fan-gutter) - 24px),
+        transparent calc(var(--fan-gutter) - 8px)
+      ),
+      linear-gradient(
+        to left,
+        black calc(var(--fan-gutter) - 24px),
+        transparent calc(var(--fan-gutter) - 8px)
+      );
+  }
+  .phases {
+    display: grid;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .phase {
+    position: relative;
+    padding: 24px;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+  }
+  .phase::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 48px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--color-gold), var(--color-vibrant));
+  }
+  .icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--color-border-strong);
+    color: var(--color-icon);
+  }
+  .label {
+    margin: 16px 0 0;
+    color: var(--color-kicker);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .title {
+    margin: 6px 0 0;
+    color: var(--color-heading);
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  ul {
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  a {
+    display: inline-flex;
+    min-height: 32px;
+    align-items: center;
+    color: var(--color-accent);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @media (min-width: 48rem) {
+    .band {
+      padding-block: 64px;
+    }
+    :global(#fases .contour-lines) {
+      --fan-pad: 64px;
+      --fan-gutter: max(40px, 50vw - 600px);
+    }
+    .phases {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

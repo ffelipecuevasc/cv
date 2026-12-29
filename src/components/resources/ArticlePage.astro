@@ -7,6 +7,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArticleDocument from './ArticleDocument.astro';
 import ArticleHeader from './ArticleHeader.astro';
+import ArticlePhases from './ArticlePhases.astro';
 import ArticleJsonLd from '../seo/ArticleJsonLd.astro';
 import { getHomeOgImage } from '../seo/home-og-image';
 import { langFromLocale } from '../../i18n/lang';
@@ -30,6 +31,7 @@ const og = { ...(await getHomeOgImage()), alt: article.ogAlt[lang] };
   ogImage={og}
 >
   <ArticleHeader {article} />
-  <ArticleDocument {article} />
+  {article.phases && <ArticlePhases phases={article.phases} />}
+  <ArticleDocument {article} afterBand={Boolean(article.phases)} />
   <ArticleJsonLd slot="json-ld" {article} />
 </BaseLayout>

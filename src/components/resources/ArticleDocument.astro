@@ -24,12 +24,14 @@ import { downloadName, getResourcesPage, type Article } from './resources-data';
 
 interface Props {
   article: Article;
+  /** El documento sigue a la banda de fases (E210-I12): abre con el relleno de sección (6). */
+  afterBand?: boolean;
 }
 
 type Section = Article['sections'][number];
 
 const lang = langFromLocale(Astro.currentLocale);
-const { article } = Astro.props;
+const { article, afterBand = false } = Astro.props;
 const { ui } = await getResourcesPage();
 /** Patrones con piezas repetidas: la animación va en cada `li`, no en la sección. */
 const PIECES = new Set(['levels', 'flow', 'paths', 'timeline']);
@@ -42,7 +44,10 @@ const targetCss = article.sections
   .join(',\n');
 ---
 
-<section class="article-document" aria-labelledby="article-title">
+<section
+  class:list={['article-document', { 'after-band': afterBand }]}
+  aria-labelledby="article-title"
+>
   <style
     is:inline
     set:html={`${targetCss} {
@@ -219,15 +224,15 @@ const targetCss = article.sections
                           <RichText text={path.after[lang]} />
                         </p>
                       )}
-                      {path.download && article.source.download && (
+                      {path.download && article.source?.download && (
                         <div class="path-action">
                           <Button
-                            href={article.source.download}
+                            href={article.source!.download}
                             download
                             icon="download"
                             label={downloadName(article, lang)}
                           >
-                            {article.actions.download[lang]}
+                            {article.actions!.download[lang]}
                           </Button>
                         </div>
                       )}
@@ -266,6 +271,31 @@ const targetCss = article.sections
                       </p>
                     </details>
                   ))}
+                </div>
+              ) : block.type === 'checklist' ? (
+                <div class="checklist" data-article-checklist>
+                  <p class="checklist-title">{block.title[lang]}</p>
+                  <ul>
+                    {block.items.map((item) => (
+                      <li>
+                        <label>
+                          <input type="checkbox" />
+                          <span class="box" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="16" height="16">
+                              <path d="M5 12.5l4.5 4.5L19 7.5" />
+                            </svg>
+                          </span>
+                          <span class="checklist-text">{item[lang]}</span>
+                        </label>
+                      </li>
+                    ))}
+                  </ul>
+                  <p class="stamp" aria-live="polite">
+                    <span class="stamp-content">
+                      <Icon name="verified" size={20} />
+                      {block.done[lang]}
+                    </span>
+                  </p>
                 </div>
               ) : block.type === 'links' ? (
                 <ul class="links">
@@ -851,6 +881,151 @@ const targetCss = article.sections
       right: calc((100% - 72px) / 4 - 20px);
       height: 2px;
       background: linear-gradient(90deg, var(--color-gold), var(--color-vibrant));
+    }
+  }
+  /* Lista de verificación (E210-I12, ADR-159; DESIGN.md 11.11): casillas nativas, visto que se
+     traza y sello cuando todas están marcadas, solo con CSS (:has). */
+  .checklist {
+    position: relative;
+    margin-top: 28px;
+    padding: 28px 28px 24px;
+    border: 1px solid var(--color-border);
+    border-top: 2px solid var(--color-gold);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-card);
+  }
+  .checklist-title {
+    margin: 0;
+    color: var(--color-kicker);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .checklist ul {
+    display: grid;
+    gap: 4px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .checklist label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 44px;
+    cursor: pointer;
+  }
+  .checklist input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+  .checklist .box {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border: 1.5px solid var(--color-border-strong);
+    background-color: var(--color-bg);
+    transition:
+      background-color var(--duration-fast) ease,
+      border-color var(--duration-fast) ease;
+  }
+  .checklist .box path {
+    fill: none;
+    stroke: var(--color-orient-950);
+    stroke-width: 2.5;
+    stroke-linecap: square;
+    stroke-dasharray: 24;
+    stroke-dashoffset: 24;
+    transition: stroke-dashoffset var(--duration-medium) var(--ease-out-soft);
+  }
+  .checklist input:focus-visible + .box {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  .checklist input:checked + .box {
+    border-color: var(--color-gold);
+    background-color: var(--color-gold);
+  }
+  .checklist input:checked + .box path {
+    stroke-dashoffset: 0;
+  }
+  .checklist-text {
+    color: var(--color-text);
+    font-size: 1rem;
+    line-height: 1.5;
+    transition: color var(--duration-fast) ease;
+  }
+  .checklist input:checked ~ .checklist-text {
+    color: var(--color-text-soft);
+  }
+  .checklist .stamp {
+    display: inline-flex;
+    margin: 16px 0 0;
+    padding: 6px 12px;
+    border: 1.5px solid var(--color-gold-deep);
+    color: var(--color-gold-deep);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0;
+    transform: scale(0.92) rotate(-2deg);
+    transition:
+      opacity var(--duration-base) ease,
+      transform var(--duration-medium) var(--ease-expo-out);
+  }
+  /* La región aria-live (.stamp) queda siempre en el árbol de accesibilidad; se oculta solo su
+     contenido, para que no se lea antes de tiempo y su aparición se pueda anunciar. */
+  .checklist .stamp-content {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    visibility: hidden;
+    transition: visibility var(--duration-base);
+  }
+  :global(.dark) .checklist .stamp {
+    border-color: var(--color-gold);
+    color: var(--color-gold);
+  }
+  .checklist:not(:has(input:not(:checked))) .stamp {
+    opacity: 1;
+    transform: scale(1) rotate(-2deg);
+  }
+  .checklist:not(:has(input:not(:checked))) .stamp-content {
+    visibility: visible;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .checklist .box,
+    .checklist .box path,
+    .checklist .stamp,
+    .checklist .stamp-content,
+    .checklist-text {
+      transition: none;
+    }
+  }
+  /* Tras una banda, el documento abre con el relleno de sección (DESIGN.md 6): 80 / 96 px. */
+  .article-document.after-band {
+    padding-top: 80px;
+  }
+  @media (min-width: 48rem) {
+    .article-document.after-band {
+      padding-top: 96px;
+    }
+  }
+  /* Tras la banda de fases, el documento abre con el relleno de sección (DESIGN.md 6): 80 / 96 px. */
+  .article-document.after-band {
+    padding-top: 80px;
+  }
+  @media (min-width: 48rem) {
+    .article-document.after-band {
+      padding-top: 96px;
     }
   }
 </style>

@@ -756,5 +756,772 @@
         ]
       }
     ]
+  },
+  {
+    "id": "claude-pearson-vue",
+    "theme": "inteligencia-artificial",
+    "datePublished": "2026-12-30",
+    "dateModified": "2026-12-30",
+    "title": {
+      "es": "Tu primer examen con Pearson VUE",
+      "en": "Your first Pearson VUE exam"
+    },
+    "kind": {
+      "es": "Guía",
+      "en": "Guide"
+    },
+    "seoTitle": {
+      "es": "Cómo rendir una certificación Claude en Pearson VUE | Felipe Cuevas",
+      "en": "Taking a Claude certification exam with Pearson VUE | Felipe Cuevas"
+    },
+    "lead": {
+      "es": "Qué pasa desde que te registras hasta que ves tu resultado en una certificación Claude, para quien nunca ha rendido un examen oficial supervisado.",
+      "en": "What happens from registration to your score in a Claude certification, for anyone who has never taken an official proctored exam."
+    },
+    "description": {
+      "es": "Cómo es rendir una certificación Claude con Pearson VUE: registro, equipo, check-in con fotos y recorrido de la sala, reglas del examen y resultado.",
+      "en": "What taking a Claude certification with Pearson VUE is like: registration, your setup, check-in photos and room scan, exam rules and your score."
+    },
+    "ogAlt": {
+      "es": "Felipe Cuevas, autor de la guía para rendir una certificación Claude en Pearson VUE",
+      "en": "Felipe Cuevas, author of the guide to taking a Claude certification with Pearson VUE"
+    },
+    "ticket": {
+      "kind": {
+        "es": "Pase de examen · ilustrativo",
+        "en": "Exam pass · illustration"
+      },
+      "name": {
+        "es": "Tu primera certificación",
+        "en": "Your first certification"
+      },
+      "facts": [
+        {
+          "label": {
+            "es": "Modalidad",
+            "en": "Format"
+          },
+          "value": {
+            "es": "En línea o en un centro",
+            "en": "Online or at a test center"
+          }
+        },
+        {
+          "label": {
+            "es": "Check-in",
+            "en": "Check-in"
+          },
+          "value": {
+            "es": "30 min antes",
+            "en": "30 min before"
+          }
+        },
+        {
+          "label": {
+            "es": "Duración",
+            "en": "Length"
+          },
+          "value": {
+            "es": "120 min de examen",
+            "en": "120 min of testing"
+          }
+        },
+        {
+          "label": {
+            "es": "En la sala",
+            "en": "In the room"
+          },
+          "value": {
+            "es": "Solo tú",
+            "en": "Just you"
+          }
+        }
+      ],
+      "stub": {
+        "value": "−30",
+        "label": {
+          "es": "min · check-in",
+          "en": "min · check-in"
+        }
+      },
+      "caption": {
+        "es": "Ilustración: no es un documento de Pearson VUE.",
+        "en": "Illustration: not a Pearson VUE document."
+      }
+    },
+    "phases": {
+      "title": {
+        "es": "El proceso en tres momentos",
+        "en": "The process in three moments"
+      },
+      "items": [
+        {
+          "icon": "event",
+          "label": {
+            "es": "Antes",
+            "en": "Before"
+          },
+          "title": {
+            "es": "Te registras y preparas tu espacio",
+            "en": "You register and set up your space"
+          },
+          "links": [
+            {
+              "section": "registro",
+              "text": {
+                "es": "Registro paso a paso",
+                "en": "Registration step by step"
+              }
+            },
+            {
+              "section": "equipo",
+              "text": {
+                "es": "Tu equipo y tu espacio",
+                "en": "Your computer and your room"
+              }
+            }
+          ]
+        },
+        {
+          "icon": "videocam",
+          "label": {
+            "es": "Durante",
+            "en": "During"
+          },
+          "title": {
+            "es": "Check-in y examen con supervisor",
+            "en": "Check-in and a proctored exam"
+          },
+          "links": [
+            {
+              "section": "dia-del-examen",
+              "text": {
+                "es": "El día del examen",
+                "en": "Exam day"
+              }
+            }
+          ]
+        },
+        {
+          "icon": "medal",
+          "label": {
+            "es": "Después",
+            "en": "After"
+          },
+          "title": {
+            "es": "Resultado e insignia",
+            "en": "Score and badge"
+          },
+          "links": [
+            {
+              "section": "resultado",
+              "text": {
+                "es": "Resultado, insignia y vigencia",
+                "en": "Score, badge and validity"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "facts": [
+      {
+        "icon": "account-circle",
+        "label": {
+          "es": "Para quién",
+          "en": "Who it's for"
+        },
+        "text": {
+          "es": "Quienes nunca han rendido un examen de certificación supervisado.",
+          "en": "Anyone who has never taken a proctored certification exam."
+        }
+      },
+      {
+        "icon": "checklist",
+        "label": {
+          "es": "Qué necesitas",
+          "en": "What you need"
+        },
+        "text": {
+          "es": "Tu documento de identidad, un equipo con cámara y una sala solo para ti.",
+          "en": "Your government ID, a computer with a webcam and a room to yourself."
+        }
+      },
+      {
+        "icon": "schedule",
+        "label": {
+          "es": "Cuánto dura",
+          "en": "How long it takes"
+        },
+        "text": {
+          "es": "120 minutos de examen y unos 135 en total, más el check-in.",
+          "en": "120 minutes of testing and about 135 in total, plus check-in."
+        }
+      }
+    ],
+    "note": {
+      "es": "Por Felipe Cuevas · Datos revisados en las páginas oficiales de Anthropic y Pearson VUE el 29-12-2026.",
+      "en": "By Felipe Cuevas · Facts checked on the official Anthropic and Pearson VUE pages on December 29, 2026."
+    },
+    "sections": [
+      {
+        "id": "mitos",
+        "title": {
+          "es": "Lo que muchos creen",
+          "en": "What many people assume"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "es": "Una certificación oficial no es un curso ni una prueba en equipo. Pearson VUE comprueba quién eres antes de empezar y un supervisor te acompaña por la cámara de principio a fin. Si nunca has rendido una, estas son las ideas que más se repiten y lo que de verdad pasa.",
+              "en": "An official certification is not a course or a team test. Pearson VUE checks who you are before you start, and a proctor watches you through your webcam from start to finish. If you have never taken one, these are the most common assumptions and what really happens."
+            }
+          },
+          {
+            "type": "compare",
+            "items": [
+              {
+                "label": {
+                  "es": "Lo que muchos creen",
+                  "en": "What many people assume"
+                },
+                "command": {
+                  "es": "«Lo rindo con un compañero»",
+                  "en": "\"I can take it with a friend\""
+                },
+                "points": [
+                  {
+                    "es": "Que se puede rendir en duplas o con alguien al lado.",
+                    "en": "That you can take it in pairs or with someone beside you."
+                  },
+                  {
+                    "es": "Que se pueden tener apuntes o una segunda pantalla.",
+                    "en": "That you can keep notes or a second screen."
+                  },
+                  {
+                    "es": "Que el traductor del navegador ayuda con el inglés.",
+                    "en": "That the browser translator can help with the English."
+                  }
+                ]
+              },
+              {
+                "label": {
+                  "es": "Lo que de verdad pasa",
+                  "en": "What really happens"
+                },
+                "command": {
+                  "es": "Tú solo, con cámara y supervisor",
+                  "en": "Just you, a webcam and a proctor"
+                },
+                "points": [
+                  {
+                    "es": "Estás solo toda la sesión y nadie puede ver tu pantalla.",
+                    "en": "You stay alone for the whole session and no one may see your screen."
+                  },
+                  {
+                    "es": "El escritorio queda vacío y usas una sola pantalla.",
+                    "en": "Your desk is empty and you use a single display."
+                  },
+                  {
+                    "es": "El examen es en inglés y no se permiten traductores.",
+                    "en": "The exam is in English and translation tools are not allowed."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "certificaciones",
+        "title": {
+          "es": "Las certificaciones Claude en breve",
+          "en": "Claude certifications in brief"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "es": "Anthropic tiene certificaciones por rol. En la línea para desarrolladores, Claude Certified Developer, Foundations acredita lo esencial para construir aplicaciones con Claude y Professional, el trabajo de llevar a producción sistemas con Claude. Yo me preparé con el material oficial: cada certificación tiene su propia ruta de aprendizaje en Anthropic Partner Academy.",
+              "en": "Anthropic offers role-based certifications. In the developer track, Claude Certified Developer, Foundations covers the essentials of building applications with Claude, and Professional covers taking Claude systems into production. I prepared with the official material: each certification has its own learning path in Anthropic Partner Academy."
+            }
+          },
+          {
+            "type": "features",
+            "items": [
+              {
+                "title": {
+                  "es": "Quién puede rendir",
+                  "en": "Who can take them"
+                },
+                "text": {
+                  "es": "Personas de empresas que están en el Claude Partner Network, registradas con un correo de la empresa. Un correo personal no sirve.",
+                  "en": "People at companies in the Claude Partner Network, registered with a company email. A personal email does not work."
+                }
+              },
+              {
+                "title": {
+                  "es": "Cómo es el examen",
+                  "en": "What the exam is like"
+                },
+                "text": {
+                  "es": "Preguntas de alternativas y de respuesta múltiple sobre escenarios, sin material de apoyo.",
+                  "en": "Multiple choice and multiple response questions based on scenarios, closed book."
+                }
+              },
+              {
+                "title": {
+                  "es": "En qué idioma",
+                  "en": "Language"
+                },
+                "text": {
+                  "es": "El examen y el material de preparación están solo en inglés.",
+                  "en": "The exam and the prep material are in English only."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "registro",
+        "title": {
+          "es": "Registro paso a paso",
+          "en": "Registration step by step"
+        },
+        "blocks": [
+          {
+            "type": "timeline",
+            "items": [
+              {
+                "title": {
+                  "es": "Entra a Anthropic Partner Academy",
+                  "en": "Sign in to Anthropic Partner Academy"
+                },
+                "text": {
+                  "es": "Usa tus credenciales de la empresa, abre la página de tu certificación y elige Register.",
+                  "en": "Use your company credentials, open your certification page and select Register."
+                }
+              },
+              {
+                "title": {
+                  "es": "Confirma tu perfil de examen",
+                  "en": "Confirm your exam profile"
+                },
+                "text": {
+                  "es": "Tu nombre debe ser idéntico al de tu documento de identidad, en letras latinas y con tildes. Solo puedes cambiarlo una vez al año y queda fijo al confirmar el perfil.",
+                  "en": "Your name must match your government ID exactly, in Latin letters and with accents. You can change it only once a year, and it locks when you confirm the profile."
+                }
+              },
+              {
+                "title": {
+                  "es": "Continúa a Pearson VUE",
+                  "en": "Continue to Pearson VUE"
+                },
+                "text": {
+                  "es": "Llegas desde Partner Academy: no hay un usuario ni una clave de Pearson aparte.",
+                  "en": "You get there from Partner Academy: there is no separate Pearson username or password."
+                }
+              },
+              {
+                "title": {
+                  "es": "Elige en línea o en un centro",
+                  "en": "Choose online or a test center"
+                },
+                "text": {
+                  "es": "En línea rindes desde tu casa u oficina con OnVUE. En un centro de Pearson VUE rindes en una sala preparada.",
+                  "en": "Online, you test from home or your office with OnVUE. At a Pearson VUE test center, you test in a prepared room."
+                }
+              },
+              {
+                "title": {
+                  "es": "Paga y guarda la confirmación",
+                  "en": "Pay and keep the confirmation"
+                },
+                "text": {
+                  "es": "Se paga con tarjeta de crédito. Revisa en el correo de confirmación hasta cuándo puedes reprogramar: las páginas oficiales dan plazos distintos, así que lo más seguro es hacerlo con más de 24 horas de anticipación.",
+                  "en": "You pay by credit card. Check the confirmation email for how late you can reschedule: the official pages give different deadlines, so the safest choice is to do it more than 24 hours ahead."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "equipo",
+        "title": {
+          "es": "Tu equipo y tu espacio",
+          "en": "Your computer and your room"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "es": "Si rindes en línea, casi todos los problemas se evitan el día antes. Pearson pide pasar la prueba del sistema en el mismo equipo y la misma red que usarás en el examen, idealmente antes de registrarte.",
+              "en": "If you test online, most problems are avoided the day before. Pearson asks you to pass the system test on the same computer and network you will use for the exam, ideally before you register."
+            }
+          },
+          {
+            "type": "features",
+            "items": [
+              {
+                "title": {
+                  "es": "El equipo",
+                  "en": "The computer"
+                },
+                "text": {
+                  "es": "Windows 10 o macOS 14 o superior, cámara, micrófono y parlante. Sin audífonos y con una sola pantalla.",
+                  "en": "Windows 10 or macOS 14 or later, a webcam, a microphone and a speaker. No headphones and a single display."
+                }
+              },
+              {
+                "title": {
+                  "es": "La red",
+                  "en": "The network"
+                },
+                "text": {
+                  "es": "Al menos 6 Mbps de bajada y 2 de subida. En la red de una empresa, puede que TI deba permitir los dominios de Pearson y OnVUE.",
+                  "en": "At least 6 Mbps down and 2 up. On a company network, IT may need to allow the Pearson and OnVUE domains."
+                }
+              },
+              {
+                "title": {
+                  "es": "El escritorio",
+                  "en": "The desk"
+                },
+                "text": {
+                  "es": "Vacío, salvo el equipo y una bebida en un envase sin etiqueta. Teléfono, tablet, reloj y audífonos, lejos.",
+                  "en": "Empty except for your computer and a drink in an unlabeled container. Phone, tablet, watch and earbuds, out of the way."
+                }
+              }
+            ]
+          },
+          {
+            "type": "checklist",
+            "title": {
+              "es": "Lista para la noche anterior",
+              "en": "Checklist for the night before"
+            },
+            "done": {
+              "es": "Listo para el check-in",
+              "en": "Ready for check-in"
+            },
+            "items": [
+              {
+                "es": "Pasé la prueba del sistema en el mismo equipo y red",
+                "en": "I passed the system test on the same computer and network"
+              },
+              {
+                "es": "Mi nombre en el perfil es igual al de mi documento",
+                "en": "My profile name matches my ID"
+              },
+              {
+                "es": "Revisé qué documento acepta Pearson en mi país",
+                "en": "I checked which ID Pearson accepts in my country"
+              },
+              {
+                "es": "Mi conexión es estable para transmitir video",
+                "en": "My connection is stable enough to stream video"
+              },
+              {
+                "es": "El escritorio está vacío y las pizarras, borradas",
+                "en": "My desk is empty and any whiteboard is wiped"
+              },
+              {
+                "es": "Teléfono, reloj y audífonos quedan fuera de mi alcance",
+                "en": "My phone, watch and earbuds are out of reach"
+              },
+              {
+                "es": "Nadie va a entrar a la sala durante el examen",
+                "en": "No one will come into the room during the exam"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dia-del-examen",
+        "title": {
+          "es": "El día del examen",
+          "en": "Exam day"
+        },
+        "blocks": [
+          {
+            "type": "flow",
+            "items": [
+              {
+                "title": {
+                  "es": "30 minutos antes",
+                  "en": "30 minutes before"
+                },
+                "text": {
+                  "es": "Abres el check-in, que revisa tu equipo y tu conexión.",
+                  "en": "You start check-in, which checks your computer and connection."
+                }
+              },
+              {
+                "title": {
+                  "es": "Fotos",
+                  "en": "Photos"
+                },
+                "text": {
+                  "es": "Te sacas fotos a ti y a tu documento para verificar tu identidad.",
+                  "en": "You take photos of yourself and your ID to verify your identity."
+                }
+              },
+              {
+                "title": {
+                  "es": "Recorrido de 360°",
+                  "en": "360° room scan"
+                },
+                "text": {
+                  "es": "Muestras toda la habitación para confirmar que está lista.",
+                  "en": "You show the whole room to confirm it is ready."
+                }
+              },
+              {
+                "title": {
+                  "es": "Con el supervisor",
+                  "en": "With the proctor"
+                },
+                "text": {
+                  "es": "Rindes con la cámara encendida y el supervisor atento.",
+                  "en": "You take the exam with your webcam on and the proctor watching."
+                }
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "text": {
+              "es": "Durante el examen no hables ni leas en voz alta y no salgas del cuadro de la cámara: no todos los exámenes tienen pausas, así que pasa al baño antes. Si necesitas algo, usa el chat con el supervisor. El supervisor no puede pausar ni alargar el examen, ni arreglar tu equipo. Si el programa se congela, ciérralo y vuelve a abrir OnVUE desde tus descargas. Romper una regla puede anular el examen y hacerte perder lo que pagaste.",
+              "en": "During the exam, do not speak or read aloud and do not leave the webcam view: not every exam has breaks, so go to the bathroom first. If you need anything, use the chat with the proctor. The proctor cannot pause or extend the exam, or fix your computer. If the app freezes, close it and relaunch OnVUE from your downloads. Breaking a rule can get your exam revoked and your fee forfeited."
+            }
+          }
+        ]
+      },
+      {
+        "id": "resultado",
+        "title": {
+          "es": "Resultado, insignia y vigencia",
+          "en": "Score, badge and validity"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "es": "Ves tu puntaje en pantalla apenas terminas. La escala va de 100 a 1.000 y se aprueba con 720. El informe muestra el porcentaje de respuestas correctas en cada sección, útil para saber qué reforzar.",
+              "en": "You see your score on screen as soon as you finish. The scale runs from 100 to 1,000 and the passing score is 720. The report shows the percentage you got right in each section, which helps you see what to review."
+            }
+          },
+          {
+            "type": "ul",
+            "items": [
+              {
+                "es": "Si apruebas, Credly te envía por correo la invitación para aceptar tu insignia digital.",
+                "en": "If you pass, Credly emails you an invitation to accept your digital badge."
+              },
+              {
+                "es": "La certificación vale 12 meses. La renovación es una evaluación gratuita y sin supervisión en Partner Academy; si la dejas vencer, hay que rendir de nuevo.",
+                "en": "The certification is valid for 12 months. Renewal is a free, unproctored assessment in Partner Academy; if it lapses, you have to retake the exam."
+              },
+              {
+                "es": "Si no apruebas, puedes volver a rendir tras 14 días; después de un segundo y tercer intento, tras 30 y 90 días. Son hasta 4 intentos en 12 meses y cada uno se paga completo.",
+                "en": "If you do not pass, you can retake after 14 days; after a second and third attempt, after 30 and 90 days. You get up to 4 attempts in 12 months, and each one costs the full fee."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mi-experiencia",
+        "title": {
+          "es": "Lo que me hubiera gustado saber",
+          "en": "What I wish I had known"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "es": "Para el contenido me bastó el material oficial: cada certificación tiene su ruta de aprendizaje y la seguí completa. Donde tuve problemas fue en el proceso, y en las dos certificaciones me pasó algo distinto.",
+              "en": "For the content, the official material was enough: each certification has its own learning path, and I followed it all the way through. Where I ran into trouble was the process, and something different happened with each certification."
+            }
+          },
+          {
+            "type": "h3",
+            "text": {
+              "es": "Foundations: el documento de identidad",
+              "en": "Foundations: the ID document"
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "es": "En el check-in, la lista de documentos mostraba primero el pasaporte y la licencia de conducir. Elegí la licencia, le saqué las fotos y seguí avanzando. Varios pasos después, justo antes de empezar, el intento se detuvo y me contactó el supervisor. La conversación fue en inglés y nos tomó un rato entendernos, pero el punto era claro: para él, mi licencia de conducir no era un documento válido. Le pregunté si servía mi cédula de identidad y me dijo que sí. Volví a la lista, elegí «Otras credenciales», seleccioné Chile y fotografié la cédula por delante y por detrás. Con eso pude rendir.",
+              "en": "At check-in, the list of documents showed the passport and the driver's license first. I chose the license, took the photos and kept going. Several steps later, right before starting, the attempt stopped and the proctor contacted me. The conversation was in English and it took us a while to understand each other, but the point was clear: for him, my driver's license was not a valid document. I asked whether my national ID card would work, and he said yes. I went back to the list, chose the other credentials option, selected Chile and photographed my ID card, front and back. With that, I was able to take the exam."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "es": "La lección: antes del día del examen, revisa en los requisitos de Pearson qué documento aceptan en tu país. Si eres de Chile, en mi caso funcionó la cédula de identidad por «Otras credenciales».",
+              "en": "The lesson: before exam day, check Pearson's requirements for which documents they accept in your country. If you are from Chile, what worked for me was the national ID card under the other credentials option."
+            }
+          },
+          {
+            "type": "h3",
+            "text": {
+              "es": "Professional: la conexión",
+              "en": "Professional: the connection"
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "es": "La segunda certificación la rendí desde Brasil, con una conexión más débil que la que tenía en Chile. No logré pasar la parte del check-in que revisa la transmisión de video y su calidad. Lo intenté varias veces, hasta que la plataforma mostró un aviso: había detectado problemas técnicos y me ofrecía reagendar. Reagendé para tres días después y, con una mejor conexión, pasé el check-in sin problemas: en menos de cinco minutos ya estaba rindiendo.",
+              "en": "I took the second certification from Brazil, on a weaker connection than the one I had in Chile. I could not get through the part of check-in that tests your video stream and its quality. I tried several times, until the platform showed a message: it had detected technical problems and offered to reschedule. I rescheduled for three days later and, with a better connection, I passed check-in without trouble: in less than five minutes I was taking the exam."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "es": "La lección: la prueba del sistema no basta si tu conexión es justa, porque el check-in también exige transmitir video de forma estable. Si puedes, rinde con una conexión fija y estable; si estás en Chile, aprovecha una buena conexión de hogar u oficina.",
+              "en": "The lesson: the system test is not enough if your connection is borderline, because check-in also needs a stable video stream. If you can, test on a stable wired or home connection."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "es": "Mi consejo general es tratar el check-in como parte del examen: deja el espacio listo la noche anterior, ten a mano el documento correcto y conéctate a la hora. Si tu equipo quiere prepararse con Claude, en [Capacitación](@servicesTraining) cuento cómo trabajo con empresas.",
+              "en": "My overall advice is to treat check-in as part of the exam: get your room ready the night before, have the right ID at hand and log in on time. If your team wants to prepare with Claude, [Training](@servicesTraining) explains how I work with companies."
+            }
+          }
+        ]
+      },
+      {
+        "id": "preguntas",
+        "title": {
+          "es": "Preguntas frecuentes",
+          "en": "Frequently asked questions"
+        },
+        "blocks": [
+          {
+            "type": "faq",
+            "items": [
+              {
+                "q": {
+                  "es": "¿Puedo rendir acompañado o en dupla?",
+                  "en": "Can I take it with someone else?"
+                },
+                "a": {
+                  "es": "No. Debes estar solo toda la sesión y nadie puede ver tu pantalla, ni siquiera de lejos.",
+                  "en": "No. You must stay alone for the whole session, and no one may see your screen, even from a distance."
+                }
+              },
+              {
+                "q": {
+                  "es": "¿Qué documento de identidad sirve?",
+                  "en": "Which ID document works?"
+                },
+                "a": {
+                  "es": "El que Pearson acepte para tu país: revisa sus requisitos antes del examen. En mi caso, desde Chile, el supervisor no aceptó la licencia de conducir y sí la cédula de identidad, elegida en «Otras credenciales».",
+                  "en": "Whatever Pearson accepts for your country: check its requirements before the exam. In my case, from Chile, the proctor did not accept my driver's license but did accept my national ID card, chosen under the other credentials option."
+                }
+              },
+              {
+                "q": {
+                  "es": "¿Puedo rendirlo en español?",
+                  "en": "Is it available in Spanish?"
+                },
+                "a": {
+                  "es": "No. El examen y el material están solo en inglés, y no se permiten los traductores del navegador.",
+                  "en": "No. The exam and the prep material are in English only, and browser translation tools are not allowed."
+                }
+              },
+              {
+                "q": {
+                  "es": "¿Qué pasa si se corta internet?",
+                  "en": "What if my connection drops?"
+                },
+                "a": {
+                  "es": "Cierra y vuelve a abrir OnVUE desde tus descargas. Si no se resuelve, contacta al soporte de Pearson: el supervisor no puede pausar ni alargar el examen. Si falla en el check-in, la plataforma puede ofrecerte reagendar, como me pasó en Professional.",
+                  "en": "Close and relaunch OnVUE from your downloads. If that does not fix it, contact Pearson support: the proctor cannot pause or extend the exam. If it fails during check-in, the platform may offer to reschedule, as happened to me with Professional."
+                }
+              },
+              {
+                "q": {
+                  "es": "¿Puedo ir al baño?",
+                  "en": "Can I take a bathroom break?"
+                },
+                "a": {
+                  "es": "Solo si tu examen ofrece una pausa aprobada; no todos la tienen. Si sales del cuadro de la cámara sin permiso, pueden anular el examen.",
+                  "en": "Only if your exam offers an approved break; not all of them do. If you leave the webcam view without permission, your exam can be revoked."
+                }
+              },
+              {
+                "q": {
+                  "es": "¿Y si mi empresa no está en el Claude Partner Network?",
+                  "en": "What if my company isn't in the Claude Partner Network?"
+                },
+                "a": {
+                  "es": "No podrás registrarte: el examen es solo para personas de empresas que forman parte de esa red, con correo de la empresa.",
+                  "en": "You will not be able to register: the exam is only for people at companies in that network, with a company email."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "enlaces",
+        "title": {
+          "es": "Enlaces oficiales",
+          "en": "Official links"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "es": "Revisa estas páginas antes de registrarte: los plazos y requisitos pueden cambiar.",
+              "en": "Check these pages before you register: deadlines and requirements can change."
+            }
+          },
+          {
+            "type": "links",
+            "items": [
+              {
+                "label": {
+                  "es": "Certificaciones Claude en Pearson VUE",
+                  "en": "Claude certifications at Pearson VUE"
+                },
+                "href": "https://www.pearsonvue.com/us/en/anthropic.html"
+              },
+              {
+                "label": {
+                  "es": "Requisitos de OnVUE",
+                  "en": "OnVUE requirements"
+                },
+                "href": "https://www.pearsonvue.com/us/en/onvue/requirements.html"
+              },
+              {
+                "label": {
+                  "es": "Preguntas frecuentes de Partner Academy",
+                  "en": "Partner Academy FAQ"
+                },
+                "href": "https://anthropic-partners.skilljar.com/page/faq-certifications"
+              },
+              {
+                "label": {
+                  "es": "Anuncio de las certificaciones Claude",
+                  "en": "Claude certifications announcement"
+                },
+                "href": "https://claude.com/blog/four-role-based-claude-certifications"
+              }
+            ]
+          }
+        ]
+      }
+    ]
   }
 ]
