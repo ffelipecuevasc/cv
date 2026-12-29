@@ -1,12 +1,12 @@
 {
   "route": "servicesTraining",
   "title": {
-    "es": "Capacitación en desarrollo e IA | Felipe Cuevas",
-    "en": "Software and AI Training | Felipe Cuevas"
+    "es": "IA en Empresas y Cursos de Claude Code | Felipe Cuevas",
+    "en": "AI for Companies and Claude Code Courses | Felipe Cuevas"
   },
   "description": {
-    "es": "Cursos para empresas sobre Claude, bootcamps para OTEC, diseño instruccional y mentoría para egresados, con un instructor REUF. A cotizar.",
-    "en": "Company courses on Claude, bootcamps for training providers, instructional design and graduate mentoring by a REUF instructor. Quoted per project."
+    "es": "Cursos de Claude Code, agentes de IA y automatización con Claude para empresas, bootcamps para OTEC y mentoría, con un instructor REUF. A cotizar.",
+    "en": "Company courses on Claude Code, AI agents and Claude automation, bootcamps for training providers and mentoring by a REUF instructor. Quoted per project."
   },
   "ogImageAlt": {
     "es": "Felipe Cuevas, ingeniero informático, con las insignias de sus certificaciones de Oracle, AWS, Python Institute y Anthropic",

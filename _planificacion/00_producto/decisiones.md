@@ -1916,3 +1916,10 @@ Reglas del registro:
 - **Sustituye en parte:** ADR-082 en el valor de `inLanguage`. El resto de ADR-082 no cambia por esta decisión.
 - **Consecuencias:** se implementa en el Tramo B de E210-I10 (`ResourcesJsonLd.astro` y el control de `verify:seo`).
 - **Origen:** E210-I10, decisión de Felipe, 28-12-2026. **Estado:** Aceptada (28-12-2026).
+
+## ADR-158 · El `<title>` del artículo de especs se toma de `seoTitle` (sustituye en parte a ADR-132)
+- **Contexto:** E210-I11. ADR-132 (cabecera del artículo) y `DESIGN.md` 11.11 dicen «El `<title>` no cambia», escrito para el rediseño de E210-I04. E210-I11 cambia el `<title>` de especs para que nombre a Claude, según el mapa de temas y palabras clave.
+- **Decisión (de Felipe, 29-12-2026):** el `<title>` del artículo de especs se toma de `seoTitle` (`src/content/resources/articles.json`), no del `<h1>`, y puede cambiar sin cambiar el `<h1>`.
+- **Sustituye en parte:** ADR-132 y `DESIGN.md` 11.11, solo en la frase «El `<title>` no cambia». El resto de ADR-132 sigue vigente, incluido que el `headline` del `TechArticle` toma el `<h1>`.
+- **Consecuencias:** `seoTitle` pasa a «especs: Skill de Claude para planificar tu desarrollo | Felipe Cuevas» / «especs: a Claude Skill to plan your project | Felipe Cuevas», y `verify:seo` controla esos textos. No cambia el código: `ArticlePage.astro` ya toma el título de `seoTitle`. Felipe aplica en `DESIGN.md` 11.11 el bloque de la bitácora (ADR-033).
+- **Origen:** E210-I11, decisión de Felipe, 29-12-2026. **Estado:** Aceptada (29-12-2026).

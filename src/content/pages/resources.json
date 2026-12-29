@@ -1,12 +1,12 @@
 {
   "route": "resources",
   "title": {
-    "es": "Bóveda de recursos | Felipe Cuevas",
-    "en": "Resource vault | Felipe Cuevas"
+    "es": "Recursos para aprender a desarrollar con IA | Felipe Cuevas",
+    "en": "Resources for Learning to Build with AI | Felipe Cuevas"
   },
   "description": {
-    "es": "Ruta de aprendizaje Desarrollo Web & IA con progreso guardado en tu navegador, y materiales para aprender a programar: guías, plantillas y videos.",
-    "en": "The Web Development & AI learning path, with progress saved in your browser, plus materials for learning to code: guides, templates and videos."
+    "es": "Guías, plantillas y una ruta para programar con agentes de IA: Claude Code, Skills, AGENTS.md y Spec-Driven Development, con tu progreso guardado.",
+    "en": "Guides, templates and a learning path for coding with AI agents: Claude Code, Skills, AGENTS.md and spec-driven development, with saved progress."
   },
   "ogImageAlt": {
     "es": "Felipe Cuevas, ingeniero informático, con las insignias de sus certificaciones de Oracle, AWS, Python Institute y Anthropic",

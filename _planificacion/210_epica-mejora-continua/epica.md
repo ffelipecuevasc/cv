@@ -1,5 +1,5 @@
 # E210 · Mejora continua
-- **Prioridad de la épica:** P1 · **Estado:** [ ] Pendiente (sin iteración abierta) · **Tipo:** épica permanente (nunca se cierra; ADR-128, aceptada el 08-12-2026 en E210-I00)
+- **Prioridad de la épica:** P1 · **Estado:** [~] En curso (E210-I11 abierta) · **Tipo:** épica permanente (nunca se cierra; ADR-128, aceptada el 08-12-2026 en E210-I00)
 - **Creada:** 07-12-2026, a pedido de Felipe, sobre `main` en `b77a4fb` (cierre de E200 y limpieza de ADR-127).
 
 > Estados posibles: [ ] Pendiente · [~] En curso · [x] Terminada · [!] Bloqueada
@@ -55,8 +55,18 @@ E200 terminada (26-11-2026) y la limpieza de ADR-127 (`b77a4fb`, en `main`).
 | [E210-I08](E210-I08-seo-inicio-agentes-ia.md) | Inicio: SEO y posicionamiento como instructor de desarrollo con agentes de IA, con hreflang genéricos `es` y `en` (ADR-155) | Mejora | P1 | M | E210-I07 | [x] Terminada (28-12-2026; `main` en `3b79e96`; PageSpeed de Inicio: 100 en móvil y escritorio, CLS 0, sin regresión; pendientes en `registro-log.md`) |
 | [E210-I09](E210-I09-educacion-formacion-jerarquia.md) | Educación: jerarquía de la Formación Académica en dos niveles, destacadas y panel (ADR-156) | Mejora | P1 | M | E210-I08 | [x] Terminada (28-12-2026; `main` en `4f30a14`; revisada por Felipe; PageSpeed de Educación sin regresión) |
 | [E210-I10](E210-I10-seo-paginas-interiores.md) | SEO de las páginas interiores: Instructor orientado a la IA, enlaces internos y metadatos (ADR-157) | Mejora | P1 | M | E210-I09 | [x] Terminada (29-12-2026; `main` en `415db6a`; PageSpeed de Instructor y del artículo sin regresión; pendientes en `registro-log.md`) |
+| [E210-I11](E210-I11-seo-titulos-mapa-palabras-clave.md) | Títulos y descripciones según el mapa de palabras clave: Capacitación, Asesoría de IA, Recursos, especs y Educación | Mejora | P1 | S | E210-I10 | [~] En curso (redactada el 29-12-2026 desde el mapa de temas y palabras clave; títulos en español elegidos por Felipe; ADR-158) |
 
-Orden de ejecución: el de la tabla. E210-I02 va después de E210-I01 para que la página nueva nazca con la utilidad de animación ya definida y no haya que volver sobre ella. E210-I03 va después de E210-I02 (redactada el 08-12-2026): la CSP y la política de privacidad nueva salen en el mismo merge. E210-I06 (redactada el 21-12-2026) suma el conteo de las cifras de Inicio sobre la aparición al hacer scroll de E210-I01, que no cambia. E210-I07 (redactada el 22-12-2026) toca solo Educación y no depende de E210-I06: puede ejecutarse antes o después sin cambiar la numeración reservada. E210-I08 (redactada el 28-12-2026) toca Inicio y, por los hreflang, el `<head>` y el sitemap de todas las páginas; va después de E210-I07. E210-I09 (redactada el 28-12-2026) toca solo la formación de Educación; va después de E210-I08. E210-I10 (redactada el 28-12-2026) toca textos, enlaces y metadatos de las páginas interiores; va después de E210-I09.
+Orden de ejecución: el de la tabla. E210-I02 va después de E210-I01 para que la página nueva nazca con la utilidad de animación ya definida y no haya que volver sobre ella. E210-I03 va después de E210-I02 (redactada el 08-12-2026): la CSP y la política de privacidad nueva salen en el mismo merge. E210-I06 (redactada el 21-12-2026) suma el conteo de las cifras de Inicio sobre la aparición al hacer scroll de E210-I01, que no cambia. E210-I07 (redactada el 22-12-2026) toca solo Educación y no depende de E210-I06: puede ejecutarse antes o después sin cambiar la numeración reservada. E210-I08 (redactada el 28-12-2026) toca Inicio y, por los hreflang, el `<head>` y el sitemap de todas las páginas; va después de E210-I07. E210-I09 (redactada el 28-12-2026) toca solo la formación de Educación; va después de E210-I08. E210-I10 (redactada el 28-12-2026) toca textos, enlaces y metadatos de las páginas interiores; va después de E210-I09. E210-I11 (redactada el 29-12-2026) toca títulos y descripciones de Capacitación, Asesoría de IA, Recursos, el artículo de especs y Educación; va después de E210-I10.
+
+## Cola de artículos de Recursos (mapa de palabras clave, 29-12-2026)
+Decisión de Felipe (29-12-2026): después de E210-I11, un artículo por iteración, en este orden. Cada uno se redacta como iteración propia cuando Felipe lo pida y con su experiencia; ninguno usa contenido de exámenes. Detalle en `E210-I11-insumos/mapa-temas-palabras-clave.md`.
+1. Tu primer examen con Pearson VUE (certificaciones Claude; esquema en revisión con Felipe).
+2. Del vibe coding a la ingeniería con IA (a partir del PDF de la bóveda; confirmar que es material propio y adaptable).
+3. AGENTS.md, CLAUDE.md y Skills: cómo darle contexto a un agente.
+4. Lo que aprendí enseñando Claude Code a un equipo (necesita la experiencia de Felipe).
+5. Claude y Gemini en la empresa: qué enseño con cada uno (necesita el criterio de Felipe).
+- Java y agentes de IA queda fuera mientras el sitio no muestre esa experiencia.
 
 ## ADR previstos
 | ADR | Tema | Iteración |
@@ -72,6 +82,7 @@ Orden de ejecución: el de la tabla. E210-I02 va después de E210-I01 para que l
 | ADR-155 | Inicio orientado a la IA agéntica y hreflang genéricos `es` y `en` (sustituye en parte a ADR-047, ADR-095 y ADR-098) | E210-I08 (reservado y aceptado el 28-12-2026) |
 | ADR-156 | Educación: formación académica en dos niveles, destacadas y panel por institución (sustituye en parte a ADR-060) | E210-I09 (reservado y aceptado el 28-12-2026) |
 | ADR-157 | `Course.inLanguage` de la ruta en `es-CL` (sustituye en parte a ADR-082) | E210-I10 (registrado y aceptado el 28-12-2026) |
+| ADR-158 | El `<title>` del artículo de especs se toma de `seoTitle` (sustituye en parte a ADR-132) | E210-I11 (registrado y aceptado el 29-12-2026) |
 
 **Hallazgos reservados:** AT-172 queda reservado para E210-I02 (reservado el 08-12-2026 en E210-I01, que registró AT-171 y AT-173); registrado el 08-12-2026 en el tramo A de E210-I02. El siguiente libre era AT-174; lo usó el cierre de PageSpeed de E210-I01 (08-12-2026). AT-175 quedó reservado para E210-I03 (08-12-2026), que no lo usó; pasa a E210-I04 (09-12-2026), que lo registró al cerrar (09-12-2026): el título de la tarjeta del artículo en `items.json` no coincide con el `<h1>` nuevo (M2 de la revisión previa). AT-176 quedó reservado para E210-I05 (10-12-2026), que lo registró al cerrar (10-12-2026): legibilidad de los logos de institución a 44 px y su fondo en tema oscuro (decisión de Felipe). AT-177 lo usó el ajuste posterior de E210-I05 (10-12-2026, tarjeta de Alun, `b57fb8e`). E210-I06 no reservó hallazgo y usó AT-178 (22-12-2026, barras a medio dibujar al imprimir; resuelto en la misma iteración). E210-I07 tampoco reserva hallazgo: si necesita uno, toma el siguiente libre al ejecutarse (al 22-12-2026, AT-179).
 

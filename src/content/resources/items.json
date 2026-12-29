@@ -685,8 +685,8 @@
       "en": "Claude"
     },
     "title": {
-      "es": "especs: la SKILL que planifica tu proyecto web",
-      "en": "especs: the skill that plans your web project"
+      "es": "especs: Skill de Claude para planificar tu desarrollo",
+      "en": "especs: a Claude Skill to plan your project"
     },
     "description": {
       "es": "Qué es, cómo trabaja, sus tres niveles y cómo instalarla en Claude y Claude Code.",

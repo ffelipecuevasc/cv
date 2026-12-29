@@ -28,8 +28,8 @@
       "number": 10,
       "icon": "code-board",
       "name": {
-        "es": "Curso para empresas: aplicaciones con Claude",
-        "en": "Company course: building applications with Claude"
+        "es": "Curso para empresas: Claude Code y agentes de IA",
+        "en": "Company course: Claude Code and AI agents"
       },
       "description": {
         "es": "Tu equipo de desarrollo aprende a construir con IA, desde la API hasta los agentes.",

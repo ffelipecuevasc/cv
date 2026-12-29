@@ -2139,8 +2139,11 @@ const ARTICLE_TEXT = {
   en: { action: 'Read', chip: 'Article' },
 };
 const RESOURCES_TEXT = {
-  es: { h1: 'Bóveda de recursos', title: 'Bóveda de recursos | Felipe Cuevas' },
-  en: { h1: 'Resource vault', title: 'Resource vault | Felipe Cuevas' },
+  es: {
+    h1: 'Bóveda de recursos',
+    title: 'Recursos para aprender a desarrollar con IA | Felipe Cuevas',
+  },
+  en: { h1: 'Resource vault', title: 'Resources for Learning to Build with AI | Felipe Cuevas' },
 };
 console.log('\nArchivos locales de Recursos (ruta y temáticas)');
 for (const [path, size] of Object.entries({ ...ROUTE_FILES, ...THEME_FILES })) {
@@ -2406,7 +2409,7 @@ const ARTICLE = {
   text: {
     es: {
       h1: 'SKILL especs: primero el plan, después el código',
-      title: 'especs, la SKILL que planifica tu proyecto web | Felipe Cuevas',
+      title: 'especs: Skill de Claude para planificar tu desarrollo | Felipe Cuevas',
       back: 'Más recursos',
       kicker: 'Inteligencia Artificial · SKILL para Claude',
       download: 'Descargar especs.zip',
@@ -2416,7 +2419,7 @@ const ARTICLE = {
     },
     en: {
       h1: 'especs SKILL: plan first, code second',
-      title: 'especs, the skill that plans your web project | Felipe Cuevas',
+      title: 'especs: a Claude Skill to plan your project | Felipe Cuevas',
       back: 'More resources',
       kicker: 'Artificial Intelligence · SKILL for Claude',
       download: 'Download especs.zip',
@@ -4973,6 +4976,118 @@ console.log('\nSEO de las páginas interiores (E210-I10)');
       titleOf(html) === expected && metaOf(html, 'og:title') === expected,
       `${ROUTE_PAGE[lang]}: title y og:title con la marca (${titleOf(html)})`,
     );
+  }
+}
+
+// --- Títulos según el mapa de palabras clave (E210-I11): Capacitación, Asesoría de IA, Recursos,
+// artículo de especs, descripción de Educación y encabezado del primer curso de Capacitación.
+// Los valores esperados se escriben aquí, aparte de los datos. ---
+console.log('\nTítulos del mapa de palabras clave (E210-I11)');
+{
+  const pageHtml = (route) =>
+    existsSync(join(DIST, route, 'index.html')) ? read(`${route}/index.html`) : '';
+  const headOf = (html) => html.slice(html.indexOf('<head'), html.indexOf('</head>'));
+  const metaOf = (html, key) =>
+    tags(headOf(html), 'meta').find((m) => m.name === key || m.property === key)?.content ?? '';
+  const titleOf = (html) => decode(/<title>([^<]*)<\/title>/.exec(html)?.[1] ?? '');
+  const plain = (fragment) =>
+    decode(fragment.replace(/<[^>]+>/g, ''))
+      .replace(/\s+/g, ' ')
+      .trim();
+  const MAP_SEO = [
+    {
+      route: 'es/servicios/capacitacion',
+      title: 'IA en Empresas y Cursos de Claude Code | Felipe Cuevas',
+      description:
+        'Cursos de Claude Code, agentes de IA y automatización con Claude para empresas, bootcamps para OTEC y mentoría, con un instructor REUF. A cotizar.',
+      h2: 'Curso para empresas: Claude Code y agentes de IA',
+    },
+    {
+      route: 'en/services/training',
+      title: 'AI for Companies and Claude Code Courses | Felipe Cuevas',
+      description:
+        'Company courses on Claude Code, AI agents and Claude automation, bootcamps for training providers and mentoring by a REUF instructor. Quoted per project.',
+      h2: 'Company course: Claude Code and AI agents',
+    },
+    {
+      route: 'es/servicios/asesoria-ia',
+      title: 'Asesoría en IA y Claude para empresas | Felipe Cuevas',
+    },
+    {
+      route: 'en/services/ai-consulting',
+      title: 'AI and Claude Consulting for Companies | Felipe Cuevas',
+    },
+    {
+      route: 'es/recursos',
+      title: 'Recursos para aprender a desarrollar con IA | Felipe Cuevas',
+      description:
+        'Guías, plantillas y una ruta para programar con agentes de IA: Claude Code, Skills, AGENTS.md y Spec-Driven Development, con tu progreso guardado.',
+      card: 'especs: Skill de Claude para planificar tu desarrollo',
+    },
+    {
+      route: 'en/resources',
+      title: 'Resources for Learning to Build with AI | Felipe Cuevas',
+      description:
+        'Guides, templates and a learning path for coding with AI agents: Claude Code, Skills, AGENTS.md and spec-driven development, with saved progress.',
+      card: 'especs: a Claude Skill to plan your project',
+    },
+    {
+      route: 'es/recursos/articulos/especs',
+      title: 'especs: Skill de Claude para planificar tu desarrollo | Felipe Cuevas',
+    },
+    {
+      route: 'en/resources/articles/especs',
+      title: 'especs: a Claude Skill to plan your project | Felipe Cuevas',
+    },
+    {
+      route: 'es/educacion',
+      description:
+        'Ingeniería en Informática, cuatro diplomados y certificaciones de Anthropic (Claude Certified Developer), Oracle, AWS y Python Institute.',
+    },
+    {
+      route: 'en/education',
+      description:
+        'Computer Engineering degree, four diplomas and certifications from Anthropic (Claude Certified Developer), Oracle, AWS and Python Institute.',
+    },
+  ];
+  for (const page of MAP_SEO) {
+    const html = pageHtml(page.route);
+    if (page.title) {
+      check(
+        titleOf(html) === page.title &&
+          metaOf(html, 'og:title') === page.title &&
+          metaOf(html, 'twitter:title') === page.title,
+        `/${page.route}/: title, og:title y twitter:title (${titleOf(html)})`,
+      );
+    }
+    if (page.description) {
+      const description = metaOf(html, 'description');
+      check(
+        description === page.description &&
+          metaOf(html, 'og:description') === page.description &&
+          description.length <= 155,
+        `/${page.route}/: description nueva, igual en og:description y de 155 caracteres o menos (${description.length})`,
+      );
+    }
+    if (page.h2) {
+      const h2s = [...html.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => plain(m[1]));
+      check(h2s.includes(page.h2), `/${page.route}/: <h2> «${page.h2}»`);
+      const services = [
+        ...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g),
+      ]
+        .map((m) => JSON.stringify(JSON.parse(m[1])))
+        .join(' ');
+      check(
+        services.includes(JSON.stringify(page.h2)),
+        `/${page.route}/: el JSON-LD nombra el curso igual que el <h2>`,
+      );
+    }
+    if (page.card) {
+      check(
+        plain(html).includes(page.card),
+        `/${page.route}/: la tarjeta del artículo usa «${page.card}»`,
+      );
+    }
   }
 }
 
