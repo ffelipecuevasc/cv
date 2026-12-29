@@ -1,5 +1,5 @@
 # E210 · Mejora continua
-- **Prioridad de la épica:** P1 · **Estado:** [~] En curso (E210-I12 abierta) · **Tipo:** épica permanente (nunca se cierra; ADR-128, aceptada el 08-12-2026 en E210-I00)
+- **Prioridad de la épica:** P1 · **Estado:** [ ] Pendiente (sin iteración abierta) · **Tipo:** épica permanente (nunca se cierra; ADR-128, aceptada el 08-12-2026 en E210-I00)
 - **Creada:** 07-12-2026, a pedido de Felipe, sobre `main` en `b77a4fb` (cierre de E200 y limpieza de ADR-127).
 
 > Estados posibles: [ ] Pendiente · [~] En curso · [x] Terminada · [!] Bloqueada
@@ -56,13 +56,15 @@ E200 terminada (26-11-2026) y la limpieza de ADR-127 (`b77a4fb`, en `main`).
 | [E210-I09](E210-I09-educacion-formacion-jerarquia.md) | Educación: jerarquía de la Formación Académica en dos niveles, destacadas y panel (ADR-156) | Mejora | P1 | M | E210-I08 | [x] Terminada (28-12-2026; `main` en `4f30a14`; revisada por Felipe; PageSpeed de Educación sin regresión) |
 | [E210-I10](E210-I10-seo-paginas-interiores.md) | SEO de las páginas interiores: Instructor orientado a la IA, enlaces internos y metadatos (ADR-157) | Mejora | P1 | M | E210-I09 | [x] Terminada (29-12-2026; `main` en `415db6a`; PageSpeed de Instructor y del artículo sin regresión; pendientes en `registro-log.md`) |
 | [E210-I11](E210-I11-seo-titulos-mapa-palabras-clave.md) | Títulos y descripciones según el mapa de palabras clave: Capacitación, Asesoría de IA, Recursos, especs y Educación | Mejora | P1 | S | E210-I10 | [x] Terminada (29-12-2026; `main` en `38e8f1f`; ADR-158; producción comprobada; pendientes en `registro-log.md`) |
-| [E210-I12](E210-I12-articulo-pearson-vue.md) | Artículo «Tu primer examen con Pearson VUE» y plantilla de artículo sin descarga | Contenido + diseño | P1 | M | E210-I11 | [~] En curso (redactada el 29-12-2026 sobre `f1aea0b`; rama `e210-i12-articulo-pearson-vue`; ADR-159; implementada y verificada en local, inglés y hechos revisados; faltan merge, PageSpeed y cierre) |
+| [E210-I12](E210-I12-articulo-pearson-vue.md) | Artículo «Tu primer examen con Pearson VUE» y plantilla de artículo sin descarga | Contenido + diseño | P1 | M | E210-I11 | [x] Terminada (29-12-2026; `main` en `5d5aea8`; ADR-159; producción comprobada; PageSpeed 100 sin regresión; pendientes en `registro-log.md`) |
 
 Orden de ejecución: el de la tabla. E210-I02 va después de E210-I01 para que la página nueva nazca con la utilidad de animación ya definida y no haya que volver sobre ella. E210-I03 va después de E210-I02 (redactada el 08-12-2026): la CSP y la política de privacidad nueva salen en el mismo merge. E210-I06 (redactada el 21-12-2026) suma el conteo de las cifras de Inicio sobre la aparición al hacer scroll de E210-I01, que no cambia. E210-I07 (redactada el 22-12-2026) toca solo Educación y no depende de E210-I06: puede ejecutarse antes o después sin cambiar la numeración reservada. E210-I08 (redactada el 28-12-2026) toca Inicio y, por los hreflang, el `<head>` y el sitemap de todas las páginas; va después de E210-I07. E210-I09 (redactada el 28-12-2026) toca solo la formación de Educación; va después de E210-I08. E210-I10 (redactada el 28-12-2026) toca textos, enlaces y metadatos de las páginas interiores; va después de E210-I09. E210-I11 (redactada el 29-12-2026) toca títulos y descripciones de Capacitación, Asesoría de IA, Recursos, el artículo de especs y Educación; va después de E210-I10. E210-I12 (redactada el 29-12-2026) generaliza la plantilla de artículo y publica el primer artículo de la cola; va después de E210-I11.
 
+**Cierre de E210-I12 (29-12-2026):** publicada en `main`, `5d5aea8`. Totales en ese commit: 39 páginas, sitemap de 34 URL (32 indexables que no son Inicio), `verify:seo` 2.399, `check:i18n` 481, `check:redirects` 331 y `test` 86.
+
 ## Cola de artículos de Recursos (mapa de palabras clave, 29-12-2026)
 Decisión de Felipe (29-12-2026): después de E210-I11, un artículo por iteración, en este orden. Cada uno se redacta como iteración propia cuando Felipe lo pida y con su experiencia; ninguno usa contenido de exámenes. Detalle en `E210-I11-insumos/mapa-temas-palabras-clave.md`.
-1. Tu primer examen con Pearson VUE (certificaciones Claude): redactado como E210-I12 el 29-12-2026, con esquema, diseño y texto aprobados por Felipe.
+1. Tu primer examen con Pearson VUE (certificaciones Claude): publicado el 29-12-2026 como E210-I12, con esquema, diseño y texto aprobados por Felipe.
 2. Del vibe coding a la ingeniería con IA (a partir del PDF de la bóveda; confirmar que es material propio y adaptable).
 3. AGENTS.md, CLAUDE.md y Skills: cómo darle contexto a un agente.
 4. Lo que aprendí enseñando Claude Code a un equipo (necesita la experiencia de Felipe).

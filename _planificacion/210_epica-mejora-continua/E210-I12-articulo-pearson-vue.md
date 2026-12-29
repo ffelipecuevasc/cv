@@ -1,5 +1,5 @@
 # E210-I12 · Artículo «Tu primer examen con Pearson VUE» y plantilla de artículo sin descarga
-- **Estado:** [~] En curso (rama `e210-i12-articulo-pearson-vue`, creada desde `main` en `ed8219b` el 29-12-2026). Implementada y verificada en local; faltan merge, PageSpeed y cierre
+- **Estado:** [x] Terminada (29-12-2026; rama `e210-i12-articulo-pearson-vue`, creada desde `main` en `ed8219b`; publicada en `main`, `5d5aea8`; producción comprobada y PageSpeed sin regresión)
 - **Épica:** E210 · Mejora continua · **Tipo:** Contenido + diseño · **Prioridad:** P1 · **Tamaño:** M (artículo bilingüe nuevo, plantilla de artículo generalizada, 2 componentes y controles de `verify:seo`)
 - **Depende de:** E210-I11 · **Hallazgos que cierra:** — (avanza BL-09, artículos en la bóveda) · **ADR relacionados:** ADR-017, ADR-113, ADR-122, ADR-129, ADR-130, ADR-132, ADR-158 y ADR-159 (nueva)
 - **Redactada:** 29-12-2026, sobre `main` en `f1aea0b` (E210-I11 cerrada), con el esquema, el diseño y el texto aprobados por Felipe en el canal el 29-12-2026. Primer artículo de la cola de `epica.md` (tema T6 del mapa de palabras clave).
@@ -37,7 +37,7 @@ Publicar en Recursos › Inteligencia Artificial el artículo «Tu primer examen
 - [x] **Contraste de las curvas:** medir en el peor píxel (4.5) donde el abanico queda más cerca del texto de la banda, en claro y oscuro; ninguna curva debe cruzar texto, íconos ni enlaces de 360 a 1.920 px. Enlace 4,62:1 en claro y 6,65:1 en oscuro; curvas a 31,5 px o más del texto en 46 anchos.
 - [x] **Controles nuevos de `verify:seo`:** cada uno debe fallar ante su caso roto en una copia del build. 69 roturas, 69 detectadas.
 - [x] **Teclado:** las casillas se marcan con Espacio y el foco se ve en la caja.
-- [ ] **Verificación** con los comandos de abajo y PageSpeed del artículo nuevo en producción (línea base propia).
+- [x] **Verificación** con los comandos de abajo y PageSpeed del artículo nuevo en producción (línea base propia). Hecho el 29-12-2026: 100 en las cuatro categorías en las 4 mediciones.
 
 ## Archivos previstos
 - `src/content.config.ts`, `src/content/resources/articles.json`, `src/content/resources/items.json`.
@@ -51,7 +51,7 @@ Publicar en Recursos › Inteligencia Artificial el artículo «Tu primer examen
 - [x] Ninguna afirmación del artículo sale de algo distinto de las páginas oficiales de Anthropic y Pearson VUE (leídas el 29-12-2026) o de lo que contó Felipe; nada del contenido de los exámenes. Evidencia: revisión de Felipe. Cumplido: revisión de hechos del 29-12-2026 (abajo) y experiencia de Felipe.
 - [x] Las curvas en abanico no cruzan texto en ningún ancho, y el texto de la banda cumple 4,5:1 en el peor píxel. Evidencia: medición anotada en la bitácora. Cumplido (bitácora 2026-12-29).
 - [x] `pnpm build`, `pnpm check`, `pnpm lint`, `pnpm format:check`, `pnpm verify`, `pnpm check:i18n`, `pnpm verify:seo`, `pnpm check:redirects` y `pnpm test` sin errores. Cumplido el 29-12-2026 con Node 24.16.0.
-- [ ] Cumple la Definition of Done global.
+- [x] Cumple la Definition of Done global. Cumplida el 29-12-2026: Core Web Vitals medidos en producción (LCP 1,05 s en móvil y 0,28 s en escritorio, CLS 0, TBT 0 ms).
 
 ## Verificación
 - Prueba previa del agente del canal sobre `f1aea0b` con el parche aplicado (29-12-2026, Node 22 con `--config.engine-strict=false`): `build`, `check`, `lint`, `format:check`, `verify` (331 de 331), `check:i18n`, `check:redirects`, `test` (86) y `verify:seo` 2.399 de 2.399, sin errores. No se probó que cada control nuevo falle ante su caso roto, ni hubo revisión visual del build final con navegador (la vista previa compilada de la opción elegida la revisó Felipe).
@@ -86,7 +86,7 @@ Hecha por Claude en el canal de planificación contra las páginas oficiales (Pe
 **No verificado:** lector de pantalla real, Safari, Firefox y teléfono real.
 
 ## Cierre obligatorio
-- [ ] Actualizar estado en este archivo, en `epica.md`, en `_planificacion/README.md` y en `00_producto/registro-log.md`
+- [x] Actualizar estado en este archivo, en `epica.md`, en `_planificacion/README.md` y en `00_producto/registro-log.md`
 - [x] Registrar decisiones nuevas en `decisiones.md` (ADR-159) y hallazgos nuevos en `auditoria-tecnica.md` ADR-159 registrada; sin hallazgos nuevos.
 - [x] Escribir la bitácora en `99_bitacora/`
 - [x] Sugerir mensaje de commit (máx. 200 caracteres)
