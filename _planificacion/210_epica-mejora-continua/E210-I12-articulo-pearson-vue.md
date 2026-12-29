@@ -68,6 +68,7 @@ Publicar en Recursos › Inteligencia Artificial el artículo «Tu primer examen
 - **Licencia plástica:** «La lección» de Foundations suma que Pearson la lista como válida, que en el caso de Felipe el supervisor no la aceptó y que conviene llevar un segundo documento.
 - **Fecha:** `datePublished` y `dateModified` pasan de `2026-12-30` a `2026-12-29`.
 - **Red:** el punto de «Tu equipo y tu espacio» decía solo que TI puede tener que permitir dominios; OnVUE prohíbe VPN y redes corporativas, públicas o compartidas, y el texto ahora lo dice.
+- **Oficina (29-12-2026, aprobado por Felipe):** por coherencia con la regla de red de OnVUE (sin VPN ni redes corporativas, públicas o compartidas), la lección de Professional en es recomienda «una buena conexión de hogar» (sin «u oficina»; el inglés no la mencionaba) y el paso 4 del registro dice «desde tu casa u otro lugar privado» / «from home or another private place».
 - **Reprogramación (decisión de Felipe):** se mantiene «con más de 24 horas de anticipación». Pearson VUE da hasta 1 hora antes en línea y 48 horas antes en un centro; las preguntas frecuentes de Partner Academy, 24 horas.
 - **Texto en inglés (ADR-017):** Felipe aprobó el inglés el 29-12-2026, con los ajustes de este turno.
 

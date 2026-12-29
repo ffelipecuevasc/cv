@@ -1130,8 +1130,8 @@
                   "en": "Choose online or a test center"
                 },
                 "text": {
-                  "es": "En línea rindes desde tu casa u oficina con OnVUE. En un centro de Pearson VUE rindes en una sala preparada.",
-                  "en": "Online, you test from home or your office with OnVUE. At a Pearson VUE test center, you test in a prepared room."
+                  "es": "En línea rindes desde tu casa u otro lugar privado con OnVUE. En un centro de Pearson VUE rindes en una sala preparada.",
+                  "en": "Online, you test from home or another private place with OnVUE. At a Pearson VUE test center, you test in a prepared room."
                 }
               },
               {
@@ -1386,7 +1386,7 @@
           {
             "type": "p",
             "text": {
-              "es": "La lección: la prueba del sistema no basta si tu conexión es justa, porque el check-in también exige transmitir video de forma estable. Si puedes, rinde con una conexión fija y estable; si estás en Chile, aprovecha una buena conexión de hogar u oficina.",
+              "es": "La lección: la prueba del sistema no basta si tu conexión es justa, porque el check-in también exige transmitir video de forma estable. Si puedes, rinde con una conexión fija y estable; si estás en Chile, aprovecha una buena conexión de hogar.",
               "en": "The lesson: the system test is not enough if your connection is borderline, because check-in also needs a stable video stream. If you can, test on a stable wired or home connection."
             }
           },
