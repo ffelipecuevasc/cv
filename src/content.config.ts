@@ -959,6 +959,29 @@ const articleBlock = z.discriminatedUnion('type', [
       .array(z.object({ title: localized(), text: localized(), quote: localized().optional() }))
       .min(2),
   }),
+  /*
+   * Bloques para leer de un vistazo (E210-I13): aviso destacado en 4 tonos (atención, consejo,
+   * clave y lección), cifras clave y reglas «haz esto / evita esto».
+   */
+  z.object({
+    type: z.literal('callout'),
+    tone: z.enum(['alert', 'tip', 'key', 'lesson']),
+    label: localized(),
+    title: localized(),
+    text: z.array(localized()).min(1),
+  }),
+  z.object({
+    type: z.literal('figures'),
+    items: z
+      .array(z.object({ value: localized(), label: localized() }))
+      .min(2)
+      .max(4),
+  }),
+  z.object({
+    type: z.literal('rules'),
+    do: z.object({ title: localized(), items: z.array(localized()).min(1) }),
+    dont: z.object({ title: localized(), items: z.array(localized()).min(1) }),
+  }),
   /* Lista de verificación con casillas nativas y sello al completarla (E210-I12, ADR-159). */
   z.object({
     type: z.literal('checklist'),

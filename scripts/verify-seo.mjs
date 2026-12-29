@@ -2805,6 +2805,31 @@ for (const [lang, info] of Object.entries(LANGS)) {
       /class="stamp[^"]*"[^>]*aria-live="polite"/.test(checklist),
     'lista de verificación: una etiqueta por casilla y sello con aria-live',
   );
+  // E210-I13 (ADR-160): bloques para leer de un vistazo.
+  const callouts = [...mainHtml.matchAll(/data-article-callout="([a-z]+)"/g)].map((m) => m[1]);
+  check(
+    callouts.length === 9 &&
+      ['alert', 'tip', 'key', 'lesson'].every((tone) => callouts.includes(tone)) &&
+      (mainHtml.match(/class="callout[^"]*"[^>]*role="note"/g) ?? []).length === 9,
+    '9 avisos destacados con role="note", con los 4 tonos (DESIGN.md 11.11)',
+  );
+  const figures = /<dl[^>]*data-article-figures[^>]*>([\s\S]*?)<\/dl>/.exec(mainHtml)?.[1] ?? '';
+  check(
+    (figures.match(/<dt/g) ?? []).length === 4 && (figures.match(/<dd/g) ?? []).length === 4,
+    'cifras clave: 4 pares dt/dd en un dl',
+  );
+  const rules =
+    /data-article-rules[^>]*>([\s\S]*?)<\/ul>\s*<\/div>\s*<\/div>/.exec(mainHtml)?.[1] ?? '';
+  check(
+    /rules-do/.test(rules) &&
+      /rules-dont/.test(mainHtml) &&
+      (rules.match(/<li/g) ?? []).length >= 3,
+    'reglas «haz esto / evita esto» con sus dos columnas',
+  );
+  check(
+    !/(TI debe permitir|IT must allow)/.test(mainHtml),
+    'sin la frase de TI y dominios que contradecía la regla de redes (E210-I13)',
+  );
   const ld = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
     .flatMap((m) => {
       const data = JSON.parse(m[1]);

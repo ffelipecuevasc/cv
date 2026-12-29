@@ -972,10 +972,28 @@
         },
         "blocks": [
           {
+            "type": "callout",
+            "tone": "key",
+            "label": {
+              "es": "Lo esencial",
+              "en": "The essentials"
+            },
+            "title": {
+              "es": "Es un examen individual y supervisado",
+              "en": "It is an individual, proctored exam"
+            },
+            "text": [
+              {
+                "es": "Una certificación oficial no es un curso ni una prueba en equipo. Pearson VUE comprueba quién eres antes de empezar y un supervisor te acompaña por la cámara de principio a fin.",
+                "en": "An official certification is not a course or a team test. Pearson VUE checks who you are before you start, and a proctor watches you through your webcam from start to finish."
+              }
+            ]
+          },
+          {
             "type": "p",
             "text": {
-              "es": "Una certificación oficial no es un curso ni una prueba en equipo. Pearson VUE comprueba quién eres antes de empezar y un supervisor te acompaña por la cámara de principio a fin. Si nunca has rendido una, estas son las ideas que más se repiten y lo que de verdad pasa.",
-              "en": "An official certification is not a course or a team test. Pearson VUE checks who you are before you start, and a proctor watches you through your webcam from start to finish. If you have never taken one, these are the most common assumptions and what really happens."
+              "es": "Si nunca has rendido una, estas son las ideas que más se repiten y lo que de verdad pasa.",
+              "en": "If you have never taken one, these are the most common assumptions and what really happens."
             }
           },
           {
@@ -1048,18 +1066,26 @@
             }
           },
           {
+            "type": "callout",
+            "tone": "alert",
+            "label": {
+              "es": "Antes de pagar",
+              "en": "Before you pay"
+            },
+            "title": {
+              "es": "Quién puede rendir",
+              "en": "Who can take them"
+            },
+            "text": [
+              {
+                "es": "Personas de empresas que están en el Claude Partner Network, registradas con un correo de la empresa. Un correo personal no sirve.",
+                "en": "People at companies in the Claude Partner Network, registered with a company email. A personal email does not work."
+              }
+            ]
+          },
+          {
             "type": "features",
             "items": [
-              {
-                "title": {
-                  "es": "Quién puede rendir",
-                  "en": "Who can take them"
-                },
-                "text": {
-                  "es": "Personas de empresas que están en el Claude Partner Network, registradas con un correo de la empresa. Un correo personal no sirve.",
-                  "en": "People at companies in the Claude Partner Network, registered with a company email. A personal email does not work."
-                }
-              },
               {
                 "title": {
                   "es": "Cómo es el examen",
@@ -1140,9 +1166,45 @@
                   "en": "Pay and keep the confirmation"
                 },
                 "text": {
-                  "es": "Se paga con tarjeta de crédito. Revisa en el correo de confirmación hasta cuándo puedes reprogramar: las páginas oficiales dan plazos distintos, así que lo más seguro es hacerlo con más de 24 horas de anticipación.",
-                  "en": "You pay by credit card. Check the confirmation email for how late you can reschedule: the official pages give different deadlines, so the safest choice is to do it more than 24 hours ahead."
+                  "es": "Se paga con tarjeta de crédito.",
+                  "en": "You pay by credit card."
                 }
+              }
+            ]
+          },
+          {
+            "type": "callout",
+            "tone": "alert",
+            "label": {
+              "es": "Atención",
+              "en": "Watch out"
+            },
+            "title": {
+              "es": "Tu nombre debe coincidir con tu documento",
+              "en": "Your name must match your ID"
+            },
+            "text": [
+              {
+                "es": "Si el nombre de tu perfil no coincide con el de tu documento de identidad, Pearson no te deja rendir y pierdes lo que pagaste.",
+                "en": "If your profile name does not match your ID, Pearson will not let you take the exam and you lose your fee."
+              }
+            ]
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "label": {
+              "es": "Consejo",
+              "en": "Tip"
+            },
+            "title": {
+              "es": "Si necesitas cambiar la hora",
+              "en": "If you need to change the time"
+            },
+            "text": [
+              {
+                "es": "Revisa en el correo de confirmación hasta cuándo puedes reprogramar: las páginas oficiales dan plazos distintos, así que lo más seguro es hacerlo con más de 24 horas de anticipación.",
+                "en": "Check the confirmation email for how late you can reschedule: the official pages give different deadlines, so the safest choice is to do it more than 24 hours ahead."
               }
             ]
           }
@@ -1181,8 +1243,8 @@
                   "en": "The network"
                 },
                 "text": {
-                  "es": "Al menos 6 Mbps de bajada y 2 de subida, y estable. Pearson no permite VPN ni redes corporativas, públicas o compartidas: lo más seguro es un computador y una red personales. Si la prueba del sistema marca dominios bloqueados, TI debe permitir los de Pearson y OnVUE.",
-                  "en": "At least 6 Mbps down and 2 up, and stable. Pearson does not allow VPNs or corporate, public or shared networks, so the safest choice is a personal computer on a personal network. If the system test flags blocked domains, IT must allow Pearson's and OnVUE's."
+                  "es": "Al menos 6 Mbps de bajada y 2 de subida, y estable.",
+                  "en": "At least 6 Mbps down and 2 up, and stable."
                 }
               },
               {
@@ -1194,6 +1256,24 @@
                   "es": "Vacío, salvo el equipo y una bebida en un envase sin etiqueta. Teléfono, tablet, reloj y audífonos, lejos.",
                   "en": "Empty except for your computer and a drink in an unlabeled container. Phone, tablet, watch and earbuds, out of the way."
                 }
+              }
+            ]
+          },
+          {
+            "type": "callout",
+            "tone": "alert",
+            "label": {
+              "es": "Atención",
+              "en": "Watch out"
+            },
+            "title": {
+              "es": "Sin VPN ni redes de empresa",
+              "en": "No VPN or company network"
+            },
+            "text": [
+              {
+                "es": "Pearson no permite VPN ni redes corporativas, públicas o compartidas: lo más seguro es un computador y una red personales.",
+                "en": "Pearson does not allow VPNs or corporate, public or shared networks, so the safest choice is a personal computer on a personal network."
               }
             ]
           },
@@ -1293,11 +1373,61 @@
             ]
           },
           {
-            "type": "p",
-            "text": {
-              "es": "Durante el examen no hables ni leas en voz alta y no salgas del cuadro de la cámara: no todos los exámenes tienen pausas, así que pasa al baño antes. Si necesitas algo, usa el chat con el supervisor. El supervisor no puede pausar ni alargar el examen, ni arreglar tu equipo. Si el programa se congela, ciérralo y vuelve a abrir OnVUE desde tus descargas. Romper una regla puede anular el examen y hacerte perder lo que pagaste.",
-              "en": "During the exam, do not speak or read aloud and do not leave the webcam view: not every exam has breaks, so go to the bathroom first. If you need anything, use the chat with the proctor. The proctor cannot pause or extend the exam, or fix your computer. If the app freezes, close it and relaunch OnVUE from your downloads. Breaking a rule can get your exam revoked and your fee forfeited."
+            "type": "rules",
+            "do": {
+              "title": {
+                "es": "Haz esto",
+                "en": "Do this"
+              },
+              "items": [
+                {
+                  "es": "Pasa al baño antes: no todos los exámenes tienen pausas.",
+                  "en": "Go to the bathroom first: not every exam has breaks."
+                },
+                {
+                  "es": "Si necesitas algo, usa el chat con el supervisor.",
+                  "en": "If you need anything, use the chat with the proctor."
+                },
+                {
+                  "es": "Si el programa se congela, ciérralo y vuelve a abrir OnVUE desde tus descargas.",
+                  "en": "If the app freezes, close it and relaunch OnVUE from your downloads."
+                }
+              ]
+            },
+            "dont": {
+              "title": {
+                "es": "Evita esto",
+                "en": "Avoid this"
+              },
+              "items": [
+                {
+                  "es": "Hablar o leer en voz alta.",
+                  "en": "Speaking or reading aloud."
+                },
+                {
+                  "es": "Salir del cuadro de la cámara.",
+                  "en": "Leaving the webcam view."
+                }
+              ]
             }
+          },
+          {
+            "type": "callout",
+            "tone": "alert",
+            "label": {
+              "es": "Atención",
+              "en": "Watch out"
+            },
+            "title": {
+              "es": "Las reglas se cumplen hasta el final",
+              "en": "The rules apply until the end"
+            },
+            "text": [
+              {
+                "es": "Romper una regla puede anular el examen y hacerte perder lo que pagaste. El supervisor no puede pausar ni alargar el examen, ni arreglar tu equipo.",
+                "en": "Breaking a rule can get your exam revoked and your fee forfeited. The proctor cannot pause or extend the exam, or fix your computer."
+              }
+            ]
           }
         ]
       },
@@ -1308,6 +1438,51 @@
           "en": "Score, badge and validity"
         },
         "blocks": [
+          {
+            "type": "figures",
+            "items": [
+              {
+                "value": {
+                  "es": "720",
+                  "en": "720"
+                },
+                "label": {
+                  "es": "puntos de 1.000 para aprobar",
+                  "en": "points out of 1,000 to pass"
+                }
+              },
+              {
+                "value": {
+                  "es": "12 meses",
+                  "en": "12 months"
+                },
+                "label": {
+                  "es": "de vigencia de la certificación",
+                  "en": "that the certification is valid"
+                }
+              },
+              {
+                "value": {
+                  "es": "14 · 30 · 90",
+                  "en": "14 · 30 · 90"
+                },
+                "label": {
+                  "es": "días de espera entre intentos",
+                  "en": "days to wait between attempts"
+                }
+              },
+              {
+                "value": {
+                  "es": "4",
+                  "en": "4"
+                },
+                "label": {
+                  "es": "intentos como máximo en 12 meses",
+                  "en": "attempts at most in 12 months"
+                }
+              }
+            ]
+          },
           {
             "type": "p",
             "text": {
@@ -1363,11 +1538,22 @@
             }
           },
           {
-            "type": "p",
-            "text": {
-              "es": "La lección: antes del día del examen, revisa en los requisitos de Pearson qué documento aceptan en tu país. Si eres de Chile, en mi caso funcionó la cédula de identidad por la opción para otros tipos de documento. La página de Pearson lista la licencia de conducir plástica como documento válido, pero en mi caso el supervisor no la aceptó: lleva un segundo documento a mano.",
-              "en": "The lesson: before exam day, check Pearson's requirements for which documents they accept in your country. If you are from Chile, what worked for me was the national ID card under the option for other kinds of ID. Pearson's page lists a plastic driver's license as an accepted ID, but in my case the proctor did not accept it, so keep a second document at hand."
-            }
+            "type": "callout",
+            "tone": "lesson",
+            "label": {
+              "es": "La lección",
+              "en": "The lesson"
+            },
+            "title": {
+              "es": "Revisa qué documento aceptan en tu país",
+              "en": "Check which ID is accepted in your country"
+            },
+            "text": [
+              {
+                "es": "Antes del día del examen, revisa en los requisitos de Pearson qué documento aceptan en tu país. Si eres de Chile, en mi caso funcionó la cédula de identidad por la opción para otros tipos de documento. La página de Pearson lista la licencia de conducir plástica como documento válido, pero en mi caso el supervisor no la aceptó: lleva un segundo documento a mano.",
+                "en": "Before exam day, check Pearson's requirements for which documents they accept in your country. If you are from Chile, what worked for me was the national ID card under the option for other kinds of ID. Pearson's page lists a plastic driver's license as an accepted ID, but in my case the proctor did not accept it, so keep a second document at hand."
+              }
+            ]
           },
           {
             "type": "h3",
@@ -1384,18 +1570,40 @@
             }
           },
           {
-            "type": "p",
-            "text": {
-              "es": "La lección: la prueba del sistema no basta si tu conexión es justa, porque el check-in también exige transmitir video de forma estable. Si puedes, rinde con una conexión fija y estable; si estás en Chile, aprovecha una buena conexión de hogar.",
-              "en": "The lesson: the system test is not enough if your connection is borderline, because check-in also needs a stable video stream. If you can, test on a stable wired or home connection."
-            }
+            "type": "callout",
+            "tone": "lesson",
+            "label": {
+              "es": "La lección",
+              "en": "The lesson"
+            },
+            "title": {
+              "es": "Prueba también el video, no solo la red",
+              "en": "Test the video stream too, not just the network"
+            },
+            "text": [
+              {
+                "es": "La prueba del sistema no basta si tu conexión es justa, porque el check-in también exige transmitir video de forma estable. Si puedes, rinde con una conexión fija y estable; si estás en Chile, aprovecha una buena conexión de hogar.",
+                "en": "The system test is not enough if your connection is borderline, because check-in also needs a stable video stream. If you can, test on a stable wired or home connection."
+              }
+            ]
           },
           {
-            "type": "p",
-            "text": {
-              "es": "Mi consejo general es tratar el check-in como parte del examen: deja el espacio listo la noche anterior, ten a mano el documento correcto y conéctate a la hora. Si tu equipo quiere prepararse con Claude, en [Capacitación](@servicesTraining) cuento cómo trabajo con empresas.",
-              "en": "My overall advice is to treat check-in as part of the exam: get your room ready the night before, have the right ID at hand and log in on time. If your team wants to prepare with Claude, [Training](@servicesTraining) explains how I work with companies."
-            }
+            "type": "callout",
+            "tone": "tip",
+            "label": {
+              "es": "Mi consejo",
+              "en": "My advice"
+            },
+            "title": {
+              "es": "El check-in también es parte del examen",
+              "en": "Check-in is part of the exam"
+            },
+            "text": [
+              {
+                "es": "Trata el check-in como parte del examen: deja el espacio listo la noche anterior, ten a mano el documento correcto y conéctate a la hora. Si tu equipo quiere prepararse con Claude, en [Capacitación](@servicesTraining) cuento cómo trabajo con empresas.",
+                "en": "Treat check-in as part of the exam: get your room ready the night before, have the right ID at hand and log in on time. If your team wants to prepare with Claude, [Training](@servicesTraining) explains how I work with companies."
+              }
+            ]
           }
         ]
       },

@@ -176,4 +176,8 @@ const { ticket } = Astro.props;
       grid-template-columns: minmax(0, 1fr);
     }
   }
+  /* En oscuro, el dorado sobre orient-900 se ve oliva: el talón usa orient-800 (E210-I13). */
+  :global(.dark) .stub {
+    background: linear-gradient(180deg, var(--color-orient-800), var(--color-surface));
+  }
 </style>
