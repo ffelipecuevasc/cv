@@ -1,5 +1,5 @@
 # E210-I11 · Títulos y descripciones según el mapa de palabras clave: Capacitación, Asesoría de IA, Recursos, especs y Educación
-- **Estado:** [~] En curso
+- **Estado:** [x] Terminada el 29-12-2026 (rama `e210-i11-seo-titulos-mapa`, en `main` en `38e8f1f` por fast-forward el 29-12-2026; producción comprobada por contenido el mismo día)
 - **Épica:** E210 · Mejora continua · **Tipo:** Mejora · **Prioridad:** P1 · **Tamaño:** S (textos de 7 archivos de contenido y controles de `verify:seo`)
 - **Depende de:** E210-I10 · **Hallazgos que cierra:** — · **ADR relacionados:** ADR-017, ADR-130, ADR-132, ADR-136, ADR-152, ADR-155, ADR-157, ADR-158
 - **Redactada:** 29-12-2026, sobre `main` en `33d9edb` (E210-I10 cerrada), a partir del mapa de temas y palabras clave en es-CL y en-US (`E210-I11-insumos/mapa-temas-palabras-clave.md`). Si el mapa y esta ficha difieren en un título, vale esta ficha: los títulos finales los eligió Felipe.
@@ -67,12 +67,13 @@ Que las páginas que responden a las búsquedas comerciales e informativas sobre
 - [x] Ningún `<h1>` cambia. Evidencia: controles existentes de `<h1>` en `verify:seo`.
 - [x] Ningún texto nuevo afirma algo que no esté ya en el sitio. Evidencia: los temas nombrados (Claude Code, agentes, Skills, AGENTS.md, Spec-Driven Development, la credencial) ya están en Capacitación, Recursos, el artículo y Educación.
 - [x] `pnpm build`, `pnpm check`, `pnpm lint`, `pnpm format:check`, `pnpm verify`, `pnpm check:i18n`, `pnpm verify:seo` y `pnpm check:redirects` sin errores.
-- [ ] Cumple la Definition of Done global. Sin cambios de diseño ni de JavaScript: no se espera efecto en PageSpeed, y no se mide salvo que Felipe lo pida.
+- [ ] Cumple la Definition of Done global. Sin cambios de diseño ni de JavaScript: no se espera efecto en PageSpeed, y no se mide salvo que Felipe lo pida. **Sin marcar:** no se comprobó la accesibilidad con teclado ni lector de pantalla, ni se midieron los Core Web Vitals (PageSpeed quedó fuera por decisión de Felipe). El resto se cumple: `build` y `check` sin errores, paridad es/en, sin dependencias, bitácora y documentos.
 
 ## Verificación
 - Comandos de arriba. Prueba previa del agente del canal sobre `33d9edb` con el parche aplicado (29-12-2026, Node 22 con `--config.engine-strict=false`): los 8 comandos sin errores, `verify:seo` 2.344 de 2.344, y 5 controles fallan al romper a mano el `<h2>` y la tarjeta en el HTML del build.
 - Lectura del `<head>` y del JSON-LD de Capacitación en es y en.
 - Resultado de la iteración (29-12-2026, rama `e210-i11-seo-titulos-mapa`, Node 24.16.0, sin `engine-strict=false`): los 8 comandos sin errores, `verify:seo` 2.344 de 2.344 y los 20 controles nuevos fallan ante su caso roto en una copia del build.
+- Cierre (29-12-2026, `main` en `38e8f1f`): los 8 comandos sin errores (`verify:seo` 2.344 de 2.344). En `https://felipecuevas.dev`, las 8 páginas de la tabla y las 2 de Educación sirven los textos aprobados e iguales a los del build de `main`; el `<h2>` y el JSON-LD de Capacitación y la tarjeta de especs, también.
 
 ## Riesgos y notas
 - **Título del artículo en español: 69 caracteres.** Pasa el control general de `verify:seo` (70 o menos), pero Google suele mostrar unos 60, así que en los resultados se cortará « | Felipe Cuevas». Felipe eligió ese texto; si prefiere que se vea completo, la salida es acortarlo o quitarle la marca solo a este título.
@@ -80,8 +81,8 @@ Que las páginas que responden a las búsquedas comerciales e informativas sobre
 - **Numeración:** registra ADR-158 (el `<title>` del artículo de especs sale de `seoTitle`; sustituye en parte a ADR-132) y no registra AT (siguiente libre: AT-195; AT-180 y AT-181 reservados para E220).
 
 ## Cierre obligatorio
-- [ ] Actualizar estado en este archivo, en `epica.md`, en `_planificacion/README.md` y en `00_producto/registro-log.md`
-- [ ] Registrar hallazgos nuevos en `auditoria-tecnica.md` y decisiones nuevas en `decisiones.md` (ADR-158)
-- [ ] Versionar `E210-I11-insumos/mapa-temas-palabras-clave.md` (el parche ya se borró)
-- [ ] Escribir la bitácora en `99_bitacora/`
-- [ ] Sugerir mensaje de commit (máx. 200 caracteres)
+- [x] Actualizar estado en este archivo, en `epica.md`, en `_planificacion/README.md` y en `00_producto/registro-log.md`
+- [x] Registrar hallazgos nuevos en `auditoria-tecnica.md` y decisiones nuevas en `decisiones.md` (ADR-158; sin hallazgos nuevos)
+- [x] Versionar `E210-I11-insumos/mapa-temas-palabras-clave.md` (el parche ya se borró)
+- [x] Escribir la bitácora en `99_bitacora/`
+- [x] Sugerir mensaje de commit (máx. 200 caracteres)
