@@ -33,9 +33,9 @@ Que el cuerpo del artículo «Tu primer examen con Pearson VUE» se pueda leer d
 - [x] **Rama** `e210-i13-articulo-pearson-vue-lectura-visual` desde `main`, con autorización de Felipe.
 - [x] **Código y contenido:** aplicar `E210-I13-insumos/E210-I13-propuesta-sobre-e5b3a9c.patch` (`git apply`). Trae `src/content.config.ts`, `ArticleDocument.astro`, `ArticleTicket.astro`, `articles.json` y `scripts/verify-seo.mjs`. El parche se borra de `E210-I13-insumos/` una vez aplicado.
 - [x] **`dateModified`** del artículo a la fecha de ejecución (el texto cambió en 2 frases).
-- [ ] **Revisión del inglés** de los textos nuevos con Felipe (ADR-017): títulos y rótulos de avisos, cifras y reglas.
+- [x] **Revisión del inglés** de los textos nuevos con Felipe (ADR-017): títulos y rótulos de avisos, cifras y reglas.
 - [x] **Revisión visual** en local de `/es/recursos/articulos/claude-pearson-vue/` y `/en/resources/articles/claude-pearson-vue/`, claro y oscuro, a 360, 768, 1.024, 1.366 y 1.920 px: avisos sin desbordes, cifras en 2 columnas bajo 1.024 px y en 4 desde ahí, reglas en 2 columnas desde 768 px, talón del pase en oscuro, y especs sin cambios visibles.
-- [ ] **Contraste:** medir en claro y oscuro el rótulo de cada tono sobre su fondo (4,5:1) y los íconos sobre el suyo (3:1), y anotar el peor caso en la bitácora.
+- [x] **Contraste:** medir en claro y oscuro el rótulo de cada tono sobre su fondo (4,5:1) y los íconos sobre el suyo (3:1), y anotar el peor caso en la bitácora.
 - [x] **ADR-160** en `decisiones.md` (texto en el `LEEME.md` de la entrega).
 - [ ] **Verificación** con los comandos de abajo y PageSpeed del artículo en producción contra su línea base de E210-I12 (100 en las 4 mediciones).
 
@@ -54,11 +54,12 @@ Que el cuerpo del artículo «Tu primer examen con Pearson VUE» se pueda leer d
 - Prueba previa del agente del canal sobre `e5b3a9c` con el parche aplicado (29-12-2026, Node 22 con `--config.engine-strict=false`): `build`, `check`, `lint`, `format:check`, `verify`, `check:i18n`, `check:redirects` (331), `test` y `verify:seo` 2.407 de 2.407, sin errores. Cada control nuevo falla ante su caso roto en una copia del build (probado). Detector de impeccable sin hallazgos en `ArticleDocument.astro` y `ArticleTicket.astro`. No hubo revisión del build final con navegador: Felipe revisó la vista previa compilada.
 
 ## Estado al 29-12-2026
-Implementada y verificada en local (`99_bitacora/2026-12-29_E210-I13.md`). Faltan:
-- decidir el contraste del rótulo «consejo» en claro (4,29:1; mínimo 4,5:1);
-- la revisión del inglés nuevo (ADR-017);
-- commit, merge y despliegue;
-- PageSpeed del artículo en producción, con el que se cierra `[x]`.
+Implementada y verificada en local (`99_bitacora/2026-12-29_E210-I13.md`).
+- **Inglés aprobado por Felipe el 29-12-2026**, con un cambio: la etiqueta de la cifra de 12 meses es «how long the certification lasts».
+- **«14 · 30 · 90»** se queda como está (2 líneas en escritorio); no se cambian tamaños de cifras.
+- **Contraste:** el aviso «consejo» pasó a `kicker` en claro (DESIGN.md 11.11); todos los casos cumplen.
+
+Faltan el merge, el despliegue y el PageSpeed del artículo en producción, con el que se cierra `[x]` y se marca la Definition of Done.
 
 ## Riesgos y notas
 - **Cifras que cambian:** si Anthropic cambia el puntaje, la vigencia o los intentos, hay que actualizar el bloque `figures` y el texto de «Resultado» a la vez.

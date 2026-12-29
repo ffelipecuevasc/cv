@@ -1104,7 +1104,7 @@ const targetCss = article.sections
   .callout.tone-tip {
     --callout-bg: color-mix(in srgb, var(--color-vibrant) 8%, var(--color-bg));
     --callout-edge: color-mix(in srgb, var(--color-primary) 30%, transparent);
-    --callout-ink: var(--color-accent);
+    --callout-ink: var(--color-kicker);
   }
   .callout.tone-key {
     box-shadow: var(--shadow-card);
@@ -1120,6 +1120,7 @@ const targetCss = article.sections
   :global(.dark) .callout.tone-tip {
     --callout-bg: color-mix(in srgb, var(--color-vibrant) 8%, var(--color-surface));
     --callout-edge: color-mix(in srgb, var(--color-vibrant) 35%, transparent);
+    --callout-ink: var(--color-accent);
   }
   .callout-icon {
     display: grid;
