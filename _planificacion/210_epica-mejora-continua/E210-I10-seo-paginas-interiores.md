@@ -1,5 +1,5 @@
 # E210-I10 · SEO de las páginas interiores: Instructor orientado a la IA, enlaces internos y metadatos
-- **Estado:** [~] En curso (rama `e210-i10-seo-paginas-interiores`; Tramos A y B hechos el 28-12-2026; falta el merge y el PageSpeed)
+- **Estado:** [x] Terminada el 29-12-2026 (rama `e210-i10-seo-paginas-interiores`, en `main` en `415db6a` por fast-forward el 29-12-2026; PageSpeed en producción sin regresión)
 - **Épica:** E210 · Mejora continua · **Tipo:** Mejora · **Prioridad:** P1 · **Tamaño:** M (textos de 7 páginas, un analizador de enlaces en el texto, JSON-LD y controles de `verify:seo`)
 - **Depende de:** E210-I09 (orden de la tabla; no comparten archivos de código) · **Hallazgos que cierra:** — · **ADR relacionados:** ADR-017, ADR-020, ADR-053, ADR-072, ADR-130, ADR-132, ADR-136, ADR-137, ADR-155, ADR-157 (registrado en el Tramo A)
 - **Redactada:** 28-12-2026, sobre `main` en `4f30a1469d4cd23ec57e17f57e1e0e4050b08f13` (base real de la rama: `b09b51c`, que sobre `4f30a14` solo cambia documentos), a partir del tramo 2 de la auditoría SEO (las 15 páginas indexables que no son Inicio, en `es-CL` y `en-US`).
@@ -76,7 +76,7 @@ Llevar a las páginas interiores el posicionamiento de E210-I08 (instructor de d
 - [x] **Título de la ruta** con la marca.
 - [x] **`verify:seo`:** controles nuevos; probar que fallan ante un caso roto.
 - [x] **Revisión visual** en local de Instructor (cabecera con la bajada nueva, que es más larga), Talento Digital, Desarrollador y el artículo: es y en, claro y oscuro, 360, 768, 1.366 y 1.920 px; foco visible y contraste de los enlaces nuevos (4,5:1 sobre su fondo, `DESIGN.md` 4.4).
-- [ ] **Medición:** PageSpeed de Instructor y del artículo en producción después del merge, con `scripts/psi.mjs` (Instructor tenía su PageSpeed pendiente desde E210-I05).
+- [x] **Medición:** PageSpeed de Instructor y del artículo en producción después del merge, con `scripts/psi.mjs` (Instructor tenía su PageSpeed pendiente desde E210-I05). Hecha el 29-12-2026 (bitácora, «Cierre»).
 
 ## Archivos previstos
 - `src/content/pages/instructor.json`, `developer.json`, `lecturer.json`, `experience.json`, `education.json`.
@@ -87,16 +87,16 @@ Llevar a las páginas interiores el posicionamiento de E210-I08 (instructor de d
 - `DESIGN.md` suma el enlace dentro de texto (lo aplica Felipe). No cambian `AGENTS.md`, `.claude/`, `public/_headers`, `public/_redirects` ni `wrangler.jsonc`.
 
 ## Criterios de aceptación (verificables)
-- [x] Instructor sirve el título, la descripción y la bajada aprobados en es y en (también en `og:` y `twitter:`); el `<h1>` no cambia.
-- [x] Las 15 páginas indexables que no son Inicio tienen descripción de 155 caracteres o menos, en los dos idiomas.
-- [x] Los enlaces del punto 3 existen en `<main>`, llevan a la página del mismo idioma y `pnpm verify` no encuentra enlaces rotos.
-- [x] Ninguna marca `[…](@…)` queda visible en el HTML; una clave de ruta inexistente rompe el build.
-- [x] `BreadcrumbList` válido en las tres páginas de servicio; TechArticle con `image` y `dateModified`; ruta con `inLanguage` `es-CL` en los dos idiomas y título con la marca.
-- [x] Ningún texto nuevo afirma algo que no esté ya en el sitio.
-- [x] Contraste de los enlaces nuevos de 4,5:1 o más en claro y oscuro; foco visible.
-- [ ] PageSpeed de Instructor y del artículo sin regresión (Instructor queda con su primera medición como línea base).
-- [x] `pnpm build`, `pnpm check`, `pnpm lint`, `pnpm format:check`, `pnpm verify`, `pnpm check:i18n`, `pnpm verify:seo` y `pnpm check:redirects` sin errores.
-- [ ] Cumple la Definition of Done global.
+- [x] Instructor sirve el título, la descripción y la bajada aprobados en es y en (también en `og:` y `twitter:`); el `<h1>` no cambia. Evidencia: controles de `verify:seo` y título y bajada comprobados en producción el 29-12-2026.
+- [x] Las 15 páginas indexables que no son Inicio tienen descripción de 155 caracteres o menos, en los dos idiomas. Evidencia: `verify:seo` sobre las 30 URL del sitemap que no son Inicio.
+- [x] Los enlaces del punto 3 existen en `<main>`, llevan a la página del mismo idioma y `pnpm verify` no encuentra enlaces rotos. Evidencia: `verify:seo` y `pnpm verify` (los externos no se comprueban).
+- [x] Ninguna marca `[…](@…)` queda visible en el HTML; una clave de ruta inexistente rompe el build. Evidencia: controles de `](@` y `[`, y 5 marcas malas probadas, que cortan el build.
+- [x] `BreadcrumbList` válido en las tres páginas de servicio; TechArticle con `image` y `dateModified`; ruta con `inLanguage` `es-CL` en los dos idiomas y título con la marca. Evidencia: estructura exigida por `verify:seo`. **No** se probó en la prueba de resultados enriquecidos de Google.
+- [x] Ningún texto nuevo afirma algo que no esté ya en el sitio. Evidencia: bajada aprobada por Felipe; las 2 entradas usan nombres de páginas que ya existen.
+- [x] Contraste de los enlaces nuevos de 4,5:1 o más en claro y oscuro; foco visible. Evidencia: local, 14,75:1 o más dentro de texto y 4,62:1 o más en las entradas internas; foco visible en 112 enlaces.
+- [x] PageSpeed de Instructor y del artículo sin regresión (Instructor queda con su primera medición como línea base). Evidencia: 29-12-2026, 8 mediciones con 100 en rendimiento, accesibilidad y recomendaciones, CLS 0 y TBT 0 ms.
+- [x] `pnpm build`, `pnpm check`, `pnpm lint`, `pnpm format:check`, `pnpm verify`, `pnpm check:i18n`, `pnpm verify:seo` y `pnpm check:redirects` sin errores. Evidencia: tabla de la bitácora (Tramo B); `verify:seo` 2.324 de 2.324.
+- [x] Cumple la Definition of Done global. Evidencia: bitácora y documentos; CLS 0 y LCP de 1,05 s como máximo (ADR-015; INP no se mide en laboratorio). Lector de pantalla pendiente.
 
 ## Verificación
 - Comandos de arriba.
