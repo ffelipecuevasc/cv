@@ -1,5 +1,5 @@
 # E210-I14 · Ajustes del artículo de Pearson VUE: aviso de atención en oscuro y cifras clave
-- **Estado:** [~] En curso
+- **Estado:** [x] Terminada (29-12-2026; `main` en `e339ee8`)
 - **Épica:** E210 · Mejora continua · **Tipo:** Diseño · **Prioridad:** P1 · **Tamaño:** XS (solo CSS de un componente)
 - **Depende de:** E210-I13 · **Hallazgos que cierra:** — (los 2 detalles de la revisión de E210-I13 en producción) · **ADR relacionados:** ADR-159 y ADR-160 (sin ADR nuevo: no cambia ninguna decisión, solo dos valores de diseño)
 - **Redactada:** 29-12-2026, sobre `main` en `ae02cba` (E210-I13 cerrada), a pedido de Felipe en el canal.
@@ -24,9 +24,8 @@ Corregir los 2 detalles que dejó la revisión de E210-I13 en producción (naveg
 ## Tareas
 - [x] **Rama** `e210-i14-ajustes-avisos-cifras` desde `main`, con autorización de Felipe.
 - [x] **Código:** aplicar `E210-I14-insumos/E210-I14-propuesta-sobre-ae02cba.patch` (`git apply`) y borrarlo de insumos.
-- [x] **Revisión visual** en local de `/es/recursos/articulos/claude-pearson-vue/` y `/en/resources/articles/claude-pearson-vue/`, claro y oscuro, a 360, 768, 1.024, 1.366 y 1.920 px: cada cifra en una sola línea y sin desborde (con «12 months» en inglés), y los 4 avisos de atención en oscuro sin tinte verde. A 320 px (fuera de la matriz) 2 cifras invaden hasta 6,4 px del relleno sin salirse de la tarjeta; detalle en la bitácora.
-- [x] **Contraste:** en oscuro, el rótulo `gold` sobre `surface` (4,5:1) y el contorno al 55 % (3:1 contra `bg`, si aplica); anota el resultado. Rótulo 10,97:1 y contorno 4,63:1.
-- [ ] **Verificación** con los comandos de abajo y PageSpeed del artículo en producción contra la línea base de E210-I13 (100 en las 4 mediciones).
+- [x] **Revisión visual** en local de `/es/recursos/articulos/claude-pearson-vue/` y `/en/resources/articles/claude-pearson-vue/`, claro y oscuro, a 360, 768, 1.024, 1.366 y 1.920 px: cada cifra en una sola línea y sin desborde (con «12 months» en inglés), y los 4 avisos de atención en oscuro sin tinte verde.- [x] **Contraste:** en oscuro, el rótulo `gold` sobre `surface` (4,5:1) y el contorno al 55 % (3:1 contra `bg`, si aplica); anota el resultado. Rótulo 10,97:1 y contorno 4,63:1.
+- [x] **Verificación** con los comandos de abajo y PageSpeed del artículo en producción contra la línea base de E210-I13 (100 en las 4 mediciones). PageSpeed 100 en las 4 categorías y las 4 mediciones.
 
 ## Archivos previstos
 - `src/components/resources/ArticleDocument.astro`.
@@ -36,7 +35,7 @@ Corregir los 2 detalles que dejó la revisión de E210-I13 en producción (naveg
 - [x] Ninguna cifra se parte en dos líneas ni desborda su tarjeta de 360 a 1.920 px, en es y en. Evidencia: capturas en la bitácora.
 - [x] En oscuro, los avisos de atención tienen el mismo fondo que las demás tarjetas `surface`. Evidencia: captura en la bitácora.
 - [x] `pnpm build`, `pnpm check`, `pnpm lint`, `pnpm format:check`, `pnpm verify`, `pnpm check:i18n`, `pnpm verify:seo` (2.407), `pnpm check:redirects` y `pnpm test` sin errores.
-- [ ] Cumple la Definition of Done global.
+- [x] Cumple la Definition of Done global (sin cambios de marcado ni de controles; lector de pantalla sin probar, anotado como pendiente).
 
 ## Verificación
 - Prueba previa del agente del canal sobre `ae02cba` con el parche aplicado (29-12-2026, Node 22 con `--config.engine-strict=false`): `build`, `check`, `lint`, `format:check`, `verify`, `check:i18n`, `check:redirects` (331), `test` y `verify:seo` 2.407 de 2.407, sin errores; detector de impeccable sin hallazgos. El ancho de las cifras se midió con las métricas de Sora; no hubo revisión con navegador del build local.
