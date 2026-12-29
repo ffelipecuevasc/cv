@@ -1181,8 +1181,8 @@
                   "en": "The network"
                 },
                 "text": {
-                  "es": "Al menos 6 Mbps de bajada y 2 de subida. En la red de una empresa, puede que TI deba permitir los dominios de Pearson y OnVUE.",
-                  "en": "At least 6 Mbps down and 2 up. On a company network, IT may need to allow the Pearson and OnVUE domains."
+                  "es": "Al menos 6 Mbps de bajada y 2 de subida, y estable. Pearson no permite VPN ni redes corporativas, públicas o compartidas: lo más seguro es un computador y una red personales. Si la prueba del sistema marca dominios bloqueados, TI debe permitir los de Pearson y OnVUE.",
+                  "en": "At least 6 Mbps down and 2 up, and stable. Pearson does not allow VPNs or corporate, public or shared networks, so the safest choice is a personal computer on a personal network. If the system test flags blocked domains, IT must allow Pearson's and OnVUE's."
                 }
               },
               {

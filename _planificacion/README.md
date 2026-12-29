@@ -151,7 +151,7 @@ Este README describe **el trabajo de migración**. No es el `README.md` de la ra
 - [x] E210-I09 · Educación: jerarquía de la Formación Académica en dos niveles, destacadas y panel (P1, M, mejora) — terminada el 28-12-2026 (ADR-156)
 - [x] E210-I10 · SEO de las páginas interiores: Instructor orientado a la IA, enlaces internos y metadatos (P1, M, mejora) — terminada el 29-12-2026 (ADR-157)
 - [x] E210-I11 · Títulos y descripciones según el mapa de palabras clave: Capacitación, Asesoría de IA, Recursos, especs y Educación (P1, S, mejora) — terminada el 29-12-2026 (ADR-158)
-- [~] E210-I12 · Artículo «Tu primer examen con Pearson VUE» y plantilla de artículo sin descarga (P1, M, contenido y diseño) — en curso desde el 29-12-2026 (ADR-159); implementada y verificada en local, faltan revisión de Felipe, merge, PageSpeed y cierre
+- [~] E210-I12 · Artículo «Tu primer examen con Pearson VUE» y plantilla de artículo sin descarga (P1, M, contenido y diseño) — en curso desde el 29-12-2026 (ADR-159); implementada y verificada en local, inglés y hechos revisados; faltan merge, PageSpeed y cierre
 
 **E220 · Analizador de CV con IA** (`220_epica-analizador-cv/`, registrada el 24-12-2026)
 - [ ] E220-I01 · Decisiones, cuenta de API y uso de marcas (P0, S)
