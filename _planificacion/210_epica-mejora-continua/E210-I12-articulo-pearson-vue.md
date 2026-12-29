@@ -32,7 +32,7 @@ Publicar en Recursos › Inteligencia Artificial el artículo «Tu primer examen
 ## Tareas
 - [x] **Rama** `e210-i12-articulo-pearson-vue` desde `main`, con autorización de Felipe (29-12-2026, sobre `ed8219b`).
 - [x] **Código y contenido:** aplicar `E210-I12-insumos/E210-I12-propuesta-sobre-f1aea0b.patch` (`git apply`). Trae `src/content.config.ts`, los componentes de artículo, `ArticleTicket.astro`, `ArticlePhases.astro`, la forma `fan` de `ContourLines`, `ArticleJsonLd`, `articles.json`, `items.json` y `scripts/verify-seo.mjs`. El parche se borra de `E210-I12-insumos/` una vez aplicado. Hecho el 29-12-2026; además se corrigió el sello, que se leía antes de marcar las casillas.
-- [ ] **Revisión del texto en inglés** con Felipe (ADR-017). La etiqueta de Pearson para «Otras credenciales» en inglés no se conoce: el texto dice «the other credentials option».
+- [ ] **Revisión del texto en inglés** con Felipe (ADR-017).
 - [x] **Revisión visual** en local de `/es/recursos/articulos/claude-pearson-vue/` y `/en/resources/articles/claude-pearson-vue/`, claro y oscuro, a 360, 768, 1.024, 1.366 y 1.920 px: pase sin desbordes (talón y muescas), banda con las curvas solo en el relleno y los márgenes, lista y sello, y especs sin cambios visibles. Hecha el 29-12-2026 (bitácora).
 - [x] **Contraste de las curvas:** medir en el peor píxel (4.5) donde el abanico queda más cerca del texto de la banda, en claro y oscuro; ninguna curva debe cruzar texto, íconos ni enlaces de 360 a 1.920 px. Enlace 4,62:1 en claro y 6,65:1 en oscuro; curvas a 31,5 px o más del texto en 46 anchos.
 - [x] **Controles nuevos de `verify:seo`:** cada uno debe fallar ante su caso roto en una copia del build. 69 roturas, 69 detectadas.
@@ -58,9 +58,18 @@ Publicar en Recursos › Inteligencia Artificial el artículo «Tu primer examen
 
 ## Riesgos y notas
 - **Datos que cambian:** plazos para reprogramar (Pearson dice hasta 1 hora antes en línea; las preguntas frecuentes de Partner Academy, 24 horas). El artículo recomienda más de 24 horas y revisar el correo de confirmación. Conviene revisar las páginas oficiales antes de publicar y actualizar `dateModified` si algo cambia.
-- **Fecha de publicación:** `datePublished` y `dateModified` van en `2026-12-30`; se ajustan al día real del merge.
+- **Fecha de publicación:** `datePublished` y `dateModified` van en `2026-12-29` (decisión de Felipe).
 - **Identificador:** `claude-pearson-vue`, neutro para las dos rutas (el de especs también lo es).
 - **Numeración:** registra ADR-159 (texto en el `LEEME.md` de la entrega) y no registra AT (siguiente libre: AT-195; AT-180 y AT-181 reservados para E220).
+
+## Ajustes finales (29-12-2026)
+- **Sello de la lista (corrección del agente):** se leía con lector de pantalla antes de marcar las casillas; ahora su texto queda oculto hasta marcarlas y la región `aria-live` sigue siempre presente.
+- **Documento de identidad:** «Otras credenciales» / «the other credentials option» parecía la etiqueta oficial de Pearson y la página de OnVUE no la tiene. Quedó «la opción para otros tipos de documento» / «the option for other kinds of ID», en los 3 lugares de cada idioma.
+- **Licencia plástica:** «La lección» de Foundations suma que Pearson la lista como válida, que en el caso de Felipe el supervisor no la aceptó y que conviene llevar un segundo documento.
+- **Fecha:** `datePublished` y `dateModified` pasan de `2026-12-30` a `2026-12-29`.
+- **Revisión de hechos** contra la página oficial de Pearson VUE (lectura nueva, informada por Felipe; el agente no la repitió): no hay usuario ni clave de Pearson aparte; se reprograma hasta 1 hora antes en línea y 48 horas antes en un centro; reintentos a los 14, 30 y 90 días, con 4 intentos en 12 meses; check-in 30 minutos antes, con fotos y recorrido de 360°; Windows 10 o macOS 14; la licencia plástica se acepta.
+- **No verificado en fuente oficial:** puntaje de aprobación de 720 y escala de 100 a 1.000; vigencia de 12 meses y renovación gratuita; 6 Mbps de bajada y 2 de subida; pago con tarjeta; que el correo personal no sirve.
+- **Por decidir (Felipe):** el artículo recomienda reprogramar con más de 24 horas, que no alcanza para un centro de examen (48 horas). No se cambió.
 
 ## Cierre obligatorio
 - [ ] Actualizar estado en este archivo, en `epica.md`, en `_planificacion/README.md` y en `00_producto/registro-log.md`

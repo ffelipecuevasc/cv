@@ -760,8 +760,8 @@
   {
     "id": "claude-pearson-vue",
     "theme": "inteligencia-artificial",
-    "datePublished": "2026-12-30",
-    "dateModified": "2026-12-30",
+    "datePublished": "2026-12-29",
+    "dateModified": "2026-12-29",
     "title": {
       "es": "Tu primer examen con Pearson VUE",
       "en": "Your first Pearson VUE exam"
@@ -1358,15 +1358,15 @@
           {
             "type": "p",
             "text": {
-              "es": "En el check-in, la lista de documentos mostraba primero el pasaporte y la licencia de conducir. Elegí la licencia, le saqué las fotos y seguí avanzando. Varios pasos después, justo antes de empezar, el intento se detuvo y me contactó el supervisor. La conversación fue en inglés y nos tomó un rato entendernos, pero el punto era claro: para él, mi licencia de conducir no era un documento válido. Le pregunté si servía mi cédula de identidad y me dijo que sí. Volví a la lista, elegí «Otras credenciales», seleccioné Chile y fotografié la cédula por delante y por detrás. Con eso pude rendir.",
-              "en": "At check-in, the list of documents showed the passport and the driver's license first. I chose the license, took the photos and kept going. Several steps later, right before starting, the attempt stopped and the proctor contacted me. The conversation was in English and it took us a while to understand each other, but the point was clear: for him, my driver's license was not a valid document. I asked whether my national ID card would work, and he said yes. I went back to the list, chose the other credentials option, selected Chile and photographed my ID card, front and back. With that, I was able to take the exam."
+              "es": "En el check-in, la lista de documentos mostraba primero el pasaporte y la licencia de conducir. Elegí la licencia, le saqué las fotos y seguí avanzando. Varios pasos después, justo antes de empezar, el intento se detuvo y me contactó el supervisor. La conversación fue en inglés y nos tomó un rato entendernos, pero el punto era claro: para él, mi licencia de conducir no era un documento válido. Le pregunté si servía mi cédula de identidad y me dijo que sí. Volví a la lista, elegí la opción para otros tipos de documento, seleccioné Chile y fotografié la cédula por delante y por detrás. Con eso pude rendir.",
+              "en": "At check-in, the list of documents showed the passport and the driver's license first. I chose the license, took the photos and kept going. Several steps later, right before starting, the attempt stopped and the proctor contacted me. The conversation was in English and it took us a while to understand each other, but the point was clear: for him, my driver's license was not a valid document. I asked whether my national ID card would work, and he said yes. I went back to the list, chose the option for other kinds of ID, selected Chile and photographed my ID card, front and back. With that, I was able to take the exam."
             }
           },
           {
             "type": "p",
             "text": {
-              "es": "La lección: antes del día del examen, revisa en los requisitos de Pearson qué documento aceptan en tu país. Si eres de Chile, en mi caso funcionó la cédula de identidad por «Otras credenciales».",
-              "en": "The lesson: before exam day, check Pearson's requirements for which documents they accept in your country. If you are from Chile, what worked for me was the national ID card under the other credentials option."
+              "es": "La lección: antes del día del examen, revisa en los requisitos de Pearson qué documento aceptan en tu país. Si eres de Chile, en mi caso funcionó la cédula de identidad por la opción para otros tipos de documento. La página de Pearson lista la licencia de conducir plástica como documento válido, pero en mi caso el supervisor no la aceptó: lleva un segundo documento a mano.",
+              "en": "The lesson: before exam day, check Pearson's requirements for which documents they accept in your country. If you are from Chile, what worked for me was the national ID card under the option for other kinds of ID. Pearson's page lists a plastic driver's license as an accepted ID, but in my case the proctor did not accept it, so keep a second document at hand."
             }
           },
           {
@@ -1425,8 +1425,8 @@
                   "en": "Which ID document works?"
                 },
                 "a": {
-                  "es": "El que Pearson acepte para tu país: revisa sus requisitos antes del examen. En mi caso, desde Chile, el supervisor no aceptó la licencia de conducir y sí la cédula de identidad, elegida en «Otras credenciales».",
-                  "en": "Whatever Pearson accepts for your country: check its requirements before the exam. In my case, from Chile, the proctor did not accept my driver's license but did accept my national ID card, chosen under the other credentials option."
+                  "es": "El que Pearson acepte para tu país: revisa sus requisitos antes del examen. En mi caso, desde Chile, el supervisor no aceptó la licencia de conducir y sí la cédula de identidad, elegida en la opción para otros tipos de documento.",
+                  "en": "Whatever Pearson accepts for your country: check its requirements before the exam. In my case, from Chile, the proctor did not accept my driver's license but did accept my national ID card, chosen under the option for other kinds of ID."
                 }
               },
               {
