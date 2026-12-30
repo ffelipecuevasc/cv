@@ -1,7 +1,8 @@
 ---
 /*
  * Formulario y agenda (E140-I01, ADR-083; E240-I07, ADR-143). Dos secciones, en este orden:
- * - formulario sobre `bg`: desde 1.024 px, encabezado y ficha de ubicación y tiempo de respuesta
+ * - formulario sobre `bg`: desde 1.024 px, encabezado y ficha de ubicación, tiempo de respuesta e
+ *   idiomas con la hora de Chile (ADR-161)
  *   en 5 columnas y el panel `surface` en 7 (48 px de separación); una columna bajo esa medida;
  * - agenda propia (la de las páginas de servicio, sobre `bg-alt`) con la categoría «General».
  */
@@ -40,6 +41,10 @@ const FORM_ID = 'contact-form-section';
           <li>
             <Icon name="schedule" size={20} />
             {form.response[lang]}
+          </li>
+          <li>
+            <Icon name="public" size={20} />
+            {form.languages[lang]}
           </li>
         </ul>
       </div>

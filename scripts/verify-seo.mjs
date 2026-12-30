@@ -509,8 +509,11 @@ for (const [lang, info] of Object.entries(LANGS)) {
     '<dialog> con nombre accesible',
   );
   check(
-    /data-cert-close/.test(mainHtml) && /download="CV_Felipe_Cuevas_2026.pdf"/.test(mainHtml),
-    'botón de cierre del diálogo y CV en el cierre (AT-076)',
+    /data-cert-close/.test(mainHtml) &&
+      mainHtml.includes(
+        `download="${lang === 'en' ? 'CV_Felipe_Cuevas_2026_EN.pdf' : 'CV_Felipe_Cuevas_2026.pdf'}"`,
+      ),
+    'botón de cierre del diálogo y CV del idioma en el cierre (AT-076, ADR-161)',
   );
 
   // --- JSON-LD ---
@@ -3532,14 +3535,72 @@ console.log('\nPie: correo y botón del CV (E200-I04)');
       .trim();
     if (text !== FOOTER_EMAIL[lang]) badEmail.push(`${file} («${text}»)`);
     const cvLink = /<a\b[^>]*\sdownload[=\s>][^>]*>/.exec(footer)?.[0] ?? '';
-    if (!/class="[^"]*\bgold\b/.test(cvLink)) badCv.push(file);
+    const cvFile = lang === 'en' ? 'CV_Felipe_Cuevas_2026_EN.pdf' : 'CV_Felipe_Cuevas_2026.pdf';
+    if (!/class="[^"]*\bgold\b/.test(cvLink) || !cvLink.includes(`href="/static/${cvFile}"`))
+      badCv.push(file);
   }
   check(pages.length >= 24, `páginas revisadas (${pages.length})`);
   check(
     badEmail.length === 0,
     `el correo del pie dice «Correo electrónico» / «Email» (${badEmail.join(', ') || 'todas'})`,
   );
-  check(badCv.length === 0, `«Descargar CV» del pie es dorado (${badCv.join(', ') || 'todas'})`);
+  check(
+    badCv.length === 0,
+    `«Descargar CV» del pie es dorado y lleva el CV del idioma (${badCv.join(', ') || 'todas'})`,
+  );
+}
+
+// CV por idioma (E210-I15, ADR-161): el pie de todas las páginas (también las 404) y el cierre de
+// Educación descargan el PDF de su idioma, con su nombre accesible, y los dos PDF están en dist/.
+console.log('\nCV por idioma (E210-I15)');
+{
+  const CV = {
+    es: { file: 'CV_Felipe_Cuevas_2026.pdf', label: 'Descargar CV (PDF)' },
+    en: { file: 'CV_Felipe_Cuevas_2026_EN.pdf', label: 'Download CV (PDF)' },
+  };
+  for (const { file } of Object.values(CV)) {
+    const path = join(DIST, 'static', file);
+    check(
+      existsSync(path) && readFileSync(path).subarray(0, 4).toString() === '%PDF',
+      `dist/static/${file} existe y empieza con %PDF`,
+    );
+  }
+  /** ¿Hay un solo enlace al CV en `source` y es el del idioma, con su descarga y su nombre? */
+  const isOwnCv = (source, lang) => {
+    const links = tags(source, 'a').filter((a) => a.href?.startsWith('/static/CV_'));
+    return (
+      links.length === 1 &&
+      links[0].href === `/static/${CV[lang].file}` &&
+      links[0].download === CV[lang].file &&
+      links[0]['aria-label'] === CV[lang].label
+    );
+  };
+  const pages = readdirSync(DIST, { recursive: true })
+    .map((f) => String(f).replaceAll('\\', '/'))
+    .filter((f) => f.endsWith('.html'));
+  const withFooter = [];
+  const badFooter = [];
+  for (const file of pages) {
+    const html = read(file);
+    const footer = /<footer class="footer"[\s\S]*<\/footer>/.exec(html)?.[0];
+    if (!footer) continue;
+    withFooter.push(file);
+    const lang = html.includes('<html lang="en-US"') ? 'en' : 'es';
+    if (!isOwnCv(footer, lang)) badFooter.push(file);
+  }
+  check(withFooter.length >= 24, `páginas con pie revisadas (${withFooter.length})`);
+  check(
+    badFooter.length === 0,
+    `el pie descarga el CV del idioma de la página (${badFooter.join(', ') || 'todas'})`,
+  );
+  for (const [lang, file] of [
+    ['es', 'es/educacion/index.html'],
+    ['en', 'en/education/index.html'],
+  ]) {
+    const html = read(file);
+    const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+    check(isOwnCv(main, lang), `${file}: el cierre descarga ${CV[lang].file}`);
+  }
 }
 
 // El pie de todas las páginas (también agradecimiento) enlaza a la política del idioma activo, la
@@ -4252,6 +4313,15 @@ if (!existsSync(headersPath)) {
   const ALLIANCE = /alianza|aliad[oa]|partner|en colaboración con Anthropic/i;
   // Bloque «Credenciales» (ADR-151): categoría de certificaciones que muestra cada página.
   const EXPECTED_CREDENTIALS = { ia: 'ai' };
+  // Idiomas y hora de trabajo (ADR-161): en las preguntas de servicio y en la ficha de Contacto.
+  const WORKING_TERMS = {
+    es: ['en español o en inglés', 'hora de Chile'],
+    en: ['in Spanish or English', 'Chile time'],
+  };
+  const CONTACT_LANGUAGES = {
+    es: 'Español e inglés · hora de Chile',
+    en: 'Spanish and English · Chile time',
+  };
   const json = (path) =>
     JSON.parse(readFileSync(fileURLToPath(new URL(`../src/${path}`, import.meta.url)), 'utf8'));
   const routesSource = readFileSync(
@@ -4556,6 +4626,15 @@ if (!existsSync(headersPath)) {
         all(main, /<details\b([^>]*)>/g).length === data.faq.length,
         `${data.faq.length} preguntas en <details>`,
       );
+      // ADR-161: una misma respuesta dice en qué idiomas se trabaja y en qué hora.
+      check(
+        all(main, /<details\b[^>]*>([\s\S]*?)<\/details>/g).some((answer) =>
+          WORKING_TERMS[lang].every((term) =>
+            text(answer).toLowerCase().includes(term.toLowerCase()),
+          ),
+        ),
+        `una pregunta frecuente dice «${WORKING_TERMS[lang].join('» y «')}»`,
+      );
       const steps = all(main, /<ol\b[^>]*>([\s\S]*?)<\/ol>/g).at(-1) ?? '';
       check(
         all(steps, /<h3\b[^>]*>([\s\S]*?)<\/h3>/g).length === data.steps.length,
@@ -4714,7 +4793,7 @@ if (!existsSync(headersPath)) {
             n.serviceType === data.name[lang] &&
             same(
               n.areaServed?.map((a) => a.name),
-              [shared.areaServed.country[lang], shared.areaServed.region[lang]],
+              [...shared.areaServed.countries.map((c) => c[lang]), shared.areaServed.region[lang]],
             ) &&
             same(n.availableChannel?.availableLanguage, ['es-CL', 'en-US']) &&
             !('offers' in n),
@@ -4740,6 +4819,13 @@ if (!existsSync(headersPath)) {
       category: 'general',
       name: contactAgenda.category[lang],
     });
+    const facts = all(byClass(main, 'ul', 'facts')[0] ?? '', /<li\b[^>]*>([\s\S]*?)<\/li>/g).map(
+      text,
+    );
+    check(
+      facts.length === 3 && facts[2] === CONTACT_LANGUAGES[lang],
+      `ficha con 3 elementos y el tercero «${CONTACT_LANGUAGES[lang]}» (${facts.length})`,
+    );
     check(!main.includes('data-booking-card'), 'sin tarjeta de reserva');
     check(
       agendaSection.length > 0 && !agendaSection.includes('scroll-reveal'),

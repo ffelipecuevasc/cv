@@ -18,8 +18,16 @@ export const getFooterLinks = (t: ReturnType<typeof useTranslations>): NavLink[]
   { key: 'privacy', label: t.footer.privacy },
 ];
 
-/** El CV es el PDF de siempre (ADR-050) y solo existe en español (ADR-017). Vive en el pie. */
-export const cv = {
-  href: '/static/CV_Felipe_Cuevas_2026.pdf',
-  file: 'CV_Felipe_Cuevas_2026.pdf',
+/**
+ * El CV es un PDF por idioma (ADR-161, sustituye en parte a ADR-017 y ADR-050): el de español
+ * mantiene su URL de siempre y el de inglés vive al lado, con el sufijo `_EN`. Vive en el pie.
+ */
+const cvFiles = {
+  es: 'CV_Felipe_Cuevas_2026.pdf',
+  en: 'CV_Felipe_Cuevas_2026_EN.pdf',
 } as const;
+
+export const getCv = (lang: keyof typeof cvFiles) => ({
+  href: `/static/${cvFiles[lang]}`,
+  file: cvFiles[lang],
+});

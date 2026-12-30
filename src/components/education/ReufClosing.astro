@@ -15,12 +15,13 @@ import Card from '../ui/Card.astro';
 import Icon from '../ui/Icon.astro';
 import Button from '../ui/Button.astro';
 import { parseEmphasis, formatNumber } from '../home/hero-text';
-import { cv } from '../layout/footer-links';
+import { getCv } from '../layout/footer-links';
 import { getRoute } from '../../i18n/routes';
 import { langFromLocale } from '../../i18n/lang';
 import { getStat } from '../../data/stats';
 
 const lang = langFromLocale(Astro.currentLocale);
+const cv = getCv(lang);
 const page = (await getEntry('educationPage', 'page'))?.data;
 if (!page) throw new Error('Faltan los textos de Educación');
 

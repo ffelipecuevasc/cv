@@ -48,10 +48,16 @@
     }
   },
   "areaServed": {
-    "country": {
-      "es": "Chile",
-      "en": "Chile"
-    },
+    "countries": [
+      {
+        "es": "Chile",
+        "en": "Chile"
+      },
+      {
+        "es": "Estados Unidos",
+        "en": "United States"
+      }
+    ],
     "region": {
       "es": "Latinoamérica",
       "en": "Latin America"

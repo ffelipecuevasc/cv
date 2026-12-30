@@ -89,6 +89,10 @@
     "response": {
       "es": "Tiempo de respuesta: 24 a 48 horas",
       "en": "Response time: 24 to 48 hours"
+    },
+    "languages": {
+      "es": "Español e inglés · hora de Chile",
+      "en": "Spanish and English · Chile time"
     }
   },
   "agenda": {

@@ -17,7 +17,7 @@ import Icon from '../ui/Icon.astro';
 import GoldRule from '../ui/GoldRule.astro';
 import Button from '../ui/Button.astro';
 import Logo from './Logo.astro';
-import { cv, getFooterLinks } from './footer-links';
+import { getCv, getFooterLinks } from './footer-links';
 import { socialLinks } from './social-links';
 import { langFromLocale } from '../../i18n/lang';
 import { getRoute } from '../../i18n/routes';
@@ -26,6 +26,7 @@ import { useTranslations } from '../../i18n/ui';
 const lang = langFromLocale(Astro.currentLocale);
 const t = useTranslations(lang);
 const links = getFooterLinks(t);
+const cv = getCv(lang);
 // Año del build; el script lo actualiza al del visitante (sin él, el HTML ya lo trae).
 const year = new Date().getFullYear();
 ---

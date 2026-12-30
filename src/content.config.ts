@@ -1262,6 +1262,7 @@ const contactPage = defineCollection({
       title: localized(),
       location: localized(),
       response: localized(),
+      languages: localized(),
     }),
     agenda: z.object({
       kicker: localized(),
@@ -1402,7 +1403,7 @@ const servicesShared = defineCollection({
     technologiesLabel: localized(),
     casesLabel: localized(),
     course: z.object({ mode: localized(), duration: localized(), syllabus: localized() }),
-    areaServed: z.object({ country: localized(), region: localized() }),
+    areaServed: z.object({ countries: z.array(localized()).min(1), region: localized() }),
     steps: section(),
     faq: section(),
     agenda: section().extend({ text: localized() }),

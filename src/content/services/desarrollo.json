@@ -517,6 +517,16 @@
         "es": "Sí, trabajo solo en remoto. Nos reunimos por videollamada.",
         "en": "Yes, I work remotely only. We meet by video call."
       }
+    },
+    {
+      "question": {
+        "es": "¿En qué idioma y horario trabajas?",
+        "en": "What language and hours do you work in?"
+      },
+      "answer": {
+        "es": "En español o en inglés, en hora de Chile, que según la época del año es igual a la hora del este de EE. UU. o va hasta 2 horas adelante.",
+        "en": "In Spanish or English, on Chile time, which is the same as US Eastern Time or up to 2 hours ahead, depending on the time of year."
+      }
     }
   ]
 }

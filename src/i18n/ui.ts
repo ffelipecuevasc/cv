@@ -217,8 +217,8 @@ const en: Dictionary = {
     navTitle: 'Explore',
     socialTitle: 'Social',
     downloadCv: 'Download CV',
-    // El CV solo existe en español (ADR-017).
-    downloadCvLabel: 'Download CV (PDF, Spanish)',
+    // El CV tiene versión en inglés (ADR-161).
+    downloadCvLabel: 'Download CV (PDF)',
     privacy: 'Privacy policy',
     newTab: '(opens in a new tab)',
     email: 'Email',

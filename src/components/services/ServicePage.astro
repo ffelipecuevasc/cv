@@ -37,7 +37,7 @@ const jsonLd = buildServices(
     contactPath: getRoute('contact', lang),
     pagePath: getRoute(data.route, lang),
     serviceType: data.name[lang],
-    country: areaServed.country[lang],
+    countries: areaServed.countries.map((country) => country[lang]),
     region: areaServed.region[lang],
   },
   data.services.map((service) => ({

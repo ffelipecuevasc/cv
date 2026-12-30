@@ -173,7 +173,8 @@ export interface ServicesContext {
   pagePath: string;
   /** Nombre de la categoría. */
   serviceType: string;
-  country: string;
+  /** Países atendidos (Chile y Estados Unidos, ADR-161). */
+  countries: string[];
   region: string;
 }
 
@@ -182,7 +183,7 @@ export interface ServicesContext {
  * `availableLanguage` no es propiedad de `Service`: va en su canal (`availableChannel`).
  */
 export const buildServices = (context: ServicesContext, services: ServiceContent[]) => {
-  const { site, contactPath, pagePath, serviceType, country, region } = context;
+  const { site, contactPath, pagePath, serviceType, countries, region } = context;
   const page = absolute(site, pagePath);
   return {
     '@context': 'https://schema.org',
@@ -200,7 +201,7 @@ export const buildServices = (context: ServicesContext, services: ServiceContent
         url: entityUrl(site),
       },
       areaServed: [
-        { '@type': 'Country', name: country },
+        ...countries.map((name) => ({ '@type': 'Country', name })),
         { '@type': 'Place', name: region },
       ],
       availableChannel: {

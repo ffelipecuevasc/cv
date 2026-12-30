@@ -446,8 +446,8 @@
         "en": "How are classes delivered?"
       },
       "answer": {
-        "es": "Remotas y en vivo, por videollamada.",
-        "en": "Remotely and live, by video call."
+        "es": "Remotas y en vivo, por videollamada, en español o en inglés. Trabajo en hora de Chile, que según la época del año es igual a la hora del este de EE. UU. o va hasta 2 horas adelante.",
+        "en": "Remotely and live, by video call, in Spanish or English. I work on Chile time, which is the same as US Eastern Time or up to 2 hours ahead, depending on the time of year."
       }
     },
     {
@@ -466,8 +466,8 @@
         "en": "Do participants need access to Claude?"
       },
       "answer": {
-        "es": "En los cursos con Claude, cada participante necesita acceso a Claude o a su API. Lo definimos en la propuesta.",
-        "en": "In courses with Claude, each participant needs access to Claude or its API. We settle this in the proposal."
+        "es": "En los cursos con Claude, cada participante necesita acceso a Claude o a su API. Lo definimos en la propuesta. Soy independiente: Claude y Gemini son herramientas con las que trabajo.",
+        "en": "In courses with Claude, each participant needs access to Claude or its API. We settle this in the proposal. I’m independent: Claude and Gemini are tools I work with."
       }
     },
     {
