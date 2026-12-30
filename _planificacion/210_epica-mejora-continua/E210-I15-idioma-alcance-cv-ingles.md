@@ -1,5 +1,5 @@
 # E210-I15 · Idioma y alcance: CV en inglés, español e inglés con la hora de Chile y Estados Unidos en los servicios
-- **Estado:** [~] En curso (implementada y verificada en local el 29-12-2026; falta que Felipe haga commit y merge, y la lectura en producción)
+- **Estado:** [x] Terminada (29-12-2026; `main` en `a975919`; leída en producción y medida con PageSpeed; ver «Cierre en producción»)
 - **Épica:** E210 · Mejora continua · **Tipo:** Mejora · **Prioridad:** P1 · **Tamaño:** S (un PDF nuevo, textos de 6 archivos de contenido, 6 componentes y controles de `verify:seo`)
 - **Depende de:** E210-I14 · **Hallazgos que cierra:** — (resuelve en parte BL-04) · **ADR registrado:** ADR-161 · **ADR relacionados:** ADR-017, ADR-050, ADR-057, ADR-112, ADR-136, ADR-137, ADR-143, ADR-152
 - **Redactada:** 29-12-2026, sobre `main` en `cffbd41` (cierre documental de E210-I14), a partir de la investigación de instructores de LatAm con público en EE. UU. (canal del sitio, 29-12-2026). Se redactó primero como E210-I13 sobre `e5b3a9c`; Felipe la renumeró a E210-I15 el mismo día, porque E210-I13 y E210-I14 las tomaron los ajustes del artículo de Pearson VUE (ADR-160). El código no cambió: el parche aplica limpio sobre `cffbd41`.
@@ -72,7 +72,7 @@ Que quien llega desde EE. UU. sepa, sin escribir, que Felipe trabaja en español
 - [x] Ninguna página de servicio nombra a Anthropic fuera de «Credenciales» ni sugiere alianza (ADR-136). Evidencia: controles existentes de `verify:seo`.
 - [x] Ningún texto nuevo dice que Felipe ya dictó cursos en inglés.
 - [x] `pnpm build`, `pnpm check`, `pnpm lint`, `pnpm format:check`, `pnpm test`, `pnpm verify`, `pnpm check:i18n`, `pnpm verify:seo` y `pnpm check:redirects` sin errores.
-- [ ] Cumple la Definition of Done global. No hay JavaScript nuevo; el cambio visible es una línea en Contacto y texto en las preguntas, así que no se espera efecto en PageSpeed. **Pendiente:** Core Web Vitals no medidos; se ven al leer en producción.
+- [x] Cumple la Definition of Done global. No hay JavaScript nuevo; el cambio visible es una línea en Contacto y texto en las preguntas, así que no se espera efecto en PageSpeed. Medido al cerrar (29-12-2026): sin efecto (ver «Cierre en producción»).
 
 ## Verificación
 - Comandos de arriba.
@@ -102,3 +102,12 @@ Registrado en `decisiones.md` el 29-12-2026 con este texto, más ADR-057 en la l
 - [x] Borrar el parche y `generar-cv-en.py` de `E210-I15-insumos/`
 - [x] Escribir la bitácora en `99_bitacora/`, con los bloques de `DESIGN.md` como referencia (el `LEEME.md` no está en el repositorio)
 - [x] Sugerir mensaje de commit (máx. 200 caracteres)
+
+## Cierre en producción (29-12-2026)
+- **Commit:** `a975919`, en `main` y en `origin/main`.
+- **Lectura de `felipecuevas.dev`:** sin diferencias con el build local de ese commit. 39 de 39 páginas con el mismo `<main>`, pie y JSON-LD; sitemap de 34 URL; la raíz responde 301 a `/es/`.
+- **CV:** el pie de cada idioma y el cierre de Educación enlazan su PDF, con el nombre accesible «Descargar CV (PDF)» / «Download CV (PDF)» (el texto visible del botón es «Descargar CV» / «Download CV»). Los 2 PDF responden 200 `application/pdf`, empiezan con `%PDF` e igualan byte a byte al del build.
+- **Contacto y servicios:** ficha de 3 elementos con el texto aprobado; las 6 páginas de servicio dicen el idioma y la hora de Chile, y cada `Service` declara Chile, Estados Unidos y Latinoamérica.
+- **PageSpeed** (Contacto y Capacitación, es y en, móvil y escritorio): 100 en Rendimiento, Accesibilidad, Recomendaciones y SEO; LCP 1,05 s en móvil y 0,28 s en escritorio.
+- **Pendiente de Felipe:** las 3 diferencias del CV con el sitio (Alun 38 h frente a 30 h; 11 certificaciones frente a 12; «más de 300 profesionales» frente a «+2.000 estudiantes»).
+- **Sin probar:** lector de pantalla, Safari y Firefox.
