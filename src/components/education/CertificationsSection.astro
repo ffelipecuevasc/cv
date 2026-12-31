@@ -54,6 +54,11 @@ const rows = certificationCategories.map((category, index) => ({
 }));
 const total = String(rows.length).padStart(2, '0');
 const countLabel = (count: number) => `${count} ${text.count[count === 1 ? 'one' : 'other'][lang]}`;
+/*
+ * El guion largo no abre línea (DESIGN.md 7.20): va unido a la palabra anterior con un espacio de
+ * no separación. La ficha copia su título del nombre de la fila, así que se hereda sin script.
+ */
+const keepDashWithWord = (name: string) => name.replace(/ (?=[–—])/g, '\u00a0');
 ---
 
 <section class="certifications" aria-labelledby="education-certs-title" data-certs>
@@ -98,7 +103,11 @@ const countLabel = (count: number) => `${count} ${text.count[count === 1 ? 'one'
           </div>
           <ul class="cert-list">
             {row.items.map((item) => (
-              <CertificationCard item={item} level={4} issuedLabel={text.issued[lang]}>
+              <CertificationCard
+                item={{ ...item, name: keepDashWithWord(item.name) }}
+                level={4}
+                issuedLabel={text.issued[lang]}
+              >
                 <button
                   type="button"
                   class="cert-open"
@@ -152,8 +161,10 @@ const countLabel = (count: number) => `${count} ${text.count[count === 1 ? 'one'
   </Container>
 
   <dialog class="cert-dialog" data-cert-dialog aria-labelledby="cert-dialog-title">
-    <div class="dialog-card">
+    <div class="dialog-close-bar">
       <IconButton icon="close" label={text.close[lang]} class="dialog-close" data-cert-close="" />
+    </div>
+    <div class="dialog-card">
       <div class="dialog-media texture-band-contour">
         <ContourLines mask="none" pieces={[{ corner: 'top-right' }]} />
         <div class="media-content" data-cert-dialog-media></div>
@@ -406,11 +417,17 @@ const countLabel = (count: number) => `${count} ${text.count[count === 1 ? 'one'
     height: 2px;
     background-image: linear-gradient(90deg, var(--color-gold), var(--color-vibrant));
   }
-  .dialog-card :global(.dialog-close) {
+  /* «Cerrar» queda a la vista aunque la ficha se desplace (7.20): barra pegajosa sin alto. */
+  .dialog-close-bar {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    height: 0;
+  }
+  .dialog-close-bar :global(.dialog-close) {
     position: absolute;
     inset-block-start: 14px;
     inset-inline-end: 14px;
-    z-index: 3;
     background-color: var(--color-surface);
   }
   .dialog-media {
@@ -434,18 +451,19 @@ const countLabel = (count: number) => `${count} ${text.count[count === 1 ? 'one'
   :global(.dark) .media-badge {
     filter: drop-shadow(0 16px 26px color-mix(in srgb, black 55%, transparent));
   }
+  /* Centrado (7.20): el ícono va en la línea del texto, para que 2 líneas también se centren. */
   .media-verifier {
-    display: flex;
-    align-items: center;
-    gap: 8px;
     color: var(--color-text-soft);
     font-family: var(--font-mono);
     font-size: 12px;
     letter-spacing: 0.04em;
     line-height: 1.4;
+    text-align: center;
   }
   .media-verifier :global(svg) {
-    flex: none;
+    display: inline-block;
+    margin-inline-end: 8px;
+    vertical-align: top;
     color: var(--color-icon);
   }
   .dialog-body {
@@ -467,6 +485,8 @@ const countLabel = (count: number) => `${count} ${text.count[count === 1 ? 'one'
     text-transform: uppercase;
   }
   .dialog-title {
+    /* Deja libre la columna de «Cerrar», que queda fijo al desplazar la ficha. */
+    padding-inline-end: 44px;
     color: var(--color-heading);
     font-family: var(--font-display);
     font-size: 1.625rem;

@@ -496,7 +496,8 @@ for (const [lang, info] of Object.entries(LANGS)) {
           certifications
             .filter((c) => c.category === category)
             .sort((a, b) => a.position - b.position)
-            .map((c) => c.name),
+            // El guion largo va unido a la palabra anterior (DESIGN.md 7.20).
+            .map((c) => c.name.replace(/ (?=[–—])/g, '\u00a0')),
         ),
       ),
     `${certifications.length} credenciales en las filas, en el orden de los datos (${rowNames.map((n) => n.length).join(', ')})`,

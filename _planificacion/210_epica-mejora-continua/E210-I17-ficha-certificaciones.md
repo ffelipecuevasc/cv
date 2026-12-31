@@ -1,5 +1,5 @@
 # E210-I17 · Ficha de credencial en el diálogo de certificaciones de Educación
-- **Estado:** [~] En curso (implementada el 31-12-2026; hasta la lectura en producción y PageSpeed, después del merge)
+- **Estado:** [~] En curso (implementada y ajustada el 31-12-2026; falta el hash nuevo de la CSP y, después del merge, la lectura en producción y PageSpeed)
 - **Épica:** E210 · Mejora continua · **Tipo:** Mejora · **Prioridad:** P2 · **Tamaño:** S (un componente, su script, 2 textos nuevos y 3 controles de `verify:seo`)
 - **Depende de:** E210-I16 (las dos tocan `src/content/education/page.json` y `scripts/verify-seo.mjs`) · **Hallazgos que cierra:** — · **ADR relacionados:** ADR-033, ADR-053, ADR-061, ADR-113, ADR-114, ADR-135, ADR-151
 - **Redactada:** 30-12-2026, sobre `main` en `a958045` con el parche de E210-I16 aplicado, a partir de la vista previa privada «Vista previa: modal de certificaciones, 6 propuestas» y de la elección de Felipe en el canal.
@@ -57,7 +57,7 @@ Esta entrega no trae `epica.md`, `README.md` ni `registro-log.md` completos, par
 - [x] Foco atrapado, Escape y clic en el fondo cierran, y el foco vuelve a «Ver detalle». Con movimiento reducido no hay animación.
 - [x] Sin JavaScript, los 12 detalles se ven en su fila con las habilidades como etiquetas y sin botones.
 - [x] Las miniaturas de 72 px de la página y la sección «Credenciales» de las páginas de servicio no cambian.
-- [x] `pnpm build`, `pnpm check`, `pnpm lint`, `pnpm format:check`, `pnpm test`, `pnpm verify`, `pnpm check:i18n`, `pnpm verify:seo` y `pnpm check:redirects` sin errores (con `public/_headers` actualizado).
+- [ ] `pnpm build`, `pnpm check`, `pnpm lint`, `pnpm format:check`, `pnpm test`, `pnpm verify`, `pnpm check:i18n`, `pnpm verify:seo` y `pnpm check:redirects` sin errores (con `public/_headers` actualizado).
 - [ ] Cumple la Definition of Done global. Sin dependencias nuevas. PageSpeed de Educación sin regresión (el diálogo no está en la primera pantalla y la insignia grande no carga al inicio).
 
 ## Verificación
@@ -65,6 +65,12 @@ Esta entrega no trae `epica.md`, `README.md` ni `registro-log.md` completos, par
 - Prueba previa del agente del canal (30-12-2026) sobre `a958045` con el parche de E210-I16 aplicado y luego este, con Node 22 y `--config.engine-strict=false`: los 9 comandos sin errores; 39 páginas; `verify:seo` 2.427 de 2.427 con el hash nuevo de la CSP (2.421 + 6 controles nuevos); `check:i18n` 481; `check:redirects` 331 de 331; `check` con 0 errores.
 - No hay capturas del «después»: el contenedor del canal no tiene navegador local. La revisión visual queda en las tareas. El diseño aprobado está en la vista previa privada del 30-12-2026.
 - **Ejecución (31-12-2026):** 8 de los 9 comandos sin errores; `verify:seo` 2.425 de 2.427, y los 2 fallos son el hash de la CSP que falta pegar. Ajuste de Felipe: separación de 24 px entre la insignia y el verificador (ADR-163). Detalle en `99_bitacora/2026-12-31_E210-I17.md`.
+
+## Ajustes aceptados por Felipe (31-12-2026)
+- [x] El guion largo no abre línea: va unido a la palabra anterior en la fila y en el título, en las 12 credenciales y en es y en.
+- [x] «Cerrar» fijo arriba a la derecha, sin tapar el título; la ficha abre siempre arriba.
+- [x] «Verificable en {verificador}» centrado, también en 2 líneas, a 24 px de la insignia.
+- El último ajuste toca el script, así que cambia otra vez el hash de la CSP: hasta que Felipe lo pegue, `verify:seo` da 2.425 de 2.427. Bloque y resultados en la bitácora, «Ajuste final».
 
 ## Riesgos y notas
 - **CSP:** Astro deja en línea el script del diálogo; al cambiar, cambia su hash. Sin el bloque de `_headers`, el diálogo no abriría en producción y la página mostraría el detalle en la fila (mejora progresiva).

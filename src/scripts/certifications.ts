@@ -40,6 +40,8 @@ export const initCertifications = (): void => {
       body.replaceChildren(detail.cloneNode(true));
       trigger = button;
       dialog.showModal();
+      // El <dialog> conserva su desplazamiento: con «Cerrar» fijo, el foco ya no lo lleva arriba.
+      dialog.scrollTop = 0;
     });
   });
 
