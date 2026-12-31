@@ -156,7 +156,7 @@ Este README describe **el trabajo de migración**. No es el `README.md` de la ra
 - [x] E210-I14 · Ajustes del artículo de Pearson VUE: aviso de atención en oscuro y cifras clave en una línea (P1, XS, mejora) — terminada el 29-12-2026 (sin ADR nuevo)
 - [x] E210-I15 · Idioma y alcance: CV en inglés, español e inglés con la hora de Chile y Estados Unidos en los servicios (P1, S, mejora) — terminada el 29-12-2026 (ADR-161)
 - [x] E210-I16 · Coherencia de datos entre el sitio y los CV: CV en español e inglés rehechos, Alura, Alun, Desarrollador, INACAP, Skillnest, alumnos y cifra REUF de Educación (P1, S, corrección) — terminada el 31-12-2026 (ADR-162)
-- [~] E210-I17 · Ficha de credencial en el diálogo de certificaciones de Educación: insignia grande sobre la banda con curvas de nivel, categoría, emisor y fecha, habilidades como etiquetas y «Verificar credencial» como botón (P2, S, mejora) — redactada el 30-12-2026 e implementada el 31-12-2026 (ADR-163); falta el hash de `public/_headers`, merge y lectura en producción
+- [~] E210-I17 · Ficha de credencial en el diálogo de certificaciones de Educación: insignia grande sobre la banda con curvas de nivel, categoría, emisor y fecha, habilidades como etiquetas y «Verificar credencial» como botón (P2, S, mejora) — redactada el 30-12-2026 e implementada el 31-12-2026 (ADR-163); faltan el merge y la lectura en producción
 
 **E220 · Analizador de CV con IA** (`220_epica-analizador-cv/`, registrada el 24-12-2026)
 - [ ] E220-I01 · Decisiones, cuenta de API y uso de marcas (P0, S)
