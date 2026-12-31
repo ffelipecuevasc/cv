@@ -47,9 +47,9 @@ Esta entrega no trae `epica.md`, `README.md` ni `registro-log.md` completos, par
 - [x] **Rama** `e210-i17-ficha-certificaciones` desde `main`, con E210-I16 integrada.
 - [x] **Alta** en `epica.md`, `README.md` y `registro-log.md` (sección de arriba).
 - [x] **Cambios:** aplicar `E210-I17-insumos/E210-I17-propuesta-sobre-E210-I16.patch` con `git apply`. Si no aplica, hacer los cambios del alcance a mano a partir del parche. El parche se borra de `E210-I17-insumos/` una vez aplicado.
-- [ ] **CSP:** Felipe reemplaza en `public/_headers` el hash del script anterior por el nuevo (bloque del LEEME, ADR-033). Si el hash del build no coincide con el del LEEME, se calcula el nuevo y se le entrega a Felipe.
+- [x] **CSP:** Felipe reemplaza en `public/_headers` el hash del script anterior por el nuevo (bloque del LEEME, ADR-033). Si el hash del build no coincide con el del LEEME, se calcula el nuevo y se le entrega a Felipe.
 - [x] **Revisión visual** en local, en es y en, claro y oscuro, a 360, 768, 1.280 y 1.920 px: abrir al menos Claude Certified Developer – Professional, Oracle AI Associate, AWS Cloud Practitioner y Python Institute PCEP; teclado (Tab, Escape y retorno del foco), clic en el fondo, movimiento reducido y la página sin JavaScript. Medir `text-soft` del verificador donde lo cruce una curva (debe quedar en 4,5:1 o más, AT-165).
-- [ ] **Verificación** con los comandos de abajo.
+- [x] **Verificación** con los comandos de abajo.
 
 ## Criterios de aceptación (verificables)
 - [x] El diálogo muestra la insignia de 210 px (150 px bajo 768 px), el verificador, la categoría sin posición ni conteo, el nombre, el emisor y la fecha, las habilidades como etiquetas, la descripción y «Verificar credencial» como botón, en es y en, claro y oscuro.

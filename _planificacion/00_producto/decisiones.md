@@ -1958,3 +1958,4 @@ Reglas del registro:
 - **Consecuencias:** una credencial con un dominio de verificación nuevo obliga a sumarlo en `certification-items.ts` (la compilación falla si falta). El script del diálogo cambia su hash de la CSP, que Felipe actualiza en `public/_headers` (ADR-033). Felipe actualiza `DESIGN.md` 7.1, 7.20, 8 y 11.4, y su línea de estado.
 - **Origen:** decisión de Felipe en el canal, 30-12-2026. **Estado:** Aceptada.
 - **Ajuste (31-12-2026):** la separación entre la insignia y «Verificable en …» es de 24 px (el parche traía 14). Con 14 px, la sombra de la insignia más una curva de nivel dejaban el texto en 4,43:1 en claro (AT-165); con 24 px, el peor caso medido es 4,53:1. La sombra no cambia. Decisión de Felipe.
+- **Validación (31-12-2026):** Felipe validó el inglés («Badge:» y «Verifiable on», ADR-017) y aceptó los 24 px entre la insignia y «Verificable en …».
