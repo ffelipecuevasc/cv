@@ -1604,3 +1604,16 @@ Severidades: Crítica · Alta · Media · Baja. Estados: Abierto · Resuelto (co
 > **Estado de la numeración (28-12-2026, cierre de E210-I08):** E210-I08 no abrió ni cerró hallazgos. AT-180 y AT-181 siguen reservados para E220. El siguiente libre sigue siendo **AT-195**.
 
 > **Estado de la numeración (28-12-2026, cierre de E210-I09):** E210-I09 no abrió ni cerró hallazgos. AT-180 y AT-181 siguen reservados para E220. El siguiente libre sigue siendo **AT-195**.
+
+### AT-131 · Cierre (E210-I18, 31-12-2026)
+- **Estado:** Resuelto.
+- **Fuente (Felipe, con captura; el agente no vio la captura):** `sitemap-index.xml` enviado y leído en Search Console el 29-12-2026, «Correcto», con 34 páginas.
+- **Fuente (agente, verificado el 31-12-2026, solo lectura):** `/sitemap-index.xml` y `/sitemap-0.xml` responden 200 `application/xml`, y el segundo trae 34 `<loc>`.
+
+### AT-105 · Cierre (E210-I18, 31-12-2026)
+- **Estado:** Resuelto, junto con BL-08.
+- **Fuente (dicho por Felipe, no verificado):** la política la validó un especialista, colega de Felipe, que la aprobó sin pedir cambios.
+- **Qué no cambia:** el texto y `PRIVACY_POLICY_VERSION` quedan igual. Siguen sin estar la base legal, el domicilio, la lista de derechos y el plazo de los mensajes de Contacto, que este hallazgo señalaba; se cierra por la aprobación del especialista.
+- **Vigencia de la ley (se conserva):** la Ley 21.719 rige desde el 15-10-2027 (AT-179). Si la ley o el tratamiento de datos cambian antes, conviene revisar de nuevo el texto.
+
+> **Estado de la numeración (31-12-2026, E210-I18):** E210-I18 no abrió hallazgos. AT-180 y AT-181 siguen reservados para E220. El siguiente libre sigue siendo **AT-195**.

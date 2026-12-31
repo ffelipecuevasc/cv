@@ -1,5 +1,5 @@
 /*
- * Datos compartidos de la página Docente (E80-I01, ADR-070). Las cifras «+10 años» y «+2.000»
+ * Datos compartidos de la página Docente (E80-I01, ADR-070). Las cifras «+10 años» y «+3.500»
  * salen de src/content/home/stats.json (ADR-053) y el periodo y la modalidad de la cabecera, del
  * perfil «lecturer» de Experiencia (AT-081): ninguno se escribe dos veces.
  */

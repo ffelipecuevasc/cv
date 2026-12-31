@@ -317,7 +317,7 @@ const experiencePage = defineCollection({
       header: z.object({ kicker: localized(), title: localized(), lead: localized() }),
       /**
        * Línea de tiempo horizontal (ADR-115): 3 hitos que el componente ordena por el año de
-       * inicio del periodo de su perfil (2011, 2013 y 2023).
+       * inicio del periodo de su perfil (2011, 2012 y 2023).
        */
       timeline: z.object({
         /** Nombre accesible de la lista de hitos. */
@@ -448,7 +448,7 @@ const portfolioPage = defineCollection({
 /*
  * Página Docente (E80-I01, ADR-070): cabecera, asignaturas en grilla 2 × 2, una franja por
  * institución en zigzag, banda de tutoría y cargos especiales. Periodo y modalidad de la
- * cabecera salen del perfil «lecturer» de Experiencia y las cifras «+10 años» y «+2.000» de
+ * cabecera salen del perfil «lecturer» de Experiencia y las cifras «+10 años» y «+3.500» de
  * src/content/home/stats.json (ADR-053): no se repiten aquí. Instituciones, años y nombres de
  * tecnologías son nombres propios y cifras (ADR-025).
  */

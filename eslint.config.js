@@ -7,8 +7,8 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 export default defineConfig(
-  // Salida, dependencias y carpeta local de Wrangler (AT-129).
-  globalIgnores(['dist/', '.astro/', 'node_modules/', '.wrangler/']),
+  // Salida, dependencias y carpeta local de Wrangler (AT-129), y capturas de Playwright MCP (ADR-109).
+  globalIgnores(['dist/', '.astro/', 'node_modules/', '.wrangler/', '.playwright-mcp/']),
   js.configs.recommended,
   tseslint.configs.recommended,
   eslintPluginAstro.configs.recommended,

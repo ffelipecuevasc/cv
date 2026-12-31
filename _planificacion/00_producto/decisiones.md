@@ -1236,7 +1236,7 @@ Reglas del registro:
 - **Vigencia:** reemplazada por ADR-026.
 
 ### P-05 · Marca "fecudev"
-- **Estado:** Pendiente (BL-05).
+- **Estado:** Descartada el 31-12-2026 (E210-I18; BL-05): la comunidad es Comunidad Pulso Devs, comunidadpulso.dev (dicho por Felipe).
 - **Contexto:** el término no aparece en el sitio actual.
 - **Propuesta:** tratarlo como nombre de la comunidad (foro, eventos, recursos y Discord; Discord salió por ADR-044 y eventos por ADR-077) en textos de contenido, sin cambiar la etiqueta "Comunidad" del menú (ADR-008).
 

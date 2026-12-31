@@ -1,5 +1,5 @@
 # E210 · Mejora continua
-- **Prioridad de la épica:** P1 · **Estado:** [ ] Pendiente (sin iteración abierta; la última, E210-I17, terminada el 31-12-2026) · **Tipo:** épica permanente (nunca se cierra; ADR-128, aceptada el 08-12-2026 en E210-I00)
+- **Prioridad de la épica:** P1 · **Estado:** [ ] Pendiente (sin iteración abierta; la última, E210-I18, terminada el 31-12-2026) · **Tipo:** épica permanente (nunca se cierra; ADR-128, aceptada el 08-12-2026 en E210-I00)
 - **Creada:** 07-12-2026, a pedido de Felipe, sobre `main` en `b77a4fb` (cierre de E200 y limpieza de ADR-127).
 
 > Estados posibles: [ ] Pendiente · [~] En curso · [x] Terminada · [!] Bloqueada
@@ -62,8 +62,11 @@ E200 terminada (26-11-2026) y la limpieza de ADR-127 (`b77a4fb`, en `main`).
 | [E210-I15](E210-I15-idioma-alcance-cv-ingles.md) | Idioma y alcance: CV en inglés, español e inglés con la hora de Chile y Estados Unidos en los servicios | Mejora | P1 | S | E210-I14 | [x] Terminada (29-12-2026; `main` en `a975919`; ADR-161; producción comprobada; PageSpeed 100 en las 4 categorías; pendientes en `registro-log.md`) |
 | [E210-I16](E210-I16-coherencia-cv-sitio.md) | Coherencia de datos entre el sitio y los CV: CV en español e inglés rehechos, Alura, Alun, Desarrollador, INACAP, Skillnest, alumnos y cifra REUF de Educación | Corrección | P1 | S | E210-I15 | [x] Terminada (31-12-2026; `main` en `15c1669`; ADR-162; producción comprobada; PageSpeed 100 en las 4 categorías; pendientes en `registro-log.md`) |
 | [E210-I17](E210-I17-ficha-certificaciones.md) | Ficha de credencial en el diálogo de certificaciones de Educación: insignia grande, categoría, emisor y fecha, habilidades como etiquetas y «Verificar credencial» como botón | Mejora | P2 | S | E210-I16 | [x] Terminada (31-12-2026; `main` en `7f4e0bc`; ADR-163; producción comprobada por HTTP y con navegador; PageSpeed 100 en las 16 mediciones; pendientes en `registro-log.md`) |
+| [E210-I18](E210-I18-cierre-pendientes.md) | Cierre de pendientes: comentarios del código, comprobaciones en producción y cierres documentales | Corrección | P2 | XS | E210-I17 | [x] Terminada (31-12-2026; comentarios, ESLint y documentos; sin cambios visibles en el sitio) |
 
 Orden de ejecución: el de la tabla. E210-I02 va después de E210-I01 para que la página nueva nazca con la utilidad de animación ya definida y no haya que volver sobre ella. E210-I03 va después de E210-I02 (redactada el 08-12-2026): la CSP y la política de privacidad nueva salen en el mismo merge. E210-I06 (redactada el 21-12-2026) suma el conteo de las cifras de Inicio sobre la aparición al hacer scroll de E210-I01, que no cambia. E210-I07 (redactada el 22-12-2026) toca solo Educación y no depende de E210-I06: puede ejecutarse antes o después sin cambiar la numeración reservada. E210-I08 (redactada el 28-12-2026) toca Inicio y, por los hreflang, el `<head>` y el sitemap de todas las páginas; va después de E210-I07. E210-I09 (redactada el 28-12-2026) toca solo la formación de Educación; va después de E210-I08. E210-I10 (redactada el 28-12-2026) toca textos, enlaces y metadatos de las páginas interiores; va después de E210-I09. E210-I11 (redactada el 29-12-2026) toca títulos y descripciones de Capacitación, Asesoría de IA, Recursos, el artículo de especs y Educación; va después de E210-I10. E210-I12 (redactada el 29-12-2026) generaliza la plantilla de artículo y publica el primer artículo de la cola; va después de E210-I11. E210-I13 (redactada el 29-12-2026) reorganiza el cuerpo de ese artículo con avisos, cifras y reglas; va después de E210-I12. E210-I14 (redactada el 29-12-2026) corrige 2 detalles que dejó la revisión de E210-I13 en producción; va después de E210-I13. E210-I15 (redactada el 29-12-2026; antes, E210-I13 sobre `e5b3a9c`) suma el CV en inglés y dice el idioma y la hora de Chile en servicios y Contacto; va después de E210-I14. E210-I16 (redactada el 30-12-2026) deja iguales los datos del sitio y de los 2 CV, según la revisión y las decisiones de Felipe del 30-12-2026; va después de E210-I15.
+
+**Cierre de E210-I18 (31-12-2026):** comentarios del código al día, ESLint ignora `.playwright-mcp/`, y cierres de AT-131, AT-105, BL-05, BL-08 y del retiro del proyecto Pages. Totales: 39 páginas, `verify:seo` 2.427, `check:i18n` 481, `check:redirects` 344 y `test` 86. Sin AT nuevo: el siguiente libre sigue siendo AT-195. Detalle en `registro-log.md`.
 
 **Cierre de E210-I17 (31-12-2026):** publicada en `main`, `7f4e0bc`. Totales en ese commit: 39 páginas, sitemap de 34 URL, `verify:seo` 2.427, `check:i18n` 481, `check:redirects` 344 y `test` 86. Sin AT nuevo: el siguiente libre sigue siendo AT-195.
 
@@ -129,14 +132,14 @@ Copiados de `registro-log.md` y `auditoria-tecnica.md`. Cada uno se convierte en
 
 | Origen | Pendiente | Responsable | Nota |
 |---|---|---|---|
-| AT-131 | Sitemap sin enviar ni comprobar en Search Console | Felipe | Sin código |
+| AT-131 | Sitemap sin enviar ni comprobar en Search Console | Felipe | Resuelto en E210-I18 (31-12-2026) |
 | AT-157 | Giscus reenvía el tema al iframe con cada cambio de clase de `<html>` | Agente | Corrección candidata, tamaño S |
 | AT-168 | La CSP bloquea Web Analytics (todas las páginas, no solo Agradecimiento) | — | Resuelto en E210-I03 (08-12-2026, ADR-131) |
 | BL-02 | Node 24 → Node 26 | Agente + Felipe | Verificar primero Workers Builds |
 | BL-09 | Artículos de la bóveda | Felipe + agente | Abierto: E210-I02 publicó el primero (`/es/recursos/articulos/especs/`) y dejó el modelo en `articles.json`; el resto sigue en backlog |
 | BL-10 | HSTS a 6 meses | Felipe | Desde el 08-12-2026 (panel de Cloudflare) |
-| ADR-037 | Retiro del proyecto Pages `felipe-cuevas-cv` y de su dominio en Turnstile | Felipe | Sin código |
-| ADR-026 | Ramas viejas del remoto | Felipe | Opcional |
+| ADR-037 | Retiro del proyecto Pages `felipe-cuevas-cv` y de su dominio en Turnstile | Felipe | Hecho; cerrado en E210-I18 (31-12-2026) |
+| ADR-026 | Ramas viejas del remoto | Felipe | Pendiente: GitHub aún las lista (31-12-2026, E210-I18) |
 | AT-173 | Elementos animados en la primera pantalla de ventanas de 1.080 px o más de alto | — | Aceptado por Felipe (08-12-2026); documentado en `DESIGN.md` 8 y ADR-129 |
 | AT-170 | Desfase documental tras el cierre de E200 y ADR-127 | — | Resuelto: Felipe aplicó los bloques en `e53f470`; cierre en la auditoría (08-12-2026) |
 
@@ -159,10 +162,10 @@ Método: `grep` de cada ID en `00_producto/auditoria-tecnica.md` buscando una en
 | AT-093 | `auditoria-tecnica.md:837` | Sin agendar | Vigente |
 | AT-097 | `auditoria-tecnica.md:863` | Valorar con BL-04 | Vigente |
 | AT-104 | `auditoria-tecnica.md:911` | Resuelve E190-I01 (valorar con BL-08) | No verificado |
-| AT-105 | `auditoria-tecnica.md:917` | La validación pasa a BL-08 (ADR-099) | Vigente (BL-08) |
+| AT-105 | `auditoria-tecnica.md:917` | La validación pasa a BL-08 (ADR-099) | Resuelto en E210-I18 (31-12-2026) |
 | AT-108 | `auditoria-tecnica.md:936` y `:942` | Mitigado; «sigue abierto en lo de las 404» | Vigente |
 | AT-124 | `auditoria-tecnica.md:1039` | Revisión manual antes de E190-I01 | No verificado |
-| AT-131 | `auditoria-tecnica.md:1083` y `:1087` | «Sigue ABIERTO» (Search Console) | Vigente (ya en el backlog) |
+| AT-131 | `auditoria-tecnica.md:1083` y `:1087` | «Sigue ABIERTO» (Search Console) | Resuelto en E210-I18 (31-12-2026) |
 | AT-137 | `auditoria-tecnica.md:1128` | Sin iteración (limpieza menor) | Vigente |
 | AT-143 | `auditoria-tecnica.md:1166` | Documental, sin iteración | Vigente |
 | AT-148 | `auditoria-tecnica.md:1202` | Sin iteración asignada | Vigente |
