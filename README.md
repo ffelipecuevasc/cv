@@ -82,9 +82,7 @@ El servidor de desarrollo queda en <http://localhost:4321/>. La raíz `/` rediri
 - **Cómo se hizo el cambio de despliegue y cómo se revierte:** el procedimiento paso a paso, con la reversa que no depende de nadie más, está en [`_planificacion/190_epica-cutover/E190-I02-procedimiento-cutover.md`](_planificacion/190_epica-cutover/E190-I02-procedimiento-cutover.md) (ADR-101).
 
 ### Volver al sitio antiguo
-Hay dos caminos, de más rápido a más lento. Ambos los ejecuta Felipe desde el panel de Cloudflare y `git`:
-1. **Reversa de producción (minutos):** quitar el Custom Domain del Worker, volver a asociar `felipecuevas.dev` al proyecto Pages `felipe-cuevas-cv` y, si hace falta, usar «Rollback to this deployment» sobre el último deployment del sitio antiguo. Pasos exactos en la sección 6 del procedimiento (el último deployment del sitio antiguo es `5d4464c8-8994-4e6c-bd13-652fc5dcc220`; `www` hoy no figura como dominio de Pages y hay que agregarlo de nuevo). Esto **no reconstruye** nada desde `main`.
-2. **Recuperar el código antiguo:** el sitio anterior (HTML, `static/`, `functions/` y el resto) ya no está en `main`. Está en el historial: usa el tag `sitio-antiguo-2026-11` (apunta a `b49a5bb`, el último commit de `main` antes del merge) con `git checkout sitio-antiguo-2026-11`, o ubica el último commit previo al merge con `git log`. Mientras el despliegue automático de Pages esté desactivado, no se vuelve a construir el sitio antiguo.
+La reversa por el proyecto Pages ya no existe: `felipe-cuevas-cv` se retiró en diciembre de 2026 (E210-I18). Para recuperar el código antiguo, el sitio anterior (HTML, `static/`, `functions/` y el resto) está en el historial: usa el tag `sitio-antiguo-2026-11` (apunta a `b49a5bb`, el último commit de `main` antes del merge) con `git checkout sitio-antiguo-2026-11`.
 
 ## Convenciones
 - **Idioma del código (ADR-025):** identificadores en inglés; comentarios, documentación y mensajes de commit en español de Chile. No se traducen los slugs de `/es/`, las claves de `localStorage` (`theme`, `perfil-hero` y `rutas-progreso`) ni los nombres propios de dominio.
