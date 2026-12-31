@@ -33,3 +33,7 @@
 # Heredada de main (AT-031): directo a /es/foro/, sin pasar por /foro.
 /comunidad /es/foro/ 301
 /comunidad.html /es/foro/ 301
+
+# CV en espanol renombrado (E210-I16, ADR-162): la URL anterior va al archivo nuevo.
+# Destino sin barra final: es un archivo PDF, no una pagina.
+/static/CV_Felipe_Cuevas_2026.pdf /static/CV_Felipe_Cuevas_2026_ES.pdf 301
