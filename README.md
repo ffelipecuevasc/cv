@@ -79,7 +79,7 @@ El servidor de desarrollo queda en <http://localhost:4321/>. La raíz `/` rediri
 - **Secretos del Worker** (solo los nombres; los valores los configura Felipe en Cloudflare, nunca en el repositorio): `CF_ACCOUNT_ID`, `CF_EMAIL_TOKEN`, `TURNSTILE_SECRET_KEY` y `CONTACTO_DESTINO`.
 - **`public/_redirects` (ADR-093, ADR-098):** 25 reglas estáticas 301 de un solo salto (URL antiguas del sitio anterior, `/` y `/sitemap.xml`). `public/_headers` y `wrangler.jsonc` los edita solo Felipe (ADR-033).
 - **SEO:** sitemap bilingüe con `@astrojs/sitemap` (`sitemap-index.xml`, ADR-095 y ADR-096) y `robots.txt` en ASCII (AT-136).
-- **Cómo se hizo el cambio de despliegue y cómo se revierte:** el procedimiento paso a paso, con la reversa que no depende de nadie más, está en [`_planificacion/190_epica-cutover/E190-I02-procedimiento-cutover.md`](_planificacion/190_epica-cutover/E190-I02-procedimiento-cutover.md) (ADR-101).
+- **Cómo se hizo el cambio de despliegue:** el procedimiento paso a paso del cutover del 15-11-2026 está en [`_planificacion/190_epica-cutover/E190-I02-procedimiento-cutover.md`](_planificacion/190_epica-cutover/E190-I02-procedimiento-cutover.md) (ADR-101). Es un registro histórico: su reversa por el proyecto Pages ya no existe.
 
 ### Volver al sitio antiguo
 La reversa por el proyecto Pages ya no existe: `felipe-cuevas-cv` se retiró en diciembre de 2026 (E210-I18). Para recuperar el código antiguo, el sitio anterior (HTML, `static/`, `functions/` y el resto) está en el historial: usa el tag `sitio-antiguo-2026-11` (apunta a `b49a5bb`, el último commit de `main` antes del merge) con `git checkout sitio-antiguo-2026-11`.
