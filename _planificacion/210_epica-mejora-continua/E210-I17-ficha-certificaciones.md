@@ -1,5 +1,5 @@
 # E210-I17 · Ficha de credencial en el diálogo de certificaciones de Educación
-- **Estado:** [~] En curso (implementada el 31-12-2026; falta el hash en `public/_headers`, el commit y merge de Felipe y la lectura en producción)
+- **Estado:** [~] En curso (implementada el 31-12-2026; hasta la lectura en producción y PageSpeed, después del merge)
 - **Épica:** E210 · Mejora continua · **Tipo:** Mejora · **Prioridad:** P2 · **Tamaño:** S (un componente, su script, 2 textos nuevos y 3 controles de `verify:seo`)
 - **Depende de:** E210-I16 (las dos tocan `src/content/education/page.json` y `scripts/verify-seo.mjs`) · **Hallazgos que cierra:** — · **ADR relacionados:** ADR-033, ADR-053, ADR-061, ADR-113, ADR-114, ADR-135, ADR-151
 - **Redactada:** 30-12-2026, sobre `main` en `a958045` con el parche de E210-I16 aplicado, a partir de la vista previa privada «Vista previa: modal de certificaciones, 6 propuestas» y de la elección de Felipe en el canal.
@@ -57,7 +57,7 @@ Esta entrega no trae `epica.md`, `README.md` ni `registro-log.md` completos, par
 - [x] Foco atrapado, Escape y clic en el fondo cierran, y el foco vuelve a «Ver detalle». Con movimiento reducido no hay animación.
 - [x] Sin JavaScript, los 12 detalles se ven en su fila con las habilidades como etiquetas y sin botones.
 - [x] Las miniaturas de 72 px de la página y la sección «Credenciales» de las páginas de servicio no cambian.
-- [ ] `pnpm build`, `pnpm check`, `pnpm lint`, `pnpm format:check`, `pnpm test`, `pnpm verify`, `pnpm check:i18n`, `pnpm verify:seo` y `pnpm check:redirects` sin errores (con `public/_headers` actualizado).
+- [x] `pnpm build`, `pnpm check`, `pnpm lint`, `pnpm format:check`, `pnpm test`, `pnpm verify`, `pnpm check:i18n`, `pnpm verify:seo` y `pnpm check:redirects` sin errores (con `public/_headers` actualizado).
 - [ ] Cumple la Definition of Done global. Sin dependencias nuevas. PageSpeed de Educación sin regresión (el diálogo no está en la primera pantalla y la insignia grande no carga al inicio).
 
 ## Verificación
