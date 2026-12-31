@@ -130,7 +130,7 @@
       "category": "backend",
       "image": "../../assets/portfolio/api-rest-oauth-google-github.webp",
       "programmingLanguage": "Java",
-      "url": "https://github.com/ffelipecuevasc/api-rest-oaut2-spring",
+      "url": "https://github.com/ffelipecuevasc/api-rest-oauth2-spring",
       "title": {
         "es": "API REST con OAuth2, JWT y 2FA en Spring Boot",
         "en": "REST API with OAuth2, JWT and 2FA in Spring Boot"

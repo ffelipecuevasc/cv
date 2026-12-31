@@ -511,7 +511,7 @@ for (const [lang, info] of Object.entries(LANGS)) {
   check(
     /data-cert-close/.test(mainHtml) &&
       mainHtml.includes(
-        `download="${lang === 'en' ? 'CV_Felipe_Cuevas_2026_EN.pdf' : 'CV_Felipe_Cuevas_2026.pdf'}"`,
+        `download="${lang === 'en' ? 'CV_Felipe_Cuevas_2026_EN.pdf' : 'CV_Felipe_Cuevas_2026_ES.pdf'}"`,
       ),
     'botón de cierre del diálogo y CV del idioma en el cierre (AT-076, ADR-161)',
   );
@@ -653,8 +653,8 @@ for (const [lang, info] of Object.entries(LANGS)) {
     (item) => new RegExp(`class="since"[^>]*>${since} (\\d{4})<`).exec(item)?.[1],
   );
   check(
-    same(sinceYears, ['2011', '2013', '2023']),
-    `hitos en orden 2011, 2013 y 2023 con «${since} {año}» (${sinceYears.join(', ')})`,
+    same(sinceYears, ['2011', '2012', '2023']),
+    `hitos en orden 2011, 2012 y 2023 con «${since} {año}» (${sinceYears.join(', ')})`,
   );
   // Año del nodo y año translúcido: decorativos e iguales al de «Desde».
   check(
@@ -734,8 +734,11 @@ const DEVELOPER = { es: 'es/desarrollador', en: 'en/developer' };
 // Cantidad de tecnologías por categoría, en el orden de main:desarrollador.html (36 en total).
 const TECH_COUNTS = [4, 12, 9, 6, 5];
 const DEVELOPER_TEXT = {
-  es: { h1: 'Desarrollador Full Stack', meta: '2011 - Actualidad · Modalidad presencial' },
-  en: { h1: 'Full Stack Developer', meta: '2011 - Present · On-site' },
+  es: {
+    h1: 'Desarrollador Full Stack',
+    meta: '2011 - Actualidad · Modalidad semipresencial y remota',
+  },
+  en: { h1: 'Full Stack Developer', meta: '2011 - Present · Blended and remote' },
 };
 const developer = {};
 for (const [lang, info] of Object.entries(LANGS)) {
@@ -791,17 +794,20 @@ for (const [lang, info] of Object.entries(LANGS)) {
       .replace(/\s+/g, ' ')
       .trim();
 
-  // Cabecera (ADR-067): institución igual a Experiencia y sin «UTECH INACAP | Duoc UC».
+  // Cabecera (ADR-067 y ADR-162): instituciones iguales a Experiencia y sin «UTECH».
   const h1 = text(/<h1[^>]*>([\s\S]*?)<\/h1>/.exec(mainHtml)?.[1] ?? '');
   check(h1 === DEVELOPER_TEXT[lang].h1, `<h1> = «${DEVELOPER_TEXT[lang].h1}» (${h1})`);
   const header = mainHtml.slice(0, mainHtml.indexOf('</h1>') + 400);
-  check(/class="institutions[^"]*"[^>]*>\s*INACAP\s*</.test(header), 'institución «INACAP»');
+  check(
+    /class="institutions[^"]*"[^>]*>\s*INACAP \| Duoc UC \| IPLACEX\s*</.test(header),
+    'instituciones «INACAP | Duoc UC | IPLACEX»',
+  );
   check(
     text(/data-period[^>]*>([\s\S]*?)<\/p>/.exec(mainHtml)?.[1] ?? '') ===
       DEVELOPER_TEXT[lang].meta,
     `periodo y modalidad = «${DEVELOPER_TEXT[lang].meta}»`,
   );
-  check(!/UTECH|Duoc/i.test(mainHtml), 'sin «UTECH INACAP | Duoc UC» en la página (ADR-067)');
+  check(!/UTECH/i.test(mainHtml), 'sin «UTECH» en la página (ADR-067)');
 
   // Aspectos técnicos: 4 entradas con h3 e ícono decorativo de icons.ts.
   const aspects = /<ul[^>]*data-aspects[^>]*>([\s\S]*?)<\/ul>/.exec(mainHtml)?.[1] ?? '';
@@ -892,15 +898,15 @@ const LECTURER = { es: 'es/docente', en: 'en/lecturer' };
 const LECTURER_TEXT = {
   es: {
     h1: 'Docente Universitario',
-    meta: '2013 - Actualidad · Modalidad semipresencial',
+    meta: '2012 - Actualidad · Modalidad semipresencial',
     highlight: 'Docente con +10 años de experiencia',
-    stats: ['+10', '+2.000', '1'],
+    stats: ['+10', '+3.500', '1'],
   },
   en: {
     h1: 'University Lecturer',
-    meta: '2013 - Present · Blended format',
+    meta: '2012 - Present · Blended format',
     highlight: 'Lecturer with +10 years of experience',
-    stats: ['+10', '+2,000', '1'],
+    stats: ['+10', '+3,500', '1'],
   },
 };
 const LECTURER_INSTITUTIONS = ['iplacex', 'duoc', 'inacap'];
@@ -1328,7 +1334,7 @@ for (const [lang, info] of Object.entries(LANGS)) {
     experiences[0] === 'alun' && featuredExp !== '',
     'Alun es la experiencia destacada y va primera',
   );
-  check(same(expFacts, ['30', '8', '10', '4']), `Alun: 30, 8, 10 y 4 (${expFacts.join(' / ')})`);
+  check(same(expFacts, ['38', '10', '4', '3']), `Alun: 38, 10, 4 y 3 (${expFacts.join(' / ')})`);
   check(
     (featuredExp.match(/class="tag"/g) ?? []).length === 6,
     'Alun con 6 etiquetas (sin contar el chip del cargo)',
@@ -1388,12 +1394,12 @@ const TALENTO_TEXT = {
   es: {
     lead: '2.000 horas',
     hours: 'horas',
-    diploma: 'Diplomado en Estrategias Metodológicas y Evaluativas para la Formación Laboral',
+    diploma: 'Diplomado en Andragogía y Formación Profesional',
   },
   en: {
     lead: '2,000 hours',
     hours: 'hours',
-    diploma: 'Diploma in Methodological and Assessment Strategies for Workforce Training',
+    diploma: 'Diploma in Andragogy and Professional Training',
   },
 };
 // Orden de main: plan, horas, años y portada (las 5 portadas de main, sin cambios).
@@ -1686,10 +1692,10 @@ console.log('\nPanel de cifras REUF de Educación');
       .replace(/\s+/g, ' ')
       .trim();
   const statFor = (id) => [...statsData.items, ...statsData.facts].find((s) => s.id === id);
-  const reufFigures = ['reuf-modules', 'teaching-years', 'bootcamps'];
+  const reufFigures = ['reuf-modules', 'reuf-years', 'bootcamps'];
   const REUF_LABELS = {
-    es: ['Módulos aprobados', 'Años de experiencia', 'Bootcamps de Talento Digital'],
-    en: ['Approved modules', 'Years of experience', 'Talento Digital bootcamps'],
+    es: ['Módulos aprobados', 'Años como relator', 'Bootcamps de Talento Digital'],
+    en: ['Approved modules', 'Years as a trainer', 'Talento Digital bootcamps'],
   };
   for (const [lang, labels] of Object.entries(REUF_LABELS)) {
     const html = read(`${EDUCATION[lang]}/index.html`);
@@ -3535,7 +3541,7 @@ console.log('\nPie: correo y botón del CV (E200-I04)');
       .trim();
     if (text !== FOOTER_EMAIL[lang]) badEmail.push(`${file} («${text}»)`);
     const cvLink = /<a\b[^>]*\sdownload[=\s>][^>]*>/.exec(footer)?.[0] ?? '';
-    const cvFile = lang === 'en' ? 'CV_Felipe_Cuevas_2026_EN.pdf' : 'CV_Felipe_Cuevas_2026.pdf';
+    const cvFile = lang === 'en' ? 'CV_Felipe_Cuevas_2026_EN.pdf' : 'CV_Felipe_Cuevas_2026_ES.pdf';
     if (!/class="[^"]*\bgold\b/.test(cvLink) || !cvLink.includes(`href="/static/${cvFile}"`))
       badCv.push(file);
   }
@@ -3555,7 +3561,7 @@ console.log('\nPie: correo y botón del CV (E200-I04)');
 console.log('\nCV por idioma (E210-I15)');
 {
   const CV = {
-    es: { file: 'CV_Felipe_Cuevas_2026.pdf', label: 'Descargar CV (PDF)' },
+    es: { file: 'CV_Felipe_Cuevas_2026_ES.pdf', label: 'Descargar CV (PDF)' },
     en: { file: 'CV_Felipe_Cuevas_2026_EN.pdf', label: 'Download CV (PDF)' },
   };
   for (const { file } of Object.values(CV)) {
@@ -4190,10 +4196,10 @@ console.log('\nSitemap, robots.txt y canónicas');
 {
   console.log('\nCifras del Resumen de Inicio (ADR-134)');
   const FIGURES = {
-    es: ['+10', '+3', '+150', '+10', '+2.000'],
-    en: ['+10', '+3', '+150', '+10', '+2,000'],
+    es: ['+10', '+3', '+150', '+10', '+3.500'],
+    en: ['+10', '+3', '+150', '+10', '+3,500'],
   };
-  const DATA_VALUES = ['10', '3', '150', '10', '2000'];
+  const DATA_VALUES = ['10', '3', '150', '10', '3500'];
   for (const [lang, expected] of Object.entries(FIGURES)) {
     const html = read(`${lang}/index.html`);
     const dl = /<dl\b[^>]*\sdata-stats\b[^>]*>([\s\S]*?)<\/dl>/.exec(html)?.[1] ?? '';

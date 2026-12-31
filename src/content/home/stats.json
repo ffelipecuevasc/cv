@@ -64,15 +64,15 @@
     {
       "kind": "number",
       "id": "students",
-      "value": 2000,
+      "value": 3500,
       "plus": true,
       "label": {
         "es": "Alumnos",
         "en": "Students"
       },
       "context": {
-        "es": "Formados en Java, Python, IA y Datos",
-        "en": "Trained in Java, Python, AI and Data"
+        "es": "En INACAP, Duoc UC, IPLACEX y bootcamps",
+        "en": "At INACAP, Duoc UC, IPLACEX and bootcamps"
       }
     }
   ],

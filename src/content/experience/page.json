@@ -27,7 +27,7 @@
       {
         "icon": "terminal",
         "title": { "es": "Desarrollador Full Stack", "en": "Full Stack Developer" },
-        "institutions": "INACAP",
+        "institutions": "INACAP | Duoc UC | IPLACEX",
         "profile": "developer"
       }
     ]
@@ -52,7 +52,7 @@
         "es": ["Desarrollo Full Stack", "Administración de BD", "Ingeniería de Datos"],
         "en": ["Full Stack Development", "Database Administration", "Data Engineering"]
       },
-      "period": { "es": "2013 - Actualidad", "en": "2013 - Present" },
+      "period": { "es": "2012 - Actualidad", "en": "2012 - Present" },
       "modality": { "es": "Modalidad semipresencial", "en": "Blended format" },
       "links": [
         {
@@ -84,7 +84,7 @@
         "en": ["Java", "Spring Framework", "Python", "Django Framework"]
       },
       "period": { "es": "2011 - Actualidad", "en": "2011 - Present" },
-      "modality": { "es": "Modalidad presencial", "en": "On-site" },
+      "modality": { "es": "Modalidad semipresencial y remota", "en": "Blended and remote" },
       "links": [
         {
           "route": "developer",

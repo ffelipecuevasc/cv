@@ -134,8 +134,8 @@
         "label": { "es": "Módulos aprobados", "en": "Approved modules" }
       },
       {
-        "source": "teaching-years",
-        "label": { "es": "Años de experiencia", "en": "Years of experience" }
+        "source": "reuf-years",
+        "label": { "es": "Años como relator", "en": "Years as a trainer" }
       },
       {
         "source": "bootcamps",

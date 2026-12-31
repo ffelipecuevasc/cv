@@ -19,11 +19,11 @@ export const getFooterLinks = (t: ReturnType<typeof useTranslations>): NavLink[]
 ];
 
 /**
- * El CV es un PDF por idioma (ADR-161, sustituye en parte a ADR-017 y ADR-050): el de español
- * mantiene su URL de siempre y el de inglés vive al lado, con el sufijo `_EN`. Vive en el pie.
+ * El CV es un PDF por idioma (ADR-161, sustituye en parte a ADR-017 y ADR-050), con el sufijo
+ * `_ES` o `_EN` (el de español lo lleva desde E210-I16). Vive en el pie.
  */
 const cvFiles = {
-  es: 'CV_Felipe_Cuevas_2026.pdf',
+  es: 'CV_Felipe_Cuevas_2026_ES.pdf',
   en: 'CV_Felipe_Cuevas_2026_EN.pdf',
 } as const;
 

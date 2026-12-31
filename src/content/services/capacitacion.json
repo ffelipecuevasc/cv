@@ -63,8 +63,8 @@
           "en": "Remote and live"
         },
         "duration": {
-          "es": "A convenir; el programa de referencia fue de 30 horas",
-          "en": "To be agreed; the reference program ran for 30 hours"
+          "es": "A convenir; el programa de referencia fue de 38 horas",
+          "en": "To be agreed; the reference program ran for 38 hours"
         },
         "syllabus": {
           "es": "API de Claude · Claude Code · Agentes y Spec-Driven Development · Sistemas legados · Pruebas, CI/CD y gobernanza",
@@ -96,8 +96,8 @@
       "cases": [
         {
           "text": {
-            "es": "Programa de 30 horas sobre Claude y Claude Code para desarrolladores",
-            "en": "30-hour program on Claude and Claude Code for developers"
+            "es": "Programa de 38 horas sobre Claude y Claude Code para desarrolladores",
+            "en": "38-hour program on Claude and Claude Code for developers"
           },
           "href": {
             "es": "/es/instructor/#alun",

@@ -13,6 +13,9 @@
  *      `Location` (ADR-077) y que los archivos de `public/static/` respondan 200 en la misma ruta,
  *      sin redirección y con el mismo peso (AT-043).
  *
+ * Además del sitio antiguo hay una sola regla bajo `/static/`: el CV en español cambió de nombre
+ * (E210-I16) y su URL anterior, publicada fuera del sitio, responde 301 al archivo nuevo.
+ *
  * Uso:
  *   pnpm build && pnpm check:redirects                       (solo el archivo)
  *   pnpm check:redirects --base https://<preview>.workers.dev (archivo y red)
@@ -58,9 +61,15 @@ const INDEX_HTML = ['index.html', 'home'];
 const ROOT_RULE = { from: '/', to: 'home' };
 /** Sitemap del sitio antiguo: `/sitemap.xml` va al índice de `@astrojs/sitemap` (AT-132, ADR-098). Destino sin barra: es un archivo. */
 const SITEMAP_RULE = { from: '/sitemap.xml', to: '/sitemap-index.xml' };
+/** CV en español renombrado (E210-I16): el nombre anterior va al nuevo. Los dos destinos son archivos, sin barra. */
+const CV_RULE = {
+  from: '/static/CV_Felipe_Cuevas_2026.pdf',
+  to: '/static/CV_Felipe_Cuevas_2026_ES.pdf',
+};
+const FILE_DESTINATIONS = [SITEMAP_RULE.to, CV_RULE.to];
 /** Sin redirección: responden 404 (ADR-077). */
 const GONE = ['/eventos', '/eventos.html'];
-/** Orígenes que nunca pueden tener regla: taparían páginas reales o archivos públicos. */
+/** Orígenes que nunca pueden tener regla (salvo `CV_RULE`): taparían páginas reales o archivos públicos. */
 const FORBIDDEN_PREFIXES = ['/eventos', '/static/', '/es/', '/en/', '/api/', '/_astro/'];
 /** URL antiguas sin regla que solo se informan (no fallan): vista previa social de `main` y barra final. */
 const INFO_ONLY = ['/static/img/felipe_cuevas_cv.png', '/educacion/'];
@@ -88,7 +97,7 @@ const esRoute = Object.fromEntries(
   ),
 );
 
-/** Reglas esperadas: { from, to }. 25 en total: 10 páginas × 2, 2 de comunidad, `/index.html`, `/` y `/sitemap.xml`. */
+/** Reglas esperadas: { from, to }. 26 en total: 10 páginas × 2, 2 de comunidad, `/index.html`, `/`, `/sitemap.xml` y el CV. */
 const buildExpected = () => {
   const rules = [];
   const add = (name, key) => {
@@ -104,6 +113,7 @@ const buildExpected = () => {
   add(...INDEX_HTML);
   rules.push({ from: ROOT_RULE.from, to: esRoute[ROOT_RULE.to] });
   rules.push({ ...SITEMAP_RULE });
+  rules.push({ ...CV_RULE });
   return rules;
 };
 const expected = buildExpected();
@@ -183,8 +193,8 @@ const lintFile = (file) => {
       destination?.startsWith('/') && !/^\/\//.test(destination),
       `${where}: el destino debe ser una ruta interna`,
     );
-    // Un destino de página termina en "/" (si no, suma otro salto 307); el del sitemap es un archivo.
-    const isFileDestination = destination === SITEMAP_RULE.to;
+    // Un destino de página termina en "/" (si no, suma otro salto 307); el sitemap y el CV son archivos.
+    const isFileDestination = FILE_DESTINATIONS.includes(destination);
     check(
       isFileDestination || destination?.endsWith('/'),
       `${where}: el destino ${destination} debe terminar en "/" (si no, suma otro salto 307)`,
@@ -200,7 +210,7 @@ const lintFile = (file) => {
       `${where}: cadena, porque el destino ${destination} es origen de otra regla`,
     );
     check(
-      !FORBIDDEN_PREFIXES.some((prefix) => source?.startsWith(prefix)),
+      source === CV_RULE.from || !FORBIDDEN_PREFIXES.some((prefix) => source?.startsWith(prefix)),
       `${where}: el origen ${source} no puede tener regla (ADR-077, AT-043 o taparía una página real)`,
     );
     if (destination) {
@@ -214,7 +224,7 @@ const lintFile = (file) => {
     }
   }
 
-  // Conjunto exacto: las 25 reglas esperadas, ni una más ni una menos.
+  // Conjunto exacto: las 26 reglas esperadas, ni una más ni una menos.
   const actual = new Map(
     rules.map((r) => [expectedKey({ from: r.tokens[0], to: r.tokens[1] }), r]),
   );

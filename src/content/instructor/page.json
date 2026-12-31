@@ -155,14 +155,14 @@
       "period": { "es": "Noviembre 2026", "en": "November 2026" },
       "modality": { "es": "Presencial (Santiago de Chile)", "en": "On-site (Santiago, Chile)" },
       "text": {
-        "es": "Instructor del [programa corporativo](@servicesTraining) **Desarrollando con Inteligencia: IA para Desarrolladores**, por encargo de **Alun** y **Vela LATAM** (Brasil), centrado en el ecosistema de **Anthropic**: Claude, Claude Code y arneses agénticos. Dicté 30 horas presenciales en Santiago de Chile y desarrollé el material de sus 10 unidades, desde el desarrollo agéntico y Spec-Driven Development hasta la modernización de sistemas legados, la IA en pruebas y CI/CD, y la gobernanza de la IA, para ingenieros, jefes técnicos, directores y CEOs de empresas de Chile, Argentina, Colombia y Costa Rica. Además, trabajé con cada equipo: en Chile, Colombia y Argentina audité el uso de IA en desarrollo, QA y documentación, con recomendaciones (en Argentina, también audité una migración de software legado), y en Costa Rica llevé un proyecto piloto con Spec-Driven Development y Scrum. Enseñé automatización de procesos con Claude a los grupos de todos los países y la apliqué con ellos.",
-        "en": "Instructor of the [corporate program](@servicesTraining) **Desarrollando con Inteligencia: IA para Desarrolladores** (Developing with Intelligence: AI for Developers), commissioned by **Alun** and **Vela LATAM** (Brazil) and focused on the **Anthropic** ecosystem: Claude, Claude Code and agentic harnesses. I taught 30 on-site hours in Santiago, Chile, and developed the materials for its 10 units, from agentic development and Spec-Driven Development to legacy system modernization, AI in testing and CI/CD, and AI governance, for engineers, technical leads, directors and CEOs from companies in Chile, Argentina, Colombia and Costa Rica. I also worked with each team: in Chile, Colombia and Argentina I audited the use of AI in development, QA and documentation and made recommendations (in Argentina I also audited a legacy software migration), and in Costa Rica I led a pilot project with Spec-Driven Development and Scrum. I taught process automation with Claude to the teams in every country and applied it with them."
+        "es": "Instructor del [programa corporativo](@servicesTraining) **Desarrollando con Inteligencia: IA para Desarrolladores**, por encargo de **Alun** y **Vela LATAM** (Brasil), centrado en el ecosistema de **Anthropic**: Claude, Claude Code y arneses agénticos. Fue un programa presencial de 38 horas en Santiago de Chile, en el que fui principalmente el instructor y, en una parte del encargo, el desarrollador instruccional del material de sus 10 unidades, desde el desarrollo agéntico y Spec-Driven Development hasta la modernización de sistemas legados, la IA en pruebas y CI/CD, y la gobernanza de la IA, para ingenieros, jefes técnicos, directores y CEOs de empresas de Chile, Argentina, Colombia y Costa Rica. Además, trabajé con cada equipo: en Chile, Colombia y Argentina audité el uso de IA en desarrollo, QA y documentación, con recomendaciones (en Argentina, también audité una migración de software legado), y en Costa Rica llevé un proyecto piloto con Spec-Driven Development y Scrum. Enseñé automatización de procesos con Claude a los grupos de todos los países y la apliqué con ellos.",
+        "en": "Instructor of the [corporate program](@servicesTraining) **Desarrollando con Inteligencia: IA para Desarrolladores** (Developing with Intelligence: AI for Developers), commissioned by **Alun** and **Vela LATAM** (Brazil) and focused on the **Anthropic** ecosystem: Claude, Claude Code and agentic harnesses. It was a 38-hour on-site program in Santiago, Chile, where I was mainly the instructor and, for part of the engagement, the instructional developer of the materials for its 10 units, from agentic development and Spec-Driven Development to legacy system modernization, AI in testing and CI/CD, and AI governance, for engineers, technical leads, directors and CEOs from companies in Chile, Argentina, Colombia and Costa Rica. I also worked with each team: in Chile, Colombia and Argentina I audited the use of AI in development, QA and documentation and made recommendations (in Argentina I also audited a legacy software migration), and in Costa Rica I led a pilot project with Spec-Driven Development and Scrum. I taught process automation with Claude to the teams in every country and applied it with them."
       },
       "facts": [
-        { "value": "30", "label": { "es": "Horas de clase", "en": "Teaching hours" } },
-        { "value": "8", "label": { "es": "Horas de material", "en": "Hours of material" } },
+        { "value": "38", "label": { "es": "Horas del programa", "en": "Program hours" } },
         { "value": "10", "label": { "es": "Unidades", "en": "Units" } },
-        { "value": "4", "label": { "es": "Países", "en": "Countries" } }
+        { "value": "4", "label": { "es": "Países", "en": "Countries" } },
+        { "value": "3", "label": { "es": "Equipos auditados", "en": "Teams audited" } }
       ],
       "tags": {
         "es": [
@@ -205,12 +205,15 @@
         "start": "2026-06",
         "institution": "Skillnest",
         "logo": "skillnest",
-        "role": { "es": "Instructor Senior", "en": "Senior Instructor" },
+        "role": {
+          "es": "Instructor Certificado de IA – Gemini",
+          "en": "Certified AI Instructor – Gemini"
+        },
         "period": { "es": "Junio 2026 – Agosto 2026", "en": "June 2026 – August 2026" },
         "modality": { "es": "Remoto", "en": "Remote" },
         "text": {
-          "es": "Como Instructor Senior, dicté el programa **IA Lab — Google (Gemini)** para la empresa Mine-Class: 32 horas teórico-prácticas de ingeniería de prompts con Gemini, NotebookLM y Google AI Studio, automatización de procesos y análisis de datos aplicados al trabajo. Profesionales sin experiencia previa en desarrollo terminaron aplicando IA generativa a sus propias áreas.",
-          "en": "As Senior Instructor, I taught the **IA Lab — Google (Gemini)** program for the company Mine-Class: 32 hours of theory and practice in prompt engineering with Gemini, NotebookLM and Google AI Studio, process automation and data analysis applied to work. Professionals with no prior development experience ended up applying generative AI to their own areas."
+          "es": "Como instructor certificado de IA, dicté el programa **IA Lab — Google (Gemini)** para la empresa Mine-Class: 32 horas teórico-prácticas de ingeniería de prompts con Gemini, NotebookLM y Google AI Studio, automatización de procesos y análisis de datos aplicados al trabajo. Profesionales sin experiencia previa en desarrollo terminaron aplicando IA generativa a sus propias áreas.",
+          "en": "As a certified AI instructor, I taught the **IA Lab — Google (Gemini)** program for the company Mine-Class: 32 hours of theory and practice in prompt engineering with Gemini, NotebookLM and Google AI Studio, process automation and data analysis applied to work. Professionals with no prior development experience ended up applying generative AI to their own areas."
         }
       },
       {
@@ -222,8 +225,8 @@
         "period": { "es": "Enero 2026 – Julio 2026", "en": "January 2026 – July 2026" },
         "modality": { "es": "Remoto", "en": "Remote" },
         "text": {
-          "es": "Como **Instructor Certificado**, lidero el diseño pedagógico y la creación de contenidos técnicos avanzados para la comunidad hispanohablante de desarrolladores. Desarrollé el curso **Inicio de Sesión con GitHub y Google con Java 21 — Spring Boot y Spring Security**, sobre APIs REST con autenticación OAuth2 y verificación en dos pasos, y el curso **Docker con Java 21 — Spring Boot**, sobre contenedorización y despliegue de aplicaciones en producción.",
-          "en": "As a **Certified Instructor**, I lead the instructional design and creation of advanced technical content for the Spanish-speaking developer community. I developed the course **Inicio de Sesión con GitHub y Google con Java 21 — Spring Boot y Spring Security** (GitHub and Google sign-in with Java 21), on REST APIs with OAuth2 authentication and two-step verification, and the course **Docker con Java 21 — Spring Boot** (Docker with Java 21), on containerizing and deploying applications to production."
+          "es": "Como **Instructor Certificado**, lideré el diseño pedagógico y la creación de contenidos técnicos avanzados para la comunidad hispanohablante de desarrolladores. Desarrollé el curso **Inicio de Sesión con GitHub y Google con Java 21 — Spring Boot y Spring Security**, sobre APIs REST con autenticación OAuth2 y verificación en dos pasos, y el curso **Docker con Java 21 — Spring Boot**, sobre contenedorización y despliegue de aplicaciones en producción.",
+          "en": "As a **Certified Instructor**, I led the instructional design and creation of advanced technical content for the Spanish-speaking developer community. I developed the course **Inicio de Sesión con GitHub y Google con Java 21 — Spring Boot y Spring Security** (GitHub and Google sign-in with Java 21), on REST APIs with OAuth2 authentication and two-step verification, and the course **Docker con Java 21 — Spring Boot** (Docker with Java 21), on containerizing and deploying applications to production."
         }
       },
       {
@@ -267,8 +270,8 @@
         "period": { "es": "Junio 2024", "en": "June 2024" },
         "modality": { "es": "Remoto (sincrónico)", "en": "Remote (synchronous)" },
         "text": {
-          "es": "Relator del curso de **herramientas ofimáticas** —Excel, OneDrive y Canvas—, de 8 horas, dictado en modalidad remota sincrónica.",
-          "en": "Trainer of the 8-hour **office tools** course (Excel, OneDrive and Canvas), taught remotely in real time."
+          "es": "Relator del curso de **herramientas ofimáticas** —Excel, OneDrive y Canva—, de 8 horas, dictado en modalidad remota sincrónica.",
+          "en": "Trainer of the 8-hour **office tools** course (Excel, OneDrive and Canva), taught remotely in real time."
         }
       },
       {
