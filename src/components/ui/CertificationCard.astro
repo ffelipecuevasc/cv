@@ -33,7 +33,7 @@ const Heading = `h${level}` as 'h3' | 'h4';
     <Heading class="cert-name" data-cert-name="">
       {item.name}
     </Heading>
-    <p class="cert-meta">
+    <p class="cert-meta" data-cert-meta>
       {item.issuer} · {issuedLabel} <time datetime={item.date}>{item.dateLabel}</time>
     </p>
     <slot />

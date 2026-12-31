@@ -252,6 +252,9 @@ const educationPage = defineCollection({
       details: localized(),
       close: localized(),
       newTab: localized(),
+      // Ficha de credencial (E210-I17): texto alternativo de la insignia grande y verificador.
+      badge: localized(),
+      verifiableOn: localized(),
     }),
     // Bloque «Instructor REUF» y cierre del sitio antiguo (AT-076). `{modules}` se reemplaza por
     // la cifra de módulos REUF de src/content/home/stats.json, para que no se desfase.

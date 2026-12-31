@@ -434,6 +434,33 @@ for (const [lang, info] of Object.entries(LANGS)) {
     certItems.every((item) => /data-cert-open[^>]*hidden|hidden[^>]*data-cert-open/.test(item)),
     'botón de detalle oculto sin JavaScript (el detalle se ve en la fila)',
   );
+  // Ficha de credencial (E210-I17, ADR-163): insignia grande y verificador en un <template>.
+  const fichaText = {
+    es: { badge: 'Insignia de', verifier: 'Verificable en' },
+    en: { badge: 'Badge:', verifier: 'Verifiable on' },
+  }[lang];
+  check(
+    certifications.every((c) =>
+      certItems.some((item) => {
+        const media = /<template[^>]*data-cert-media[^>]*>([\s\S]*?)<\/template>/.exec(item)?.[1];
+        const alt = decode(/<img[^>]*alt="([^"]*)"/.exec(media ?? '')?.[1] ?? '');
+        return item.includes(c.name) && alt === `${fichaText.badge} ${c.name}`;
+      }),
+    ),
+    `ficha: cada credencial con su insignia grande en un <template> y alt «${fichaText.badge} …»`,
+  );
+  check(
+    certItems.every((item) =>
+      new RegExp(`${fichaText.verifier}\\s+(Credly|Oracle CertView|OpenEDG)\\s*<`).test(item),
+    ),
+    `ficha: cada credencial dice dónde se verifica («${fichaText.verifier} …»)`,
+  );
+  check(
+    /<dialog[^>]*data-cert-dialog[\s\S]*data-cert-dialog-media[\s\S]*data-cert-dialog-category[\s\S]*<\/dialog>/.test(
+      mainHtml,
+    ),
+    'ficha: el diálogo tiene la columna de la insignia y la categoría',
+  );
   const panelStart = mainHtml.indexOf('class="certs-panel"');
   const panel =
     panelStart === -1 ? '' : mainHtml.slice(panelStart, mainHtml.indexOf('<dialog', panelStart));

@@ -114,6 +114,14 @@
       "es": "Cerrar",
       "en": "Close"
     },
+    "badge": {
+      "es": "Insignia de",
+      "en": "Badge:"
+    },
+    "verifiableOn": {
+      "es": "Verificable en",
+      "en": "Verifiable on"
+    },
     "newTab": {
       "es": "(se abre en una pestaña nueva)",
       "en": "(opens in a new tab)"

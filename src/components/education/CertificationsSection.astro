@@ -9,7 +9,10 @@
  * - La ficha de cada insignia y el enlace de verificación se comparten con las páginas de
  *   servicio (ui/CertificationCard.astro, ADR-151). Toda credencial declara su insignia (AT-079).
  * - Detalle: visible en la fila sin JavaScript; con JavaScript se abre en un <dialog>
- *   nativo (src/scripts/certifications.ts).
+ *   nativo (src/scripts/certifications.ts) con forma de ficha (E210-I17, ADR-163, DESIGN.md 7.20):
+ *   la insignia grande sobre la banda con curvas de nivel y, al lado, la categoría, el nombre, el
+ *   emisor y la fecha, las habilidades como etiquetas y «Verificar credencial» como botón.
+ *   La insignia grande va en un <template> por credencial: no se descarga hasta abrir la ficha.
  * - Sin vencimientos: no se muestran ni se filtran (ADR-061).
  */
 import { getEntry } from 'astro:content';
@@ -20,6 +23,10 @@ import CertificationCard from '../ui/CertificationCard.astro';
 import CertificationVerifyLink from '../ui/CertificationVerifyLink.astro';
 import { getCertificationItems } from '../ui/certification-items';
 import ContourLines, { type ContourPiece } from '../ui/ContourLines.astro';
+import GoldRule from '../ui/GoldRule.astro';
+import Icon from '../ui/Icon.astro';
+import Tag from '../ui/Tag.astro';
+import { Image } from 'astro:assets';
 import { certificationCategories } from '../../data/certifications';
 import { langFromLocale } from '../../i18n/lang';
 
@@ -101,9 +108,33 @@ const countLabel = (count: number) => `${count} ${text.count[count === 1 ? 'one'
                 >
                   {text.details[lang]}
                 </button>
+                <template data-cert-media>
+                  <Image
+                    src={item.image}
+                    width={210}
+                    densities={[1, 2]}
+                    alt={`${text.badge[lang]} ${item.name}`}
+                    loading="lazy"
+                    decoding="async"
+                    class="media-badge"
+                  />
+                  <p class="media-verifier">
+                    <Icon name="verified" size={16} />
+                    <span>
+                      {text.verifiableOn[lang]} {item.verifier}
+                    </span>
+                  </p>
+                </template>
                 <div class="cert-detail" data-cert-detail>
                   <p class="detail-label">{text.skills[lang]}</p>
-                  <p class="detail-skills">{item.skills}</p>
+                  <p class="detail-skills">
+                    {item.skillList.map((skill, index) => (
+                      <>
+                        <Tag>{skill}</Tag>
+                        {index < item.skillList.length - 1 && <span class="sr-only">, </span>}
+                      </>
+                    ))}
+                  </p>
                   <p class="detail-description">{item.description}</p>
                   <CertificationVerifyLink
                     url={item.url}
@@ -121,11 +152,22 @@ const countLabel = (count: number) => `${count} ${text.count[count === 1 ? 'one'
   </Container>
 
   <dialog class="cert-dialog" data-cert-dialog aria-labelledby="cert-dialog-title">
-    <div class="dialog-head">
-      <h2 id="cert-dialog-title" class="dialog-title" data-cert-dialog-title></h2>
-      <IconButton icon="close" label={text.close[lang]} data-cert-close="" />
+    <div class="dialog-card">
+      <IconButton icon="close" label={text.close[lang]} class="dialog-close" data-cert-close="" />
+      <div class="dialog-media texture-band-contour">
+        <ContourLines mask="none" pieces={[{ corner: 'top-right' }]} />
+        <div class="media-content" data-cert-dialog-media></div>
+      </div>
+      <div class="dialog-body">
+        <p class="dialog-kicker">
+          <GoldRule />
+          <span data-cert-dialog-category></span>
+        </p>
+        <h2 id="cert-dialog-title" class="dialog-title" data-cert-dialog-title></h2>
+        <p class="dialog-meta" data-cert-dialog-meta></p>
+        <div class="dialog-detail" data-cert-dialog-body></div>
+      </div>
     </div>
-    <div data-cert-dialog-body></div>
   </dialog>
 </section>
 
@@ -299,11 +341,12 @@ const countLabel = (count: number) => `${count} ${text.count[count === 1 ? 'one'
     letter-spacing: 0.16em;
     text-transform: uppercase;
   }
+  /* Habilidades como etiquetas (7.7); la coma oculta las separa para los lectores de pantalla. */
   .detail-skills {
-    margin-top: 4px;
-    color: var(--color-text);
-    font-size: 15px;
-    line-height: 1.5;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
   }
   .detail-description {
     margin-top: 12px;
@@ -312,37 +355,172 @@ const countLabel = (count: number) => `${count} ${text.count[count === 1 ? 'one'
     font-weight: 400;
     line-height: 1.6;
   }
-  /* Diálogo: panel `surface` sin radio, línea superior gold → vibrant y sombra `float`. */
+  /*
+   * Ficha de credencial (E210-I17, ADR-163, DESIGN.md 7.20): panel `surface` sin radio, línea
+   * superior gold → vibrant y sombra `float`. Bajo 768 px la insignia va arriba; desde 768 px, dos
+   * columnas: 300 px para la insignia sobre la banda y el resto para los datos.
+   */
   .cert-dialog {
-    width: min(100% - 32px, 560px);
+    width: min(100% - 32px, 900px);
     max-height: calc(100dvh - 32px);
     margin: auto;
-    padding: 32px;
+    padding: 0;
     color: var(--color-text);
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
-    border-top: 2px solid var(--color-gold);
     box-shadow: var(--shadow-float);
   }
   .cert-dialog::backdrop {
     background-color: color-mix(in srgb, var(--color-orient-950) 60%, transparent);
   }
-  .dialog-head {
+  /* Entrada discreta (8): opacidad y 4 px, solo con movimiento permitido. */
+  @media (prefers-reduced-motion: no-preference) {
+    .cert-dialog[open] {
+      animation: dialog-in var(--duration-base) cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .cert-dialog[open]::backdrop {
+      animation: backdrop-in var(--duration-base) ease;
+    }
+  }
+  @keyframes dialog-in {
+    from {
+      opacity: 0;
+      translate: 0 4px;
+    }
+  }
+  @keyframes backdrop-in {
+    from {
+      opacity: 0;
+    }
+  }
+  .dialog-card {
+    position: relative;
+    display: grid;
+  }
+  .dialog-card::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    z-index: 2;
+    height: 2px;
+    background-image: linear-gradient(90deg, var(--color-gold), var(--color-vibrant));
+  }
+  .dialog-card :global(.dialog-close) {
+    position: absolute;
+    inset-block-start: 14px;
+    inset-inline-end: 14px;
+    z-index: 3;
+    background-color: var(--color-surface);
+  }
+  .dialog-media {
+    display: grid;
+    place-items: center;
+    align-content: center;
+    padding: 48px 24px 24px;
+    border-block: 0;
+  }
+  /* 24 px: el texto queda bajo la sombra de la insignia y mantiene 4,5:1 sobre las curvas. */
+  .media-content {
+    display: grid;
+    justify-items: center;
+    gap: 24px;
+  }
+  .media-badge {
+    width: 150px;
+    height: auto;
+    filter: drop-shadow(0 14px 22px color-mix(in srgb, var(--color-orient-950) 18%, transparent));
+  }
+  :global(.dark) .media-badge {
+    filter: drop-shadow(0 16px 26px color-mix(in srgb, black 55%, transparent));
+  }
+  .media-verifier {
     display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 16px;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-text-soft);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+  }
+  .media-verifier :global(svg) {
+    flex: none;
+    color: var(--color-icon);
+  }
+  .dialog-body {
+    display: grid;
+    align-content: start;
+    gap: 12px;
+    padding: 28px 24px;
+  }
+  .dialog-kicker {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--color-kicker);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    line-height: 1.4;
+    text-transform: uppercase;
   }
   .dialog-title {
-    padding-top: 8px;
     color: var(--color-heading);
     font-family: var(--font-display);
-    font-size: 1.25rem;
+    font-size: 1.625rem;
     font-weight: 600;
-    letter-spacing: -0.01em;
-    line-height: 1.3;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+  .dialog-meta {
+    color: var(--color-text-soft);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .dialog-detail {
+    margin-top: 8px;
+    padding-top: 20px;
+    border-top: 1px solid var(--color-border);
   }
   .cert-dialog .cert-detail {
+    margin-top: 0;
+  }
+  .cert-dialog .detail-description {
     margin-top: 16px;
+  }
+  /* En la ficha, «Verificar credencial» es un botón primario (7.3); en la fila sigue como enlace. */
+  .cert-dialog :global(.detail-verify) {
+    justify-content: center;
+    min-height: 46px;
+    margin-top: 20px;
+    padding-inline: 24px;
+    color: var(--button-primary-fg);
+    text-decoration: none;
+    background-color: var(--button-primary-bg);
+    transition: background-color var(--duration-base) ease;
+  }
+  .cert-dialog :global(.detail-verify:hover) {
+    background-color: var(--color-accent);
+  }
+  @media (min-width: 48rem) {
+    .dialog-card {
+      grid-template-columns: 300px minmax(0, 1fr);
+    }
+    .dialog-media {
+      padding: 56px 32px 32px;
+    }
+    .media-badge {
+      width: 210px;
+    }
+    .dialog-body {
+      padding: 44px 44px 36px;
+    }
+    .dialog-title {
+      padding-inline-end: 40px;
+      font-size: 1.875rem;
+    }
   }
 </style>
