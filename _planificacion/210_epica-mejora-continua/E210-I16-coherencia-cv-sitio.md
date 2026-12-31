@@ -1,5 +1,5 @@
 # E210-I16 · Coherencia de datos entre el sitio y los CV
-- **Estado:** [~] En curso
+- **Estado:** [x] Terminada (31-12-2026; `main` en `15c1669`)
 - **Épica:** E210 · Mejora continua · **Tipo:** Corrección · **Prioridad:** P1 · **Tamaño:** S (2 PDF rehechos, textos de 12 archivos de contenido y controles de `verify:seo`)
 - **Depende de:** E210-I15 · **Hallazgos que cierra:** — · **ADR relacionados:** ADR-053, ADR-066, ADR-067, ADR-070, ADR-114, ADR-115, ADR-133, ADR-161
 - **Redactada:** 30-12-2026, sobre `main` en `a958045` (cierre documental de E210-I15), a partir de la revisión «Mejoras para felipecuevas.dev y el CV» que Felipe compartió ese día y de sus respuestas en el canal.
@@ -49,7 +49,7 @@ Además, sin decisión pendiente: la certificación Claude Certified Developer �
 - [x] Los 2 CV tienen 2 páginas, 12 certificaciones y no nombran a IACC. Evidencia: `pdfinfo` y `pdftotext`.
 - [x] El enlace del portafolio lleva a `https://github.com/ffelipecuevasc/api-rest-oauth2-spring`.
 - [x] La descripción de Inicio queda entre 50 y 160 caracteres (es 154, en 159). Evidencia: `verify:seo`.
-- [ ] (falta `check:redirects`: ver el ajuste del 30-12-2026) `pnpm build`, `pnpm check`, `pnpm lint`, `pnpm format:check`, `pnpm test`, `pnpm verify`, `pnpm check:i18n`, `pnpm verify:seo` y `pnpm check:redirects` sin errores.
+- [x] `pnpm build`, `pnpm check`, `pnpm lint`, `pnpm format:check`, `pnpm test`, `pnpm verify`, `pnpm check:i18n`, `pnpm verify:seo` y `pnpm check:redirects` sin errores. Evidencia: los 9 en `main`, `15c1669` (31-12-2026), con `check:redirects` 344 de 344.
 - [x] Cumple la Definition of Done global. Sin JavaScript ni CSS nuevos: no se espera efecto en PageSpeed.
 
 ## Verificación
@@ -70,7 +70,7 @@ Pedido por Felipe dentro de esta iteración. El PDF no cambia; se renombra con `
 - `src/components/layout/footer-links.ts`: nombre que descargan el pie y el cierre de Educación en español.
 - `scripts/verify-seo.mjs`: 3 controles con el nombre nuevo.
 - `scripts/check-redirects.mjs`: regla esperada y excepción para `/static/` solo en el nombre anterior del CV.
-- `public/_redirects`: **la línea la pega Felipe** (ADR-033). Hasta entonces `check:redirects` falla con «falta la regla» (331 de 332).
+- `public/_redirects`: la línea la pegó Felipe (ADR-033) y está en `15c1669`:
 
 ```
 # CV en español renombrado (E210-I16, ADR-162): la URL anterior va al archivo nuevo.
@@ -88,8 +88,10 @@ Pedido por Felipe dentro de esta iteración. El PDF no cambia; se renombra con `
 - **Origen:** decisión de Felipe en el canal, 30-12-2026. **Estado:** Aceptada.
 ```
 
-## Resultado (30-12-2026)
-- **Estado:** implementada y verificada en local, en la rama `e210-i16-coherencia-cv-sitio`. Sigue en `[~]` hasta leerla en producción (indicación de Felipe); faltan el commit y el merge, que hace Felipe.
+## Resultado (30 y 31-12-2026)
+- **Estado:** terminada el 31-12-2026. Implementada y verificada en local el 30-12-2026; Felipe la publicó en `main`, `15c1669`.
+- **Producción (31-12-2026):** las 39 páginas tienen el título, la descripción, el `<main>`, el pie y el JSON-LD idénticos al build de ese commit, y los datos de la tabla coinciden en es y en. Sitemap de 34 URL, todas con 200. Cada idioma enlaza su CV; los 2 PDF responden 200 `application/pdf`, empiezan con `%PDF` y son iguales a los de `dist/`. `/static/CV_Felipe_Cuevas_2026.pdf` responde 301 a `_ES.pdf`. `check:redirects --base`: 502 de 502 (las 344 locales más las de red).
+- **PageSpeed (31-12-2026):** 100 en Rendimiento, Accesibilidad, Prácticas recomendadas y SEO en `/es/`, `/en/`, `/es/instructor/` y `/en/instructor/`, móvil y escritorio; LCP 1,05 s en móvil, 0,40 s (Inicio) y 0,28 s (Instructor) en escritorio.
 - **Aplicación:** el parche se aplicó con `git apply --exclude='public/static/*'`; los 2 PDF ya estaban en el árbol, idénticos a los del parche.
 - **`DESIGN.md`:** los bloques los aplicó Felipe; aquí solo se comprobaron.
 - **PDF:** no hay `pdfinfo` en el equipo; se comprobaron con `pdftotext` y un script de la biblioteca estándar de Python.

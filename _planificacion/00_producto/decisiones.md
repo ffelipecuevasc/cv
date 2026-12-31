@@ -1949,4 +1949,4 @@ Reglas del registro:
 - **Consecuencias:** cuando cambie un dato del sitio o del CV, se cambia en los 3 lugares (sitio, CV en español y CV en inglés). Felipe actualiza `DESIGN.md` 5.2, 11.4, 11.5, 11.6 y 11.7, y su línea de estado.
   - El CV en español pasa a `CV_Felipe_Cuevas_2026_ES.pdf`, igual que el de inglés con `_EN` (ajuste del 30-12-2026); sustituye en parte el nombre de archivo de ADR-050 y ADR-161.
   - La URL anterior, `/static/CV_Felipe_Cuevas_2026.pdf`, responde 301 al archivo nuevo desde `public/_redirects`; es la única regla bajo `/static/` y la única de un archivo además del sitemap, y sustituye en parte a ADR-093.
-- **Origen:** decisión de Felipe en el canal, 30-12-2026. **Estado:** Aceptada.
+- **Origen:** decisión de Felipe en el canal, 30-12-2026. **Estado:** Aceptada. **Cierre:** E210-I16 terminada el 31-12-2026 (publicada en `main`, `15c1669`).
