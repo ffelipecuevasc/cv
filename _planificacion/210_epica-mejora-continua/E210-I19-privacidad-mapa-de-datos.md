@@ -1,5 +1,5 @@
 # E210-I19 · Privacidad: mapa de datos y barra de índice
-- **Estado:** [~] En curso (implementada el 31-12-2026 y ajustada el 01-01-2027, verificada en local; falta que Felipe haga el commit del ajuste y el merge y confirme la lectura en producción y PageSpeed)
+- **Estado:** [x] Terminada (01-01-2027; en `main`, `9bcbd8b`)
 - **Épica:** E210 · Mejora continua · **Tipo:** Mejora · **Prioridad:** P2 · **Tamaño:** M (2 componentes reescritos, un script nuevo, 3 logos, datos y esquema, 4 controles de `verify:seo`)
 - **Depende de:** E210-I18 · **Hallazgos que cierra:** AT-195 y AT-196 (abiertos en la misma iteración) · **ADR relacionados:** ADR-033, ADR-035, ADR-069, ADR-087, ADR-092, ADR-129, ADR-131, ADR-134
 - **Redactada:** 31-12-2026, sobre `main` en `6d0efa0`, a partir de la vista previa privada «Privacidad: dos propuestas de diseño» y de la elección de Felipe en el canal.
@@ -51,7 +51,7 @@ Esta entrega ya trae `epica.md`, `README.md` y `registro-log.md` con E210-I19 co
 - [x] Sin JavaScript, el índice funciona con anclas y no hay contenido oculto.
 - [x] El texto de las 9 secciones es idéntico al de `main` (mismo `page.json` salvo las claves nuevas).
 - [x] `pnpm build`, `pnpm check`, `pnpm lint`, `pnpm format:check`, `pnpm test`, `pnpm verify`, `pnpm check:i18n`, `pnpm verify:seo` y `pnpm check:redirects` sin errores (con `public/_headers` actualizado).
-- [ ] Cumple la Definition of Done global. Sin dependencias nuevas. PageSpeed de Privacidad sin regresión frente a ADR-015.
+- [x] Cumple la Definition of Done global. Sin dependencias nuevas. PageSpeed de Privacidad sin regresión frente a ADR-015.
 
 ## Verificación
 - Comandos de arriba.
@@ -63,7 +63,7 @@ Esta entrega ya trae `epica.md`, `README.md` y `registro-log.md` con E210-I19 co
 - **Movimiento en la primera pantalla:** el trazo del mapa es la primera animación al cargar fuera del logotipo y del hero; por eso ADR-164 sustituye en parte el principio 5 y la sección 8 de `DESIGN.md`. No sienta precedente.
 - **Logos de marca:** van solo en Privacidad, sin cambiar sus colores. El GitHub negro y el blanco interior de Cloudflare se ven gracias a la placa clara en ambos temas (`--tech-plate-bg`).
 - **Barra pegajosa:** las fichas usan `scroll-margin-top` de 72 px además del `scroll-padding-top` de 76 px del `html`. Si cambia el alto de la barra, revisar ese valor y el margen del observador en el script.
-- **Inglés por validar (ADR-017):** «Map of your data», «Services involved» y las 5 descripciones del mapa.
+- **Inglés (ADR-017):** «Map of your data», «Services involved» y las 5 descripciones del mapa, validados por Felipe (01-01-2027).
 - **Numeración:** reserva ADR-164. Docente y el artículo de vibe coding tienen propuestas en curso sin ID fijo: la que se integre después toma el siguiente libre. Sin hallazgo reservado (hoy AT-195).
 
 ## Texto propuesto para ADR-164
@@ -88,3 +88,6 @@ Quedaron abiertos AT-195 (fichas largas atenuadas al leerlas) y AT-196 (chip a m
 
 ## Ajuste antes del merge (01-01-2027)
 Sobre `2a4ef4a`. AT-195 (solo CSS, solo en Privacidad) y AT-196 (script) quedan resueltos, con 2 fallas más del script corregidas: el centrado de la chip activa y el recentrado con una chip enfocada. Felipe pegó el hash nuevo de la CSP; los 9 comandos pasan (`verify:seo` 2.431 de 2.431) y la revisión en local no encontró diferencias. La evidencia está en `auditoria-tecnica.md`.
+
+## Cierre (01-01-2027)
+En `main`, `9bcbd8b`. La lectura en producción de `/es/privacidad/` y `/en/privacy/` no encontró diferencias y PageSpeed dio 100 en las 16 mediciones. Felipe validó el inglés. Detalle en la bitácora.
