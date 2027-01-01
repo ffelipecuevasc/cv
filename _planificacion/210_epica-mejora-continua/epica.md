@@ -1,5 +1,5 @@
 # E210 · Mejora continua
-- **Prioridad de la épica:** P1 · **Estado:** [~] En curso (E210-I19, implementada en local el 31-12-2026, a la espera del merge, la lectura en producción y PageSpeed; la última terminada, E210-I18, el 31-12-2026) · **Tipo:** épica permanente (nunca se cierra; ADR-128, aceptada el 08-12-2026 en E210-I00)
+- **Prioridad de la épica:** P1 · **Estado:** [~] En curso (E210-I19, implementada en local el 31-12-2026 y ajustada el 01-01-2027, a la espera del merge, la lectura en producción y PageSpeed; la última terminada, E210-I18, el 31-12-2026) · **Tipo:** épica permanente (nunca se cierra; ADR-128, aceptada el 08-12-2026 en E210-I00)
 - **Creada:** 07-12-2026, a pedido de Felipe, sobre `main` en `b77a4fb` (cierre de E200 y limpieza de ADR-127).
 
 > Estados posibles: [ ] Pendiente · [~] En curso · [x] Terminada · [!] Bloqueada
@@ -110,7 +110,7 @@ Decisión de Felipe (29-12-2026): después de E210-I11, un artículo por iteraci
 | ADR-161 | CV por idioma, español e inglés con la hora de Chile, y Estados Unidos en los servicios (sustituye en parte a ADR-017, ADR-050 y ADR-057) | E210-I15 (registrado el 29-12-2026) |
 | ADR-162 | Datos del sitio iguales a los del CV (sustituye en parte a ADR-066, ADR-067, ADR-070 y ADR-114) | E210-I16 (registrado el 30-12-2026) |
 | ADR-163 | Ficha de credencial en el diálogo de certificaciones de Educación (complementa ADR-061 y ADR-135) | E210-I17 (registrado el 31-12-2026) |
-| ADR-164 | Privacidad: mapa de datos, barra de índice pegajosa y logos de marca en colores originales (sustituye en parte a ADR-087 y a `DESIGN.md` 1, 8, 9, 11.2 y 11.14) | E210-I19 (reservado y registrado el 31-12-2026) |
+| ADR-164 | Privacidad: mapa de datos, barra de índice pegajosa y logos de marca en colores originales (sustituye en parte a ADR-087, a ADR-129 y a `DESIGN.md` 1, 8, 9, 11.2 y 11.14) | E210-I19 (reservado y registrado el 31-12-2026; ajustado el 01-01-2027) |
 
 **Hallazgos reservados:** AT-172 queda reservado para E210-I02 (reservado el 08-12-2026 en E210-I01, que registró AT-171 y AT-173); registrado el 08-12-2026 en el tramo A de E210-I02. El siguiente libre era AT-174; lo usó el cierre de PageSpeed de E210-I01 (08-12-2026). AT-175 quedó reservado para E210-I03 (08-12-2026), que no lo usó; pasa a E210-I04 (09-12-2026), que lo registró al cerrar (09-12-2026): el título de la tarjeta del artículo en `items.json` no coincide con el `<h1>` nuevo (M2 de la revisión previa). AT-176 quedó reservado para E210-I05 (10-12-2026), que lo registró al cerrar (10-12-2026): legibilidad de los logos de institución a 44 px y su fondo en tema oscuro (decisión de Felipe). AT-177 lo usó el ajuste posterior de E210-I05 (10-12-2026, tarjeta de Alun, `b57fb8e`). E210-I06 no reservó hallazgo y usó AT-178 (22-12-2026, barras a medio dibujar al imprimir; resuelto en la misma iteración). E210-I07 tampoco reserva hallazgo: si necesita uno, toma el siguiente libre al ejecutarse (al 22-12-2026, AT-179).
 
@@ -122,7 +122,7 @@ Los números se verifican contra `decisiones.md` al ejecutar cada iteración (en
 
 **ADR-164 para E210-I19 (31-12-2026):** último ADR registrado al redactarla: ADR-163 (E210-I17; E210-I18 no registró ADR). E210-I19 no reserva hallazgo: si necesita uno, toma el siguiente libre al ejecutarse (hoy AT-195; AT-180 y AT-181 siguen reservados para E220). Si otra iteración redactada en paralelo (Docente, artículo de vibe coding) se integra antes, esta toma el siguiente ID y el siguiente ADR libres al empezar.
 
-**Hallazgos de E210-I19 (31-12-2026):** registra AT-195 (fichas largas atenuadas al leerlas) y AT-196 (chip a medio ver al recibir el foco), los dos abiertos. El siguiente libre es AT-197.
+**Hallazgos de E210-I19 (31-12-2026):** registra AT-195 (fichas largas atenuadas al leerlas) y AT-196 (chip a medio ver al recibir el foco), los dos resueltos antes del merge (01-01-2027). El siguiente libre es AT-197.
 
 **ADR-161 para E210-I15 (29-12-2026):** último ADR registrado al redactarla: ADR-160 (E210-I13; E210-I14 no registró ADR). E210-I15 no reserva hallazgo: si necesita uno, toma el siguiente libre al ejecutarse (hoy AT-195; AT-180 y AT-181 siguen reservados para E220).
 

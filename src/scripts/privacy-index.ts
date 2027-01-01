@@ -3,7 +3,8 @@
  * leyendo, y la sección con data-reading.
  * Mejora progresiva: sin JavaScript el índice funciona igual (anclas), solo sin el resalte.
  * Si el índice se desplaza en horizontal (barra de chips), lleva el enlace activo a la vista
- * moviendo solo la barra, nunca la página.
+ * moviendo solo la barra, nunca la página. Igual con el enlace que recibe el foco de teclado: el
+ * navegador no mueve la barra si ya se ve en parte.
  */
 export function initPrivacyIndex(): void {
   const nav = document.querySelector<HTMLElement>('[data-privacy-index]');
@@ -29,11 +30,33 @@ export function initPrivacyIndex(): void {
     link.setAttribute('aria-current', 'true');
     document.getElementById(id)?.setAttribute('data-reading', '');
     current = link;
-    if (scroller && scroller.scrollWidth > scroller.clientWidth) {
-      const left = link.offsetLeft - (scroller.clientWidth - link.offsetWidth) / 2;
-      scroller.scrollTo({ left, behavior: reduced.matches ? 'auto' : 'smooth' });
+    // Con el foco de teclado en la barra no se recentra: la chip enfocada no se mueve de la vista.
+    if (scroller && !scroller.querySelector(':focus-visible')) {
+      const bar = scroller.getBoundingClientRect();
+      const chip = link.getBoundingClientRect();
+      scroll(chip.left - bar.left - (scroller.clientWidth - chip.width) / 2);
     }
   };
+  // Desplaza solo la barra, nunca la página.
+  const scroll = (left: number) => {
+    scroller?.scrollBy({ left, behavior: reduced.matches ? 'auto' : 'smooth' });
+  };
+
+  const reveal = (link: HTMLElement) => {
+    if (!scroller) return;
+    const bar = scroller.getBoundingClientRect();
+    const chip = link.getBoundingClientRect();
+    // 4 px: el margen interior de la barra, donde cabe el contorno de foco.
+    const before = chip.left - (bar.left + 4);
+    const after = chip.right - (bar.right - 4);
+    const left = before < 0 ? before : Math.max(after, 0);
+    if (left) scroll(left);
+  };
+  scroller?.addEventListener('focusin', ({ target }) => {
+    if (!(target instanceof HTMLElement) || !target.matches(':focus-visible')) return;
+    // En el cuadro siguiente: después del desplazamiento propio del navegador.
+    requestAnimationFrame(() => reveal(target));
+  });
 
   const visible = new Set<string>();
   const observer = new IntersectionObserver(

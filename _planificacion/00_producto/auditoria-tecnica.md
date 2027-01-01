@@ -1619,15 +1619,20 @@ Severidades: Crítica · Alta · Media · Baja. Estados: Abierto · Resuelto (co
 > **Estado de la numeración (31-12-2026, E210-I18):** E210-I18 no abrió hallazgos. AT-180 y AT-181 siguen reservados para E220. El siguiente libre sigue siendo **AT-195**.
 
 ### AT-195 · Privacidad: las fichas largas quedan atenuadas mientras se lee su parte final
-- **Severidad:** Media · **Estado:** Abierto; espera decisión de Felipe. Registrado en E210-I19 (31-12-2026).
+- **Severidad:** Media · **Estado:** Resuelto en E210-I19 (01-01-2027). Registrado el 31-12-2026.
 - **Dato (agente, en local, Chromium):** con el borde inferior de una ficha a media pantalla, su opacidad es 0,73 a 0,74 a 360 × 740 (7 de las 9), 0,74 a 1.280 × 800 (la de Agenda) y 0,72 a 0,95 a 1.366 × 638 (7 de las 9). A 0,74, el texto `text-muted` en claro queda cerca de 3,8:1 (calculado), bajo el 4,5:1 de `DESIGN.md` 8.
 - **Causa:** la salida de ADR-129 (`exit 40 %` a `exit 100 %`) se pensó para piezas más bajas que la ventana; las fichas de la política son bloques de texto largos. La ficha de E210-I19 y `DESIGN.md` 8 piden aparición al hacer scroll en las fichas 2.ª a 9.ª, y así quedó.
 - **Acción propuesta:** en Privacidad, dejar solo la aparición y quitar la salida (cambio de CSS; necesita decisión de Felipe porque ajusta ADR-129 y `DESIGN.md` 8).
+- **Resolución (decisión de Felipe):** la ficha anula `--animate-scroll-reveal-out` (solo CSS, en `PrivacyDocument.astro`), así que conserva las guardas de la utilidad. Felipe ajustó `DESIGN.md` 8 y 11.14.
+- **Evidencia (en local, Chromium):** con el final de cada una de las 9 fichas a 0,5, 0,25 y 0,1 del alto de la ventana, la opacidad es 1 en es y en, claro y oscuro, a 320, 360, 768, 1.280 y 1.920 px. La aparición sigue (0,20 y 0,21 con la 2.ª ficha recién entrada) y Educación mantiene la entrada y la salida.
 
 ### AT-196 · Privacidad: una chip del índice puede recibir el foco de teclado a medio ver
-- **Severidad:** Baja · **Estado:** Abierto. Registrado en E210-I19 (31-12-2026).
+- **Severidad:** Baja · **Estado:** Resuelto en E210-I19 (01-01-2027). Registrado el 31-12-2026.
 - **Dato (agente, en local, Chromium, 1.280 × 800, `en`):** al tabular, la chip 06 recibe el foco entre 1.159 y 1.386 px; la barra termina cerca de 1.244 px y desvanece los últimos 48. El navegador no desplaza un enlace que ya se ve en parte. `scroll-padding` no lo cambia (probado).
 - **Efecto:** el foco se ve en parte (cumple 2.4.11 en nivel AA, «no tapado por completo»), pero no entero.
 - **Acción propuesta:** centrar la chip al recibir el foco desde `privacy-index.ts`; cambia el hash de la CSP, así que Felipe tendría que pegarlo de nuevo.
+- **Resolución:** al recibir el foco de teclado, el script desplaza solo la barra hasta ver completa la chip y su contorno; mientras haya ese foco, la barra no lleva desvanecido ni se recentra. Al probarlo aparecieron 2 fallas del mismo script, corregidas en el mismo cambio: la chip activa no quedaba centrada (356 px fuera del centro a 1.920 px, porque usaba `offsetLeft`) y, si la página se movía, el centrado podía sacar de la vista la chip enfocada. Felipe pegó el hash nuevo.
+- **Evidencia (en local, Chromium):** las 9 chips con Tab y Shift+Tab, en es y en, a 320, 360, 768, 1.280 y 1.920 px, con y sin movimiento reducido (20 casos): completas, sin nada encima y sin mover la página entre chips. Entrando desde las fichas, la chip 9 se ve completa, también después de mover la página. La chip activa queda centrada entre 320 y 2.560 px. Con la CSP de `public/_headers` simulada, el script corre; con el hash anterior se bloquea.
+- **Límite:** sin JavaScript manda el navegador y una chip puede quedar a medio ver.
 
-> **Estado de la numeración (31-12-2026, E210-I19):** AT-195 y AT-196 quedan registrados arriba. AT-180 y AT-181 siguen reservados para E220. El siguiente libre es **AT-197**.
+> **Estado de la numeración (01-01-2027, E210-I19):** AT-195 y AT-196 quedan registrados y resueltos arriba. AT-180 y AT-181 siguen reservados para E220. El siguiente libre es **AT-197**.

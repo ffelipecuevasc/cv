@@ -161,6 +161,10 @@ const providerIcon: Record<string, IconName> = { Giscus: 'forum' };
   .index-scroller::-webkit-scrollbar {
     display: none;
   }
+  /* Con el foco de teclado en la barra no hay desvanecido: la chip enfocada se ve completa. */
+  .index-scroller:has(:focus-visible) {
+    mask-image: none;
+  }
   .index ol {
     display: flex;
     gap: 8px;
@@ -264,6 +268,9 @@ const providerIcon: Record<string, IconName> = { Giscus: 'forum' };
     margin-inline: auto;
   }
   .sheet {
+    /* Las fichas solo aparecen, sin la salida de ADR-129 (ADR-164): son bloques largos y
+       quedaban atenuados mientras se leía su final. */
+    --animate-scroll-reveal-out: none;
     display: grid;
     gap: 8px;
     /* Barra del sitio (76 px, en el scroll-padding del html) más la barra de índice (~66 px). */
