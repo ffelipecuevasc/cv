@@ -1617,3 +1617,17 @@ Severidades: Crítica · Alta · Media · Baja. Estados: Abierto · Resuelto (co
 - **Vigencia de la ley (se conserva):** la Ley 21.719 rige desde el 15-10-2027 (AT-179). Si la ley o el tratamiento de datos cambian antes, conviene revisar de nuevo el texto.
 
 > **Estado de la numeración (31-12-2026, E210-I18):** E210-I18 no abrió hallazgos. AT-180 y AT-181 siguen reservados para E220. El siguiente libre sigue siendo **AT-195**.
+
+### AT-195 · Privacidad: las fichas largas quedan atenuadas mientras se lee su parte final
+- **Severidad:** Media · **Estado:** Abierto; espera decisión de Felipe. Registrado en E210-I19 (31-12-2026).
+- **Dato (agente, en local, Chromium):** con el borde inferior de una ficha a media pantalla, su opacidad es 0,73 a 0,74 a 360 × 740 (7 de las 9), 0,74 a 1.280 × 800 (la de Agenda) y 0,72 a 0,95 a 1.366 × 638 (7 de las 9). A 0,74, el texto `text-muted` en claro queda cerca de 3,8:1 (calculado), bajo el 4,5:1 de `DESIGN.md` 8.
+- **Causa:** la salida de ADR-129 (`exit 40 %` a `exit 100 %`) se pensó para piezas más bajas que la ventana; las fichas de la política son bloques de texto largos. La ficha de E210-I19 y `DESIGN.md` 8 piden aparición al hacer scroll en las fichas 2.ª a 9.ª, y así quedó.
+- **Acción propuesta:** en Privacidad, dejar solo la aparición y quitar la salida (cambio de CSS; necesita decisión de Felipe porque ajusta ADR-129 y `DESIGN.md` 8).
+
+### AT-196 · Privacidad: una chip del índice puede recibir el foco de teclado a medio ver
+- **Severidad:** Baja · **Estado:** Abierto. Registrado en E210-I19 (31-12-2026).
+- **Dato (agente, en local, Chromium, 1.280 × 800, `en`):** al tabular, la chip 06 recibe el foco entre 1.159 y 1.386 px; la barra termina cerca de 1.244 px y desvanece los últimos 48. El navegador no desplaza un enlace que ya se ve en parte. `scroll-padding` no lo cambia (probado).
+- **Efecto:** el foco se ve en parte (cumple 2.4.11 en nivel AA, «no tapado por completo»), pero no entero.
+- **Acción propuesta:** centrar la chip al recibir el foco desde `privacy-index.ts`; cambia el hash de la CSP, así que Felipe tendría que pegarlo de nuevo.
+
+> **Estado de la numeración (31-12-2026, E210-I19):** AT-195 y AT-196 quedan registrados arriba. AT-180 y AT-181 siguen reservados para E220. El siguiente libre es **AT-197**.

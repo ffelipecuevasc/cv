@@ -20,3 +20,17 @@ export const formatPolicyDate = (lang: Lang): string =>
     dateStyle: 'long',
     timeZone: 'UTC',
   }).format(new Date(`${PRIVACY_POLICY_VERSION}T00:00:00Z`));
+
+/*
+ * Logos de marca de la política (ADR-164): Cloudflare, Google y GitHub en sus colores originales,
+ * solo en esta página. Se sirven como archivo (no en línea) y van sobre la placa de logo.
+ */
+const logoFiles = import.meta.glob<string>('../../assets/privacy/*.svg', {
+  eager: true,
+  query: '?no-inline',
+  import: 'default',
+});
+
+/** URL del logo de un servicio por su nombre («Cloudflare», «GitHub»), o undefined si no tiene. */
+export const privacyLogo = (name: string): string | undefined =>
+  logoFiles[`../../assets/privacy/${name.toLowerCase()}.svg`];

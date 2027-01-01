@@ -11,10 +11,66 @@
     "disclaimer": {
       "es": "Este texto es informativo y no constituye asesoría legal.",
       "en": "This text is for information only and is not legal advice."
+    },
+    "map": {
+      "label": { "es": "Mapa de tus datos", "en": "Map of your data" },
+      "nodes": [
+        {
+          "kind": "browser",
+          "name": { "es": "Tu navegador", "en": "Your browser" },
+          "caption": {
+            "es": "Tema, perfil y progreso, solo ahí",
+            "en": "Theme, profile and progress, only there"
+          },
+          "icon": "web",
+          "section": "navegador"
+        },
+        {
+          "kind": "site",
+          "name": { "es": "felipecuevas.dev", "en": "felipecuevas.dev" },
+          "caption": {
+            "es": "Sin cookies propias ni base de datos",
+            "en": "No first-party cookies or database"
+          },
+          "icon": "terminal",
+          "section": "datos"
+        },
+        {
+          "kind": "service",
+          "name": { "es": "Cloudflare", "en": "Cloudflare" },
+          "caption": {
+            "es": "Alojamiento, estadísticas, correo y Turnstile",
+            "en": "Hosting, analytics, email and Turnstile"
+          },
+          "logo": "cloudflare",
+          "section": "analitica"
+        },
+        {
+          "kind": "service",
+          "name": { "es": "Google", "en": "Google" },
+          "caption": {
+            "es": "Calendar y Meet, para la agenda",
+            "en": "Calendar and Meet, for the scheduler"
+          },
+          "logo": "google",
+          "section": "agenda"
+        },
+        {
+          "kind": "service",
+          "name": { "es": "GitHub", "en": "GitHub" },
+          "caption": {
+            "es": "Giscus, para las conversaciones del Foro",
+            "en": "Giscus, for the Forum conversations"
+          },
+          "logo": "github",
+          "section": "conversaciones"
+        }
+      ]
     }
   },
   "indexLabel": { "es": "Contenido de la política", "en": "Policy contents" },
   "indexTitle": { "es": "En esta página", "en": "On this page" },
+  "providersLabel": { "es": "Servicios que participan", "en": "Services involved" },
   "sections": [
     {
       "id": "responsable",
@@ -35,6 +91,7 @@
     {
       "id": "datos",
       "title": { "es": "Qué datos recibe el sitio", "en": "What data the site receives" },
+      "providers": ["Cloudflare"],
       "paragraphs": [
         {
           "es": "Puedes leer el sitio sin crear una cuenta ni darme tus datos. Recibo datos personales solo si tú los envías: al escribirme por el formulario, al agendar una reunión o al comentar en una conversación.",
@@ -61,6 +118,7 @@
         "es": "Estadísticas de visitas (Cloudflare Web Analytics)",
         "en": "Visit statistics (Cloudflare Web Analytics)"
       },
+      "providers": ["Cloudflare"],
       "paragraphs": [
         {
           "es": "El sitio usa Cloudflare Web Analytics, un servicio de Cloudflare, para saber cuántas visitas reciben las páginas, de dónde llegan y cuánto tardan en cargar, y así mejorar el sitio. Cloudflare recibe estos datos y los trata según su propia política.",
@@ -88,6 +146,7 @@
     {
       "id": "formulario",
       "title": { "es": "Formulario de contacto", "en": "Contact form" },
+      "providers": ["Cloudflare"],
       "paragraphs": [
         {
           "es": "El formulario pide tu nombre, tu correo electrónico, un asunto y tu mensaje. Los uso solo para leer y responder tu mensaje.",
@@ -106,6 +165,7 @@
     {
       "id": "agenda",
       "title": { "es": "Agenda de reuniones", "en": "Meeting scheduler" },
+      "providers": ["Google", "Cloudflare"],
       "paragraphs": [
         {
           "es": "En las páginas de Desarrollo de Software, Asesoría de IA y Capacitación, y en la de Contacto, puedes agendar conmigo una reunión de 15 minutos por Google Meet. Se piden tu nombre, teléfono, correo, empresa, la categoría (la del servicio desde cuya página agendas, o «General» si agendas desde Contacto), un asunto, una nota opcional y el horario que elijas. También se registra el idioma de la página.",
@@ -164,6 +224,7 @@
         "es": "Verificación de seguridad (Turnstile)",
         "en": "Security check (Turnstile)"
       },
+      "providers": ["Cloudflare"],
       "paragraphs": [
         {
           "es": "El formulario de contacto y la agenda de reuniones usan Turnstile, un servicio de Cloudflare que comprueba que quien escribe o reserva es una persona y no un robot.",
@@ -194,6 +255,7 @@
         "es": "Conversaciones (Giscus y GitHub)",
         "en": "Conversations (Giscus and GitHub)"
       },
+      "providers": ["Giscus", "GitHub"],
       "paragraphs": [
         {
           "es": "El Foro usa Giscus, que muestra conversaciones alojadas en GitHub Discussions.",

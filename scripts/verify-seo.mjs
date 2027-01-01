@@ -3503,6 +3503,22 @@ for (const [lang, info] of Object.entries(LANGS)) {
     anchors.every((id) => new RegExp(`<section[^>]*id="${id}"`).test(mainHtml)),
     'cada ancla del índice tiene su sección',
   );
+  // Mapa de datos (E210-I19, ADR-164): 5 nodos que llevan a sus secciones y los logos de marca
+  // de Cloudflare, Google y GitHub, decorativos (el nombre del servicio va en texto).
+  const mapHtml = /<nav[^>]*class="map[^"]*"[\s\S]*?<\/nav>/.exec(mainHtml)?.[0] ?? '';
+  const mapAnchors = [...mapHtml.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]);
+  check(
+    mapAnchors.length === 5 && mapAnchors.every((id) => PRIVACY_SECTIONS.includes(id)),
+    `mapa de datos con 5 nodos que llevan a sus secciones (${mapAnchors.length})`,
+  );
+  const mapLogos = tags(mapHtml, 'img');
+  check(
+    same(
+      mapLogos.map((img) => /\/_astro\/([a-z]+)\./.exec(img.src ?? '')?.[1]),
+      ['cloudflare', 'google', 'github'],
+    ) && mapLogos.every((img) => img.alt === ''),
+    'el mapa lleva los logos de Cloudflare, Google y GitHub, decorativos (alt vacío)',
+  );
   const missing = PRIVACY_TERMS.filter((term) => !mainText.includes(term));
   check(
     missing.length === 0,

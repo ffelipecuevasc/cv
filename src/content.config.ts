@@ -540,6 +540,8 @@ const assetNames = (paths: string[]) =>
   new Set(paths.map((path) => path.replace(/^.*\//, '').replace(/\.svg$/, '')));
 const TECHNOLOGY_LOGOS = assetNames(Object.keys(import.meta.glob('./assets/technologies/*.svg')));
 const INSTITUTION_LOGOS = assetNames(Object.keys(import.meta.glob('./assets/institutions/*.svg')));
+/** Logos de marca, en sus colores originales, que usa solo la política de privacidad (ADR-164). */
+const PRIVACY_LOGOS = assetNames(Object.keys(import.meta.glob('./assets/privacy/*.svg')));
 const technologyLogo = () =>
   z.string().refine((name) => TECHNOLOGY_LOGOS.has(name), {
     error: (issue) => `Falta src/assets/technologies/${String(issue.input)}.svg`,
@@ -1293,8 +1295,36 @@ const privacyPage = defineCollection({
       version: localized(),
       effective: localized(),
       disclaimer: localized(),
+      /** Mapa de datos: tu navegador, el sitio y los servicios de terceros, cada uno con su sección. */
+      map: z.object({
+        label: localized(),
+        nodes: z
+          .array(
+            z
+              .object({
+                kind: z.enum(['browser', 'site', 'service']),
+                name: localized(),
+                caption: localized(),
+                /** Ícono del sitio (Material Symbols) o logo de src/assets/privacy/: uno de los dos. */
+                icon: z.string().min(1).optional(),
+                logo: z
+                  .string()
+                  .refine((name) => PRIVACY_LOGOS.has(name), {
+                    error: (issue) => `Falta src/assets/privacy/${String(issue.input)}.svg`,
+                  })
+                  .optional(),
+                section: z.string().regex(/^[a-z]+(-[a-z]+)*$/),
+              })
+              .refine((node) => Boolean(node.icon) !== Boolean(node.logo), {
+                error: 'Cada nodo del mapa lleva un ícono o un logo, no los dos',
+              }),
+          )
+          .min(3),
+      }),
     }),
     indexLabel: localized(),
+    /** Rótulo de los servicios de terceros que participan en una sección. */
+    providersLabel: localized(),
     indexTitle: localized(),
     sections: z
       .array(
@@ -1302,6 +1332,8 @@ const privacyPage = defineCollection({
           /** Ancla de la sección y del índice; en minúsculas y con guiones. */
           id: z.string().regex(/^[a-z]+(-[a-z]+)*$/),
           title: localized(),
+          /** Servicios de terceros que participan (nombres propios, no se traducen, ADR-025). */
+          providers: z.array(z.string().min(1)).optional(),
           paragraphs: z.array(localized()).min(1),
           /** Lista con la clave de almacenamiento local (no se traduce, ADR-025). */
           items: z.array(z.object({ key: z.string().min(1), text: localized() })).optional(),
