@@ -13,6 +13,7 @@
  */
 import Button from '../ui/Button.astro';
 import Container from '../ui/Container.astro';
+import ContourLines from '../ui/ContourLines.astro';
 import ExternalLink from '../ui/ExternalLink.astro';
 import Icon from '../ui/Icon.astro';
 import type { IconName } from '../ui/icons';
@@ -169,7 +170,8 @@ const targetCss = article.sections
                   ))}
                 </ol>
               ) : block.type === 'levels' ? (
-                <div class="levels-band texture-band">
+                <div class="levels-band texture-band-contour">
+                  <ContourLines mask="none" pieces={[{ corner: 'bottom-right', shape: 'knoll' }]} />
                   <ul class="levels">
                     {block.items.map((level) => (
                       <li class="scroll-reveal" data-article-level>
@@ -652,6 +654,10 @@ const targetCss = article.sections
   .levels-band {
     margin: 24px 0 0;
     padding: 40px 32px;
+  }
+  /* Loma en la esquina inferior derecha (E210-I20): asoma bajo las tarjetas, que son opacas. */
+  .levels-band :global(.shape-knoll) {
+    mask-image: radial-gradient(ellipse 420px 220px at 0 100%, black 35%, transparent 100%);
   }
   .levels {
     display: grid;

@@ -4,7 +4,7 @@
  * pegajosa bajo la barra del sitio, a todo el ancho, con una chip por sección (se desplaza en
  * horizontal si no cabe) y una línea de avance de lectura (CSS de scroll). La sección en lectura
  * queda marcada con mejora progresiva (src/scripts/privacy-index.ts). Las secciones van en fichas
- * de una columna con su número grande en contorno y los servicios de terceros que participan (con
+ * de una columna con su número en un marcador en riel (ADR-165) y los servicios de terceros que participan (con
  * su logo de marca en colores originales, ADR-164); las
  * claves del navegador van en una ventana ilustrativa. Texto informativo, no asesoría legal:
  * pendiente de revisión por un especialista (BL-08).
@@ -281,22 +281,42 @@ const providerIcon: Record<string, IconName> = { Giscus: 'forum' };
   .sheet:last-child {
     border-bottom: 0;
   }
-  .sheet-number {
-    margin: 0;
-    font-family: var(--font-display);
-    color: transparent;
-    font-size: 3rem;
-    font-weight: 600;
-    line-height: 1;
-    letter-spacing: -0.02em;
-    font-variant-numeric: tabular-nums lining-nums;
-    -webkit-text-stroke: 1px var(--color-border-strong);
-    transition: -webkit-text-stroke-color var(--duration-medium) ease;
+  /* Marcador en riel (E210-I20, ADR-165): el número en un círculo de 44 px, unido a los demás
+     por un riel de 1 px desde 768 px, como la línea de tiempo compacta (11.2). La sección en
+     lectura lo rellena con los colores del perfil activo, igual que su chip en el índice. */
+  .sheet {
+    position: relative;
   }
-  .sheet:hover .sheet-number,
-  .sheet:target .sheet-number,
+  .sheet-number {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 9999px;
+    background-color: var(--color-bg);
+    color: var(--color-text-soft);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums lining-nums;
+    transition-property: color, border-color, background-color;
+    transition-duration: var(--duration-medium);
+    transition-timing-function: ease;
+  }
+  .sheet:is(:hover, :target) .sheet-number {
+    border-color: var(--color-vibrant);
+    color: var(--color-accent);
+  }
   .sheet[data-reading] .sheet-number {
-    -webkit-text-stroke-color: var(--color-vibrant);
+    border-color: var(--profile-current-bg);
+    background-color: var(--profile-current-bg);
+    color: var(--profile-current-fg);
   }
   h2 {
     margin: 0;
@@ -449,13 +469,34 @@ const providerIcon: Record<string, IconName> = { Giscus: 'forum' };
     }
   }
   @media (min-width: 48rem) {
-    .sheet {
-      grid-template-columns: 96px minmax(0, 1fr);
-      gap: 24px;
-      padding-block: 48px;
+    /* El riel va por el centro de los marcadores, de la primera ficha a la última. */
+    .sheet::before {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 22px;
+      width: 1px;
+      background-color: var(--color-border);
     }
-    .sheet-number {
-      font-size: 3.5rem;
+    .sheet:first-child::before {
+      inset-block-start: 70px;
+    }
+    .sheet:last-child::before {
+      inset-block-end: auto;
+      height: 70px;
+    }
+    .sheet {
+      grid-template-columns: 72px minmax(0, 1fr);
+      gap: 24px;
+      padding-block: 48px 0;
+      border-bottom: 0;
+    }
+    .sheet-body {
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .sheet:last-child .sheet-body {
+      border-bottom: 0;
     }
   }
 </style>

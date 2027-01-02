@@ -20,7 +20,7 @@ type Institution = Awaited<ReturnType<typeof getLecturerPage>>['institutions']['
 interface Props {
   item: Institution;
   index: number;
-  texture: 'grid' | 'contour' | 'dots';
+  texture: 'plain' | 'contour' | 'dots';
   /** Aparición al hacer scroll (ADR-129): solo desde la 2.ª franja. */
   reveal?: boolean;
 }

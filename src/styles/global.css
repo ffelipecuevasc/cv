@@ -137,9 +137,8 @@
   --dots-main: color-mix(in srgb, var(--color-primary) 30%, transparent);
   --dots-gold: color-mix(in srgb, var(--color-gold) 55%, transparent);
   --halo: transparent;
-  --grid-line: color-mix(in srgb, var(--color-primary) 7%, transparent);
-  --grid-edge: color-mix(in srgb, var(--color-primary) 14%, transparent);
-  --grid-fill: linear-gradient(var(--color-orient-50), var(--color-orient-50));
+  --band-edge: color-mix(in srgb, var(--color-primary) 14%, transparent);
+  --band-fill: linear-gradient(var(--color-orient-50), var(--color-orient-50));
   --frame-dots: color-mix(in srgb, var(--color-vibrant) 35%, transparent);
   --portrait-fill: linear-gradient(var(--color-orient-50), var(--color-orient-200));
   /* Curvas de nivel (4.5, ADR-113): línea y cada quinta curva en dorado. */
@@ -183,9 +182,8 @@
   --dots-main: color-mix(in srgb, var(--color-vibrant) 26%, transparent);
   --dots-gold: color-mix(in srgb, var(--color-gold) 50%, transparent);
   --halo: color-mix(in srgb, var(--color-primary) 22%, transparent);
-  --grid-line: color-mix(in srgb, var(--color-vibrant) 5%, transparent);
-  --grid-edge: transparent;
-  --grid-fill: linear-gradient(
+  --band-edge: transparent;
+  --band-fill: linear-gradient(
     160deg,
     var(--color-orient-800),
     var(--color-orient-900) 60%,
@@ -388,33 +386,18 @@
   background-image: radial-gradient(44rem 30rem at 78% 40%, var(--halo), transparent 70%);
 }
 
-/* Banda (7.8): retícula de 48 px; en oscuro, kicker dorado (4.2). */
-@utility texture-band {
-  background-color: var(--color-band);
-  background-image:
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px), var(--grid-fill);
-  background-size:
-    48px 48px,
-    48px 48px,
-    auto;
-  border-block: 1px solid var(--grid-edge);
-  &:where(.dark *) {
-    --color-kicker: var(--color-gold);
-  }
-}
-
 /*
- * Banda con curvas de nivel (E200-I05, ADR-113): el mismo fondo band, el degradado del tema
- * oscuro y los bordes de texture-band, sin las líneas de la retícula. Las curvas son una capa
- * decorativa (ContourLines) detrás del contenido. Solo la usa la banda de cifras de Inicio.
+ * Banda (7.8) con curvas de nivel (E200-I05, ADR-113; ADR-165): fondo band, el degradado del
+ * tema oscuro y sus bordes; las curvas son una capa decorativa (ContourLines) detrás del
+ * contenido. Desde E210-I20 es la única banda: la retícula de 48 px se retiró. En oscuro, el
+ * kicker va en dorado (4.2).
  */
 @utility texture-band-contour {
   position: relative;
   isolation: isolate;
   background-color: var(--color-band);
-  background-image: var(--grid-fill);
-  border-block: 1px solid var(--grid-edge);
+  background-image: var(--band-fill);
+  border-block: 1px solid var(--band-edge);
   &:where(.dark *) {
     --color-kicker: var(--color-gold);
   }

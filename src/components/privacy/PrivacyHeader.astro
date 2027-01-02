@@ -1,7 +1,7 @@
 ---
 /*
  * Cabecera de la política de privacidad (E155-I01, ADR-087; propuesta B «Mapa de datos»): banda
- * (7.8) con retícula y, desde 1.024 px, 5 + 7: a la izquierda el único <h1>, la bajada, la ficha de
+ * (7.8) con curvas de nivel (ADR-165) y, desde 1.024 px, 5 + 7: a la izquierda el único <h1>, la bajada, la ficha de
  * versión y vigencia (la versión sale de la constante única) y el aviso de que el texto no es
  * asesoría legal; a la derecha el mapa de datos: tu navegador, el sitio y los 3 servicios de
  * terceros, unidos por conexiones que se trazan una vez al cargar (solo CSS; quietas con movimiento
@@ -9,6 +9,7 @@
  * originales sobre la placa de logo (ADR-164). Sin JavaScript.
  */
 import Container from '../ui/Container.astro';
+import ContourLines from '../ui/ContourLines.astro';
 import Icon from '../ui/Icon.astro';
 import type { IconName } from '../ui/icons';
 import SectionHeader from '../ui/SectionHeader.astro';
@@ -27,7 +28,14 @@ const site = header.map.nodes.filter((node) => node.kind === 'site');
 const services = header.map.nodes.filter((node) => node.kind === 'service');
 ---
 
-<div class="privacy-header texture-band">
+<div class="privacy-header texture-band-contour">
+  <ContourLines
+    mask="none"
+    pieces={[
+      { corner: 'bottom-left', shape: 'eddy' },
+      { corner: 'top-right', shape: 'whorl' },
+    ]}
+  />
   <Container>
     <div class="grid">
       <div class="text">
@@ -105,6 +113,27 @@ const services = header.map.nodes.filter((node) => node.kind === 'service');
     position: relative;
     padding-block: 56px;
     border-bottom: 1px solid var(--color-border);
+  }
+  /* Curvas de nivel (E210-I20): cada remolino se desvanece desde su esquina antes del texto y de
+     los nodos del mapa; las piezas se reflejan junto con su máscara (0 100 % es su esquina). */
+  /* Estas curvas pasan bajo texto de 14 px en text-soft: al 60 % el texto mantiene 4,5:1 en cada
+     píxel, en claro y en oscuro (medido de 360 a 1.920 px en E210-I20, como pide AT-165). */
+  .privacy-header :global(:is(.shape-eddy, .shape-whorl)) {
+    opacity: 0.6;
+  }
+  .privacy-header :global(.shape-eddy) {
+    mask-image: radial-gradient(ellipse 460px 250px at 0 100%, black 30%, transparent 100%);
+  }
+  .privacy-header :global(.shape-whorl) {
+    mask-image: radial-gradient(ellipse 460px 340px at 0 100%, black 30%, transparent 100%);
+  }
+  @media (max-width: 63.999rem) {
+    .privacy-header :global(.shape-eddy) {
+      mask-image: radial-gradient(ellipse 280px 140px at 0 100%, black 25%, transparent 100%);
+    }
+    .privacy-header :global(.shape-whorl) {
+      mask-image: radial-gradient(ellipse 220px 170px at 0 100%, black 25%, transparent 100%);
+    }
   }
   .grid {
     display: grid;

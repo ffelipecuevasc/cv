@@ -1636,3 +1636,11 @@ Severidades: Crítica · Alta · Media · Baja. Estados: Abierto · Resuelto (co
 - **Límite:** sin JavaScript manda el navegador y una chip puede quedar a medio ver.
 
 > **Estado de la numeración (01-01-2027, E210-I19):** AT-195 y AT-196 quedan registrados y resueltos arriba. AT-180 y AT-181 siguen reservados para E220. El siguiente libre es **AT-197**.
+
+### AT-197 · Privacidad: el riel muestra un corte mientras una ficha aparece
+- **Severidad:** Baja · **Estado:** Abierto. Registrado el 02-01-2027 (E210-I20).
+- **Dato (agente, en local, Chromium, 1.280 × 800, `es`, claro):** el riel es un tramo por ficha (`.sheet::before`) y la aparición de ADR-129 desplaza y atenúa la ficha entera (2.ª a 9.ª). Con la 9.ª entrando por abajo, el corte entre su tramo y el anterior mide 11,9 px (opacidad 0,01), 9,3 px (0,23), 6,6 px (0,45) y 3,9 px (0,68); desde que su borde superior está a 600 px de alto (opacidad 1) es 0.
+- **Efecto:** solo visual y momentáneo, en los últimos 180 px de la ventana. En reposo el riel es continuo (comprobado de 768 a 1.920 px, es y en, claro y oscuro). Con movimiento reducido o sin soporte de animación por scroll no ocurre.
+- **Acción propuesta:** mover `scroll-reveal` del `li` a `.sheet-body` en Privacidad, para que el marcador y el riel queden quietos. Cambia el mapa de `DESIGN.md` 8 y la regla de ADR-129 sobre el envoltorio, así que lo decide Felipe.
+
+> **Estado de la numeración (02-01-2027, E210-I20):** AT-197 queda registrado y abierto. AT-180 y AT-181 siguen reservados para E220. El siguiente libre es **AT-198**.

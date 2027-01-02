@@ -3,10 +3,10 @@
  * Franja temática (DESIGN.md 7.8, ADR-036): ancho completo, título de la categoría y
  * contenido. `reverse` cambia la orientación solo con CSS: el HTML siempre va título →
  * contenido, así que el orden de lectura no cambia. Fondo band o bg. Una columna bajo 1.024 px.
- * `texture` (E200-I06, ADR-114): con tono band, 'contour' cambia la retícula por curvas de nivel
- * (texture-band-contour; la composición llega por el slot `decor`, por ejemplo ContourLines); con
- * tono bg, 'dots' monta el campo de puntos y el halo del hero (texture-dots y texture-halo) en
- * capas decorativas detrás del contenido. Por defecto ('grid') la franja no cambia.
+ * `texture` (E200-I06, ADR-114; E210-I20, ADR-165): con tono band, 'contour' (el único posible)
+ * pone curvas de nivel (texture-band-contour; la composición llega por el slot `decor`, por
+ * ejemplo ContourLines); con tono bg, 'dots' monta el campo de puntos y el halo del hero
+ * (texture-dots y texture-halo) en capas decorativas detrás del contenido, y 'plain' la deja lisa.
  */
 import Container from './Container.astro';
 import SectionHeader from './SectionHeader.astro';
@@ -28,7 +28,7 @@ interface Props {
    */
   labelWithLead?: boolean;
   /** Fondo decorativo: 'contour' solo con tono band y 'dots' solo con tono bg (ADR-114). */
-  texture?: 'grid' | 'contour' | 'dots';
+  texture?: 'plain' | 'contour' | 'dots';
   /** Aparición y salida al hacer scroll del contenido (ADR-129); el fondo de la franja queda quieto. */
   reveal?: boolean;
 }
@@ -42,14 +42,13 @@ const {
   level = 2,
   mirror = false,
   labelWithLead = false,
-  texture = 'grid',
+  texture = 'plain',
   reveal = false,
 } = Astro.props;
-if ((texture === 'contour' && tone !== 'band') || (texture === 'dots' && tone !== 'bg')) {
+if ((texture === 'contour') !== (tone === 'band') || (texture === 'dots' && tone !== 'bg')) {
   throw new Error(`ThemeStripe ${id}: la textura ${texture} no corresponde al tono ${tone}`);
 }
-const toneClass =
-  tone === 'bg' ? 'tone-bg' : texture === 'contour' ? 'texture-band-contour' : 'texture-band';
+const toneClass = tone === 'bg' ? 'tone-bg' : 'texture-band-contour';
 const labelledBy = labelWithLead && lead ? `${id}-title ${id}-lead` : `${id}-title`;
 ---
 

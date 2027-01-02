@@ -3534,6 +3534,29 @@ for (const [lang, info] of Object.entries(LANGS)) {
     tags(html, 'a').some((a) => a.hreflang === LANGS[info.other].code && a.href === `/${other}/`),
     'el selector de idioma lleva a la política del otro idioma',
   );
+  // Cabecera con curvas de nivel propias, sin retícula (E210-I20, ADR-165).
+  const headerTag = /<div[^>]*class="privacy-header[^"]*"[^>]*>/.exec(mainHtml)?.[0] ?? '';
+  const headerEnd = mainHtml.indexOf('</div>', mainHtml.indexOf('class="contour-lines'));
+  const headerShapes = [
+    ...mainHtml.slice(0, headerEnd).matchAll(/class="piece ([a-z-]+) shape-([a-z]+)"/g),
+  ].map((m) => `${m[1]}:${m[2]}`);
+  check(
+    /texture-band-contour/.test(headerTag) &&
+      !/texture-band(?!-)/.test(headerTag) &&
+      same(headerShapes, ['bottom-left:eddy', 'top-right:whorl']),
+    `cabecera con curvas eddy y whorl, sin retícula (${headerShapes.join(', ') || 'ninguna'})`,
+  );
+  // Marcador en riel (E210-I20, ADR-165): cada ficha lleva solo su número de dos cifras.
+  const sheetNumbers = [
+    ...mainHtml.matchAll(/<p class="sheet-number"[^>]*aria-hidden="true"[^>]*>([^<]*)<\/p>/g),
+  ].map((m) => m[1].trim());
+  check(
+    same(
+      sheetNumbers,
+      PRIVACY_SECTIONS.map((_, i) => String(i + 1).padStart(2, '0')),
+    ),
+    `marcador por ficha 01 a ${String(PRIVACY_SECTIONS.length).padStart(2, '0')}, decorativo (${sheetNumbers.length})`,
+  );
   privacy[lang] = { levels, anchors };
 }
 check(same(privacy.es?.levels, privacy.en?.levels), 'Privacidad: misma estructura de encabezados');
@@ -4006,6 +4029,46 @@ console.log('\n404 (raíz, /es/ y /en/)');
       routesText404.includes("notFound: { es: '/es/404/', en: '/en/404/' }"),
     'notFound está en `internalRoutes` (fuera del sitemap)',
   );
+}
+
+// --- Sin retícula (E210-I20, ADR-165): las bandas usan solo curvas de nivel ---
+console.log('\nSin retícula en las bandas');
+{
+  const htmlFiles = readdirSync(DIST, { recursive: true, withFileTypes: true })
+    .filter((f) => f.isFile() && f.name.endsWith('.html'))
+    .map((f) => join(f.parentPath, f.name));
+  const withGrid = htmlFiles.filter((file) =>
+    /class="[^"]*\btexture-band(?![\w-])/.test(readFileSync(file, 'utf8')),
+  );
+  check(
+    withGrid.length === 0,
+    `ninguna página usa texture-band (${withGrid.map((f) => f.slice(DIST.length)).join(', ') || 'ninguna'})`,
+  );
+  const css = readdirSync(join(DIST, '_astro'))
+    .filter((name) => name.endsWith('.css'))
+    .map((name) => readFileSync(join(DIST, '_astro', name), 'utf8'))
+    .join('');
+  check(!/--grid-line|\.texture-band\{/.test(css), 'el CSS no define la retícula');
+  const bands = [
+    ['es/privacidad', 'privacy-header', ['eddy', 'whorl']],
+    ['en/privacy', 'privacy-header', ['eddy', 'whorl']],
+    ['es/servicios/asesoria-ia', 'service-credentials', ['basin']],
+    ['en/services/ai-consulting', 'service-credentials', ['basin']],
+    ['es/recursos/articulos/especs', 'levels-band', ['knoll']],
+  ];
+  for (const [route, band, expected] of bands) {
+    const html = read(`${route}/index.html`);
+    const start = html.search(new RegExp(`class="${band} texture-band-contour"`));
+    const shapes =
+      start < 0
+        ? []
+        : [
+            ...html
+              .slice(start, html.indexOf('</div>', html.indexOf('class="contour-lines', start)))
+              .matchAll(/class="piece [a-z-]+ shape-([a-z]+)"/g),
+          ].map((m) => m[1]);
+    check(same(shapes, expected), `/${route}/: ${band} con curvas ${expected.join(' y ')}`);
+  }
 }
 
 // --- Paridad entre idiomas ---

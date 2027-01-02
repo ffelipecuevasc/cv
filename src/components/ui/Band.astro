@@ -1,9 +1,9 @@
 ---
 /*
- * Banda de ancho completo (DESIGN.md 7.8): fondo band con retícula (4.5), contenido en el
+ * Banda de ancho completo (DESIGN.md 7.8): fondo band con curvas de nivel (4.5), contenido en el
  * contenedor y encabezado de banda (7.5). Dentro de la banda, accent solo en texto grande (4.3).
- * `texture="contour"` (E200-I05, ADR-113) cambia la retícula por una capa decorativa que llega
- * por el slot `decor` (por ejemplo ContourLines); por defecto se mantiene la retícula.
+ * Las curvas llegan por el slot `decor` (por ejemplo ContourLines; E200-I05, ADR-113). Desde
+ * E210-I20 (ADR-165) no hay retícula: `texture` solo admite 'contour'.
  */
 import Container from './Container.astro';
 import SectionHeader from './SectionHeader.astro';
@@ -14,16 +14,16 @@ interface Props {
   lead?: string;
   id?: string;
   class?: string;
-  texture?: 'grid' | 'contour';
+  texture?: 'contour';
 }
-const { kicker, title, lead, id, class: className, texture = 'grid' } = Astro.props;
+const { kicker, title, lead, id, class: className, texture = 'contour' } = Astro.props;
 const headingId = id ? `${id}-title` : undefined;
 ---
 
 <section
   id={id}
   aria-labelledby={title ? headingId : undefined}
-  class:list={[texture === 'contour' ? 'texture-band-contour' : 'texture-band', 'band', className]}
+  class:list={['texture-band-contour', 'band', className]}
 >
   {texture === 'contour' && <slot name="decor" />}
   <Container>
