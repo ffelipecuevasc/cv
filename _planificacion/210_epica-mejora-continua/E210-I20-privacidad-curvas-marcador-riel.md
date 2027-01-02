@@ -1,7 +1,7 @@
 # E210-I20 · Privacidad: curvas de nivel en la cabecera, marcador en riel y retiro de la retícula
-- **Estado:** [~] En curso (implementada y verificada en local el 02-01-2027; falta que Felipe la revise, haga el commit y el merge y confirme la lectura en producción y PageSpeed)
+- **Estado:** [~] En curso (implementada y verificada en local el 02-01-2027, con el ajuste de AT-197; falta que Felipe revise el ajuste, haga el commit y el merge y confirme la lectura en producción y PageSpeed)
 - **Épica:** E210 · Mejora continua · **Tipo:** Corrección · **Prioridad:** P2 · **Tamaño:** S (4 formas nuevas en `ContourLines`, 3 bandas con curvas, la utilidad `texture-band` retirada, el número de las fichas rehecho y 11 controles de `verify:seo`)
-- **Depende de:** E210-I19 · **Hallazgos que cierra:** — · **ADR relacionados:** ADR-069, ADR-113, ADR-114, ADR-116 a ADR-122, ADR-137, ADR-164
+- **Depende de:** E210-I19 · **Hallazgos que cierra:** AT-197 · **ADR relacionados:** ADR-069, ADR-113, ADR-114, ADR-116 a ADR-122, ADR-129, ADR-137, ADR-164, ADR-165
 - **Redactada:** 01-01-2027, sobre `main` en `e623599`, a partir de la revisión de Felipe de E210-I19 en producción y de la vista previa privada «Privacidad: curvas y números de sección».
 
 > Estados posibles: [ ] Pendiente · [~] En curso · [x] Terminada · [!] Bloqueada
@@ -56,6 +56,16 @@ Esta entrega ya trae `epica.md`, `README.md` y `registro-log.md` con E210-I20 co
 - [x] `text-soft` mantiene 4,5:1 en el peor píxel bajo las curvas, en claro y en oscuro.
 - [x] `pnpm build`, `pnpm check`, `pnpm lint`, `pnpm format:check`, `pnpm test`, `pnpm verify`, `pnpm check:i18n`, `pnpm verify:seo` y `pnpm check:redirects` sin errores.
 - [ ] Cumple la Definition of Done global. Sin dependencias nuevas. PageSpeed de Privacidad, Asesoría de IA y el artículo de especs sin regresión frente a ADR-015.
+
+## Ajuste antes del merge: AT-197 (pedido de Felipe, 02-01-2027)
+Sobre `6cdebee`. La aparición de ADR-129 movía la ficha entera y dejaba un corte momentáneo en el riel.
+- [x] `scroll-reveal` (fichas 2.ª a 9.ª) pasa de `.sheet` a `.sheet-body`; la `section` conserva `id` y el anclaje. El divisor es del cuerpo en todos los anchos. Sin cambios en la utilidad global ni en el script.
+- [x] Marcador y riel quietos y continuos al bajar; cuerpo y divisor aparecen juntos; opacidad 1 al leer el final de cada ficha.
+- [x] Sin salida, anulación con `:focus-within`, movimiento reducido, impresión y sin JavaScript. Sin soporte, la guarda `@supports` no cambia (controlada por `verify:seo`).
+- [x] El cuerpo de la 2.ª ficha no se anima en la primera pantalla (ADR-016), y con el índice o `:target` el título no queda tapado.
+- [x] Los 9 comandos sin errores (`verify:seo` 2.442, sin ajustar controles) y sin cambios en la CSP.
+
+La evidencia está en AT-197 y en la bitácora. `DESIGN.md` 8 y 11.14 los actualizó Felipe.
 
 ## Verificación
 - Comandos de arriba.

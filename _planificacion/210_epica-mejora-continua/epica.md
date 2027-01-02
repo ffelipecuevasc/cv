@@ -114,7 +114,7 @@ Decisión de Felipe (29-12-2026): después de E210-I11, un artículo por iteraci
 | ADR-162 | Datos del sitio iguales a los del CV (sustituye en parte a ADR-066, ADR-067, ADR-070 y ADR-114) | E210-I16 (registrado el 30-12-2026) |
 | ADR-163 | Ficha de credencial en el diálogo de certificaciones de Educación (complementa ADR-061 y ADR-135) | E210-I17 (registrado el 31-12-2026) |
 | ADR-164 | Privacidad: mapa de datos, barra de índice pegajosa y logos de marca en colores originales (sustituye en parte a ADR-087, a ADR-129 y a `DESIGN.md` 1, 8, 9, 11.2 y 11.14) | E210-I19 (reservado y registrado el 31-12-2026; ajustado el 01-01-2027) |
-| ADR-165 | Curvas de nivel como única textura de banda y marcador en riel en las fichas de Privacidad (sustituye en parte a ADR-113, ADR-114, ADR-164 y a `DESIGN.md` 1, 4.2, 4.4, 4.5, 7.8, 11.2, 11.11, 11.14 y 11.16) | E210-I20 (reservado el 01-01-2027; registrado el 01-01-2027) |
+| ADR-165 | Curvas de nivel como única textura de banda y marcador en riel en las fichas de Privacidad (sustituye en parte a ADR-113, ADR-114, ADR-129, ADR-164 y a `DESIGN.md` 1, 4.2, 4.4, 4.5, 7.8, 8, 11.2, 11.11, 11.14 y 11.16) | E210-I20 (reservado el 01-01-2027; registrado el 01-01-2027) |
 
 **Hallazgos reservados:** AT-172 queda reservado para E210-I02 (reservado el 08-12-2026 en E210-I01, que registró AT-171 y AT-173); registrado el 08-12-2026 en el tramo A de E210-I02. El siguiente libre era AT-174; lo usó el cierre de PageSpeed de E210-I01 (08-12-2026). AT-175 quedó reservado para E210-I03 (08-12-2026), que no lo usó; pasa a E210-I04 (09-12-2026), que lo registró al cerrar (09-12-2026): el título de la tarjeta del artículo en `items.json` no coincide con el `<h1>` nuevo (M2 de la revisión previa). AT-176 quedó reservado para E210-I05 (10-12-2026), que lo registró al cerrar (10-12-2026): legibilidad de los logos de institución a 44 px y su fondo en tema oscuro (decisión de Felipe). AT-177 lo usó el ajuste posterior de E210-I05 (10-12-2026, tarjeta de Alun, `b57fb8e`). E210-I06 no reservó hallazgo y usó AT-178 (22-12-2026, barras a medio dibujar al imprimir; resuelto en la misma iteración). E210-I07 tampoco reserva hallazgo: si necesita uno, toma el siguiente libre al ejecutarse (al 22-12-2026, AT-179).
 
@@ -128,7 +128,7 @@ Los números se verifican contra `decisiones.md` al ejecutar cada iteración (en
 
 **ADR-165 para E210-I20 (01-01-2027):** último ADR registrado al redactarla: ADR-164 (E210-I19). E210-I20 no reserva hallazgo: si necesita uno, toma el siguiente libre al ejecutarse (hoy AT-197; AT-180 y AT-181 siguen reservados para E220). Si otra iteración redactada en paralelo (Docente, artículo de vibe coding) se integra antes, esta toma el siguiente ID y el siguiente ADR libres al empezar.
 
-**E210-I20 implementada (02-01-2027):** en la rama `e210-i20-privacidad-curvas-riel`, sin commit. Registra ADR-165 y abre AT-197 (corte momentáneo del riel mientras una ficha aparece). El siguiente libre es AT-198.
+**E210-I20 implementada (02-01-2027):** en la rama `e210-i20-privacidad-curvas-riel` (`6cdebee`). Registra ADR-165 y abre AT-197 (corte momentáneo del riel mientras una ficha aparece), resuelto antes del merge: la aparición pasa al cuerpo de cada ficha. El siguiente libre es AT-198.
 
 **Hallazgos de E210-I19 (31-12-2026):** registra AT-195 (fichas largas atenuadas al leerlas) y AT-196 (chip a medio ver al recibir el foco), los dos resueltos antes del merge (01-01-2027). El siguiente libre es AT-197.
 

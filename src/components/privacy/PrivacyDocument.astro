@@ -47,15 +47,11 @@ const providerIcon: Record<string, IconName> = { Giscus: 'forum' };
     <Container>
       <div class="sheets">
         {sections.map((section, index) => (
-          <section
-            class:list={['sheet', { 'scroll-reveal': index >= 1 }]}
-            id={section.id}
-            aria-labelledby={`${section.id}-title`}
-          >
+          <section class="sheet" id={section.id} aria-labelledby={`${section.id}-title`}>
             <p class="sheet-number" aria-hidden="true">
               {number(index)}
             </p>
-            <div class="sheet-body">
+            <div class:list={['sheet-body', { 'scroll-reveal': index >= 1 }]}>
               <h2 id={`${section.id}-title`}>{section.title[lang]}</h2>
               {section.providers && (
                 <ul class="providers" aria-label={providersLabel[lang]}>
@@ -258,8 +254,8 @@ const providerIcon: Record<string, IconName> = { Giscus: 'forum' };
   }
 
   .body {
-    /* Con 32 px arriba, la 2.ª ficha (que aparece al hacer scroll) empieza bajo la primera
-       pantalla en toda la matriz de ADR-016; con 24 px, en inglés a 1.920 × 950 asomaba 3 px. */
+    /* Con 32 px arriba, el cuerpo de la 2.ª ficha, que aparece al hacer scroll (ADR-165), queda
+       bajo la primera pantalla en toda la matriz de ADR-016. */
     padding-block: 32px 96px;
     view-timeline: --privacy-reading block;
   }
@@ -267,18 +263,23 @@ const providerIcon: Record<string, IconName> = { Giscus: 'forum' };
     max-width: 920px;
     margin-inline: auto;
   }
+  /* La aparición va en el cuerpo de cada ficha, no en la ficha, para que el marcador y el riel
+     queden quietos (ADR-165, AT-197). Solo aparece, sin la salida de ADR-129 (ADR-164): son
+     bloques largos y quedaban atenuados mientras se leía su final. */
   .sheet {
-    /* Las fichas solo aparecen, sin la salida de ADR-129 (ADR-164): son bloques largos y
-       quedaban atenuados mientras se leía su final. */
-    --animate-scroll-reveal-out: none;
     display: grid;
     gap: 8px;
     /* Barra del sitio (76 px, en el scroll-padding del html) más la barra de índice (~66 px). */
     scroll-margin-top: 72px;
-    padding-block: 40px;
+    padding-block: 40px 0;
+  }
+  /* El divisor es del cuerpo: aparece con él y desde 768 px no cruza el riel. */
+  .sheet-body {
+    --animate-scroll-reveal-out: none;
+    padding-bottom: 40px;
     border-bottom: 1px solid var(--color-border);
   }
-  .sheet:last-child {
+  .sheet:last-child .sheet-body {
     border-bottom: 0;
   }
   /* Marcador en riel (E210-I20, ADR-165): el número en un círculo de 44 px, unido a los demás
@@ -489,14 +490,9 @@ const providerIcon: Record<string, IconName> = { Giscus: 'forum' };
       grid-template-columns: 72px minmax(0, 1fr);
       gap: 24px;
       padding-block: 48px 0;
-      border-bottom: 0;
     }
     .sheet-body {
       padding-bottom: 48px;
-      border-bottom: 1px solid var(--color-border);
-    }
-    .sheet:last-child .sheet-body {
-      border-bottom: 0;
     }
   }
 </style>

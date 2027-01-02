@@ -1638,9 +1638,17 @@ Severidades: Crítica · Alta · Media · Baja. Estados: Abierto · Resuelto (co
 > **Estado de la numeración (01-01-2027, E210-I19):** AT-195 y AT-196 quedan registrados y resueltos arriba. AT-180 y AT-181 siguen reservados para E220. El siguiente libre es **AT-197**.
 
 ### AT-197 · Privacidad: el riel muestra un corte mientras una ficha aparece
-- **Severidad:** Baja · **Estado:** Abierto. Registrado el 02-01-2027 (E210-I20).
+- **Severidad:** Baja · **Estado:** Resuelto en E210-I20 (02-01-2027). Registrado el 02-01-2027 (E210-I20).
 - **Dato (agente, en local, Chromium, 1.280 × 800, `es`, claro):** el riel es un tramo por ficha (`.sheet::before`) y la aparición de ADR-129 desplaza y atenúa la ficha entera (2.ª a 9.ª). Con la 9.ª entrando por abajo, el corte entre su tramo y el anterior mide 11,9 px (opacidad 0,01), 9,3 px (0,23), 6,6 px (0,45) y 3,9 px (0,68); desde que su borde superior está a 600 px de alto (opacidad 1) es 0.
 - **Efecto:** solo visual y momentáneo, en los últimos 180 px de la ventana. En reposo el riel es continuo (comprobado de 768 a 1.920 px, es y en, claro y oscuro). Con movimiento reducido o sin soporte de animación por scroll no ocurre.
-- **Acción propuesta:** mover `scroll-reveal` del `li` a `.sheet-body` en Privacidad, para que el marcador y el riel queden quietos. Cambia el mapa de `DESIGN.md` 8 y la regla de ADR-129 sobre el envoltorio, así que lo decide Felipe.
+- **Acción propuesta:** mover `scroll-reveal` de la ficha a `.sheet-body` en Privacidad, para que el marcador y el riel queden quietos. Cambia el mapa de `DESIGN.md` 8 y la regla de ADR-129 sobre el envoltorio, así que lo decide Felipe.
+- **Resolución:** Felipe aprobó la acción. En las fichas 2.ª a 9.ª, `scroll-reveal` va en `.sheet-body`; la `section` conserva `id` y el anclaje, y el divisor es del cuerpo en todos los anchos (ADR-165, ajuste del 02-01-2027). `DESIGN.md` 8 y 11.14 los actualizó Felipe.
+- **Evidencia (en local, Chromium, `es` y `en`):**
+    - al bajar (claro y oscuro, 320, 360, 768, 1.024, 1.280 y 1.920 px; 24 casos y 1.970 posiciones): fichas y marcadores sin atenuarse ni moverse, corte máximo entre tramos del riel de 0,004 px y cada cuerpo en opacidad 1 al leer su final;
+    - índice (108 clics, medidos al detenerse el desplazamiento) y `:target` (108 cargas con `#`): título visible bajo la barra de índice (mínimo 54 px) y cuerpo en opacidad 1;
+    - el foco en un enlace de un cuerpo a medio aparecer anula la animación (de 0,27 a 1);
+    - el cuerpo de la 2.ª ficha queda bajo la primera pantalla en la matriz de ADR-016 y a 360, 768 y 1.280 px (mínimo 41 px, en `en` a 1.920 × 950);
+    - con movimiento reducido, al imprimir y sin JavaScript, opacidad 1;
+    - en reposo, 23 de 24 capturas de página completa idénticas byte a byte a las de `6cdebee`; la otra (claro, 360 px, `en`) difiere en 159 píxeles por 1 sobre 255, con la misma altura.
 
-> **Estado de la numeración (02-01-2027, E210-I20):** AT-197 queda registrado y abierto. AT-180 y AT-181 siguen reservados para E220. El siguiente libre es **AT-198**.
+> **Estado de la numeración (02-01-2027, E210-I20):** AT-197 queda registrado y resuelto arriba. AT-180 y AT-181 siguen reservados para E220. El siguiente libre es **AT-198**.
